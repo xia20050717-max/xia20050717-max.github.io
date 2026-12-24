@@ -822,7 +822,7 @@ const save=()=>{pzV(!/^(end|exf)$/.test(S.ph));try{localStorage.setItem('fog-run
 const deck=()=>S.d[S.n].map(i=>ALL[i]).filter(c=>!c.c||c.c(S.f)),day=()=>`4月${S.n+1}日`,num=d=>{const m=d.match(/\d+/g);return m[0]*100+ +m[1]};
 const lab=c=>c.l||['駁回','准播'],canE=c=>c.e&&(c.l||S.rv||S.r>0);
 const yuan=n=>Math.round(n*100).toLocaleString('en-US')+' 元';
-function meters(){for(const[i,v]of[['mb',S.b],['mc',S.c],['mt',S.t],['mh',S.h]]){$(i).style.width=v+'%';$(i).closest('div').classList.toggle('low',i!='mt'&&v<25)}$('cash').textContent=yuan(S.m)}
+let dock=0;function meters(){if(dock){dock=0;buzz()}for(const[i,v]of[['mb',S.b],['mc',S.c],['mt',S.t],['mh',S.h]]){$(i).style.width=v+'%';$(i).closest('div').classList.toggle('low',i!='mt'&&v<25)}$('cash').textContent=yuan(S.m)}
 // 每件的欄位；規則對錯由欄位自動推出
 // 證件錯誤：每則稿件每局隨機 0–3 處與稿件不符（姓名、證號、到期日，依隨機順序取前幾項）。有手寫證件的劇情件照原樣
 const CE_NAMES=['余太','陸督導','江遠','陳陌','林寧','阿寧','老余'];
@@ -1075,7 +1075,7 @@ function pick(k){
  if(lk){S.lkn=S.n;S.lk++;S.t=clamp(S.t+5);S.c=clamp(S.c-2);extra+='<br><br>早上你去買早餐，看到有人把它抄在牆上，還抄錯兩個字。';af='不是我喔。真的不是我。……字寫得滿好看的。'}
  if(sk){const C=CALL[sk.n],p=k=='p',v=C[p?5:6];if(!sk.n&&p)S.sub=1;if(sk.n==1)S.son=k;if(sk.a)rel(C[2],(C[2]=='boss')==p?-1:1);S.b=clamp(S.b+v[0]);S.c=clamp(S.c+v[1]);S.t=clamp(S.t+v[2]);clampH(v[3]);extra+=`<br><br>${clead(sk.n,p,sk.a)}${val(C[p?7:8])}`;S.stk=null;document.querySelector('.stk')?.remove()}
  pfPick(c,k,x,sk);S.b=clamp(S.b+Math.round(R[0]*z));S.c=clamp(S.c+Math.round(R[1]*z));S.t=clamp(S.t+Math.round(R[2]*z));S.slip='';
- if(x.w){const[o,why]=order(c),ok=k==o||(k=='e'&&(o=='k'||S.rv)),sv=!ok&&S.full;if(sv)S.full=0;if(!ok)setTimeout(buzz,420);S.cq=S.cq||[0,0];S.cq[1]++;if(ok)S.cq[0]++;
+ if(x.w){const[o,why]=order(c),ok=k==o||(k=='e'&&(o=='k'||S.rv)),sv=!ok&&S.full;if(sv)S.full=0;if(!ok&&!sv)dock=1;S.cq=S.cq||[0,0];S.cq[1]++;if(ok)S.cq[0]++;
   if(S.hit){if(k=='p'&&!x.off)S.t=clamp(S.t+4);else if(k=='e'&&x.off)S.t=clamp(S.t+4);else S.b=clamp(S.b+3)}
   const pay=(ok?1.8:sv?0:-1)+(S.hit?1:0);S.m=Math.max(0,Math.round((S.m+pay)*10)/10);if(!ok&&!sv)S.b=clamp(S.b-2);
   S.slip=`<small class="${ok?'':'bad'}">${ok?'已依通知辦理，工資 +180 元':'督導室批示：'+why+(sv?'。你在送出前及時補正，沒有扣錢':'。扣 100 元')}${S.hit?'<br>查出不符，獎金 +100 元':''}</small>`}
