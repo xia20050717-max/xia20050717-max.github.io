@@ -769,8 +769,10 @@ function meters(){for(const[i,v]of[['mb',S.b],['mc',S.c],['mt',S.t],['mh',S.h]])
 // 每件的欄位；規則對錯由欄位自動推出
 // 證件錯誤：每則稿件每局隨機 0–3 處與稿件不符（姓名、證號、到期日，依隨機順序取前幾項）。有手寫證件的劇情件照原樣
 const CE_NAMES=['余太','陸督導','江遠','陳陌','林寧','阿寧','老余'];
-function ceFix(c,x){if(x.off)return{};S.ce=S.ce||{};let e=S.ce[c.id];if(!e)e=S.ce[c.id]={n:Math.random()*4|0,f:['name','no','exp'].sort(()=>Math.random()-.5),ni:Math.random()*6|0};const o={};e.f.slice(0,e.n).forEach(k=>{if(k=='name')o.name=CE_NAMES.filter(v=>v!=x.w[0])[e.ni];else if(k=='no')o.no=x.w[1].replace(/\d$/,d=>(+d+3)%10);else o.exp='3月31日'});return o}
-function fields(c){const x=X[c.id];if(!x.w)return null;const id={name:x.w[0],no:x.w[1],exp:'12月31日',...(x.id||ceFix(c,x))};
+// 每則證件每局有自己的到期日（5 到 12 月，都在今天之後）；只有到期日被選為錯誤時才會改成過期
+function ceRec(c){S.ce=S.ce||{};return S.ce[c.id]||(S.ce[c.id]={n:Math.random()*4|0,f:['name','no','exp'].sort(()=>Math.random()-.5),ni:Math.random()*6|0,ex:`${5+(Math.random()*8|0)}月${1+(Math.random()*28|0)}日`})}
+function ceFix(c,x){if(x.off)return{};const e=ceRec(c);const o={};e.f.slice(0,e.n).forEach(k=>{if(k=='name')o.name=CE_NAMES.filter(v=>v!=x.w[0])[e.ni];else if(k=='no')o.no=x.w[1].replace(/\d$/,d=>(+d+3)%10);else o.exp='3月31日'});return o}
+function fields(c){const x=X[c.id];if(!x.w)return null;const id={name:x.w[0],no:x.w[1],exp:ceRec(c).ex,...(x.id||ceFix(c,x))};
  return{form:[['日期','date',day()],['發稿人','name',x.w[0]],['證號','no',x.w[1]],...(x.fx?[x.fx]:[])],id:[['姓名','name',id.name],['證號','no',id.no],['到期','exp',id.exp]],tv:[['時間碼','date',day()],...(x.tg?[x.tg]:[])]}}
 const clash=(a,b)=>{if(a[1]==b[1])return a[2]!=b[2];const e=a[1]=='exp'?a:b,d=a[1]=='date'?a:b;return e[1]=='exp'&&d[1]=='date'?num(e[2])<num(d[2]):null};
 function wrong(c){const f=fields(c,1),a=[...f.form,...f.id,...f.tv];return a.some((x,i)=>a.some((y,j)=>j>i&&clash(x,y)))}
