@@ -1134,7 +1134,7 @@ function title(){if(CK.b0())CK.mark();pzV(0);let old;try{old=JSON.parse(localSto
  let R=1;try{R=Math.min(3,(JSON.parse(localStorage.getItem('fog-loop')).n|0)+1)}catch(e){}
   show('chair','red',`<h1>今晚<br>沒有壞消息</h1><div class="post r${R}${can&&R<3?' torn':''}"><div class="res" aria-hidden="true"></div><div class="ad"${can?'':' id="start" role="button" tabindex="0" aria-label="撕下招聘啟事"'}><b>徵　夜班審稿員　一名</b><p>無須經驗，專人指導，即日上工。</p><p>閱覽新聞、核對資料、蓋章即可。</p><p>按件計酬，薪資優渥，眷屬享醫藥補助。</p><p>室內辦公，表現優良者可獲長期聘用。</p><p>意者請逕赴本台五樓報到。</p><i>霧港電視台人事室　啟${got.hired?'<br>承辦人　K-0217':''}</i></div></div><p class="tearhint">${can?'':'撕下來'}</p><p style="display:none"></p>${can?`<button class="go" id="cont">繼續第 ${old.n+1} 夜</button>`:''}${can?'<button id="start">重新開始</button>':''}${ends()}<p style="margin:8px 0 0"><small>虛構故事，含失蹤與監控情節。戴耳機更好，沒聲音就點右上角的喇叭。</small></p>`);
  if(can)$('cont').onclick=()=>{init();S=mig(old);resume()};
- if(Object.keys(E).some(k=>got[k])){const e=document.createElement('button');e.id='fl';e.setAttribute('aria-label','茶杯');e.innerHTML='<i></i><canvas width="26" height="24"></canvas>';$('page').querySelector('section').append(e);const cv=e.querySelector('canvas');
+ if(Object.keys(E).some(k=>k!='failed'&&got[k])){const e=document.createElement('button');e.id='fl';e.setAttribute('aria-label','茶杯');e.innerHTML='<i></i><canvas width="26" height="24"></canvas>';$('page').querySelector('section').append(e);const cv=e.querySelector('canvas');
   g.save();r(0,0,26,24,0);c(20,12,4.5,5,190);c(20,12,2.4,3,0);r(4,5,15,15,215);r(13,5,6,15,130);c(11.5,20,7.5,2.5,130);c(11.5,5,7.5,2.5,245);c(11.5,5.3,5.8,1.6,45);g.restore();pix(cv,'mus',(x,y)=>{const a=Math.abs(x-11.5)<=7.5&&y>=4&&y<=20||((x-11.5)/7.5)**2+((y-(y<12?5:20))/2.6)**2<1,d=Math.hypot((x-20)/4.6,(y-12)/5.1);return!a&&!(d<1&&d>.5)});
   e.onclick=()=>{if(e.className)return reveal(null,title);e.className='mv';e.setAttribute('aria-label','杯子底下的紙');hiss(.12,.4,700);tone(900,.08,.08,'triangle',700)}}
  if($('gl'))$('gl').onclick=$('gl').onkeydown=e=>{if(e.type=='click'||e.key=='Enter'){paper();gallery()}};
@@ -1642,8 +1642,9 @@ SC.exit=function(t){sky(70,46);p(34,0,135,70,84,170,84,240,135);for(let i=0;i<7;
  ln(215,1.2,8,20,8,12,18,12);ln(215,1.2,232,20,232,12,222,12);ln(215,1.2,8,115,8,123,18,123);ln(215,1.2,232,115,232,123,222,123);if(t%1.4<.8)c(222,20,2.6,2.6,250)};
 const examN=()=>`<div class="ntc"><p class="fxh"><span>傳真</span><span>發自 新聞督導室</span></p><b class="org">到職測驗</b><p class="no">霧督字第 0400 號　密件</p><ol><li>本件為新進審稿員之到職測驗。</li><li>請於稿件加蓋「准播」。</li><li>未依通知辦理者，不予錄用，即刻離職。</li></ol><p class="ft">本通知僅限本件使用。</p><i class="seal">督導<br>之印</i></div>`;
 const examDay=()=>S.n==0&&S.d[0][0]=='exam';
-function examFail(){busy=true;S.ph='exf';save();show('exit','bon','<h1>不予錄用</h1><p>傳真機響了一聲：「測驗不合格。請於十分鐘內離開本大樓。」</p><p>'+nmF('陸督導')+(S.tu&&S.tu.k<9?'陪你走到樓梯口':'在樓梯口遇到你')+'，看了一下你的識別證，上面的紅燈還亮著。\n「第一題就不會喔。」他嘆了口氣。「照著蓋就好了啊。」</p><p>你走下五層樓。下一個來應徵的人，正在往上爬。</p><button class="go" id="exr">重新報到</button><button id="exb">回首頁</button>','wind');thunk();
- $('exr').onclick=()=>{init();paper();delete S.f.exam;delete S.u.ex;S.i=0;S.hit=0;S.ph='card';busy=false;card()};$('exb').onclick=title}
+function examFail(){busy=true;S.ph='exf';save();got.failed=1;pfEnds();try{localStorage.setItem('fog-ends',JSON.stringify(got));localStorage.removeItem('fog-run')}catch(e){}
+  show('exit','bon','<h1>不予錄用</h1><p>傳真機響了一聲：「測驗不合格。請於十分鐘內離開本大樓。」</p><p>'+nmF('陸督導')+(S.tu&&S.tu.k<9?'陪你走到樓梯口':'在樓梯口遇到你')+'，看了一下你的識別證，上面的紅燈還亮著。\n「第一題就不會喔。」他嘆了口氣。「照著蓋就好了啊。」</p><p>你走下五層樓。下一個來應徵的人，正在往上爬。</p><button class="go" id="exb">回到主畫面</button>','wind');thunk();
+ $('exb').onclick=title}
 {const o=CALL[3][3];CALL[3][3]=c=>{const t=typeof o=='function'?o(c):o,a='我講話比較囉唆，不好意思。」\n';return S.f.exam=='p'?t.replace(a,a+'「我那張離職公告，是你蓋的吧？沒關係啦，寫得很好，我從來沒有心情那麼愉快過。」\n'):t}}
 // ══ 打卡：測驗合格才有卡。上班打一次，下班打一次；最後一夜沒有下班 ══
 const PIN=['23:52','23:49','23:55','23:50','23:31'],POUT=['04:03','04:04','04:02','04:05',''];let pT=0;
@@ -1735,7 +1736,7 @@ function pfNight(){const L=S.d[S.n].filter(i=>i!='exam'&&X[i]&&X[i].w&&S.f[i]);i
 function pfPunch(){if(!ovk())pf('ontime');if(S.rn>1)pf('coffee');if(!(S.rj>0))pf('model');pfNight()}
 function pfPick(c,k,x,sk){if(!x.w)return;pf('routine',500);if(S.rv&&k=='e')pf('reword',900);if(S.hit&&k=='k'&&c.dark&&!x.off)pf('blind',900);if(sk&&sk.a&&sk.n==3&&k=='k')pf('stamp',900)}
 // 第二週目：走過任何一個結局，再坐回第一夜的辦公桌
-const pfBorn=()=>{if(!S.n&&!S.i&&S.ph=='card'&&Object.keys(E).some(k=>got[k]))pf('reborn',1300)};
+const pfBorn=()=>{if(!S.n&&!S.i&&S.ph=='card'&&Object.keys(E).some(k=>k!='failed'&&got[k]))pf('reborn',1300)};
 const pfEnds=()=>{if(Object.keys(E).every(k=>k=='hired'||got[k]))pf('night',1500)};
 function pfile(){const row=a=>{const t=PF[a[0]],h=a[5]&&!t;return`<li class="${t?'ok':''}">${h?'<em>？</em>':pfI(a)}<div><b>${h?'？？？':a[1]}</b>${h?'<span>限閱。</span>':`<span>${a[2]}</span>`}${t?`<q>${a[3]}</q>`:''}</div>${t?`<time>${pfD(t)}<br>歸檔</time>`:''}</li>`},w=PFD.length-pfAll().length;
  show('drawer','bon',`<h1>個人檔案</h1><div class="pfd"><header><b>霧港電視台　人事室</b><span>K-0217</span></header><p class="pfh"><span>職稱　夜班審稿員</span><span>結局　${EL().filter(k=>got[k]).length}／${EL().length}</span><span>姓名　（待補）</span><span>紀錄　${pfN()}／${pfAll().length}</span></p><h2>一般紀錄</h2><ul>${PFD.filter(a=>!a[5]).map(row).join('')}</ul><h2>限閱紀錄</h2><ul>${PFD.filter(a=>a[5]).map(row).join('')}</ul>${w?`<p class="pfw">本冊另有 ${w} 頁尚未建檔，不計入紀錄總數。</p>`:''}</div><button class="go" id="bt">回首頁</button>`,'room');$('bt').onclick=title;kUI()}
@@ -1952,6 +1953,7 @@ addEventListener('resize',covArt);
 // ══ 隱藏結局：正式錄用。九成以上照通知蓋章、上級信任 70 以上、最後一則駁回。走到以前，數量裡不會算它 ══
 E.hired=['正式錄用','人事室拿合約來給你簽，說很久沒有人試用期就過了。新的識別證上，你沒有感冒。\n陸督導的位子空著，茶杯洗過了。沒有人說他去哪裡，你也沒有問。\n媽媽問，正式的有什麼不一樣。你說，以後不用看通知了，通知是你寫的。\n你的第一件工作，是幫舊位子找人。你坐在窗邊，寫下第一行：\n「徵　夜班審稿員　一名」'];
 HOW.hired='第五夜最後一則選「駁回」，上級信任有 70 以上，而且從第一夜開始，九成以上的稿子都照通知蓋章。';
+E.failed=['不予錄用','測驗不合格。你走下五層樓，下一個來應徵的人正在往上爬。'];HOW.failed='第一夜的到職測驗，沒有照通知蓋「准播」。';
 const EL=()=>Object.keys(E).filter(k=>k!='hired'||got.hired),cqR=()=>S.cq&&S.cq[1]>=15?S.cq[0]/S.cq[1]:0,cqT=k=>/^(ours|hired)$/.test(k)&&S.cq&&S.cq[1]?`\n這幾天，照通知蓋章的稿子有 ${Math.floor(S.cq[0]/S.cq[1]*100)}%。${k=='ours'&&cqR()<.9?'人事室說，還差一點。':''}`:'';
 // ══ 檔案碼：個人檔案、走過的結局、教學紀錄壓成一小段字，換手機、換瀏覽器、被清掉都能拿回來 ══
 // 位元組：版本 1、結局遮罩、教學、[成就序號, 日期高, 日期低]…、檢查碼。PFD 只能往後加，不能改順序
@@ -2140,7 +2142,7 @@ let pzB0=0;function goHome(){const tr=PD.open?$('pzh2'):null,go=()=>{unpause();m
  if(!tr||still)return go();tr.disabled=true;tr.animate([{transform:'none',opacity:1},{transform:'translateY(10px) rotate(-3deg)',opacity:1,offset:.35},{transform:'translateY(150px) rotate(-14deg)',opacity:0}],{duration:420,easing:'steps(9)',fill:'forwards'}).onfinish=()=>{tr.getAnimations().forEach(a=>a.cancel());tr.disabled=false;go()}}
 $('pzh2').onclick=goHome;
 // ══ 輪數：走完一個結局算一輪。以前就走過結局的人，直接從第二輪算起 ══
-const LPK='fog-loop';let LP={n:0};try{const o=JSON.parse(localStorage.getItem(LPK));LP=o&&o.n>=0?o:{n:Object.keys(got).some(k=>got[k])?1:0}}catch(e){}
+const LPK='fog-loop';let LP={n:0};try{const o=JSON.parse(localStorage.getItem(LPK));LP=o&&o.n>=0?o:{n:Object.keys(got).some(k=>k!='failed'&&got[k])?1:0}}catch(e){}
 const lpPut=()=>{try{localStorage.setItem(LPK,JSON.stringify(LP))}catch(e){}},rdN=()=>S.rd||(S.rd=LP.n+1);
 {const o=end;end=function(k){if(!S.lpd&&(S.wk||{}).st!=9){S.lpd=1;rdN();LP.n++;lpPut()}o(k)}}
 // ══ 洗窗工人：第一輪只點個頭就過去，沒有提示和氣氛；第二輪起，開不開窗都救不了他。哪一夜不一定，隔天新聞送到你桌上 ══
