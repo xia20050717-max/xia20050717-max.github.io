@@ -148,10 +148,15 @@ button{text-wrap:balance}.pg .tps,.pg .ops,.pg em,.pg>button{display:none!import
 #pzd{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#0a0509d9;color:#1f1216}#pzd[open]{display:grid;place-items:center}#pzd::backdrop{background:none}
 #pzd>div{width:min(320px,86vw);background:radial-gradient(#1f121618 1px,#0000 1.300px) 0 0/4px 4px,#efe6d0;padding:12px 18px 18px;rotate:-.8deg;box-shadow:5px 6px 0 #0008}#pzd header{display:flex;justify-content:space-between;font:700 12px/1.4 "Noto Serif TC",serif;border-bottom:2px solid #b3200f;padding-bottom:4px}
 #pzd h2{font:900 40px/1.2 "Noto Serif TC",serif;text-align:center;margin:16px 0 8px;color:#b3200f}#pzd p{font-size:16px;line-height:1.6;margin-bottom:16px}#pzd button{display:block;width:100%;min-height:50px;font-size:17px;background:#b3200f;color:#fff}#pzd #pzs{margin-top:8px;background:none;color:#1f1216;border:1px solid #1f121688}
+#game #tv{margin:0 0 0 auto!important}
+#wb{position:absolute;left:0;z-index:4;min-height:0;padding:0;background:#1b0f12;border:4px solid #4d2b26;border-left:0;box-shadow:inset 0 0 0 1px #0a0509,2px 0 0 #0a0509}#wb canvas{display:block;width:100%;height:100%;image-rendering:pixelated}#wb::after{content:"";position:absolute;left:0;right:0;top:46%;height:4px;background:#4d2b26}#wb.nw{animation:wnw 1.6s steps(3) infinite}@keyframes wnw{50%{border-color:#c8923a}}
+#win{position:fixed;inset:0;z-index:7;background:#0e0b1c;display:grid;justify-items:center}#wc{width:min(100%,560px);height:100%;image-rendering:pixelated;grid-area:1/1}#wx{grid-area:1/1;align-self:end;margin-bottom:calc(10px + var(--sab,0px));min-height:52px;width:min(200px,60vw);background:#efe6d0;color:#1f1216;font-size:17px}
 #blk{position:fixed;inset:0;z-index:985;pointer-events:none;background:#000;opacity:0}#blk.dim{opacity:.62}#blk.on{opacity:1}#blk i{position:absolute;width:calc(7px*var(--z,1));height:calc(7px*var(--z,1));border-radius:50%;background:#ff2a1a;opacity:0;box-shadow:0 0 calc(9px*var(--z,1)) calc(2px*var(--z,1)) #ff2a1a88,0 0 calc(34px*var(--z,1)) calc(9px*var(--z,1)) #ff2a1a26}#blk.on i{opacity:1;animation:eye 1.05s steps(2,jump-none) infinite}@keyframes eye{0%{opacity:1}100%{opacity:.35}}
 #slip .tp,#slip .tl{display:block;margin-bottom:8px}#slip .tl{background:#24131c;color:#f0dfc4;border-radius:10px;padding:8px 12px 9px;font-size:16px;line-height:1.5}#slip .tl b{display:block;font:700 12px/1.4 "Noto Serif TC",serif;color:#e6c566;letter-spacing:.1em}
 #tup.rep button{margin-bottom:8px}#tup .rn{font-size:15px!important;color:#5a4038;margin:4px 0 0!important}
 .tug{animation:tug 1.1s steps(2) infinite!important;position:relative;z-index:2}#nb.tug{position:absolute;z-index:940;animation:tun 1.1s steps(2,jump-none) infinite!important}@keyframes tun{0%{background:#b3200f;color:#fff}100%{background:#e6c566;color:#1f1216}}#top.tug{position:static}#tray .tug{position:static}@keyframes tug{0%{outline:3px solid #d8351f;outline-offset:1px}50%{outline:3px solid #e6c566;outline-offset:3px}100%{outline:3px solid #d8351f;outline-offset:1px}}
+#lu{position:absolute;z-index:1;right:0;pointer-events:none;image-rendering:pixelated;top:52px;height:calc(var(--luh,212px));width:auto}#lu.hd{visibility:hidden}
+#lub{position:absolute;inset:auto 0 0;z-index:930;background:var(--deep);border-top:3px solid #e6c566;padding:6px 14px 8px}#lub[hidden]{display:none}#lub b{display:block;font:700 13px/1.3 "Noto Serif TC",serif;color:#e6c566;letter-spacing:.08em}#lub p{margin:2px 0 0;font:700 17px/1.5 "LXGW WenKai TC",serif;color:var(--ink);white-space:pre-line}#lub small{display:block;font-size:14px;line-height:1.4;color:#e6c566;margin-top:3px}#lub small:empty{display:none}#lub div{display:flex;gap:8px;margin-top:6px}#lub button{min-height:44px;font-size:16px}#lub #luy{flex:1;background:#efe6d0;color:#1f1216}#lub #lun{flex:1;background:none;color:var(--mute);font-size:14px}#lub button[hidden]{display:none}#lub div:not(:has(button:not([hidden]))){display:none}
 #tup{position:absolute;inset:0;z-index:975;background:#0a0509b8;display:grid;place-items:center;padding:8px 18px;overflow-y:auto}#tup>div{width:min(330px,100%);background:radial-gradient(#1f121618 1px,#0000 1.300px) 0 0/4px 4px,#efe6d0;color:#1f1216;padding:10px 16px 12px;rotate:-.6deg;box-shadow:5px 6px 0 #0008}#tup header{display:flex;justify-content:space-between;font:700 13px/1.4 "Noto Serif TC",serif;border-bottom:2px solid #b3200f;padding-bottom:4px}
 #tup section{display:flex;gap:12px;align-items:center;margin:10px 0 8px}#tup canvas{width:75px;height:85px;image-rendering:pixelated;border:1px solid #1f1216;flex:none}#tup b{display:block;font:900 21px/1.25 "Noto Serif TC",serif}#tup i{font-style:normal;font-size:15px;color:#5a4038}#tup p{margin:0 0 10px;font:700 17px/1.5 "LXGW WenKai TC",serif;white-space:pre-line}
 #tup button{display:block;width:100%;min-height:46px;font-size:17px;background:#1f1216;color:#efe6d0}#tup #tun{min-height:38px;margin-top:4px;background:none;color:#5a4038;font-size:14px}#slip .tul{margin:10px 0 0;padding-top:8px;border-top:2px dashed var(--dark);font-size:15px;line-height:1.5}
@@ -573,7 +578,7 @@ for(const id in NEW){TRUE[id]=X[id];X[id]=XN[id]}
 const PUT={sars:[0,2],train:[1,1],letter:[1,4],nanfang:[2,2],books:[3,1],white:[3,4],apple:[4,1]};
 for(const d of N)for(let i=d.length;i--;)if(d[i].id in NEW)d.splice(i,1);
 for(const id in PUT)N[PUT[id][0]].splice(PUT[id][1],0,NEW[id]);
-function mig(o){const s=Object.assign(fresh(),{ur:null,ua:null,va:null},o);if(!o.d)s.d=LEG;if(!o.o2&&s.ph!='pay'&&s.ph!='intro'&&s.ph!='pro'&&N[s.n]){let q=OLD[s.n].filter(i=>i!='tape'||s.f.note=='p'),id=q[s.i],keep=s;S=s;const j=deck().findIndex(c=>c.id==id);s.i=Math.max(0,j);if(id in NEW){s.ph='card';s.hit=0;delete s.f[id]}S=keep}s.o2=1;{const D=s.d[s.n]||[],gone=D.slice(0,s.i).filter(i=>!ALL[i]).length,now=!ALL[D[s.i]]&&D[s.i];s.i-=gone;s.d=s.d.map(a=>a.filter(i=>ALL[i]));s.rt=(s.rt||[]).filter(i=>ALL[i]);if(now&&(s.ph=='card'||s.ph=='res')){s.ph='card';s.hit=0}if(s.rv&&!s.rt.length)s.rv=0;if(s.ph=='vd')s.ph='intro'}return s}
+function mig(o){const s=Object.assign(fresh(),{tu:null,ur:null,ua:null,va:null},o);if(!o.d)s.d=LEG;if(!o.o2&&s.ph!='pay'&&s.ph!='intro'&&s.ph!='pro'&&N[s.n]){let q=OLD[s.n].filter(i=>i!='tape'||s.f.note=='p'),id=q[s.i],keep=s;S=s;const j=deck().findIndex(c=>c.id==id);s.i=Math.max(0,j);if(id in NEW){s.ph='card';s.hit=0;delete s.f[id]}S=keep}s.o2=1;{const D=s.d[s.n]||[],gone=D.slice(0,s.i).filter(i=>!ALL[i]).length,now=!ALL[D[s.i]]&&D[s.i];s.i-=gone;s.d=s.d.map(a=>a.filter(i=>ALL[i]));s.rt=(s.rt||[]).filter(i=>ALL[i]);if(now&&(s.ph=='card'||s.ph=='res')){s.ph='card';s.hit=0}if(s.rv&&!s.rt.length)s.rv=0;if(s.ph=='vd')s.ph='intro'}return s}
 // ── 心裡的話 ──
 const TH={water:'今天早上，我也用這個水刷了牙。',crime:'零。上個月我的腳踏車才被偷。',sars:'37……樓上那戶咳了整整一個禮拜。',bus:'夜 12 是我回家的車。他每次都會等我。',dove:'連鴿子都知道要走。',note:'字很急，像是邊寫邊聽著腳步聲。',
 er:'阿寧今晚值班。',train:'為什麼要埋？又不是埋人。……是嗎？',wife:'前兩封在哪裡？我沒有看過。還是，我看過？',curfew:'我下班的時間是凌晨四點。我算不算違規？',letter:'明白。明白。我們每天都在說這兩個字。',mic:'他的眼睛從來沒有看過這邊。今天看了。',van:'第九扇窗的人，跟我住同一層樓。',
@@ -906,7 +911,7 @@ function visit(){$('call').innerHTML='';const V=VIS[S.n];card(1);busy=true;S.ph=
   const open=()=>{$('turn').classList.remove('pk');$('turn').classList.add('ta');view={cv:$('dr'),sc:'door',pal:'_d'};opened=performance.now();tone(210,.9,.09,'sawtooth',90);hiss(.8,.25,700);amb(V.who=='boss'?'heart':V.who=='wife'?'drip':'wind');$('talk').innerHTML='';setPH(document.body.clientHeight*.3);inn=0;if(V.who=='boss')setTimeout(comein,still?0:1150);setTimeout(()=>talk(V),still?100:V.who=='boss'?2900:1300)};$('op').onclick=open;hug($('talk'));
   pan(1,()=>{})}}
 function talk(V){askd=0;let kx='';if(S.n==4&&S.kp.length&&S.b<45){S.kp.pop();kx='\n他彎下腰，抽走你鞋墊裡的一張紙。「藏鞋子裡，會臭啦。」'}else if(S.n==2&&S.kp.length)kx='\n他看了一眼你的鞋子。「你走路怎麼怪怪的？」';chat($('talk'),{head:`<h2>${V.s}</h2>`,who:V.who,text:val(V.t)+kx,em:DT[S.n],topics:VQ[S.n],onAsk:()=>askd++,opts:[...V.o,V.x&&V.x()].filter(Boolean).map((o,i)=>({id:'v'+i,t:o[0],go:()=>{S.b=clamp(S.b+o[1][0]);S.c=clamp(S.c+o[1][1]);S.t=clamp(S.t+o[1][2]);if(S.n==2&&!i){S.f.key='gone';if(S.f.note=='p')S.f.note='k'}S.v[S.n]=1;{const a=VW[V.who],d=VD[S.n][i];rel(a,d);heardOut(a);if(V.who=='wife'&&i)comein();if(S.n==4){if(i==2)S.f.cover=1;else if(rl('boss')<-1)S.b=clamp(S.b-6)}}S.ph='card';save();
-  $('talk').innerHTML=`<h2>${V.s}</h2><p id="tk"></p>${feel(VW[V.who],VD[S.n][i])}<button id="back">關門，轉回桌前</button>`;hide([$('back')],1);play($('tk'),o[2],V.who,()=>hide([$('back')],0));$('back').onclick=()=>{$('back').disabled=true;opened=0;hiss(.35,.9,300);tone(90,.25,.4,'sine',50);pan(0,()=>{turned=false;$('talk').innerHTML='';S.b<=0?end('fired'):card()})}}}))})}
+  $('talk').innerHTML=`<h2>${V.s}</h2><p id="tk"></p>${tuI()?'':feel(VW[V.who],VD[S.n][i])}<button id="back">${tuI()?'跟他走回桌前':'關門，轉回桌前'}</button>`;hide([$('back')],1);play($('tk'),val(o[2]),V.who,()=>hide([$('back')],0));$('back').onclick=()=>{$('back').disabled=true;opened=0;hiss(.35,.9,300);tone(90,.25,.4,'sine',50);pan(0,()=>{turned=false;$('talk').innerHTML='';S.b<=0?end('fired'):card()})}}}))})}
 function card(pre){setRun();{const F=$('form');F.style.clipPath=F.style.visibility='';F.getAnimations().forEach(a=>a.cancel())}
  if(!pre&&S.ph=='card'&&VIS[S.n].at==S.i&&!S.v[S.n])return visit();if(!pre&&S.ph=='card'&&ntOn())return knock();
  const c=nowc(),x=X[c.id],f=fields(c),done=S.ph=='res';sel=null;ed=false;busy=false;
@@ -927,7 +932,7 @@ function card(pre){setRun();{const F=$('form');F.style.clipPath=F.style.visibili
  const U=URG[S.n];if(S.rv){if(!S.rvf)fax(rvN(),()=>{S.rvf=1;busy=false;save()})}else if(c.id=='exam'){if(!S.u.ex)fax(examN(),()=>{S.u.ex=1;busy=false;save()})}else if(S.d!==LEG&&S.i==(examDay()?1:0)&&!S.u['d'+S.n]&&f){fax(notice(),()=>{S.u['d'+S.n]=1;busy=false;save()})}
   else if(U&&S.i>=U.at+(S.late==S.n?3:0)&&!S.u[S.n]&&S.d!==LEG)fax(`<div class="ntc"><p class="fxh"><span>傳真</span><span>發自 新聞督導室</span></p><b class="org">上級急件</b><p class="no">霧督字第 040${S.n+1} 號之二</p><p class="big">${U.t}${S.n?`「${URG[S.n-1].w}」即日起恢復使用。`:''}</p><i class="seal">督導<br>之印</i></div>`,()=>{S.u[S.n]=1;busy=false;$('rule').innerHTML=notice();save();tip(`停用詞更新：「${U.w}」停用${S.n?`，「${URG[S.n-1].w}」恢復`:''}`,1)})
   else if(!S.cl[S.n]&&S.i>=CALL[S.n][0]&&x.w&&!x.off&&S.d!==LEG)phone()}
- stake();tuX=0;tuLoop();repWatch();if(!done)ltPlan();if(c.id=='tomorrow'&&!done&&!pre)pf('next',2200)}
+ stake();tuX=0;tuLoop();wHint(pre);if(!pre)pfBorn();repWatch();if(!done)ltPlan();if(c.id=='tomorrow'&&!done&&!pre)pf('next',2200)}
 const cap2=(i,s)=>$(i).lastElementChild.textContent=s;
 function tray(c){const done=S.ph=='res';for(const i of['bk','be','bp']){$(i).hidden=done;$(i).style.transform=''}$('next').hidden=!done;
  if(ed){cap2('bk','不改了');cap2('be','確認退回');$('bp').hidden=true;$('tray').className='two';return}
@@ -983,7 +988,7 @@ function pick(k){
 let arr=0;const onDesk=()=>[...document.querySelectorAll('#desk>.pp,#desk>#slip,#desk>.stk,#desk>#nb')].filter(e=>e.offsetParent);
 function sweep(done){const L=onDesk(),W=$('desk').clientWidth*1.15;busy=true;if(still)return done();paper();const A=L.map((e,i)=>{const x=+(e.dataset.x||0),y=+(e.dataset.y||0);return e.animate([{translate:`${x}px ${y}px`},{translate:`${x-W}px ${y+6}px`}],{duration:380,delay:i*45,easing:'cubic-bezier(.55,0,.85,.45)',fill:'both'})});setTimeout(()=>{done();A.forEach(a=>a.cancel())},380+L.length*45)}
 function arrive(){arr=0;if(still)return;const W=$('desk').clientWidth*1.15;hiss(.3,.13,2600,0,'highpass');onDesk().forEach((e,i)=>e.animate([{translate:`${W}px 8px`},{translate:'0px 0px'}],{duration:520,delay:i*70,easing:'cubic-bezier(.16,.84,.3,1)',fill:'backwards'}))}
-function next(){if(S.ph!='res'||busy)return;sweep(next2)}
+function next(){if(S.ph!='res'||busy)return;if(luNext())return;sweep(next2)}
 function next2(){$('slip').hidden=true;
  if(S.b<=0)return end('fired');if(S.c<=0)return end('riot');
  if(S.rv)S.rt.shift();else S.i++;flow()}
@@ -1042,7 +1047,7 @@ const HOW={dawn:'第五夜最後一則選「唸出名字」，而且市民知情
 const ends=()=>{const L=Object.keys(E),A=L.filter(k=>got[k]);return A.length?`<p class="see" id="gl" role="button" tabindex="0">走過 ${A.length} 個結局，還有 ${L.length-A.length} 個。<u>看怎麼走到的</u></p>`:''};
 function gallery(){const L=Object.keys(E),A=L.filter(k=>got[k]);show('drawer','mus',`<h1>走過的結局</h1><div class="hand">${A.map(k=>`<p><u>${E[k][0]}</u>\n${HOW[k]}</p>`).join('')}</div>${A.length<L.length?`<p>還有 ${L.length-A.length} 個沒走到。</p>`:''}<button class="go" id="bt">回首頁</button>`,'room');$('bt').onclick=title}
 function title(){pzV(0);let old;try{old=JSON.parse(localStorage.getItem('fog-run'))}catch(e){}
- const can=old&&old.f&&N[old.n]&&(old.n||old.i||!['card','intro','pro'].includes(old.ph));
+ const can=old&&old.f&&N[old.n]&&(old.n||old.i||(old.v&&old.v[0])||!['card','intro','pro'].includes(old.ph));
  show('chair','red',`<h1>今晚<br>沒有壞消息</h1><div class="ad"><b>徵　夜班審稿員　一名</b><p>看影像、聽錄音、核對證件，然後蓋章。按件計酬，有藥品補助。五樓，樓梯自己爬。</p><i>霧港電視台人事室</i></div><p style="display:none"></p>${can?`<button class="go" id="cont">繼續第 ${old.n+1} 夜</button>`:''}<button class="${can?'':'go'}" id="start">${can?'重新開始':'坐進副控室'}</button>${ends()}<p style="margin:8px 0 0"><small>虛構故事，含失蹤與監控情節。戴耳機更好，沒聲音就點右上角的喇叭。</small></p>`);
  if(can)$('cont').onclick=()=>{init();S=mig(old);resume()};
  if(Object.keys(E).some(k=>got[k])){const e=document.createElement('button');e.id='fl';e.setAttribute('aria-label','茶杯');e.innerHTML='<i></i><canvas width="26" height="24"></canvas>';$('page').querySelector('section').append(e);const cv=e.querySelector('canvas');
@@ -1281,7 +1286,81 @@ function peek(t){const w=VIS[S.n].who,W=360,H=390;g.fillStyle=v2(150);g.fillRect
   body(B?'boss':'yu',120+sn(t*.8)*.5,B?226:224,B?192:178,o)}
  if(!lens){lens=new Int32Array(W*H).fill(-1);const cx=W/2,cy=H*.5,Q=W*.485;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const a=(x-cx)/Q,b=(y-cy)/Q,d=Math.hypot(a,b);if(d<1){const f=(.84+.18*d*d*d)*1.02,sx=cx+a*f*Q*1.04,sy=H*.47+b*f*Q*1.12;const ix=Math.max(0,Math.min(W-1,sx|0)),iy=Math.max(0,Math.min(H-1,sy|0));lens[y*W+x]=(iy*W+ix)*4|0}}}
  const im=g.getImageData(0,0,W,H),q=new Uint8ClampedArray(im.data),d=im.data,cx=W/2,cy=H/2,Q=W*.485;for(let y=0,i=0;y<H;y++)for(let x=0;x<W;x++,i++){const l=lens[i],e=Math.hypot(x-cx,y-cy)/Q;let v=0;if(l>=0)v=q[l]*(1-.75*e**5)+(e>.93?25:0);else v=e<1.035?150-(x+y-cx-cy)*.35:e<1.09?40:Math.max(0,22-(e-1.09)*60);d[i*4]=d[i*4+1]=d[i*4+2]=v}g.putImageData(im,0,0)}
-SC.peek=peek;
+SC.peek=peek;// ══ 左邊那扇窗：永遠同一條街、同一間店、同一棟住宅、同一個路口 ══
+// 街景只在每晚開始與後半夜各換一次，不跟著每次蓋章變。S.ws 是那一刻的城市
+const wsUp=()=>{const k=S.n+(S.i>=4?'b':'a');if(S.ws&&S.ws.k==k)return;const f=S.f,c=S.c,hid=q=>f[q]=='p'?2:f[q]?1:0;let v=c>=80?0:c>=60?1:c>=40?2:c>=20?3:4;if(k=='0a'&&v<3)v=0;
+ S.ws={k,v,l:S.l,q:f.water=='p'||f.crowd=='p'?1:0,cf:f.curfew=='p'?1:0,po:['bus','wife','ning','night','ning2'].map(hid),cat:own('cat')?1:0,dog:f.dog?1:0,w:Math.max(0,S.n-1+(f.van=='k'?1:0)),dk:ltOn()?1:0,eye:S.n>=3?1:0,o:!f.bus||f.bus!='p'?0:1}};
+const WRK=(()=>{const a=[...Array(48).keys()];return a.map(i=>[rn(i*1.7+4),i]).sort((x,y)=>x[0]-y[0]).reduce((o,[,i],j)=>(o[i]=j,o),[])})();
+function wcar(x,y,s,d,cop,t){const h=s*.42;g.save();g.translate(x,y);if(d<0)g.scale(-1,1);r(-s/2,-h*.72,s,h*.5,cop?235:120);p(cop?40:90,-s*.3,-h*.7,-s*.18,-h*1.25,s*.16,-h*1.25,s*.3,-h*.7);r(-s*.13,-h*1.12,s*.12,h*.36,190);r(s*.03,-h*1.12,s*.13,h*.36,190);if(cop){r(-s/2,-h*.5,s,h*.14,20);const b=Math.floor(t*5)%2;r(-s*.1,-h*1.42,s*.1,h*.18,b?255:60);r(0,-h*1.42,s*.1,h*.18,b?60:255)}for(const k of[-.3,.3]){c(k*s,-h*.18,h*.24,h*.24,6);c(k*s,-h*.18,h*.09,h*.09,130)}r(s*.46,-h*.62,2,2.5,255);g.restore();gl(x+d*s*.62,y-h*.4,s*.42,.55);if(cop)gl(x,y-h*1.3,s*.7,.25+.25*Math.abs(sn(t*8)))}
+const walk=(x,y,s,v,t,i)=>{const w=sn(t*6+i);man(x,y-Math.abs(w)*s*.03,s,v);ln(v,s*.09,x-s*.06,y-s*.1,x-w*s*.13,y+s*.05);ln(v,s*.09,x+s*.06,y-s*.1,x+w*s*.13,y+s*.05)};
+function street(t,H){const W=S.ws||{v:0,l:S.l??40,po:[]},v=W.v,off=v>3,busy_=!W.cf,A=H-446;
+ {const d=g.createLinearGradient(0,0,0,A+270);d.addColorStop(0,v2(8));d.addColorStop(1,v2(v>2?120:88));g.fillStyle=d;g.fillRect(0,0,240,H)}g.save();g.translate(0,A);
+ // 遠處：城市的輪廓。平靜時有月亮，亂的時候有火光
+ if(v<3){c(188,40,11,11,235);c(183,37,10,10,40)}else{gl(200,150,110,.35+sn(t*3)*.05);for(let i=0;i<5;i++){const a=(t*.05+i/5)%1;c(196+a*26+sn(i+t*.3)*4,140-a*120,8+a*22,6+a*14,38-a*14)}}
+ for(let i=0;i<13;i++){const h=52+rn(i+21)*66;r(i*19-4,268-h-60,18,h+60,34);for(let j=0;j<7;j++)if(rn(i*7+j)<(W.l/48)*.42&&!(off&&i>6))r(i*19+j%2*7,268-h-52+(j/2|0)*13,3,4,150)}
+ // 側街
+ r(104,120,28,150,20);p(56,104,268,112,196,124,196,132,268);if(!off&&!W.dk){r(117,196,1.5,30,110);gl(118,196,13,.7)}
+ // 住宅：四十八扇窗，亮幾扇跟首頁說的一樣；哪一扇先熄是固定的，熄了就不會換到別扇
+ r(10,86,94,182,66);r(98,86,6,182,30);r(8,82,98,6,120);r(20,68,16,15,52);r(23,64,10,5,90);ln(100,1,78,82,78,58);ln(100,1,72,64,84,64);
+ let ew=-1;for(let i=0;i<48;i++){const x=16+i%6*13.6,y=94+(i/6|0)*17.6,on=WRK[i]<W.l;if(on&&ew<0&&i>8)ew=i;r(x-1,y-1,10.5,13,28);r(x,y,8.500,11,on?(rn(i)>.3?242:198):9);if(on){r(x+4,y,1,11,90);if(i%7==2)r(x,y,8.500,3.500,110);if(i%5==1&&busy_)man(x+4+sn(t*.3+i)*1.6,y+13,11,40)}else if(i%9==4)ln(26,1,x,y+11,x+8,y)}
+ if(W.eye&&ew>=0){const x=16+ew%6*13.6,y=94+(ew/6|0)*17.6;r(x,y,8.500,11,250);c(x+4.2,y+4.2,1.9,2.4,4);p(4,x+.8,y+11,x+1.8,y+7,x+6.6,y+7,x+7.6,y+11)}
+ r(10,235,94,33,92);r(10,235,94,2,150);r(18,243,15,25,24);r(20,245,11,23,v<4?150:20);r(29,256,1.5,2,20);
+ // 牆：尋人啟事。播過的貼得好好的；壓下來的，只剩撕掉的邊
+ W.po.forEach((s,i)=>{if(!s)return;const x=39+i*12,y=243+i%2*3;if(s>1){r(x,y,9.500,13,242);c(x+4.7,y+5,2.1,2.6,40);r(x+2,y+9,6,1,60);r(x+2,y+11,4,1,100)}else{p(210,x,y,x+4,y,x+1.5,y+4);p(210,x+9,y+13,x+5,y+13,x+9.5,y+9);r(x+1,y+3,7,8,104)}});
+ if(v>1)for(let i=0;i<(v>2?4:2);i++){r(40+i*15,v>2?256:258,11,9,225);r(41.500+i*15,v>2?258:260,8,1.500,20);r(41.500+i*15,v>2?261:263,5,1,90)}
+ // 店：便利商店一整晚都該亮著；旁邊是麵攤
+ const op=!off&&v<3,half=v==2;r(132,140,108,128,74);r(130,136,110,6,125);for(let i=0;i<6;i++){const on=!off&&i<5-v&&!(i%3==2);r(139+i*17,150,11,20,on?205:14);r(144+i*17,150,1,20,60)}r(132,186,108,2,40);
+ r(134,190,70,15,off?22:240);g.fillStyle=v2(off?60:20);g.font='900 11px "Noto Serif TC",serif';g.textAlign='center';g.fillText('便利商店',169,201.500);r(134,207,70,61,18);r(137,210,64,56,op?238:12);
+ if(op){for(let j=0;j<3;j++){r(140,216+j*14,31,1.500,90);for(let i=0;i<7;i++)r(141+i*4.300,208.500+j*14+2,3,5.500,rn(i+j*7)<(W.q?.18:.85)?70+rn(i*3+j)*90:238)}r(177,214,20,52,205);r(186.500,214,1.500,52,60);man(156,266,24,60);r(140,252,31,14,110);gl(168,262,64,.32)}
+ if(half||!op){const h=half?25:56;for(let j=0;j<h;j+=3.500)r(137,210+j,64,2.500,off?52:128);if(v>2){ln(230,1.500,142,226,160,246);ln(230,1.500,163,224,150,250);ln(230,1.500,168,228,190,240)}}
+ if(!op&&off){p(6,176,240,186,232,194,244,188,258,178,254)}
+ r(207,192,33,12,v?70:200);g.fillStyle=v2(v?150:20);g.fillText('麵',224,202);r(207,207,33,61,20);if(v<1){r(209,210,31,56,215);for(let i=0;i<4;i++)r(209+i*8,207,7,12,i%2?70:130);man(222,267,25,40);for(let i=0;i<3;i++){const a=(t*.4+i/3)%1;c(230+sn(a*5+i)*2,244-a*26,2+a*3,2+a*3,240)}}else for(let j=0;j<58;j+=3.500)r(209,209+j,31,2.500,off?46:104);
+ // 人行道、馬路、斑馬線
+ r(0,268,240,16,off?66:118);r(0,268,240,1.500,180);for(let i=0;i<9;i++)r(i*28+6,269,1,15,70);r(0,284,240,70,34);r(0,284,240,2,14);for(let i=0;i<6;i++)if(i!=2&&i!=3)r(i*44-4,317,24,2.500,120);for(let i=0;i<6;i++)p(off?100:190,92+i*9,288,97+i*9,288,97+i*11-8,350,90+i*11-8,350);
+ r(0,354,240,60,82);r(0,354,240,2.500,170);
+ // 路燈、紅綠燈
+ const lit=!off&&!(W.dk&&t%5<3.4);r(66,212,2,58,14);r(60,210,14,3,14);if(lit){r(61,213,8,2,255);gl(65,216,36,.55)}r(126,226,2,44,12);r(123,218,8,16,12);{const q=off?(t%1<.5?1:-1):t%14<7?2:t%14<9?1:0;for(let i=0;i<3;i++)c(127,221+i*5,1.7,1.7,q==i?255:46)}
+ if(W.cat){const x=199,y=267;c(x,y-3,4,3,8);c(x+4,y-6,2.200,2,8);p(8,x+2.5,y-7,x+3,y-10,x+4.5,y-8,x+6,y-10,x+6,y-6);ln(8,1.200,x-4,y-2,x-7,y-4-sn(t*1.4)*1.5)}
+ if(W.dog){const x=37,y=268;p(5,x,y,x+1,y-8,x+4,y-12,x+8,y-12,x+10,y-10,x+7,y-8,x+7,y);if(sn(t*7)>.2)ln(5,1.200,x,y-1,x-4,y-4);p(5,x+4,y-11,x+4,y-15,x+6.5,y-12)}
+ // 街上的人
+ if(busy_){
+  if(v<1){for(let i=0;i<4;i++){const d=i%2?1:-1,x=((rn(i)*280+t*(7+rn(i+3)*5))%290)-25;walk(d>0?x:240-x,281-i%2*3,25+rn(i+2)*4,14+i*10,t,i)}}
+  if(v==1){walk(((t*8)%300)-30,281,26,20,t,1);man(52,280,26,14);man(62+sn(t*1.7),280,24,44);man(114,281,25,22)}
+  if(v==2)walk(270-((t*15)%320),281,26,12,t*1.5,2);
+  if(W.q&&v<3)for(let i=0;i<8;i++)man(186-i*13+sn(t*.8+i*2)*.9,281-i%2,24+rn(i)*5,8+rn(i+5)*36,1);
+  if(v==3){for(let k=0;k<2;k++)for(let i=0;i<9;i++){const x=4+i*15+k*7,y=303+k*13+Math.abs(sn(t*3+i*1.7+k))*-2.5,s=31+k*5;man(x,y,s,38-k*26);if(i%3==k){ln(150,1.500,x+5,y-s*.6,x+7,y-s*1.5);r(x-3,y-s*1.5-10,21,12,235);r(x,y-s*1.5-7,14,1.500,30);r(x,y-s*1.5-3.500,10,1.500,30)}}for(let i=0;i<5;i++)man(170+i*14,309,33,5)}
+  if(off){const x=((t*30)%420)-60;walk(x,300,30,6,t*2.2,1);man(24,281,25,8)}
+ }else if(v<4){const x=150+sn(t*.16)*70;walk(x,281,27,8,t*.8,0);p(150,x,266,x+34*Math.sign(Math.cos(t*.16)),276,x+34*Math.sign(Math.cos(t*.16)),284)}
+ // 車
+ if(v<1&&busy_)for(let i=0;i<2;i++){const u=(t*34+i*210)%420;wcar(i?u-60:300-u,i?342:308,46,i?1:-1,0,t)}
+ if(v==1&&busy_){const u=(t*30)%560;wcar(u-60,342,46,1,0,t)}
+ if(v==2||W.cf&&v<3)wcar(300-(t*13)%380,310,48,-1,1,t);
+ if(v>2){for(let i=0;i<3;i++){const x=142+i*36,y=v>3?330+i%2*9:326;g.save();g.translate(x,y);if(v>3)g.rotate([.5,-1.2,.1][i]);r(-15,-16,30,5,240);for(let j=0;j<4;j++)p(20,-14+j*8,-11,-10+j*8,-16,-7+j*8,-16,-11+j*8,-11);ln(150,2,-11,0,-11,-16);ln(150,2,11,0,11,-16);if(v<4)c(0,-19,2.200,2.200,(t*2+i)%1<.5?255:70);g.restore()}if(v<4){wcar(216,312,48,-1,1,t)}}
+ if(off){for(let i=0;i<26;i++)r(rn(i)*240,288+rn(i+9)*62,2+rn(i+4)*5,1.500+rn(i+2)*2,rn(i+7)*110+40);const fl=sn(t*11)*2;r(48,316,14,19,16);gl(55,308,46+fl*3,.75);p(250,48,317,50,303+fl,54,309,57,298-fl,60,309,62,317);for(let i=0;i<6;i++){const a=(t*.3+i/6)%1;c(55+sn(i*2+t)*5+a*18,300-a*110,4+a*13,4+a*11,46)}wcar(196,346,48,1,0,0);r(172,322,46,3,20);}
+ for(let i=0;i<Math.min(3,W.w);i++)van(8+i*52,393,34,0);
+ g.restore();
+ // 玻璃上的反光與雨痕
+ if(W.k>='1')for(let i=0;i<16;i++){const x=rn(i+60)*240,y=(rn(i+80)*H+t*(6+rn(i)*16))%H;ln(120,.8,x,y,x+.4,y+5+rn(i)*9)}}
+// 整扇窗：窗框、窗台
+SC.win=()=>{const H=$('wc').height,t=still?3:performance.now()/1000;street(t,H);r(0,0,7,H,14);r(7,0,1.500,H,120);r(233,0,7,H,14);r(231.500,0,1.500,H,60);r(0,0,240,8,14);r(0,8,240,1.500,60);r(0,H-46,240,46,24);r(0,H-46,240,3,190);r(0,H-43,240,2,70);r(22,H-58,15,12,150);r(22,H-58,15,2,225);c(38,H-52,3.500,3.500,150);c(38,H-52,1.800,1.800,24)};
+const WP=['tea','nit','nit','pur','red'],wpal=()=>WP[S.ws?S.ws.v:0];
+// 聲音：開窗才清楚
+Object.assign(AU,{w0:[1100,.13,0,0,2.6],w1:[760,.15,0,0,1.8],w2:[520,.16,0,0,3.4],w3:[820,.27,0,0,1.5],w4:[380,.26,46,.06,2],w5:[420,.12,0,0,5]});
+{const f0=fx,R=Math.random,sir=v=>{tone(560,.8,v,'triangle',820);tone(820,.8,v,'triangle',560,.8);tone(560,.8,v,'triangle',820,1.6)};fx=k=>{if(!/^w\d$/.test(k))return f0(k);const q=R();({w0:()=>q<.55?hiss(1.6,.16,700):q<.8?tone(1240,.16,.03,'sine',1240):tone(330,.22,.035,'square'),w1:()=>q<.7?tone(150+R()*110,.3,.025,'sawtooth',120):hiss(1.4,.13,600),w2:()=>q<.6?sir(.022):hiss(.5,.2,1500),w3:()=>{for(let i=0;i<4;i++)tone(140+R()*140,.4,.028,'sawtooth',120,i*.12);if(q<.45)sir(.028);if(q>.8)tone(420,.5,.03,'square',410)},w4:()=>{if(q<.4)sir(.016);else if(q<.7){hiss(.5,.5,300);tone(60,.6,.25,'sine',36)}else for(let i=0;i<5;i++)hiss(.05,.2,4200,i*.05,'highpass')},w5:()=>tone(520,1.6,.018,'triangle',500)})[k]()}}
+let wB=0,wV=null,wA='',wM=0;
+const wTop=()=>{const G=$('game').getBoundingClientRect(),T=$('tv').getBoundingClientRect();return[T.top-G.top,T.height,T.left-G.left]};
+function wStrip(){if(!wB){wB=document.createElement('button');wB.id='wb';wB.setAttribute('aria-label','看窗外');wB.innerHTML='<canvas aria-hidden="true"></canvas>';$('game').append(wB);wB.onclick=wOpen}
+ if(document.hidden||turned||!$('over').hidden||!S.d)return;const[y,h,x]=wTop(),w=Math.max(30,x-3),cv=wB.firstChild;wB.style.top=y+8+'px';wB.style.height=h-20+'px';wB.style.width=w+'px';const k=.72,W=Math.max(16,Math.round((w-9)*k)),H=Math.round((h-29)*k);if(cv.width!=W||cv.height!=H){cv.width=W;cv.height=H}
+ const t=still?3:performance.now()/1000;g.save();g.setTransform(1,0,0,1,0,0);g.beginPath();g.rect(0,0,W,H);g.clip();g.translate(-Math.min(62,240-W),-(300-H*.86));street(t,446);g.restore();ink(cv,wpal(),.92);
+ if(ac&&S.ws&&S.ws.v>1&&++wM%30==0)tone(300,1.5,.012,'sine',390)}
+setInterval(wStrip,330);
+function wOpen(){if(busy||turned||rg||sel||$('lu')||$('tup')||!$('read').hidden||!$('fax').hidden||!$('over').hidden||!/^(card|res)$/.test(S.ph)||!$('bell').hidden)return;init();turned=true;S.wo=1;wB.classList.remove('nw');const D=document.createElement('div');D.id='win';const w=innerWidth,H=Math.max(400,Math.min(620,Math.round(240*document.body.clientHeight/Math.min(w,560))));D.innerHTML=`<canvas id="wc" width="240" height="${H}" role="img" aria-label="窗外的街道"></canvas><button id="wx">回到桌前</button>`;document.body.append(D);$('game').inert=true;wV=view;wA=cur;
+ view={cv:$('wc'),sc:'win',pal:wpal()};wSlide(1,()=>{});hiss(.5,.25,500);tone(120,.4,.05,'sawtooth',90);setTimeout(()=>{if($('win'))amb(S.ws.cf&&S.ws.v<3?'w5':'w'+S.ws.v)},still?0:450);
+ $('wx').onclick=()=>{$('wx').disabled=true;hiss(.35,.4,320);amb(wA);wSlide(0,()=>{view=wV;$('win').remove();$('game').style.transform='';$('game').inert=false;turned=false;save();tuLoop();wStrip()})}}
+function wSlide(to,done){const G=$('game'),D=$('win'),T=still?1:820,s0=performance.now(),W=innerWidth,go=n=>{const k=Math.max(0,Math.min(1,(n-s0)/T)),e=k*k*k*(10+k*(6*k-15)),q=to?e:1-e,y=-Math.sin(k*Math.PI)*6;G.style.transform=`translate3d(${(q*W).toFixed(1)}px,${y.toFixed(1)}px,0)`;D.style.transform=`translate3d(${((q-1)*W).toFixed(1)}px,${y.toFixed(1)}px,0)`;if(k<1)requestAnimationFrame(go);else done()};go(s0)}
+// 第一次：第三件開始，窗縫會透一點光，主角也會嘀咕一句
+function wHint(pre){wsUp();wStrip();if(pre||S.wo||S.ph!='card'||S.n||S.i!=2)return;wB.classList.add('nw');const id=nowc().id;setTimeout(()=>{if(!S.wo&&S.ph=='card'&&nowc().id==id&&!sel&&!busy&&!turned&&$('fax').hidden&&$('call').hidden&&$('read').hidden&&!$('tup'))tip('左邊那扇窗沒關緊，外面有點吵。',2)},7000)}
+
 const PEEK=['是陸督導。他彎著腰在揉膝蓋，嘴巴一直動，應該是在罵樓梯。\n揉完站直，往左邊看，又往右邊看，好像怕被誰看到。','余太太在對空氣講話，講到一半搖頭，重講。她把圍裙拉平，又拉了一次。','陸督導站得很直，臉很臭。\n過了幾秒，他大概覺得沒人在看，整個人就垮下來，閉著眼睛喘。','門口有一個袋子。有人正往樓梯走，走得很快。那個背影你認得，可是你還沒來得及想，她就轉彎了。','只有陸督導一個人。他往樓梯看了很久，又看另一邊，然後站好。他沒有按第二次門鈴。'];
 // 江遠，32 歲：自稱廣告部，其實是督導室安插在你身邊的眼線，每天寫一張報告。嘴很甜，記性很好。
 // 陳太太（曼青），陳陌的太太，以前唱歌的。不是喜歡你，是要你手上那顆退件章。她自己也知道你看得出來。
@@ -1357,28 +1436,56 @@ function vDeal(n,d,ls){const L=[...d],pull=f=>{const j=L.findIndex(f);return j<0
 // 駱駝熱（取材自 2026 年 12 月烏魯木齊 MERS 病例）
 FULL.mers='【醫院來稿】市立醫院上個月收治三名肺炎病人，都超過五十歲，本來就有慢性病。檢驗結果是{駱駝熱}，其中一人已經過世。|病歷上寫，三個人發病前{沒有離開過霧港}，也沒有接觸過駱駝。動物園的駱駝，前年就送走了。|第一份檢體 3 月 14 日就驗出病毒，{4 月 1 日才往上通報}。三百多名接觸者，目前都沒有症狀。檢驗科說，{還不知道是從哪裡來的}。';
 RV.mers=['一般肺炎','作息不太正常','已依程序完成通報','請大家不用想太多'];WHO['M-0402']='doc';ABOUT.mers='醫院有三個人得怪病';
-// ══ 第一夜的新手教學：每審一則，學會一個操作，也發現一個人（余太太、阿寧、林太太的兒子） ══
+// ══ 第一夜：陸督導先進門，站在旁邊教第一件（前任的離職公告），教完就走。後面三則只認人，不教 ══
 function tuF(s){let on=1;try{on=!localStorage.getItem('fog-tut')}catch(e){}if(!on)return s;const el=i=>X[i].w&&!X[i].off,ex=s.d[0].filter(i=>!/^(exam|bus|water|crime|note)$/.test(i));
- let a=ex.find(el);if(!a){const u=s.d.flat();a=POOL.find(i=>el(i)&&!u.includes(i));}const b=ex.find(i=>i!=a);s.d[0]=['exam','bus','water','crime',a,b,'note'].filter(Boolean);s.va[0]=4;s.ua[0]=5;s.tu={};return s}
+ let a=ex.find(el);if(!a){const u=s.d.flat();a=POOL.find(i=>el(i)&&!u.includes(i));}const b=ex.find(i=>i!=a);s.d[0]=['exam','bus','water','crime',a,b,'note'].filter(Boolean);s.va[0]=0;s.ua[0]=5;s.tu={};return s}
 CAST.son={...CAST.mus2,a:''};
-const tuFd=k=>[...document.querySelectorAll('#form .fd,#idc .fd,#ost .fd')].filter(e=>!e.hidden&&e.dataset.k==k),TU={
-exam:{t:'傳真說要蓋「准播」。點一下章，就會蓋下去。',g:()=>[$('bp')]},
-bus:{t:'先核對證件。點稿子上的「證號」，再點證件上的「證號」。',g:()=>tuFd('no'),ok:()=>S.hit,w:'yu',n:'余太太',r:'對面賣蛋餅的',p:'證件照上還圍著圍裙，難怪眼熟。\n她先生開夜 12，我坐過他的車。他會等人。',t2:'差一個字，照規定可以駁回。可是人是真的不見了。'},
-water:{t:'稿子只露出一半。先點「拿起來讀全文」。',g:()=>[$('rd')],see:()=>!$('read').hidden,w:'ning',n:'阿寧',r:'我妹妹，急診護理師',p:'上禮拜吃飯，她說最近很多人手上起疹子。\n我叫她吃飯不要講這個。',t2:'這則也查查看。電視下面的「分機紀錄」，跟稿子上的「通報件數」對得上嗎？',g2:()=>tuFd('cnt')},
-crime:{t:'市政廳的稿子。先點「上級通知」，看規定怎麼寫。',g:()=>[$('nb')],see:()=>$('rule').classList.contains('up'),m:'看完再點一次，把通知收起來。',w:'son',n:'林太太的兒子',r:'住隔壁',p:'兩天沒回家了。林太太去報案，櫃檯叫她先回去等。\n這個「零」，有沒有算到他？',t2:'不想照登，也不想丟掉，可以「退回」改寫。一晚最多兩件，要留下來加班。',g2:()=>[$('be')]}};
+const tuFd=k=>[...document.querySelectorAll('#form .fd,#ost .fd')].filter(e=>!e.hidden&&e.dataset.k==k),TU={
+bus:{w:'yu',n:'余太太',r:'對面賣蛋餅的',p:'證件照上還圍著圍裙，難怪眼熟。\n她先生開夜 12，我坐過他的車。他會等人。'},
+water:{w:'ning',n:'阿寧',r:'我妹妹，急診護理師',p:'上禮拜吃飯，她說最近很多人手上起疹子。\n我叫她吃飯不要講這個。'},
+crime:{w:'son',n:'林太太的兒子',r:'住隔壁',p:'兩天沒回家了。林太太去報案，櫃檯叫她先回去等。\n這個「零」，有沒有算到他？'}},
+tuI=()=>S.tu&&!S.n&&!S.i;
+// 進門：第一次玩，他一開始就來；之後的輪次照舊，半夜才來
+{const V=VIS[0],t=V.t,q=V.o[1][2];V.t=()=>tuI()?'「呼……你們這個樓梯，電梯是壞多久了？」\n他從袋子裡掏出一顆茶葉蛋。「拿著，還是熱的。小許以前也不吃晚餐。」\n「我姓陸，你的督導。你姓什麼？算了，我記不住。」\n「第一件我站旁邊教你。就教一件。」':t;
+ V.o[1][2]=()=>tuI()?'「謝什麼，又不是我生的蛋。」他看了一眼傳真機。「來，坐好。要進來了。」':q}
+// k：教到第幾步。0 讀全文 1 比對 2 他看到了 3 上級通知 4 蓋章 5 四格 6 退回 7 要走了 9 走了
+const LU=[
+{t:'「先拿起來，整張讀完。小許第一天也是只看標題。」',g:()=>[$('rd')],c:'點「拿起來讀全文」'},
+{t:'「讀完要對。稿子上走了幾個人，電視下面拍到幾個人？」',g:()=>tuFd('cnt'),c:'點「離開人數」，再點「門口人數」'},
+{t:'「……三個。」他看了一眼電視，又看回來。\n「對出不一樣，工資會多一百。看到就好，不用講出來。」',b:'喔。'},
+{t:'「怎麼蓋，不是你決定。規定都在旁邊那張紅的。」',g:()=>[$('nb')],c:'點「上級通知」，看完再點一次收起來'},
+{t:'「叫你准播，就准播。右邊那顆。」\n「蓋下去就收不回來了，每一件都是。」',g:()=>[$('bp')],c:'蓋「准播」'},
+{t:'「好。最上面那四格，你蓋什麼都會動。哪一格空了，都會出事。」',g:()=>[$('top')],b:'知道了'},
+{t:'「後面的稿子會多一顆退回，叫人改寫。一晚最多兩件，改完你要留下來再看一次。」',b:'記住了'},
+{t:'「會了吧。剩下你自己來，我膝蓋痛，先下去了。」\n他走到門口又停了一下。「小許那件，別想太多。」',b:'督導慢走。'}];
 const tuNb=(h,k)=>{$('nb').style.bottom=h?h+'px':'';$('nb').style.visibility=k?'hidden':''};
-let tuT=0,tuK='',tuX=0;
-const tuUp=L=>{const y=Math.min($('tip').getBoundingClientRect().top,1e4)-8;for(const id of['idc','form']){const P=$(id),e=L.filter(Boolean).filter(q=>P.contains(q)).pop();if(!e||P.hidden)continue;const d=e.getBoundingClientRect().bottom-y;if(d>0){P.dataset.y=(+P.dataset.y||0)-Math.ceil(d);P.style.translate=`${+P.dataset.x||0}px ${P.dataset.y}px`}}},tuG=L=>{document.querySelectorAll('.tug').forEach(e=>L.includes(e)||e.classList.remove('tug'));L.forEach(e=>e&&e.classList.add('tug'))},tuEnd=()=>{S.tu=null;tuG([]);tuNb();clearTimeout(tuT);try{localStorage.setItem('fog-tut','1')}catch(e){}save()};
-function tuMeet(id,then){const L=TU[id],b=busy;busy=true;S.tu[id]=2;save();tuG([]);const D=document.createElement('div');D.id='tup';D.innerHTML=`<div><header><span>我認得這個人</span><span>${Object.keys(S.tu).filter(k=>S.tu[k]==2&&TU[k].w).length}／3</span></header><section><canvas width="88" height="100" aria-hidden="true"></canvas><div><b>${L.n}</b><i>${L.r}</i></div></section><p>${L.p}</p><button id="tuk">記住了</button><button id="tun">不用教我</button></div>`;$('game').append(D);idface(D.querySelector('canvas'),L.w);hiss(.2,.2,2400);
- const out=()=>{D.remove();hiss(.12,.2,1800);busy=b};$('tuk').onclick=()=>{out();then()};$('tun').onclick=()=>{out();tuEnd();if(S.ph=='card'){tip('',2);$('tip').innerHTML=mind(nowc())}}}
-function tuLoop(){clearTimeout(tuT);if(!S.tu)return;tuT=setTimeout(tuLoop,220);if($('tup')||!$('over').hidden||busy||S.ph!='card'&&S.ph!='res')return;const c=nowc(),L=TU[c&&c.id];if(S.n||!L){tuG([]);if(S.n||S.i>3)tuEnd();return}const z=S.tu[c.id]||0;
- if(S.ph=='res'){tuNb();if(L.w&&z<2){if(!tuX)tuX=performance.now();if(performance.now()-tuX>1300){tuX=0;tuMeet(c.id,()=>{})}return}tuX=0;
-  if(c.id=='bus'){tuG([$('top')]);if(!$('slip').querySelector('.tul')){const q='<p class="tul">看最上面四格，會跟著你的章動。空了會出事。</p>',m=$('slip').querySelector('small');m?m.insertAdjacentHTML('beforebegin',q):$('slip').insertAdjacentHTML('beforeend',q)}}else tuG([]);if(c.id=='crime')tuEnd();return}
- if($('call')&&!$('call').hidden||!$('fax').hidden)return;let t=L.t,g=L.g();
- if(L.w&&!z){if(L.see){if(L.see()){S.tu[c.id]=1;save()}}else if(L.ok()){S.tu[c.id]=1;save();tuX=performance.now()}}
- if(S.tu[c.id]==1){if(L.see?!L.see():performance.now()-tuX>1500){tuX=0;return tuMeet(c.id,()=>{tip(L.t2,2)})}if(L.m){t=L.m}else return}
- if(z==2){t=L.t2;g=S.hit&&c.id=='water'?[]:L.g2?L.g2():[]}
- tuNb($('tip').offsetHeight+4,c.id=='bus'&&z!=2);tuG(g);tuUp(g);if($('tip').textContent!=t&&!sel){const k=c.id+z+(S.tu[c.id]||0);if(tuK!=k||$('tip').className!='bad'&&!/相符|互相/.test($('tip').textContent)){tuK=k;tip(t,2)}else if(!tuX)tuX=performance.now();else if(performance.now()-tuX>3200){tuX=0;tip(t,2)}}}
+let tuT=0,tuX=0,luK=-1,luI=0,luO=0,luR=0;
+const tuUp=L=>{const y=$('lub').getBoundingClientRect().top-10,P=$('form'),e=L.filter(q=>q&&P.contains(q)).pop();if(!e||P.hidden)return;const d=e.getBoundingClientRect().bottom-y;if(d>0){P.dataset.y=(+P.dataset.y||0)-Math.ceil(d);P.style.translate=`${+P.dataset.x||0}px ${P.dataset.y}px`}},tuG=L=>{document.querySelectorAll('.tug').forEach(e=>L.includes(e)||e.classList.remove('tug'));L.forEach(e=>e&&e.classList.add('tug'))},tuEnd=()=>{S.tu=null;tuG([]);clearTimeout(tuT);try{localStorage.setItem('fog-tut','1')}catch(e){}save()};
+// 站在電視旁邊的陸督導
+function luArt(){const cv=$('lu');if(!cv)return clearInterval(luI);{const[y,h]=wTop();cv.style.top=y+'px';cv.style.height=h+'px'}if(document.hidden||cv.classList.contains('hd'))return;const W=cv.width,H=cv.height,t=performance.now()/1000,k=+S.tu?.k||0,q=t%9;g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.fillStyle='#f0f';g.fillRect(0,0,W,H);
+ body('boss',W/2,H*2.02,H*1.98,still?{}:{m:lip()>.3,blink:nap(t,1),turn:luO?1:lip()?0:-ph_(q,2,6.5,.4)*(k==2?.9:.5),br:sn(t*2.1)*.004});g.restore();
+ const a=g.getImageData(0,0,W,H).data;ink(cv,'desk',1.08);const c=cv.getContext('2d'),im=c.getImageData(0,0,W,H),d=im.data;for(let i=0;i<d.length;i+=4)if(a[i]-a[i+1]>70)d[i+3]=0;c.putImageData(im,0,0)}
+const luStep=(n,v)=>{if(!still)for(let i=0;i<n;i++)setTimeout(()=>{tone(74-i*2,.12,v,'sine',46);hiss(.05,.12,420)},i*330)};
+function luIn(){if($('lu'))return;luK=-1;luO=0;const cv=document.createElement('canvas');cv.id='lu';cv.width=140;cv.height=190;cv.setAttribute('aria-hidden','true');$('game').append(cv);const B=document.createElement('div');B.id='lub';B.innerHTML='<b>陸督導</b><p></p><small></small><div><button id="luy"></button><button id="lun">我會了，不用教</button></div>';B.hidden=true;$('desk').append(B);
+ if(!still)cv.animate([{translate:'110% 0'},{translate:'0 0'}],{duration:1000,easing:'steps(9)'});luStep(3,.2);luI=setInterval(luArt,130);luArt();$('luy').onclick=()=>{paper();S.tu.k<7?(S.tu.k++,save(),tuLoop()):luBye()};$('lun').onclick=()=>{paper();luBye()}}
+// 他走了，剩下玩家一個人
+function luBye(){if(luO)return;luO=1;S.tu.k=9;save();tuG([]);tuNb();$('lub')?.remove();luStep(4,.2);const cv=$('lu'),end=()=>{luOff();luO=0;$('next').style.visibility='';if(!still){tone(90,.25,.4,'sine',50);hiss(.35,.8,300)}if(luR){luR=0;return next2()}if(S.ph=='card')tip('傳真上寫：請蓋「准播」。',2)};if(!cv||still)return end();cv.animate([{translate:'0 0'},{translate:'115% 0'}],{duration:1500,easing:'steps(13)',fill:'forwards'});setTimeout(end,1500)}
+// 看完結果按「下一件」，他才把剩下的話講完，然後下樓
+function luNext(){if(luO||luR)return 1;if(!S.tu||nowc().id!='exam'||S.tu.k>8||!$('lu'))return 0;luR=1;S.tu.k=5;sweep(()=>{$('slip').hidden=true;busy=false;tuLoop()});$('next').style.visibility='hidden';return 1}
+const luOff=()=>{clearInterval(luI);$('lu')?.remove();$('lub')?.remove();tuNb()};
+function luLoop(c){const T=S.tu;T.k=+T.k||0;if(T.k>8)return;const done=S.ph=='res';if(!$('fax').hidden||luO)return;luIn();const B=$('lub');$('next').style.visibility=luR?'hidden':'';if(!done){luR=0;if(T.k>4)T.k=4}else if(!luR){B.hidden=true;return tuG([])}
+ const rd=!$('read').hidden,up=$('rule').classList.contains('up');$('lu').classList.toggle('hd',rd);
+ if(T.k==0){if(rd)tuX=1;else if(tuX==1){tuX=0;T.k=S.hit?2:1;save()}}
+ else if(T.k==1&&S.hit){if(tuX<2)tuX=performance.now();if(performance.now()-tuX<2300){B.hidden=true;tuG([]);return}tuX=0;T.k=2;save()}
+ else if(T.k==3){if(up)tuX=1;else if(tuX==1){tuX=0;T.k=4;save()}}
+ const L=LU[T.k];B.hidden=rd||up;if(rd)return tuG([]);
+ if(luK!=T.k){luK=T.k;B.querySelector('small').textContent=L.c||'';$('luy').hidden=!L.b;$('luy').textContent=L.b||'';$('lun').hidden=T.k>4;say(B.querySelector('p'),L.t,'boss')}
+ const G=L.g?L.g():[];tuG(G);tuNb(B.hidden?0:B.offsetHeight+6,T.k<3);if(!up)tuUp(G)}
+function tuMeet(id){const L=TU[id],b=busy;busy=true;S.tu[id]=2;save();const D=document.createElement('div');D.id='tup';D.innerHTML=`<div><header><span>我認得這個人</span><span>${Object.keys(S.tu).filter(k=>S.tu[k]==2&&TU[k]).length}／3</span></header><section><canvas width="88" height="100" aria-hidden="true"></canvas><div><b>${L.n}</b><i>${L.r}</i></div></section><p>${L.p}</p><button id="tuk">記住了</button></div>`;$('game').append(D);idface(D.querySelector('canvas'),L.w);hiss(.2,.2,2400);
+ $('tuk').onclick=()=>{D.remove();hiss(.12,.2,1800);busy=b}}
+function tuLoop(){clearTimeout(tuT);if(!S.tu)return luOff();tuT=setTimeout(tuLoop,220);if(!$('over').hidden||turned||!S.i&&!S.v[0])return luOff();if($('tup')||busy||luO||S.ph!='card'&&S.ph!='res')return;const c=nowc();if(S.n||S.i>3)return tuEnd();if(c.id=='exam')return luLoop(c);luOff();const L=TU[c.id];if(!L)return;const z=S.tu[c.id]||0,rd=!$('read').hidden;
+ if(z<2&&!rd&&$('fax').hidden&&$('call').hidden){if(S.ph=='res'||S.hit||z==1){if(!tuX)tuX=performance.now();if(performance.now()-tuX>(z==1?200:1500)){tuX=0;tuMeet(c.id)}}}else if(rd&&!z)S.tu[c.id]=1;
+ if(S.ph=='res'&&c.id=='crime'&&S.tu.crime==2&&!$('tup'))tuEnd()}
 // ══ 發電廠爆炸：沒播出去，第三夜起辦公室的燈會閃，全黑時看得到夜視鏡頭的紅點 ══
 ALL.grid={id:'grid',s:'工人投稿',h:'發電廠的爆炸，被說成試放煙火',b:'廠工說，昨晚燒了三個小時。公司叫大家統一說是煙火。',a:'發電廠試放煙火，市民大飽眼福',dark:1,
 p:[-9,-7,10,'整條街的人都出來看電線桿。有人數了一下，路燈少亮了四盞。'],k:[6,1,-6,'你蓋完章，頭上的燈閃了一下。隔壁的人沒有抬頭。'],e:[7,3,-8,'有小朋友打來問，下一次煙火是什麼時候。總機說會再公布。']};
@@ -1431,7 +1538,7 @@ SC.exit=function(t){sky(70,46);p(34,0,135,70,84,170,84,240,135);for(let i=0;i<7;
  ln(215,1.2,8,20,8,12,18,12);ln(215,1.2,232,20,232,12,222,12);ln(215,1.2,8,115,8,123,18,123);ln(215,1.2,232,115,232,123,222,123);if(t%1.4<.8)c(222,20,2.6,2.6,250)};
 const examN=()=>`<div class="ntc"><p class="fxh"><span>傳真</span><span>發自 新聞督導室</span></p><b class="org">到職測驗</b><p class="no">霧督字第 0400 號　密件</p><ol><li>本件為新進審稿員之到職測驗。</li><li>請於稿件加蓋「准播」。</li><li>未依通知辦理者，不予錄用，即刻離職。</li></ol><p class="ft">本通知僅限本件使用。</p><i class="seal">督導<br>之印</i></div>`;
 const examDay=()=>S.n==0&&S.d[0][0]=='exam';
-function examFail(){busy=true;S.ph='exf';save();show('exit','bon','<h1>不予錄用</h1><p>傳真機響了一聲：「測驗不合格。請於十分鐘內離開本大樓。」</p><p>陸督導在樓梯口遇到你，看了一下你的識別證，上面的紅燈還亮著。\n「第一題就不會喔。」他嘆了口氣。「照著蓋就好了啊。」</p><p>你走下五層樓。下一個來應徵的人，正在往上爬。</p><button class="go" id="exr">重新報到</button><button id="exb">回首頁</button>','wind');thunk();
+function examFail(){busy=true;S.ph='exf';save();show('exit','bon','<h1>不予錄用</h1><p>傳真機響了一聲：「測驗不合格。請於十分鐘內離開本大樓。」</p><p>陸督導'+(S.tu?'陪你走到樓梯口':'在樓梯口遇到你')+'，看了一下你的識別證，上面的紅燈還亮著。\n「第一題就不會喔。」他嘆了口氣。「照著蓋就好了啊。」</p><p>你走下五層樓。下一個來應徵的人，正在往上爬。</p><button class="go" id="exr">重新報到</button><button id="exb">回首頁</button>','wind');thunk();
  $('exr').onclick=()=>{init();paper();delete S.f.exam;delete S.u.ex;S.i=0;S.hit=0;S.ph='card';busy=false;card()};$('exb').onclick=title}
 {const o=CALL[3][3];CALL[3][3]=c=>{const t=typeof o=='function'?o(c):o,a='我講話比較囉唆，不好意思。」\n';return S.f.exam=='p'?t.replace(a,a+'「我那張離職公告，是你蓋的吧？沒關係啦，寫得很好，我從來沒有心情那麼愉快過。」\n'):t}}
 // ══ 打卡：測驗合格才有卡。上班打一次，下班打一次；最後一夜沒有下班 ══
@@ -1508,7 +1615,8 @@ const PFD=[
 ['stamp','同一枚印章','發現自己與前任審稿員作出相同的決定','印章是公物，用完請放回原位。上一位也是這樣放的。','M8 11l-1-5a2.500 2.500 0 0 1 5 0l-1 5M4 15v-4h11v4zM9 21v-3h11v3zM13 18l3-6',1],
 ['asusual','世界照常運轉','播出重要真相，城市卻依然照常運作','大家都看到了。隔天早餐店照常六點開。','M3 17h18M5 17v-6l7-5 7 5v6M10 17v-4h4v4M4 21h16',1],
 ['lie','巨大的謊言','拼湊出城市歷史遭到篡改的完整證據','','',1,1],
-['night','晚安，霧港','解鎖全部八個結局','八種離開的方法你都試過了。門一直是同一扇。','M18 14A7 7 0 1 1 10 5a6 6 0 0 0 8 9M4 21h16',1]];
+['night','晚安，霧港','解鎖全部八個結局','八種離開的方法你都試過了。門一直是同一扇。','M18 14A7 7 0 1 1 10 5a6 6 0 0 0 8 9M4 21h16',1],
+['reborn','我重生了？','走過結局之後，又坐回同一張辦公桌','人事室查無重複任用紀錄。椅子的高度，倒是已經調好了。','M19 12a7 7 0 1 1-2-5M19 3v5h-5M12 9v4l2 1',1]];
 let PF={};try{PF=JSON.parse(localStorage.getItem('fog-pf'))||{}}catch(e){}
 const pfAll=()=>PFD.filter(a=>!a[6]),pfN=()=>pfAll().filter(a=>PF[a[0]]).length,pfNo=k=>String(PFD.findIndex(a=>a[0]==k)+1).padStart(2,'0'),pfI=a=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${a[4]}"/></svg>`,pfD=t=>{const d=new Date(t);return`${d.getMonth()+1}/${d.getDate()}`};
 // 通知：右上角滑進來一張歸檔單，點得穿，不搶焦點
@@ -1520,6 +1628,8 @@ const KEYT=()=>['ning','list','tape'].filter(i=>S.f[i]=='p').concat(S.f.plant=='
 function pfNight(){const L=S.d[S.n].filter(i=>i!='exam'&&X[i]&&X[i].w&&S.f[i]);if(L.length>2){if(L.every(i=>S.f[i]=='p'||S.f[i]=='e'))pf('allok');if(L.every(i=>S.f[i]=='k'))pf('notme')}if(KEYT().length&&S.c>=50)pf('asusual')}
 function pfPunch(){if(!S.rn)pf('ontime');if(S.rn>1)pf('coffee');if(!(S.rj>0))pf('model');pfNight()}
 function pfPick(c,k,x,sk){if(!x.w)return;pf('routine',500);if(S.rv&&k=='e')pf('reword',900);if(S.hit&&k=='k'&&c.dark&&!x.off)pf('blind',900);if(sk&&sk.a&&sk.n==3&&k=='k')pf('stamp',900)}
+// 第二週目：走過任何一個結局，再坐回第一夜的辦公桌
+const pfBorn=()=>{if(!S.n&&!S.i&&S.ph=='card'&&Object.keys(E).some(k=>got[k]))pf('reborn',1300)};
 const pfEnds=()=>{if(Object.keys(E).every(k=>got[k]))pf('night',1500)};
 function pfile(){const row=a=>{const t=PF[a[0]],h=a[5]&&!t;return`<li class="${t?'ok':''}">${h?'<em>？</em>':pfI(a)}<div><b>${h?'？？？':a[1]}</b>${h?'<span>限閱。</span>':`<span>${a[2]}</span>`}${t?`<q>${a[3]}</q>`:''}</div>${t?`<time>${pfD(t)}<br>歸檔</time>`:''}</li>`},w=PFD.length-pfAll().length;
  show('drawer','bon',`<h1>個人檔案</h1><div class="pfd"><header><b>霧港電視台　人事室</b><span>K-0217</span></header><p class="pfh"><span>職稱　夜班審稿員</span><span>結局　${Object.keys(E).filter(k=>got[k]).length}／${Object.keys(E).length}</span><span>姓名　（待補）</span><span>紀錄　${pfN()}／${pfAll().length}</span></p><h2>一般紀錄</h2><ul>${PFD.filter(a=>!a[5]).map(row).join('')}</ul><h2>限閱紀錄</h2><ul>${PFD.filter(a=>a[5]).map(row).join('')}</ul>${w?`<p class="pfw">本冊另有 ${w} 頁尚未建檔，不計入紀錄總數。</p>`:''}</div><button class="go" id="bt">回首頁</button>`,'room');$('bt').onclick=title}
