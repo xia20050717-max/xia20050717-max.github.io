@@ -1494,7 +1494,9 @@ FULL.mers='【醫院來稿】市立醫院上個月收治三名肺炎病人，都
 RV.mers=['一般肺炎','作息不太正常','已依程序完成通報','請大家不用想太多'];WHO['M-0402']='doc';ABOUT.mers='醫院有三個人得怪病';
 // ══ 第一夜：陸督導先進門，站在旁邊教第一件（前任的離職公告），教完就走。後面三則只認人，不教 ══
 function tuF(s){let on=1;try{on=!localStorage.getItem('fog-tut')}catch(e){}if(!on)return s;const el=i=>X[i].w&&!X[i].off,ex=s.d[0].filter(i=>!/^(exam|bus|water|crime|note)$/.test(i));
- let a=ex.find(el);if(!a){const u=s.d.flat();a=POOL.find(i=>el(i)&&!u.includes(i));}const b=ex.find(i=>i!=a);s.d[0]=['exam','bus','water','crime',a,b,'note'].filter(Boolean);s.va[0]=0;s.ua[0]=5;s.tu={};return s}
+ let a=ex.find(el);if(!a){const u=s.d.flat();a=POOL.find(i=>el(i)&&!u.includes(i));}const b=ex.find(i=>i!=a);s.d[0]=['exam','bus','water','crime',a,b,'note'].filter(Boolean);
+ for(let n=1;n<5;n++){const j=s.d[n].indexOf('crime');if(j<0)continue;const u=s.d.flat(),L=POOL.filter(i=>el(i)&&!u.includes(i));s.d[n][j]=L[Math.random()*L.length|0]}// 犯罪率教學要用，同一局後面不再出現
+ s.va[0]=0;s.ua[0]=5;s.tu={};return s}
 CAST.son={...CAST.mus2,a:''};
 const tuFd=k=>[...document.querySelectorAll('#form .fd,#ost .fd')].filter(e=>!e.hidden&&e.dataset.k==k),TU={
 bus:{w:'yu',n:'余太太',r:'對面賣蛋餅的',p:'證件照上還圍著圍裙，難怪眼熟。\n她先生開夜 12，我坐過他的車。他會等人。'},
