@@ -708,11 +708,11 @@ add('booth',['路人來電','電話亭整晚都在響','電話線三年前就剪
 {m:'監視',sc:'booth',pal:'red',au:'ring',w:['晚歸路人','H-0309'],fx:['線路狀態','st','已剪斷'],tg:['交換機','st','通話中'],x:'線早就剪了。交換機顯示：通話中。',v:['（鈴聲）','（鈴聲）','「……我知道你在聽。」']},'凌晨三點，我都醒著。我沒有跟別人說過。');
 Object.assign(CAST,{net:{sk:224,h:18,s:'crop',b:-3,a:'round phones'},stu:{sk:234,h:20,s:'tail',f:1,b:2,a:'round'},tea2:{sk:228,h:44,s:'bob',f:1,b:-5,a:'mole earring'},dir:{sk:230,h:16,s:'short',f:1,b:6,a:'glass'},mus2:{sk:216,h:60,s:'messy',b:-2,a:'earring stubble'},work:{sk:178,h:20,s:'crop',b:5,a:'beanie beard gaunt'},ex:{sk:236,h:20,s:'long',f:1,b:-2,a:'earring'},laun:{sk:200,h:180,s:'gray',b:-7,a:'mous wrinkle'},ghost:{sk:190,h:12,s:'long',b:-8,a:'bags gaunt'}});
 Object.assign(WHO,{'P-0310':'net','M-0808':'doc','H-0422':'ghost','P-0702':'crew','P-0228':'ex','S-2201':'stu','H-7015':'tea2','H-6489':'elder','P-0721':'dir','P-1229':'eye','P-0831':'mus2','H-0812':'work','H-1400':'reader','H-3021':'editor','P-0777':'net','H-2170':'laun','H-0309':'ghost'});
-const CORE=[['water','crime','bus','note'],['er','wife','curfew','mic','van'],['ning','report','crowd'],['ning2','nine','list','plant','tomorrow'],['street','boss','tape','last']],DRAW=[2,1,3,1,1],core=new Set(CORE.flat()),POOL=Object.keys(ALL).filter(i=>!core.has(i));
+const CORE=[['water','bus','note'],['wife'],['ning','report'],['ning2','nine','list'],['street','boss','tape','last']],DRAW=[3,5,4,3,1],core=new Set(CORE.flat()),POOL=Object.keys(ALL).filter(i=>!core.has(i));
 let seen={};try{seen=JSON.parse(localStorage.getItem('fog-seen'))||{}}catch(e){}
 // 跟主線較淺的四則：看過以後就改成隨機，跟其他案件一起輪
 const SWP=['crime','curfew','van','crowd'];
-function deal(){let sw=[];try{if(localStorage.getItem('fog-tut'))sw=SWP.filter(i=>seen[i])}catch(e){}const q=[...POOL,...sw].map(i=>[i,(seen[i]||0)+Math.random()*.9]).sort((a,b)=>a[1]-b[1]).slice(0,18).map(a=>a[0]).sort(()=>Math.random()-.5);
+function deal(){let sw=[];try{if(localStorage.getItem('fog-tut'))sw=SWP.filter(i=>seen[i])}catch(e){}const q=[...new Set([...POOL,...sw])].map(i=>[i,(seen[i]||0)+Math.random()*.9]).sort((a,b)=>a[1]-b[1]).slice(0,18).map(a=>a[0]).sort(()=>Math.random()-.5);
  // 劇情件也重排：每晚第一件要有證件（傳真才會響），紙條留到第一晚最後，最後一則永遠在最後
  let last=[];try{last=JSON.parse(localStorage.getItem('fog-last'))||[]}catch(e){}
  const mix=a=>{for(let i=a.length;i--;){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -767,7 +767,10 @@ const lab=c=>c.l||['駁回','准播'],canE=c=>c.e&&(c.l||S.rv||S.r>0);
 const yuan=n=>Math.round(n*100).toLocaleString('en-US')+' 元';
 function meters(){for(const[i,v]of[['mb',S.b],['mc',S.c],['mt',S.t],['mh',S.h]]){$(i).style.width=v+'%';$(i).closest('div').classList.toggle('low',i!='mt'&&v<25)}$('cash').textContent=yuan(S.m)}
 // 每件的欄位；規則對錯由欄位自動推出
-function fields(c){const x=X[c.id];if(!x.w)return null;const id={name:x.w[0],no:x.w[1],exp:'12月31日',...x.id};
+// 證件錯誤：每則稿件每局隨機 0–3 處與稿件不符（姓名、證號、到期日，依隨機順序取前幾項）。有手寫證件的劇情件照原樣
+const CE_NAMES=['余太','陸督導','江遠','陳陌','林寧','阿寧','老余'];
+function ceFix(c,x){if(x.off)return{};S.ce=S.ce||{};let e=S.ce[c.id];if(!e)e=S.ce[c.id]={n:Math.random()*4|0,f:['name','no','exp'].sort(()=>Math.random()-.5),ni:Math.random()*6|0};const o={};e.f.slice(0,e.n).forEach(k=>{if(k=='name')o.name=CE_NAMES.filter(v=>v!=x.w[0])[e.ni];else if(k=='no')o.no=x.w[1].replace(/\d$/,d=>(+d+3)%10);else o.exp='3月31日'});return o}
+function fields(c){const x=X[c.id];if(!x.w)return null;const id={name:x.w[0],no:x.w[1],exp:'12月31日',...(x.id||ceFix(c,x))};
  return{form:[['日期','date',day()],['發稿人','name',x.w[0]],['證號','no',x.w[1]],...(x.fx?[x.fx]:[])],id:[['姓名','name',id.name],['證號','no',id.no],['到期','exp',id.exp]],tv:[['時間碼','date',day()],...(x.tg?[x.tg]:[])]}}
 const clash=(a,b)=>{if(a[1]==b[1])return a[2]!=b[2];const e=a[1]=='exp'?a:b,d=a[1]=='date'?a:b;return e[1]=='exp'&&d[1]=='date'?num(e[2])<num(d[2]):null};
 function wrong(c){const f=fields(c,1),a=[...f.form,...f.id,...f.tv];return a.some((x,i)=>a.some((y,j)=>j>i&&clash(x,y)))}
