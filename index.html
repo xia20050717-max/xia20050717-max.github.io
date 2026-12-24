@@ -106,7 +106,8 @@ del{text-decoration:line-through 3px var(--red)}ins{display:block;text-decoratio
 @keyframes prt{from{translate:0 -100%}}
 #slip{animation:prtk .9s!important}
 @keyframes prtk{0%{translate:0 -100%;animation-timing-function:steps(3)}24%,42%{translate:0 -60%;animation-timing-function:steps(3)}60%,74%{translate:0 -22%;animation-timing-function:steps(2)}80%,86%{translate:0 -28%;animation-timing-function:steps(2)}100%{translate:0 0}}
-#slip .pz{display:flow-root;overflow:hidden}#slip .pz[hidden]{display:none}
+#slip.two{animation:none!important}
+#slip .pz{display:flow-root}
 
 #slip small{display:block;font-size:14px;margin-top:10px;padding-top:8px;border-top:2px dashed var(--dark)}#slip .bad{color:#a51f10}
 #tray{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:6px 14px 10px;background:linear-gradient(#0a0509 0 8px,var(--deep) 8px);position:relative;z-index:5}
@@ -826,17 +827,21 @@ const save=()=>{pzV(!/^(end|exf)$/.test(S.ph));try{localStorage.setItem('fog-run
 const deck=()=>S.d[S.n].map(i=>ALL[i]).filter(c=>!c.c||c.c(S.f)),day=()=>`4月${S.n+1}日`,num=d=>{const m=d.match(/\d+/g);return m[0]*100+ +m[1]};
 const lab=c=>c.l||['駁回','准播'],canE=c=>c.e&&(c.l||S.rv||S.r>0);
 const yuan=n=>Math.round(n*100).toLocaleString('en-US')+' 元';
-// 結果紙條分兩段：先吐故事，停一下，批示才卡出來；批示出現的那一刻錢才變、聲音才響
-let pzT=0;
-function pzShow(done){clearTimeout(pzT);const p=$('slip').querySelector('.pz'),nb=$('next'),pay=()=>{if(!vh)return 0;const lost=dock;vh=0;meters();return lost?1:2};
- if(!done||!p){pay();return}
- if(!vh){return}   // 同一張紙條重畫：整張直接出現
+// 結果紙條是同一張紙，排好後分兩次往下出：下半截的批示先露出來（那一刻扣錢、出聲），停一下，再推出上面的故事
+let pzT=0,pzP=0;
+function pzShow(done){clearTimeout(pzT);clearTimeout(pzP);const e=$('slip'),p=e.querySelector('.pz'),nb=$('next'),pay=()=>{if(!vh)return 0;const lost=dock;vh=0;meters();return lost?1:2};
+ e.getAnimations().forEach(a=>a.id=='feed'&&a.cancel());e.style.translate='';
+ if(!done||!p){e.classList.remove('two');pay();return}
+ e.classList.add('two');
+ if(!vh)return;   // 同一張紙條重畫：整張直接在桌上
  if(still){if(pay()==2)thunk();return}
- p.hidden=true;nb.style.visibility='hidden';
- pzT=setTimeout(()=>{if(!p.isConnected){pay();return}p.hidden=false;const h=p.offsetHeight,e=$('slip');
-  p.animate([[0,0],[.34,.16],[.34,.46],[.72,.58],[.66,.8],[1,1]].map(([k,o])=>({height:Math.round(h*k)+'px',offset:o,easing:'steps(2)'})),{duration:520});
-  if(pay()==2)thunk();if(e.classList.contains('s3'))e.scrollTop=e.scrollHeight;
-  pzT=setTimeout(()=>{nb.style.visibility='';if(e.classList.contains('s3'))e.scrollTop=e.scrollHeight},540)},1700)}
+ slipFit();const H=e.offsetHeight,hide=p.offsetTop,d=H-hide,kp=$('kp'),feed=(L,ms)=>{const a=e.animate(L.map(([y,o])=>({translate:`0 ${Math.round(y)}px`,offset:o,easing:'steps(3)'})),{duration:ms});a.id='feed'},at=y=>e.style.translate=`0 ${-Math.round(y)}px`;
+ nb.style.visibility='hidden';if(kp)kp.style.pointerEvents='none';
+ at(hide);feed([[-H,0],[-H+d*.65,.26],[-H+d*.65,.44],[-hide+8,.66],[-hide-5,.82],[-hide,1]],900);
+ pzP=setTimeout(()=>{if(pay()==2)thunk()},240);
+ pzT=setTimeout(()=>{if(!p.isConnected){pay();return}pay();at(0);
+  feed([[-hide,0],[-hide*.6,.2],[-hide*.6,.5],[-hide*.2,.66],[-hide*.27,.82],[0,1]],520);printer();
+  pzT=setTimeout(()=>{nb.style.visibility='';if(kp)kp.style.pointerEvents=''},540)},1700)}
 let dock=0,vh=0;function meters(){if(dock&&!vh){dock=0;buzz()}for(const[i,v]of[['mb',S.b],['mc',S.c],['mt',S.t],['mh',S.h]]){$(i).style.width=v+'%';$(i).closest('div').classList.toggle('low',i!='mt'&&v<25)}if(!vh)$('cash').textContent=yuan(S.m)}
 // 每件的欄位；規則對錯由欄位自動推出
 // 證件錯誤：每則稿件每局隨機 0–3 處與稿件不符（姓名、證號、到期日，依隨機順序取前幾項）。有手寫證件的劇情件照原樣
@@ -1037,7 +1042,7 @@ function card(pre){setRun();{const F=$('form');F.style.clipPath=F.style.visibili
  $('rule').innerHTML=c.id=='exam'?examN():notice()}
  if(f&&own('lens')&&!done&&!S.hit){const F=[...document.querySelectorAll('#form .fd,#idc .fd,#ost .fd')].filter(e=>!e.hidden),q=e=>['',e.dataset.k,e.dataset.v];for(const e of F)if(F.some(o=>o!=e&&clash(q(e),q(o)))){e.classList.add('gl');break}}
  place();if(f&&S.hit&&!done)tip(S.hm||x.x||'',1);else if(done){tip('',2);const m=S.af||'';if(pre||still||m.includes('<'))$('tip').innerHTML=m;else say($('tip'),m,'me')}else {tip('',2);const m=S.rv?RVM[(S.n*2+S.rt.length)%5]:mind(c);if(pre||m.includes('<'))$('tip').innerHTML=m;else say($('tip'),m,'me')};$('tip').hidden=done&&!S.af;
- $('form').hidden=done;if(done)$('idc').hidden=$('rule').hidden=true;$('slip').hidden=!done;if(done)$('slip').innerHTML=talkF(S.res)+(S.slip?`<div class="pz">${S.slip}${S.can?'<button id="kp">偷留一份影本</button>':''}</div>`:S.can?'<button id="kp">偷留一份影本</button>':'');if(done&&S.can)$('kp').onclick=()=>{S.kp.push(c.id);S.kpn=S.n;S.can=0;S.af='塞在鞋墊下面好了。電影都這樣演。';paper();save();card()};
+ $('form').hidden=done;if(done)$('idc').hidden=$('rule').hidden=true;$('slip').hidden=!done;if(done)$('slip').innerHTML=talkF(S.res)+(S.slip?`<div class="pz">${S.slip}</div>`:'')+(S.can?'<button id="kp">偷留一份影本</button>':'');if(done&&S.can)$('kp').onclick=()=>{S.kp.push(c.id);S.kpn=S.n;S.can=0;S.af='塞在鞋墊下面好了。電影都這樣演。';paper();save();card()};
  if(done&&/s-(tel|ear)/.test($('form').className)){$('form').hidden=false;$('slip').hidden=true;$('form').innerHTML=`<header><span>${val(c.s)}</span></header><p class="say">${S.res}</p>`}pzShow(done);
  for(const i of['bk','be','bp'])$(i).hidden=done;$('next').hidden=!done;
  tray(c);deskArt();tvArt();
@@ -1269,21 +1274,21 @@ function lift(i){if(held==i)return;if(held)drop(1);held=i;$('read').hidden=true;
 STP.reset=()=>{if(P){P.ghost.remove();P.cv.remove();P=null}drop(1)};
 // 蓋下去
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const place=(x,y)=>{P.ghost.style.transform=`translate(${Math.round(x+P.off.x-46)}px,${Math.round(y+P.off.y+26-89)}px)`};
+const place=(x,y)=>{P.ghost.style.left=Math.round(x+P.off.x-46)+'px';P.ghost.style.top=Math.round(y+P.off.y+26-89)+'px'};
 function down(x,y,pid){if(!held||P)return;if(!$('read').hidden||$('rule').classList.contains('up'))return drop(1);const i=held,k=kind(i);if(!k)return drop(1);const F=$('form'),r=F.getBoundingClientRect(),W=Math.ceil(F.clientWidth/PX),H=Math.ceil(F.clientHeight/PX),c=nowc(),M=markPixels(word(c,k));
  const lx=(x-r.left-F.clientLeft)/PX,ly=(y-r.top-F.clientTop)/PX,mx=Math.round(Math.max(25,Math.min(W-25,lx))),my=Math.round(Math.max(M.hh,Math.min(H-M.hh,ly)));
  const cv=document.createElement('canvas');cv.className='stink';cv.width=W;cv.height=H;cv.style.width=W*PX+'px';cv.style.height=H*PX+'px';F.style.zIndex=99;F.append(cv);
  const ghost=document.createElement('img');ghost.id='stghost';ghost.alt='';ghost.src=ART[i].top;document.body.append(ghost);
  P={i,k,id:pid,F,r,W,H,cv,cx:cv.getContext('2d'),ink:new Float32Array(W*H),M:M.out,mx,my,off:{x:(mx-lx)*PX,y:(my-ly)*PX},ghost,x0:x,y0:y,last:{x,y,t:performance.now()},queue:[],dist:0,drag:0,contact:0,frozen:1,released:0};
  $(i).classList.add('away');pad.hidden=false;place(x,y);
- ghost.animate([{translate:'0 -140px',scale:'.94 1.1'},{translate:'0 -150px',scale:'.94 1.1',offset:.22},{translate:'0 0',scale:'1 1.06'}],{duration:125,easing:'cubic-bezier(.6,0,1,.4)',fill:'forwards'});setTimeout(contact,125)}
+ ghost.animate([{transform:'translateY(-140px) scale(.94,1.1)'},{transform:'translateY(-150px) scale(.94,1.1)',offset:.22},{transform:'translateY(0) scale(1,1.06)'}],{duration:125,easing:'cubic-bezier(.6,0,1,.4)'});setTimeout(contact,125)}
 function contact(){const s=P;if(!s||s.contact)return;s.contact=1;s.t0=performance.now();press1();draw();boom(s.k);
  splat();draw();jolt(s);
- s.ghost.style.scale='1.14 .8';if(navigator.vibrate)navigator.vibrate(70);
- setTimeout(()=>{if(P!==s)return;s.frozen=0;s.ghost.style.scale='';follow();if(s.released)finish()},180)}
+ s.ghost.style.transform='scale(1.14,.8)';if(navigator.vibrate)navigator.vibrate(70);
+ setTimeout(()=>{if(P!==s)return;s.frozen=0;s.ghost.style.transform='';follow();if(s.released)finish()},180)}
 // 撞擊：桌子往下沉、層架和印章台跟著震，別的章跳起來，紙邊濺出墨點
 function jolt(s){const dn=(el,k,ms)=>el.animate([0,13,-5,7,-3,2,0].map(y=>({transform:`translateY(${Math.round(y*k)}px)`})),{duration:ms,easing:'steps(14)',composite:'add'});
- dn($('desk'),1,330);dn($('shelf'),.6,300);dn($('tray'),.55,300);s.F.animate([{translate:'0 0'},{translate:'0 6px',offset:.2},{translate:'0 6px',offset:.55},{translate:'0 0'}],{duration:360,easing:'steps(9)'});
+ dn($('desk'),1,330);dn(s.ghost,1,330);dn($('shelf'),.6,300);dn($('tray'),.55,300);s.F.animate([{translate:'0 0'},{translate:'0 6px',offset:.2},{translate:'0 6px',offset:.55},{translate:'0 0'}],{duration:360,easing:'steps(9)'});
  for(const m of document.querySelectorAll('.sp:not(.away) .sti'))m.animate([{transform:'translateY(0)'},{transform:'translateY(-12px)',offset:.35},{transform:'translateY(2px)',offset:.75},{transform:'translateY(0)'}],{duration:300,delay:30,easing:'steps(7)'})}
 function splat(){const s=P;for(let i=0;i<26;i++){const a=Math.random()*6.283,r=1+Math.random()*.34,x=Math.round(s.mx+Math.cos(a)*24*r),y=Math.round(s.my+Math.sin(a)*15*r),v=.45+Math.random()*.4;put(x,y,v);if(Math.random()<.3)put(x+1,y,v*.8)}}
 let rubT=0;
@@ -1293,8 +1298,8 @@ function follow(){const s=P;if(!s||s.frozen)return;for(const p of s.queue.splice
  for(let i=1;i<=steps;i++){s.dist+=len/steps/PX;smear1(Math.round((s.last.x+dx*i/steps-s.r.left-s.F.clientLeft+s.off.x)/PX),Math.round((s.last.y+dy*i/steps-s.r.top-s.F.clientTop+s.off.y)/PX),s.dist,speed)}
  place(p.x,p.y);if(performance.now()-rubT>60){rubT=performance.now();hiss(.08,Math.min(.3,.08+speed*.2),1100,0,'bandpass')}s.last=p}draw()}
 async function finish(){const s=P;if(!s||s.lifting)return;s.lifting=1;const rest=DWELL-(performance.now()-s.t0);if(rest>0)await sleep(rest);if(P!==s)return;
- for(let n=0;n<5;n++)hiss(.012,.12,3200,n*.011,'highpass');s.ghost.style.scale='.97 1.07';await sleep(80);s.ghost.style.scale='';
- await s.ghost.animate([{translate:'0 0'},{translate:'0 -58px'}],{duration:160,easing:'steps(4)',fill:'forwards'}).finished.catch(()=>{});if(P!==s)return;
+ for(let n=0;n<5;n++)hiss(.012,.12,3200,n*.011,'highpass');s.ghost.style.transform='scale(.97,1.07)';await sleep(80);s.ghost.style.transform='';
+ await s.ghost.animate([{transform:'translateY(0)'},{transform:'translateY(-58px)'}],{duration:160,easing:'steps(4)',fill:'forwards'}).finished.catch(()=>{});if(P!==s)return;
  s.ghost.remove();P=null;$(s.i).classList.remove('away');drop(1);tip('',2);
  STP.made=1;act[s.i]();if(STP.made){STP.made=0;s.cv.remove()}}   // 遊戲沒收下這一下，就把印子收掉
 function release(e){const s=P;if(!s||s.released||e&&e.pointerId!==undefined&&s.id!=null&&e.pointerId!=s.id)return;s.released=1;if(s.contact&&!s.frozen)finish()}
@@ -2074,7 +2079,7 @@ const CLD=[
 {p:'小許說，他以前駁回過這種稿子。你照原文播了。',k:'小許說，他以前也沒有播。這一次，你也沒有。',u:'那通電話你沒接。後來才知道，對方姓許。'}];
 const clead=(n,p,a)=>{const L=CLD[n];if(!L)return'';if(a)return L[p?'p':'k']+'<br><br>';return L.u+(n==2&&!p?'他把那一行劃掉了。':'')+'<br><br>'};
 // 結果紙條太長時先收緊間距、再縮一點字；真的還是放不下，才讓紙條自己可以往下滑
-function slipFit(){const e=$('slip'),D=$('desk'),t=$('tip');if(e.hidden)return;const p=e.querySelector('.pz'),h=p&&p.hidden,room=D.clientHeight-2-(t.hidden?0:t.offsetHeight);if(h)p.hidden=false;e.style.maxHeight='';e.classList.remove('s1','s2','s3');for(const k of['s1','s2','s3']){if(e.offsetHeight<=room)break;e.classList.add(k)}if(e.classList.contains('s3'))e.style.maxHeight=room+'px';if(h)p.hidden=true}
+function slipFit(){const e=$('slip'),D=$('desk'),t=$('tip');if(e.hidden)return;const room=D.clientHeight-2-(t.hidden?0:t.offsetHeight);e.style.maxHeight='';e.classList.remove('s1','s2','s3');for(const k of['s1','s2','s3']){if(e.offsetHeight<=room)break;e.classList.add(k)}if(e.classList.contains('s3'))e.style.maxHeight=room+'px'}
 new MutationObserver(slipFit).observe($('slip'),{childList:true,attributes:true,attributeFilter:['hidden']});addEventListener('resize',slipFit);
 // ══ 第五夜「上級來電」：真的是督導打來，所以走電話介面。桌上沒有稿子，電話會一直響到你接 ══
 let bcT=0;
