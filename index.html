@@ -143,6 +143,7 @@ button{text-wrap:balance}.pg .tps,.pg .ops,.pg em,.pg>button{display:none!import
 <div id="over"><div id="page"></div></div>
 <style>
 /* 版面 */
+#mxh{position:fixed;left:50%;translate:-50% 0;bottom:92px;top:auto;height:auto;z-index:980;width:max-content;max-width:90vw;padding:6px 14px;background:#160c16;font-size:15px;color:#f3ead3;pointer-events:none}body:has(#adV:not([hidden])) #mxh{bottom:190px}
 #pzd>div{max-height:94%;overflow-y:auto;padding:12px 18px 0!important}#pzd #pzc{display:block;width:calc(100% + 36px);margin:0 -18px;height:auto;image-rendering:pixelated}#pzd h2{font-size:32px!important;margin:10px 0 4px!important;color:var(--h,#b3200f)!important}#pzd p{margin:0 0 12px!important;white-space:pre-line}#pzd #pzg{background:var(--h,#b3200f)!important;color:#fff!important}#pzd header{margin-bottom:0;padding-bottom:6px;border-bottom:0!important}
 #pzd #pzh2{width:calc(100% + 36px)!important;margin:14px -18px 0!important;min-height:62px;padding:9px 12px 11px;background:#0000!important;color:inherit!important;border:0!important;border-top:3px dashed currentColor!important;border-radius:0;opacity:.9;text-align:center;position:relative}#pzh2 b{display:block;font:900 17px/1.4 'Noto Serif TC',serif;letter-spacing:.06em}#pzh2 small{display:block;font-size:13px;line-height:1.4;opacity:.8}#pzh2::before,#pzh2::after{content:"";position:absolute;top:-10px;width:18px;height:18px;border-radius:50%;background:#100a10}#pzh2::before{left:-9px}#pzh2::after{right:-9px}
 #pzd .pz-t{--h:#a3225a;background:#2b1424!important;color:#f6dfe6;border-radius:16px;rotate:0deg!important}#pzd .pz-t #pzs,#pzd .pz-n #pzs,#pzd .pz-s #pzs,#pzd .pz-d #pzs,#pzd .pz-h #pzs{color:inherit!important;border-color:currentColor!important}#pzd .pz-t h2{color:#ff9dbb!important}
@@ -1881,7 +1882,10 @@ const MX={cur:null,id:0,rd:-1,ac:null,key:'',vw:null,hold:0,tg:{},kt:0,hAt:22,sc
 const sndB=n=>SB[n]||(SB[n]=(async()=>{const b=atob(SND[n]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return await new Promise((y,x)=>{const q=ac.decodeAudioData(a.buffer,y,x);q&&q.catch&&q.catch(x)})})().catch(e=>{delete SB[n];return null}));
 function mxStop(f=.25){const q=MX.cur;MX.cur=null;MX.id++;if(!q)return;clearTimeout(q.tm);if(q.src&&ac&&MX.ac===ac)try{const T=ac.currentTime;q.g.gain.cancelScheduledValues(T);q.g.gain.setValueAtTime(q.g.gain.value,T);q.g.gain.linearRampToValueAtTime(0,T+f);q.src.stop(T+f+.03)}catch(e){}}
 // scope：desk 審稿桌、hum 摸魚、jy 對話、end 結局。離開那個場合就停
-function mxPlay(n,o={}){if(!SND[n]||!ac)return;if(MX.cur&&(MX.cur.lv||0)>(o.lv||0))return;mxStop(.2);const id=++MX.id,q=MX.cur={n,lv:o.lv||0,scope:o.scope||'desk',src:null};MX.ac=ac;
+// 關掉聲音時，才用一行小字代替
+const HINT={island:'（海上有人在唱歌）',mama:'（唱片裡，有人在想媽媽）',patriot:'（前奏很輕，然後是銅管）',hum:'（你在哼歌）',forb:'（你在哼那首歌）',lunch:'（是那首便當歌）',mamafar:'（遠遠的，有人在哼歌）',cabaret:'（隱約有歌廳的音樂）'};
+function mxHint(n,o){if(on&&!MX.mt)return;const t=HINT[n.replace(/\d/,'')];if(!t||o.lv==3)return;const sc=o.scope||'desk';if(sc=='hum'||S.ph=='card')return tip(t,2);if(sc=='desk'){if(view.cv.id=='scr')cap={L:[t],i:0,n:0,h:0};return}$('mxh')?.remove();const e=document.createElement('div');e.id='mxh';e.setAttribute('role','status');e.textContent=t;document.body.append(e);window.setTimeout(()=>e.remove(),6500)}
+function mxPlay(n,o={}){if(!SND[n])return;if(MX.cur&&(MX.cur.lv||0)>(o.lv||0))return;mxHint(n,o);if(!ac)return;mxStop(.2);const id=++MX.id,q=MX.cur={n,lv:o.lv||0,scope:o.scope||'desk',src:null};MX.ac=ac;
  const fin=()=>{if(MX.cur!==q)return;mxStop(.35);o.end&&o.end()};q.tm=setTimeout(fin,1e3*(o.dur||60)+400);
  sndB(n).then(b=>{if(MX.cur!==q||id!==MX.id||!ac)return;if(!b)return;try{const s=ac.createBufferSource(),u=ac.createGain(),T=ac.currentTime+.02,v=o.vol||.55;s.buffer=b;s.playbackRate.value=o.rate||1;u.gain.setValueAtTime(0,T);u.gain.linearRampToValueAtTime(v,T+(o.fi||.03));if(o.lp){const f=ac.createBiquadFilter();f.frequency.value=o.lp;s.connect(f).connect(u)}else s.connect(u);u.connect(bus);s.start(T);q.src=s;q.g=u;
   clearTimeout(q.tm);q.tm=setTimeout(fin,1e3*Math.min(o.dur||99,b.duration/(o.rate||1)-.05))}catch(e){}})}
@@ -1908,7 +1912,7 @@ function mxCard(){if(!S||!S.d||!/^(card|res)$/.test(S.ph)||!$('bell').hidden)ret
  if(id=='nine'&&k=='k')return washX();
  if(k=='k'&&fields(c)){const a=adPick(id);if(a!='city'){const f=$('med');MX.vw={sc:a.startsWith('curtain')?'curtain':'ad_'+a.replace('*',''),pal:ADS[a.replace('*','')][1],med:'插播廣告',L:ADS[a.replace('*','')][3]};mxPut();run(()=>adRun(a),760)}else run(()=>mxPlay('city',{lv:3,vol:.5,fi:1.2}))}}
 {const o=card;card=function(pre){o(pre);mxCard()}}
-function hum(){if(MX.cur||!ac)return;const off=lbOff();mxPlay('hum'+(1+Math.random()*3|0),{lv:1,vol:.5,scope:'hum',dur:off?3.7:undefined,end:()=>{MX.scare=performance.now();if(off&&idWork())tip('……喔。這首好像停播了。',2)}})}
+function hum(){if(MX.cur||!ac)return;const off=lbOff();mxPlay('hum'+(1+Math.random()*3|0),{lv:1,vol:.5,scope:'hum',dur:off?3.7:undefined,end:()=>{MX.scare=performance.now();if(off&&idWork())tip('……',2)}})}
 // 節目部的通知：第四夜做到第三件時傳來，只說換帶子，不說為什麼
 const LBN='<div class="ntc"><p class="fxh"><span>傳真</span><span>發自 節目部</span></p><b class="org">節目異動通知</b><p class="no">節字第 0404 號</p><ol><li>《霧港便當》廣告自今晚起暫停播出。</li><li>空出時段由洗衣粉廣告遞補。</li><li>請各班配合更換播出帶。</li></ol><p class="ft">此致　各班<br>　</p><i class="seal">節目部<br>之章</i></div>';
 const lbFax=()=>fax(LBN,()=>{S.u.lb=1;busy=false;save();tip('那個雞腿的還滿好吃的。',2)});
@@ -1928,8 +1932,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)mxStop(0)})
 addEventListener('click',e=>{const q=e.target.closest&&e.target.closest('[data-q]');if(q&&S.ph=='jy'&&S.n==2&&/妳不用這樣/.test(q.textContent))setTimeout(()=>S.ph=='jy'&&mxPlay('cabaret',{lv:4,vol:.34,fi:2.5,scope:'jy'}),700)},true);
 // 結局：遠遠有人在哼
 {const o=end;end=function(k){o(k);mxStop(.3);if(/^(dawn|noise|seek|tea)$/.test(k))setTimeout(()=>S.ph=='end'&&mxPlay('mamafar',{lv:4,vol:.6,fi:1.5,scope:'end'}),2600)}}
-{const o=endT;endT=k=>o(k)+(S.f.mama&&/^(dawn|noise|seek|tea)$/.test(k)?'\n樓下有人在哼歌。是那首寫給媽媽的。':'')}
-{const e0=ALL.song.e;Object.defineProperty(ALL.song,'e',{get:()=>lbOff()?[...e0.slice(0,3),'新的第一名，是洗衣粉廣告裡那一首。說真的還不錯。']:e0,configurable:true})}
+// 聲音演得出來的，紙上不寫破
+{const T=(id,k,t)=>{ALL[id][k]=[...ALL[id][k].slice(0,3),t]};T('can','p','島上的老人划船去問。船被擋在港口外面。');T('mama','e','愛國歌曲播了整晚。站哨的人哭了。');T('song','e','新的第一名出來了。說真的還不錯。')}
 // 廣告畫面
 const adT=(s,x,y,z,v,o,al='center')=>{g.font=`900 ${z}px "Noto Serif TC","Songti TC",serif`;g.textAlign=al;g.lineJoin='round';if(o!=null){g.strokeStyle=v2(o);g.lineWidth=4;g.strokeText(s,x,y)}g.fillStyle=v2(v);g.fillText(s,x,y)},adB=n=>{r(0,104,240,31,18);r(0,104,240,1.5,235);adT(n,120,126,19,250)};
 const stm=(x,y,t,n=3,h=40)=>{for(let i=0;i<n;i++)for(let j=0;j<7;j++){const a=((t*.28+i*.37+j*.13)%1);c(x+(i-(n-1)/2)*20+sn(a*7+i*2)*6,y-a*h,2.5+a*4*(1-a)*1.6,3+a*2,235-a*90)}};
@@ -2005,7 +2009,7 @@ const pzArt=k=>{const cv=$('pzc'),Z=PZT[k];cv.width=240;cv.height=92;g.save();g.
 const pzCan=()=>{try{const o=JSON.parse(localStorage.getItem('fog-run'));return!!(o&&o.f&&N[o.n]&&(o.n||o.i||(o.v&&o.v[0])||!['card','intro','pro'].includes(o.ph)))}catch(e){return false}};
 function pzDress(){const k=pzK(),Z=PZT[k]||PZT.desk,b=PD.firstElementChild;PD.dataset.k=k;b.className='pz-'+Z[4];b.style.setProperty('--ac',`rgb(${PAL[Z[3]][1]})`);b.querySelector('h2').textContent=Z[0];b.querySelector('p').textContent=k=='boss'?nmF(Z[1]):k=='door'&&VIS[S.n]?.who=='wife'?'門開著。風停在走廊上，蛋餅還是熱的。':Z[1];$('pzg').textContent=k=='door'&&VIS[S.n]?.who=='wife'?'聽她說完':Z[2];const h=b.querySelector('header');h.firstChild.textContent=/home|hosp|rain|bar/.test(k)?'下班時間':'霧港電視台';$('pzh2').querySelector('small').textContent=pzCan()?`進度存好了，下次按「繼續第 ${S.n+1} 夜」`:'第一夜還沒開始，下次會從頭來';try{pzArt(k)}catch(e){}}
 // 撕下存根：停掉這一輪所有的計時和畫面，回到首頁
-let pzB0=0;function goHome(){const tr=PD.open?$('pzh2'):null,go=()=>{unpause();mxStop(.05);MX.key='';MX.vw=null;MX.hold=0;CK.wipe();hush();kill();init();for(const e of document.querySelectorAll('#desk>*'))for(const a of e.getAnimations())if(!a.animationName)a.cancel();idWake();luOff();luO=luR=0;nmR=null;$('win')?.remove();$('wwl')?.remove();document.querySelectorAll('#tup,.stk,.st,#lub,#lu').forEach(e=>e.remove());LT.className='';PB.style.opacity='';if(wB)wB.style.visibility='';$('next').style.visibility='';PT.className='';pq.length=0;pqT=0;AR.hidden=true;
+let pzB0=0;function goHome(){const tr=PD.open?$('pzh2'):null,go=()=>{unpause();mxStop(.05);MX.key='';MX.vw=null;MX.hold=0;CK.wipe();hush();kill();init();for(const e of document.querySelectorAll('#desk>*'))for(const a of e.getAnimations())if(!a.animationName)a.cancel();idWake();luOff();luO=luR=0;nmR=null;$('win')?.remove();$('wwl')?.remove();document.querySelectorAll('#tup,.stk,.st,#lub,#lu,#mxh').forEach(e=>e.remove());LT.className='';PB.style.opacity='';if(wB)wB.style.visibility='';$('next').style.visibility='';PT.className='';pq.length=0;pqT=0;AR.hidden=true;
  for(const i of['fax','call','read','bell'])$(i).hidden=true;$('fax').className='';document.body.className='';$('turn').classList.remove('up','ta','pk');for(const i of['game','wall','turn'])$(i).style.transform='';$('talk').innerHTML=$('call').innerHTML='';$('game').inert=false;turned=false;opened=0;arr=0;busy=false;sel=null;ed=false;burst=0;cap=null;tvK=null;cs=0;CU.className='';title()};
  if(!tr||still)return go();tr.disabled=true;tr.animate([{transform:'none',opacity:1},{transform:'translateY(10px) rotate(-3deg)',opacity:1,offset:.35},{transform:'translateY(150px) rotate(-14deg)',opacity:0}],{duration:420,easing:'steps(9)',fill:'forwards'}).onfinish=()=>{tr.getAnimations().forEach(a=>a.cancel());tr.disabled=false;go()}}
 $('pzh2').onclick=goHome;
