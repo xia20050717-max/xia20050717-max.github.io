@@ -1060,7 +1060,7 @@ function tapF(el){if(S.ph!='card'||busy)return;tone(520,.05,.06,'square');
  if(!sel){sel=el;el.classList.add('on');return tip('再點另一個欄位來比對')}
  if(sel==el){el.classList.remove('on');sel=null;tip('',2);$('tip').innerHTML=mind(nowc());return}
  const a=['',sel.dataset.k,sel.dataset.v],b=['',el.dataset.k,el.dataset.v],q=clash(a,b),o=sel;sel=null;o.classList.remove('on');
- if(q){o.classList.add('no');el.classList.add('no');buzzr();burst=performance.now()+250;S.hm=misMsg(nowc(),a,b);S.hit=1;save();tip(S.hm,1)}
+ if(q){o.classList.add('no');el.classList.add('no');buzzr();burst=performance.now()+250;S.hm=misMsg(nowc(),a,b);if(!S.hit||!S.hs)S.hs=[];if(!S.hs.includes(S.hm))S.hs.push(S.hm);S.hit=S.hs.length;save();tip(S.hm,1)}
  else tip(q===false?'相符，沒有問題':'這兩項不能互相比對')}
 // ── 不用蓋章的東西：真的去做那件事 ──
 const noSt=(c,k)=>!X[c.id].w&&(c.id!='last'||k=='e');
@@ -1097,8 +1097,8 @@ function pick(k){
  pfPick(c,k,x,sk);S.b=clamp(S.b+Math.round(R[0]*z));S.c=clamp(S.c+Math.round(R[1]*z));S.t=clamp(S.t+Math.round(R[2]*z));S.slip='';
  if(x.w){const[o,why]=order(c),ok=k==o||(k=='e'&&(o=='k'||S.rv)),sv=!ok&&S.full;if(sv)S.full=0;if(!ok&&!sv)dock=1;vh=1;S.cq=S.cq||[0,0];S.cq[1]++;if(ok)S.cq[0]++;
   if(S.hit){if(k=='p'&&!x.off)S.t=clamp(S.t+4);else if(k=='e'&&x.off)S.t=clamp(S.t+4);else S.b=clamp(S.b+3)}
-  const pay=(ok?1.8:sv?0:-1)+(S.hit?1:0);S.m=Math.max(0,Math.round((S.m+pay)*10)/10);if(!ok&&!sv)S.b=clamp(S.b-2);
-  S.slip=`<small class="${ok?'':'bad'}">${ok?'已依通知辦理，工資 +180 元':'督導室批示：'+why+(sv?'。你在送出前及時補正，沒有扣錢':'。扣 100 元')}${S.hit?'<br>查出不符，獎金 +100 元':''}</small>`}
+  const pay=(ok?1.8:sv?0:-1)+(S.hit|0);S.m=Math.max(0,Math.round((S.m+pay)*10)/10);if(!ok&&!sv)S.b=clamp(S.b-2);
+  S.slip=`<small class="${ok?'':'bad'}">${ok?'已依通知辦理，工資 +180 元':'督導室批示：'+why+(sv?'。你在送出前及時補正，沒有扣錢':'。扣 100 元')}${S.hit?`<br>查出${S.hit>1?` ${S.hit} 處`:''}不符，獎金 +${S.hit*100} 元`:''}</small>`}
  if(c.dark)S.l=Math.max(3,Math.min(48,S.l+((x.off?k=='e'||k=='k':k=='p')?(c.id=='list'?6:core.has(c.id)?-1:0):core.has(c.id)?-3:-1)));
  S.res=nmF(R[3]+extra);S.af=nmF(af||AF[k][(S.n*7+S.i*3)%AF[k].length]);S.can=(k=='k'||k=='e')&&x.w&&!x.off&&S.kpn!==S.n?1:0;S.ph='res';save();
  if(ov)setTimeout(()=>{const e=document.createElement('div');e.className='st over';e.style.color='#a5190c';e.textContent='已代為更正';$('form').append(e);thunk();tone(60,.5,.4,'sine',40)},850);
@@ -1288,7 +1288,7 @@ function contact(){const s=P;if(!s||s.contact)return;s.contact=1;s.t0=performanc
  setTimeout(()=>{if(P!==s)return;s.frozen=0;s.ghost.style.transform='';follow();if(s.released)finish()},180)}
 // 撞擊：桌子往下沉、層架和印章台跟著震，別的章跳起來，紙邊濺出墨點
 function jolt(s){const dn=(el,k,ms)=>el.animate([0,13,-5,7,-3,2,0].map(y=>({transform:`translateY(${Math.round(y*k)}px)`})),{duration:ms,easing:'steps(14)',composite:'add'});
- dn($('desk'),1,330);dn(s.ghost,1,330);dn($('shelf'),.6,300);dn($('tray'),.55,300);s.F.animate([{translate:'0 0'},{translate:'0 6px',offset:.2},{translate:'0 6px',offset:.55},{translate:'0 0'}],{duration:360,easing:'steps(9)'});
+ dn($('desk'),1,330);dn(s.ghost,1,330);dn($('shelf'),.6,300);dn($('tray'),.55,300);s.F.animate([{translate:'0 0'},{translate:'0 6px',offset:.2},{translate:'0 6px',offset:.55},{translate:'0 0'}],{duration:360,easing:'steps(9)',composite:'add'});
  for(const m of document.querySelectorAll('.sp:not(.away) .sti'))m.animate([{transform:'translateY(0)'},{transform:'translateY(-12px)',offset:.35},{transform:'translateY(2px)',offset:.75},{transform:'translateY(0)'}],{duration:300,delay:30,easing:'steps(7)'})}
 function splat(){const s=P;for(let i=0;i<26;i++){const a=Math.random()*6.283,r=1+Math.random()*.34,x=Math.round(s.mx+Math.cos(a)*24*r),y=Math.round(s.my+Math.sin(a)*15*r),v=.45+Math.random()*.4;put(x,y,v);if(Math.random()<.3)put(x+1,y,v*.8)}}
 let rubT=0;
