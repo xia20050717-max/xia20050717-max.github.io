@@ -246,7 +246,26 @@ button{text-wrap:balance}.pg .tps,.pg .ops,.pg em,.pg>button{display:none!import
 #talk h2,#cb h2{width:fit-content;flex:none;background:var(--dark);color:var(--bone);font-size:16px;line-height:1.3;letter-spacing:.12em;padding:4px 8px 4px 12px;margin:0 0 9px -18px}
 #talk>button,#cb button{width:auto!important;min-width:52%;align-self:flex-end;margin-right:-18px;padding:4px 20px 4px 32px;clip-path:polygon(15px 0,100% 0,100% 100%,15px 100%,0 50%)}#cb button{display:block;margin-left:auto}#cb button[hidden]{display:none}
 #page:has(#start)>section>.bd>h1{position:fixed;top:26px;right:max(22px,calc(50vw - 258px));margin:0;writing-mode:vertical-rl;font-size:min(13vw,calc(7.4*var(--vh)),58px);line-height:1.12;letter-spacing:.04em;text-shadow:3px 3px 0 #0a0509}
-.ad{background:radial-gradient(#0001 1px,#0000 1.5px) 0 0/5px 5px,#e9dfc6;color:var(--dark);padding:12px 14px 10px;margin:-16px 40px 10px -6px;rotate:-1.300deg;position:relative;clip-path:polygon(0 1%,22% 0,60% 2%,100% 0,99% 42%,100% 99%,71% 98%,30% 100%,1% 98%,0 55%)}.ad b{display:block;font:900 21px/1.3 "Noto Serif TC",serif;border-bottom:2px solid;padding-bottom:5px;margin-bottom:6px}#over .ad p{margin:0;font-size:16px;line-height:1.6}.ad i{display:block;font-style:normal;font-size:14px;text-align:right;margin-top:3px}
+.ad{background:radial-gradient(#0001 1px,#0000 1.5px) 0 0/5px 5px,#e9dfc6;color:var(--dark);padding:12px 14px 10px;margin:-16px 40px 10px -6px;rotate:-1.300deg;position:relative;clip-path:polygon(0 1%,22% 0,60% 2%,100% 0,99% 42%,100% 99%,71% 98%,30% 100%,1% 98%,0 55%)}/* 撕招聘：.res 是啟事後面的牆，十二個 i 依序是四條膠帶、四個紙角、三片舊紙、半個舊印章 */
+.post{position:relative;display:flow-root}.post>.ad{z-index:1;touch-action:none;user-select:none;-webkit-user-select:none}.ad[role=button]{cursor:grab}
+.post.torn>.ad:not([id]){visibility:hidden}
+.res{position:absolute;left:-6px;right:18px;top:-16px;bottom:10px;rotate:-1.3deg;pointer-events:none}.res i{position:absolute;display:block}
+.res i:nth-child(-n+4){width:44px;height:15px;background:#d9c58fb0}
+.res i:nth-child(1){left:-12px;top:-2px;rotate:-38deg}.res i:nth-child(2){right:-12px;top:-2px;rotate:36deg}.res i:nth-child(3){left:-12px;bottom:0;rotate:34deg}.res i:nth-child(4){right:-12px;bottom:0;rotate:-40deg}
+.res i:nth-child(n+5):nth-child(-n+8){width:30px;height:22px;background:#e9dfc6}
+.res i:nth-child(5){left:0;top:0;clip-path:polygon(0 0,100% 0,60% 40%,30% 55%,0 100%)}.res i:nth-child(6){right:0;top:0;clip-path:polygon(0 0,100% 0,100% 90%,70% 45%,35% 60%)}
+.res i:nth-child(7){left:0;bottom:0;clip-path:polygon(0 0,30% 50%,65% 45%,100% 100%,0 100%)}.res i:nth-child(8){right:0;bottom:0;width:52px;clip-path:polygon(100% 0,100% 100%,0 100%,40% 60%,55% 70%,75% 30%)}
+.res i:nth-child(n+9){display:none;background:#a8915f}.post.r2 .res i:nth-child(n+9),.post.r3 .res i:nth-child(n+9){display:block}
+.res i:nth-child(9){left:16%;top:22%;width:38%;height:17%;rotate:2deg;clip-path:polygon(0 30%,18% 0,45% 22%,100% 8%,88% 60%,96% 100%,52% 78%,12% 92%)}
+.res i:nth-child(10){left:44%;top:58%;width:30%;height:14%;rotate:-4deg;clip-path:polygon(8% 0,70% 18%,100% 0,90% 100%,40% 70%,0 90%)}
+.res i:nth-child(11){right:8%;top:14%;width:13%;height:26%;rotate:5deg;clip-path:polygon(0 0,100% 12%,70% 45%,90% 100%,20% 80%)}
+.res i:nth-child(12){left:62%;top:36%;width:54px;height:54px;background:none!important;border:4px solid #a5190c88;border-radius:50%;clip-path:polygon(0 0,100% 0,100% 42%,0 70%);rotate:-14deg}
+.post.r3 .res i:nth-child(9){left:-9px;top:-8px;width:34%;height:30%;rotate:-3deg}.post.r3 .res i:nth-child(10){left:auto;right:-9px;top:auto;bottom:-9px;width:40%;height:24%;rotate:3deg}.post.r3 .res i:nth-child(11){right:-8px;top:-9px;height:34%}
+.post.r3 .res i:nth-child(-n+4){display:none}
+.post.r3>.ad{background:repeating-linear-gradient(101deg,#0000 0 23px,#8a744a22 25px,#fff5 28px,#0000 31px),radial-gradient(#0001 1px,#0000 1.5px) 0 0/5px 5px,#e3d6b6}
+.post.r3>.ad.lift{clip-path:polygon(0 1%,22% 0,60% 2%,100% 0,99% 42%,100% 74%,88% 99%,71% 98%,30% 100%,1% 98%)}
+.tearhint{margin:0 0 4px!important;min-height:1.5em;text-align:center;font:400 16px/1.5 "LXGW WenKai TC",serif;color:var(--yel)}
+.ad b{display:block;font:900 21px/1.3 "Noto Serif TC",serif;border-bottom:2px solid;padding-bottom:5px;margin-bottom:6px}#over .ad p{margin:0;font-size:16px;line-height:1.6}.ad i{display:block;font-style:normal;font-size:14px;text-align:right;margin-top:3px}
 #over #page:has(#bt)>section{flex:none;height:calc(100% - 150px);max-height:none}#page:has(#start) .bd{overflow:visible!important}#over .see{cursor:pointer;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;font:400 15px/1.6 "LXGW WenKai TC",serif;color:var(--yel);margin:0 0 6px}
 #over #bal{margin:0 0 8px}.tab{display:flex;gap:4px;margin:0 0 0 6px}.tab a{min-height:40px;padding:0 13px;background:#a8987c;color:var(--dark);border:0;font-size:16px;clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 100%,0 100%)}#over .tab a{color:var(--dark)}.tab .on{background:#e9dfc6}.tab i{color:#a5190c}
 .gr{display:block;background:linear-gradient(90deg,#0000 33px,#b3200f66 33px 34px,#0000 34px),#e9dfc6;margin:0 -8px 2px}.gr[hidden]{display:none}#over .buy{width:100%;min-height:45px;padding:3px 12px 3px 42px;position:relative;background:none;border-bottom:1px solid #1f121630;gap:0 8px;font:700 17px/1.25 "LXGW WenKai TC",serif}#over .buy small{font:400 13.5px/1.25 "LXGW WenKai TC",serif;opacity:.85}#over .buy b{font:700 15px/1.3 "Noto Serif TC",serif;grid-row:1/3;grid-column:2;align-self:center}#over .buy small{grid-column:1}#over .buy::before{content:"";position:absolute;left:10px;top:calc(50% - 7px);width:13px;height:13px;border:1.5px solid var(--dark);rotate:-3deg}#over .buy[aria-pressed=true]{background:#e6c56655}#over .buy[aria-pressed=true]::after{content:"";position:absolute;left:13px;top:calc(50% - 14px);width:8px;height:16px;border:solid #b3200f;border-width:0 3.5px 3.5px 0;rotate:38deg}
@@ -1040,7 +1059,7 @@ function next2(){$('slip').hidden=true;
  if(S.b<=0)return end('fired');if(S.c<=0)return end('riot');
  if(S.rv)S.rt.shift();else S.i++;flow()}
 const deep=/^(home|bed|rain|bar|sis|vanity)$/;
-function lay(){const e=$('page').querySelector('section');if(!e.innerHTML)return;const B=document.createElement('div'),F=document.createElement('div');B.className='bd';F.className='ft';for(const n of[...e.childNodes])(n.nodeName=='BUTTON'?F:B).append(n);if(F.children.length==2&&!F.querySelector('#ps'))F.classList.add('two');const H=B.querySelector('h1');if(H&&!F.querySelector('#again,#bt,#start')){e.classList.add('vt');e.append(H)}e.append(B,F)}
+function lay(){const e=$('page').querySelector('section');if(!e.innerHTML)return;const B=document.createElement('div'),F=document.createElement('div');B.className='bd';F.className='ft';for(const n of[...e.childNodes])(n.nodeName=='BUTTON'?F:B).append(n);if(F.children.length==2&&!F.querySelector('#ps'))F.classList.add('two');const H=B.querySelector('h1');if(H&&!F.querySelector('#again,#bt,#start')&&!B.querySelector('#start')){e.classList.add('vt');e.append(H)}e.append(B,F)}
 function show(sc,pal,h,a='room'){$('talk').innerHTML=$('call').innerHTML='';$('call').hidden=true;$('page').innerHTML=`<canvas width="240" height="135" role="img" aria-label="場景插圖"></canvas><section>${h}</section>`;lay();$('page').classList.toggle('dp',deep.test(sc));if(deep.test(sc)){const c=$('page').querySelector('canvas');if(HALF.test(sc)){const[k,a]=PIC[sc],w=$('page').clientWidth||innerWidth;c.width=200;c.height=238;c.style.height=Math.round(w*a)+'px';$('page').style.setProperty('--ih',Math.round(w*a)-2+'px');sc='pic:'+k}else c.height=200}$('page').classList.toggle('pic',sc.startsWith('pic:'));view={cv:$('page').querySelector('canvas'),sc,pal};t0=performance.now();cap=null;amb(a);$('over').hidden=false;$('over').scrollTop=0;$('game').inert=true;meters()}
 // ── 隔天早上：依昨晚的決定剪成短片。每格 [影像, 油墨, 環境音, 字幕] ──
 const AFT={
@@ -1105,15 +1124,30 @@ function pay(){medT();wtT();S.ph='pay';S.buy=(S.buy||[]).filter(i=>typeof i=='st
 const HOW={dawn:'第五夜最後一則選「唸出名字」，而且市民知情有 70 以上。偷留的影本，每一份多算 4。',noise:'第五夜最後一則選「唸出名字」，但是市民知情不到 70。',seek:'第五夜最後一則選「准播」。',ours:'第五夜最後一則選「駁回」，而且上級信任有 70 以上。',tea:'第五夜最後一則選「駁回」，但是上級信任不到 70。',fired:'上級信任掉到 0。一直不照通知蓋章，很快就會到。',riot:'城市平靜掉到 0。一直播讓人不安的消息，很快就會到。',sick:'喝到三次髒水。下班不買瓶裝水算一次（第四夜把水給媽媽也算），陪媽媽把湯喝完也算一次。藥膏可以抵掉一次。'};
 const ends=()=>{const L=EL(),A=L.filter(k=>got[k]);return A.length?`<p class="see" id="gl" role="button" tabindex="0">走過 ${A.length} 個結局，還有 ${L.length-A.length} 個。<u>看怎麼走到的</u></p>`:''};
 function gallery(){const L=EL(),A=L.filter(k=>got[k]);show('drawer','mus',`<h1>走過的結局</h1><div class="hand">${A.map(k=>`<p><u>${E[k][0]}</u>\n${HOW[k]}</p>`).join('')}</div>${A.length<L.length?`<p>還有 ${L.length-A.length} 個沒走到。</p>`:''}<button class="go" id="bt">回首頁</button>`,'room');$('bt').onclick=title}
+// 撕招聘啟事：往下拉或點一下。第一、二輪撕得下來，第三輪黏死，拉兩次就放棄
+function tearAd(ad,R,go){let y0=null,dy=0,pulls=0,done=false;const hint=ad.closest('.post').nextElementSibling,
+ set=d=>{ad.style.translate=R<3?`0 ${d*.7}px`:`0 ${Math.min(7,d*.07)}px`;ad.style.rotate=R<3?`${-1.3+d*.05}deg`:'-1.3deg';ad.classList.toggle('lift',R>2&&d>20)},
+ back=()=>{ad.style.transition='translate .18s,rotate .18s';set(0)},
+ pull=()=>{if(done)return;init();
+  if(R>2){pulls++;tone(88,.16,.3,'sine',60);hiss(.09,.22,1900);ad.classList.add('lift');later(()=>ad.classList.remove('lift'),260);back();
+   if(pulls<2){hint.textContent='黏住了。';return}done=true;hint.textContent='「算了。我知道在哪裡。」';later(go,1700);return}
+  done=true;hiss(.34,.55,2800,0,'highpass');hiss(.14,.45,1300,.04);hiss(.1,.35,3600,.2,'highpass');hint.textContent='';
+  ad.style.transition='translate .55s cubic-bezier(.5,0,.9,.4),rotate .55s,opacity .2s .4s';ad.style.translate='14px 70vh';ad.style.rotate='17deg';ad.style.opacity=0;ad.closest('.post').classList.add('torn');later(go,still?300:1400)};
+ ad.onpointerdown=e=>{if(done)return;y0=e.clientY;dy=0;ad.style.transition='';try{ad.setPointerCapture(e.pointerId)}catch(_){}};
+ ad.onpointermove=e=>{if(y0==null||done)return;dy=Math.max(0,e.clientY-y0);set(dy);if(R<3&&dy>90){y0=null;pull()}};
+ ad.onpointerup=()=>{if(y0==null||done)return;y0=null;if(dy<10||R>2&&dy>30)pull();else back()};
+ ad.onpointercancel=()=>{y0=null;if(!done)back()};
+ ad.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();pull()}}}
 function title(){if(CK.b0())CK.mark();pzV(0);let old;try{old=JSON.parse(localStorage.getItem('fog-run'))}catch(e){}
  const can=old&&old.f&&N[old.n]&&(old.n||old.i||(old.v&&old.v[0])||!['card','intro','pro'].includes(old.ph));
- show('chair','red',`<h1>今晚<br>沒有壞消息</h1><div class="ad"><b>徵　夜班審稿員　一名</b><p>無須經驗，專人指導，即日上工。</p><p>閱覽新聞、核對資料、蓋章即可。</p><p>按件計酬，薪資優渥，眷屬享醫藥補助。</p><p>室內辦公，表現優良者可獲長期聘用。</p><p>意者請逕赴本台五樓報到。</p><i>霧港電視台人事室　啟${got.hired?'<br>承辦人　K-0217':''}</i></div><p style="display:none"></p>${can?`<button class="go" id="cont">繼續第 ${old.n+1} 夜</button>`:''}<button class="${can?'':'go'}" id="start">${can?'重新開始':'坐進副控室'}</button>${ends()}<p style="margin:8px 0 0"><small>虛構故事，含失蹤與監控情節。戴耳機更好，沒聲音就點右上角的喇叭。</small></p>`);
+ let R=1;try{R=Math.min(3,(JSON.parse(localStorage.getItem('fog-loop')).n|0)+1)}catch(e){}
+  show('chair','red',`<h1>今晚<br>沒有壞消息</h1><div class="post r${R}${can&&R<3?' torn':''}"><div class="res" aria-hidden="true">${'<i></i>'.repeat(12)}</div><div class="ad"${can?'':' id="start" role="button" tabindex="0" aria-label="撕下招聘啟事"'}><b>徵　夜班審稿員　一名</b><p>無須經驗，專人指導，即日上工。</p><p>閱覽新聞、核對資料、蓋章即可。</p><p>按件計酬，薪資優渥，眷屬享醫藥補助。</p><p>室內辦公，表現優良者可獲長期聘用。</p><p>意者請逕赴本台五樓報到。</p><i>霧港電視台人事室　啟${got.hired?'<br>承辦人　K-0217':''}</i></div></div><p class="tearhint">${can?'':'撕下來'}</p><p style="display:none"></p>${can?`<button class="go" id="cont">繼續第 ${old.n+1} 夜</button>`:''}${can?'<button id="start">重新開始</button>':''}${ends()}<p style="margin:8px 0 0"><small>虛構故事，含失蹤與監控情節。戴耳機更好，沒聲音就點右上角的喇叭。</small></p>`);
  if(can)$('cont').onclick=()=>{init();S=mig(old);resume()};
  if(Object.keys(E).some(k=>got[k])){const e=document.createElement('button');e.id='fl';e.setAttribute('aria-label','茶杯');e.innerHTML='<i></i><canvas width="26" height="24"></canvas>';$('page').querySelector('section').append(e);const cv=e.querySelector('canvas');
   g.save();r(0,0,26,24,0);c(20,12,4.5,5,190);c(20,12,2.4,3,0);r(4,5,15,15,215);r(13,5,6,15,130);c(11.5,20,7.5,2.5,130);c(11.5,5,7.5,2.5,245);c(11.5,5.3,5.8,1.6,45);g.restore();pix(cv,'mus',(x,y)=>{const a=Math.abs(x-11.5)<=7.5&&y>=4&&y<=20||((x-11.5)/7.5)**2+((y-(y<12?5:20))/2.6)**2<1,d=Math.hypot((x-20)/4.6,(y-12)/5.1);return!a&&!(d<1&&d>.5)});
   e.onclick=()=>{if(e.className)return reveal(null,title);e.className='mv';e.setAttribute('aria-label','杯子底下的紙');hiss(.12,.4,700);tone(900,.08,.08,'triangle',700)}}
  if($('gl'))$('gl').onclick=$('gl').onkeydown=e=>{if(e.type=='click'||e.key=='Enter'){paper();gallery()}};
- $('start').onclick=()=>{init();S=fresh();thunk();LP.n?intro():pro(0)};pfMenu();
+ {const go=()=>{init();S=fresh();thunk();LP.n?intro():pro(0)};if(can)$('start').onclick=go;else tearAd($('start'),R,go)};pfMenu();
 }
 function pro(i){pzV(1);S.ph='pro';const[a,b,m,h,t]=PRO[i];show(a,b,`<h1>${h}</h1><p id="tk" style="font-size:18px;min-height:5em"></p><button class="go" id="pn">${i<PRO.length-1?'繼續':'開始第一夜'}</button>${i<PRO.length-1?'<button id="ps">跳過</button>':''}`,m);say($('tk'),t,'none');$('pn').onclick=()=>{paper();i<PRO.length-1?pro(i+1):intro()};if(i<PRO.length-1)$('ps').onclick=intro}
 function recap(){if(!S.n)return'';const A={p:[],k:[],e:[]};for(const c of S.d[S.n-1].map(i=>ALL[i]))if(c.dark&&A[S.f[c.id]])A[S.f[c.id]].push(val(c.h).replace(/^「|」$/g,''));const j=(k,w)=>A[k].length?w+A[k].map(x=>`「${x}」`).join('、')+'。':'';return`<p>${j('p','你播了')}${j('k','你壓下了')}${j('e','你改寫了')}窗外還有 ${S.l} 扇燈。</p>`}
