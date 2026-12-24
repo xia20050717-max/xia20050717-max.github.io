@@ -549,7 +549,22 @@ function amb(k){cur=k;if(!ac)return;const[f,v,h,u,ev]=AU[k],T=ac.currentTime;bed
 function tone(f,d,v,ty='sine',to,at=0){if(!on||asleep())return;const o=ac.createOscillator(),u=ac.createGain(),T=ac.currentTime+at;o.type=ty;o.frequency.setValueAtTime(f,T);if(to)o.frequency.exponentialRampToValueAtTime(to,T+d);u.gain.setValueAtTime(0,T);u.gain.linearRampToValueAtTime(v,T+Math.min(.02,d/4));u.gain.exponentialRampToValueAtTime(.0008,T+d);o.connect(u).connect(bus);o.start(T);o.stop(T+d)}
 function hiss(d,v,f,at=0,ty='lowpass'){if(!on||asleep())return;const n=ac.sampleRate*d|0,b=ac.createBuffer(1,n,ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n)**2;const s=ac.createBufferSource(),q=ac.createBiquadFilter(),u=ac.createGain();s.buffer=b;q.type=ty;q.frequency.value=f;u.gain.value=v;s.connect(q).connect(u).connect(bus);s.start(ac.currentTime+at)}
 function fx(k){const R=Math.random;({drip:()=>tone(700+R()*700,.09,.12,'sine',1900),crowd:()=>tone(150+R()*110,.35,.03,'sawtooth',120),wings:()=>{for(let i=0;i<5;i++)hiss(.06,.13,900,i*.07)},beep:()=>tone(980,.12,.05),knock:()=>{for(let i=0;i<3;i++){hiss(.12,.6,260,i*.42);tone(120,.12,.3,'sine',70,i*.42)}},siren:()=>{tone(420,2.2,.04,'triangle',660);tone(660,2.2,.04,'triangle',420,2.1)},ring:()=>{for(let i=0;i<8;i++)tone(i%2?860:1020,.06,.03,'square',0,i*.055)},heart:()=>{tone(95,.18,.4,'sine',55);tone(85,.2,.28,'sine',50,.24)},whisper:()=>hiss(.25+R()*.3,.1,2600,0,'bandpass'),static:()=>hiss(.3,.12,5000),press:()=>{hiss(.08,.3,1200);hiss(.06,.2,2400,.2)}})[k]?.()}
-const buzz=()=>{tone(233,.6,.2,'sawtooth',196);tone(247,.6,.18,'square',208);tone(1870,.35,.05,'square',1650,.05);hiss(.3,.2,3400,0,'highpass')},thunk=()=>{hiss(.14,.9,420);tone(130,.2,.6,'sine',48);hiss(.05,.3,3000)},paper=()=>{hiss(.18,.14,3800,0,'highpass');hiss(.1,.1,2400,.08,'highpass')},printer=()=>{for(let i=0;i<9;i++)hiss(.04,.22,2600,i*.075,'bandpass')},buzzr=()=>{tone(118,.4,.16,'sawtooth');tone(125,.4,.14,'square')};
+// 扣錢聲：直接算波形。甲 破音蜂鳴、乙 刮鐵皮、丙 故障
+function makeBuzz(sr,v='甲'){const n=sr*.85|0,a=new Float32Array(n),TAU=Math.PI*2,sq=p=>Math.sin(TAU*p)>0?1:-1,saw=p=>2*(p-Math.floor(p))-1,clip=(x,k)=>Math.tanh(x*k)/Math.tanh(k);
+ let p1=0,p2=0,p3=0,p4=0,hold=0,seed=7;const noise=()=>{seed=(seed*16807)%2147483647;return seed/1073741824-1};
+ for(let i=0;i<n;i++){const t=i/sr;let x=0,env=0;
+  if(v=='甲'){ // 兩聲「嘎、嘎——」
+   env=t<.2?1:t<.28?0:t<.8?1:Math.max(0,1-(t-.8)/.05);p1+=185/sr;p2+=196.5/sr;p3+=2350/sr;p4+=2489/sr;
+   const rough=.55+.45*sq(t*68);x=clip((sq(p1)+sq(p2)+saw(p1*2.02)*.6+(sq(p3)+sq(p4))*.45+noise()*.25)*rough,2.6)}
+  else if(v=='乙'){ // 往下刮的尖聲
+   env=Math.min(1,t/.006)*(t<.6?1:Math.max(0,1-(t-.6)/.2));const f=3300-1500*Math.min(1,t/.7)+260*Math.sin(TAU*31*t);p1+=f/sr;p2+=f*1.059/sr;p3+=f*.497/sr;
+   const rough=.5+.5*Math.abs(Math.sin(TAU*43*t));x=clip((saw(p1)+saw(p2)+sq(p3)*.6+noise()*.45)*rough,3.2)}
+  else{ // 一高一低、卡住、破掉
+   const low=t>=.3,st=low&&t>.42&&t<.62?sq(t*24)>0:1;env=(t<.26?1:t<.3?0:t<.78?1:Math.max(0,1-(t-.78)/.06))*(st?1:0);
+   const f=low?156:622;p1+=f/sr;p2+=f*1.414/sr;if(i%(sr/5200|0)==0)hold=clip(sq(p1)+saw(p2)+noise()*.35,2);x=Math.round(hold*5)/5}
+  a[i]=x*env*.82}
+ return a}
+const buzz=()=>{if(!on||asleep())return;const d=makeBuzz(ac.sampleRate),b=ac.createBuffer(1,d.length,ac.sampleRate),s=ac.createBufferSource();b.getChannelData(0).set(d);s.buffer=b;s.connect(ac.destination);s.start()},thunk=()=>{hiss(.14,.9,420);tone(130,.2,.6,'sine',48);hiss(.05,.3,3000)},paper=()=>{hiss(.18,.14,3800,0,'highpass');hiss(.1,.1,2400,.08,'highpass')},printer=()=>{for(let i=0;i<9;i++)hiss(.04,.22,2600,i*.075,'bandpass')},buzzr=()=>{tone(118,.4,.16,'sawtooth');tone(125,.4,.14,'square')};
 // ── 真實檔案：每晚最後從前任的櫃子裡取出。內容只寫有來源的事，並列官方說法 ──
 const RC=(id,h,b)=>({id,s:'真實檔案',h,b,l:['鎖回櫃子','播出'],p:[-3,-2,6,''],k:[5,1,-4,'']});
 N[0].push(RC('sars','北京的病例數','官方通報北京有 37 例。一名退休軍醫已經告訴外國媒體，實際情況嚴重得多。'));
@@ -1204,6 +1219,7 @@ const stpPut=s=>{if(STP.made){STP.made=0;return}$('form').append(s);thunk()};
 {// 蓋章聲：直接算出波形。kind: 'bk' 駁回（稍低）、'bp' 准播（稍高）；v: '甲' 悶、'乙' 木、'丙' 重
 // 不像鼓的關鍵：沒有拖長的單一音高。主體是撞擊的雜音；木頭聲是很多個不成和弦、幾毫秒就停的小共鳴
 const VOICE = {
+  '重': { len: .30, lp: 850,  nd: .046, noise: 1.15, modes: 24, md: .017, wood: .7,  low: 2.1, ld: .062, again: .024, rattle: .45, drive: 7.5, body: 1.1 },
   '甲': { len: .14, lp: 900,  nd: .024, noise: 1.0,  modes: 14, md: .007, wood: .35, low: .7,  ld: .018, again: 0,    rattle: 0,   drive: 4.5 },
   '乙': { len: .17, lp: 1500, nd: .022, noise: 1.0,  modes: 22, md: .011, wood: .9,  low: .7,  ld: .022, again: .011, rattle: .15, drive: 4.8 },
   '丙': { len: .21, lp: 1100, nd: .032, noise: 1.0,  modes: 22, md: .012, wood: .75, low: 1.3, ld: .034, again: .016, rattle: .3,  drive: 5.5 } };
@@ -1224,6 +1240,7 @@ function makeThunk(sr, kind, v = '乙', pitch = 1) {
   hit(0, .5, 5200, .0022);                       // 碰紙那一下
   hit(0, P.noise, P.lp, P.nd);                   // 墊紙的悶撞
   knock(0, P.wood); thump(0, P.low, P.ld);
+  if (P.body) { hit(0, P.body, 420, .075); hit(P.again, P.body * .7, 300, .07); }   // 桌子整塊悶住的那一下
   if (P.again) { hit(P.again, P.noise * .5, P.lp * .7, P.nd); thump(P.again, P.low * .6, P.ld); }   // 章身壓到底
   if (P.rattle) for (const [at, g] of [[.048, 1], [.067, .6], [.083, .35]]) if (at < P.len - .02) hit(at, P.rattle * g, 900, .006);   // 桌上東西小小震一下
   for (let i = 0; i < n; i++) { const t = i / sr; out[i] = Math.tanh(P.drive * out[i] * .55); if (t > P.len - .04) out[i] *= Math.max(0, (P.len - t) / .04); }
@@ -1231,7 +1248,7 @@ function makeThunk(sr, kind, v = '乙', pitch = 1) {
   return out;
 }
 
-const PX=2,DWELL=380,INKC={k:[165,25,12],p:[29,95,88],e:[122,74,0]},KEY={bk:'k',be:'e',bp:'p'};
+const PX=2,DWELL=460,INKC={k:[165,25,12],p:[29,95,88],e:[122,74,0]},KEY={bk:'k',be:'e',bp:'p'};
 let held=null,P=null,watch=0;
 // 這一下是「蓋章」嗎？不是的（不改了、進入退回、不用蓋章的稿子）照舊按一下就做
 const kind=i=>{const el=$(i);if(el.disabled||busy||S.ph!='card'||$('tray').classList.contains('act'))return null;const c=nowc(),k=KEY[i];if(ed&&i=='bk')return null;if(i=='be'&&!ed&&!c.l&&!S.rv)return null;if(noSt(c,k))return null;return k};
@@ -1242,7 +1259,7 @@ for(const i of['bk','be','bp']){const el=$(i),m=document.createElement('img');m.
 function wav(a){const b=new DataView(new ArrayBuffer(44+a.length*2)),w=(o,t)=>[...t].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt(0)));w(0,'RIFF');b.setUint32(4,36+a.length*2,true);w(8,'WAVEfmt ');b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);b.setUint32(24,44100,true);b.setUint32(28,88200,true);b.setUint16(32,2,true);b.setUint16(34,16,true);w(36,'data');b.setUint32(40,a.length*2,true);
  for(let i=0;i<a.length;i++)b.setInt16(44+i*2,Math.round(a[i]*32767),true);let t='';const u=new Uint8Array(b.buffer);for(let i=0;i<u.length;i++)t+=String.fromCharCode(u[i]);return'data:audio/wav;base64,'+btoa(t)}
 const snd=new Audio(),SRC={};snd.preload='auto';snd.setAttribute('playsinline','');let unlocked=0;
-const load=k=>{const v=k=='p'?'bp':'bk';SRC[v]=SRC[v]||wav(makeThunk(44100,v,'乙'));if(snd.dataset.v!=v){snd.dataset.v=v;snd.src=SRC[v]}};
+const load=k=>{const v=k=='p'?'bp':'bk';SRC[v]=SRC[v]||wav(makeThunk(44100,v,'重',.9));if(snd.dataset.v!=v){snd.dataset.v=v;snd.src=SRC[v]}};
 function unlock(){if(unlocked)return;unlocked=1;load('k');snd.muted=true;const q=snd.play();if(q)q.then(()=>{if(!snd.want){snd.pause();snd.currentTime=0}snd.muted=false},()=>{snd.muted=false;unlocked=0})}
 function boom(k){if(!on||asleep())return;load(k);snd.want=1;snd.muted=false;snd.preservesPitch=snd.webkitPreservesPitch=false;snd.playbackRate=(k=='e'?1.05:1)*(.97+Math.random()*.06);try{snd.currentTime=0}catch(_){}const q=snd.play();if(q)q.catch(()=>{});setTimeout(()=>snd.want=0,500);
  if(bus){const t=ac.currentTime;bus.gain.setTargetAtTime(.25,t,.01);bus.gain.setTargetAtTime(on?.9:0,t+.5,.08)}}
@@ -1273,11 +1290,16 @@ function down(x,y,pid){if(!held||P)return;if(!$('read').hidden||$('rule').classL
  const ghost=document.createElement('img');ghost.id='stghost';ghost.alt='';ghost.src=ART[i].top;document.body.append(ghost);
  P={i,k,id:pid,F,r,W,H,cv,cx:cv.getContext('2d'),ink:new Float32Array(W*H),M:M.out,mx,my,off:{x:(mx-lx)*PX,y:(my-ly)*PX},ghost,x0:x,y0:y,last:{x,y,t:performance.now()},queue:[],dist:0,drag:0,contact:0,frozen:1,released:0};
  $(i).classList.add('away');pad.hidden=false;place(x,y);
- ghost.animate([{translate:'0 -96px'},{translate:'0 0'}],{duration:75,easing:'cubic-bezier(.55,0,1,.45)',fill:'forwards'});setTimeout(contact,75)}
+ ghost.animate([{translate:'0 -140px',scale:'.94 1.1'},{translate:'0 -150px',scale:'.94 1.1',offset:.22},{translate:'0 0',scale:'1 1.06'}],{duration:125,easing:'cubic-bezier(.6,0,1,.4)',fill:'forwards'});setTimeout(contact,125)}
 function contact(){const s=P;if(!s||s.contact)return;s.contact=1;s.t0=performance.now();press1();draw();boom(s.k);
- $('desk').animate([{transform:'translateY(0)'},{transform:'translateY(5px)'},{transform:'translateY(-1px)'},{transform:'translateY(2px)'},{transform:'translateY(0)'}],{duration:190,easing:'steps(8)',composite:'add'});
- s.ghost.style.scale='1.03 .93';if(navigator.vibrate)navigator.vibrate(36);
- setTimeout(()=>{if(P!==s)return;s.frozen=0;s.ghost.style.scale='';follow();if(s.released)finish()},100)}
+ splat();draw();jolt(s);
+ s.ghost.style.scale='1.14 .8';if(navigator.vibrate)navigator.vibrate(70);
+ setTimeout(()=>{if(P!==s)return;s.frozen=0;s.ghost.style.scale='';follow();if(s.released)finish()},180)}
+// 撞擊：桌子往下沉、層架和印章台跟著震，別的章跳起來，紙邊濺出墨點
+function jolt(s){const dn=(el,k,ms)=>el.animate([0,13,-5,7,-3,2,0].map(y=>({transform:`translateY(${Math.round(y*k)}px)`})),{duration:ms,easing:'steps(14)',composite:'add'});
+ dn($('desk'),1,330);dn($('shelf'),.6,300);dn($('tray'),.55,300);s.F.animate([{translate:'0 0'},{translate:'0 6px',offset:.2},{translate:'0 6px',offset:.55},{translate:'0 0'}],{duration:360,easing:'steps(9)'});
+ for(const m of document.querySelectorAll('.sp:not(.away) .sti'))m.animate([{transform:'translateY(0)'},{transform:'translateY(-12px)',offset:.35},{transform:'translateY(2px)',offset:.75},{transform:'translateY(0)'}],{duration:300,delay:30,easing:'steps(7)'})}
+function splat(){const s=P;for(let i=0;i<26;i++){const a=Math.random()*6.283,r=1+Math.random()*.34,x=Math.round(s.mx+Math.cos(a)*24*r),y=Math.round(s.my+Math.sin(a)*15*r),v=.45+Math.random()*.4;put(x,y,v);if(Math.random()<.3)put(x+1,y,v*.8)}}
 let rubT=0;
 function follow(){const s=P;if(!s||s.frozen)return;for(const p of s.queue.splice(0)){
  if(!s.drag){if(Math.hypot(p.x-s.x0,p.y-s.y0)<=4){s.last=p;continue}s.drag=1;s.last={x:s.x0,y:s.y0,t:s.last.t}}
