@@ -2141,9 +2141,9 @@ let pzB0=0;function goHome(){const tr=PD.open?$('pzh2'):null,go=()=>{unpause();m
 $('pzh2').onclick=goHome;
 // ══ 輪數：走完一個結局算一輪。以前就走過結局的人，直接從第二輪算起 ══
 const LPK='fog-loop';let LP={n:0};try{const o=JSON.parse(localStorage.getItem(LPK));LP=o&&o.n>=0?o:{n:Object.keys(got).some(k=>k!='failed'&&got[k])?1:0}}catch(e){}
-const lpPut=()=>{try{localStorage.setItem(LPK,JSON.stringify(LP))}catch(e){}},rdN=()=>S.rd||(S.rd=LP.n+1);
+const lpPut=()=>{try{localStorage.setItem(LPK,JSON.stringify(LP))}catch(e){}},wkSv=()=>LP.sv??(LP.wk?2:0),rdN=()=>S.rd||(S.rd=wkSv()+1),wkSaw=()=>{if(S.svd)return;rdN();S.svd=1;LP.sv=wkSv()+1;lpPut();save()};
 {const o=end;end=function(k){if(!S.lpd&&(S.wk||{}).st!=9){S.lpd=1;rdN();LP.n++;lpPut()}o(k)}}
-// ══ 洗窗工人：第一輪只點個頭就過去，沒有提示和氣氛；第二輪起，開不開窗都救不了他。哪一夜不一定，隔天新聞送到你桌上 ══
+// ══ 洗窗工人：第一次看到只點個頭就過去，沒有提示和氣氛；看過一次以後，開不開窗都救不了他。哪一夜不一定，隔天新聞送到你桌上 ══
 // S.wk={n:哪一夜, i:第幾件之後, t:已經敲了幾秒, st:0 還沒來、1 在窗外、ok 平安、o 開了窗、x 沒開、9 不出現, fn:新聞在哪一夜}
 let wkP='',wkT=0,wkS=0,wkN=0;const wkDead=()=>S.wk&&/^[ox]$/.test(S.wk.st),wkLive=()=>rdN()<2;
 function wkInit(){if(S.wk)return S.wk;const a=Math.max(1,S.n);S.wk=a>3?{st:9}:{n:a+(Math.random()*(4-a)|0),i:1+(Math.random()*2|0),t:0,st:0};return S.wk}
@@ -2199,6 +2199,7 @@ function wkScene(aft){wkA.hidden=true;const D=$('win'),B=document.createElement(
   if(R==3){wkBeat(6,760,at);wkShake(0,900);return run([...(r=='o'?[['你抓到了手套。',1700],['只有手套。',2000],['「我有抓到。我明明有抓到……」',2400]]:[['「往上啊……」',1500],['「我叫你往上啊！」',1900,1,()=>wkShake(0,900)],['你對著一條繩子，又比了一次往上。',2400]]),...(LP.wk?[[LP.wk==r?'「我又做了一樣的事。」':r=='x'?'「上次我開了窗。這次沒有。」':'「上次我沒開。這次開了。」',2600]]:[])],()=>leave())}
   if(R==4)return run([[r=='o'?'你把窗戶關好，扣上。':'你沒有低頭。這次你一直看著。',2300],['你站到繩子不晃了，才回去坐好。',2200]],()=>leave());
   return run([['你看了一下時鐘，把時間寫在手背上。',2300],['「再早一點就好。」',2000]],()=>leave('回去坐好'))};
+ if(!aft)wkSaw();
  if(aft)return at(()=>{pose('half');after('x')},still?100:1450);
  const fall=()=>{pose('back');hiss(.6,.45,500);at(()=>dark(()=>{pose('rope');hiss(1.6,.25,420);after('o')},1300),R==3?620:380);at(pail,R==3?1100:900)},
  snap=(d=1500)=>dark(()=>{pose('half');after('x')},d),
