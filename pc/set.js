@@ -7,7 +7,7 @@ const apply=()=>{for(const k of['a','m','s'])VOL[k]=(O[k]/10)**2;volSet()},keep_
 const D=document.createElement('dialog');D.id='set';D.setAttribute('aria-labelledby','seth');document.body.append(D);
 const doc=(()=>{try{return window.parent.document.documentElement.ownerDocument}catch(e){return document}})(),
  full=()=>!!doc.fullscreenElement,can=()=>!!doc.fullscreenEnabled;
-const KEYS=[['抬頭、低頭','<kbd>W</kbd><kbd>S</kbd>或滾輪','Y'],['拿起印章','<kbd>1</kbd><kbd>2</kbd><kbd>3</kbd>或點印章','LB / X / RB'],['蓋章','按住稿子，放手才算數','按住 A，放開才算數'],['核對','點稿子一欄，再點證件同一欄','A'],['移動紙張','按住拖','按住 A，推左搖桿'],['下一件','<kbd>空白鍵</kbd>','A'],['看過的字快轉','按住滑鼠左鍵','按住 A'],['暫停','<kbd>P</kbd>','☰'],['全部靜音','<kbd>M</kbd>',''],['移動游標','','左搖桿、十字鍵'],['捲動','滾輪','右搖桿'],['放回、關掉','<kbd>Esc</kbd>','B']];
+const KEYS=[['抬頭、低頭','<kbd>W</kbd><kbd>S</kbd>或滾輪','Y'],['拿起印章','<kbd>1</kbd><kbd>2</kbd><kbd>3</kbd>或點印章','LB / X / RB'],['蓋章','按住稿子，放手才算數','按住 A，放開才算數'],['核對','點稿子一欄，再點證件同一欄','A'],['移動紙張','按住拖','按住 A，推左搖桿'],['下一件、看整段','<kbd>空白鍵</kbd>','A'],['看過的字快轉','按住滑鼠左鍵','按住 A'],['暫停','<kbd>P</kbd>','☰'],['全部靜音','<kbd>M</kbd>',''],['移動游標','','左搖桿、十字鍵'],['捲動','滾輪','右搖桿'],['放回、關掉','<kbd>Esc</kbd>','B']];
 let tab=0;
 const row=(k,n)=>`<div class="stv" role="group" aria-label="${n}"><span>${n}</span><button data-k="${k}" data-d="-1" aria-label="${n}小一點">−</button><i>${Array.from({length:10},(_,i)=>`<button data-k="${k}" data-v="${i+1}" class="${i<O[k]?'on':''}" aria-label="${n} ${i+1}"></button>`).join('')}</i><button data-k="${k}" data-d="1" aria-label="${n}大一點">＋</button><b>${O[k]}</b></div>`;
 function draw(){const L=KEYS.filter(r=>r[1+tab]);D.innerHTML=`<div><header><b id="seth">設定</b><button id="setx">關閉</button></header><section>${row('a','全部')}${row('m','音樂')}${row('s','音效')}

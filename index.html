@@ -209,6 +209,7 @@ button{text-wrap:balance}.pg .tps,.pg .ops,.pg em,.pg>button{display:none!import
 #pzd .pz-t{--h:#a3225a;background:#2b1424!important;color:#f6dfe6;border-radius:16px;rotate:0deg!important}#pzd .pz-t #pzs,#pzd .pz-n #pzs,#pzd .pz-s #pzs,#pzd .pz-d #pzs,#pzd .pz-h #pzs{color:inherit!important;border-color:currentColor!important}#pzd .pz-t h2{color:#ff9dbb!important}
 #pzd .pz-d{--h:#8a3a1d;background:repeating-linear-gradient(90deg,#0000 0 22px,#0003 22px 24px),#3a221c!important;color:#f0dcc4;rotate:0deg!important;box-shadow:inset 0 0 0 3px #1c0f0c,5px 6px 0 #0008!important}#pzd .pz-d h2{color:#f0a860!important}
 #pzd .pz-n{--h:#4a4690;background:#17142e!important;color:#e6def2;rotate:0deg!important;border:3px solid #4d2b26}#pzd .pz-n h2{color:#b9acf0!important}
+#shb{display:none}.fr.x{position:relative}.fr.x .lck{position:absolute;right:.7em;bottom:.7em;font:900 1.02em/1.35 "Noto Serif TC",serif;color:#a5190c;border:.14em solid;padding:.2em .6em;rotate:-4deg;opacity:.82;text-align:center;letter-spacing:.06em;-webkit-text-stroke:0;pointer-events:none}#form .mis{text-decoration:none;position:relative;display:inline-block;margin:0 .15em;opacity:.8}#form .mis::after{content:"";position:absolute;inset:.42em -.15em .3em;background:repeating-linear-gradient(172deg,#1f1216 0 1.5px,#0000 1.5px 4px),repeating-linear-gradient(9deg,#1f1216cc 0 1.5px,#0000 1.5px 5px);clip-path:polygon(0 20%,22% 0,48% 14%,74% 2%,100% 24%,97% 82%,70% 100%,44% 86%,18% 98%)}
 #pzd .pz-s{--h:#333;background:repeating-linear-gradient(#0000 0 2px,#ffffff0a 2px 4px),#0c0c0e!important;color:#e8e8e4;rotate:0deg!important}#pzd .pz-s h2{color:#fff!important}
 #pzd .pz-h{--h:#9a5a1c;background:radial-gradient(#ffe0a012,#0000 70%),#33211a!important;color:#f6e3c4;rotate:.5deg!important}#pzd .pz-h h2{color:#f2bd68!important}
 #pzd .pz-c{--h:#8c6212;background:repeating-linear-gradient(#0000 0 25px,#1f121622 25px 26px),#efe0b4!important;rotate:.8deg!important}
@@ -1364,10 +1365,10 @@ function pick(k){
  const q0=[S.b,S.c,S.t];pfPick(c,k,x,sk);S.b=clamp(S.b+Math.round(R[0]*z));S.c=clamp(S.c+Math.round(R[1]*z));S.t=clamp(S.t+Math.round(R[2]*z));S.slip='';
  if(x.w){const[o,why]=order(c),ok=k==o||(k=='e'&&(o=='k'||S.rv)),sv=!ok&&S.full;if(k=='p'&&!ok){S.df=(S.df||0)+1;S.dfn=(S.dfn||0)+1}if(sv)S.full=0;if(!ok&&!sv)dock=1;vh=1;S.cq=S.cq||[0,0];S.cq[1]++;if(ok)S.cq[0]++;
   if(S.hit){if(k=='p'&&!x.off)S.t=clamp(S.t+4);else if(k=='e'&&x.off)S.t=clamp(S.t+4);else S.b=clamp(S.b+3)}
-  const pay=(ok?1.8:sv?0:-1)+(S.hit|0);S.m=Math.max(0,Math.round((S.m+pay)*10)/10);if(!ok&&!sv)S.b=clamp(S.b-2);
-  S.slip=`<small class="${ok?'':'bad'}">${ok?'已依通知辦理，工資 +180 元':'督導室批示：'+why+(sv?'。你在送出前及時補正，沒有扣錢':'。扣 100 元')}${S.hit?`<br>查出${S.hit>1?` ${S.hit} 處`:''}不符，獎金 +${S.hit*100} 元`:''}</small>`;
+  const hn=S.rv?new Set([...((S.rh||{})[c.id]||[]),...(S.hit?S.hs:[])]).size:S.hit|0,pay=(ok?1.8:sv?0:-1)+hn;S.m=Math.max(0,Math.round((S.m+pay)*10)/10);if(!ok&&!sv)S.b=clamp(S.b-2);
+  S.slip=`<small class="${ok?'':'bad'}">${S.rv?'複審結案。退回時沒有發錢，這一件現在才算。<br>':''}${ok?`已依通知辦理，${S.rv?'原稿':''}工資 +180 元`:'督導室批示：'+why+(sv?'。你在送出前及時補正，沒有扣錢':'。扣 100 元')}${hn?`<br>查出${hn>1?` ${hn} 處`:''}不符，獎金 +${hn*100} 元${S.rv?'（同一處只算一次）':''}`:''}${S.rv?'<br>複審加班 0 元':''}</small>`;
   // 有扣有加的時候，把實際拿到多少、還留下什麼一次講清楚
-  if(!ok||S.hit){const n=Math.round(pay*100),A=[S.b,S.c,S.t].map((v,i)=>v>q0[i]?['上級','城市','知情'][i]+' ↑':v<q0[i]?['上級','城市','知情'][i]+' ↓':'').filter(Boolean).join('　');S.slip+=`<b class="net">這一件${n<0?'倒扣':'實領'} ${Math.abs(n)} 元</b>${ok?'':`<small>${k=='p'?`違規准播登記在案，累計 ${S.df} 次`:'已登記一次未依通知'}${A?'<br>'+A:''}</small>`}`}}
+  if(!ok||hn||S.rv){const n=Math.round(pay*100),A=[S.b,S.c,S.t].map((v,i)=>v>q0[i]?['上級','城市','知情'][i]+' ↑':v<q0[i]?['上級','城市','知情'][i]+' ↓':'').filter(Boolean).join('　');S.slip+=`<b class="net">這一件${n<0?'倒扣':'實領'} ${Math.abs(n)} 元</b>${ok?'':`<small>${k=='p'?`違規准播登記在案，累計 ${S.df} 次`:'已登記一次未依通知'}${A?'<br>'+A:''}</small>`}`}}
  if(c.dark)S.l=Math.max(3,Math.min(48,S.l+((x.off?k=='e'||k=='k':k=='p')?(c.id=='list'?6:core.has(c.id)?-1:0):core.has(c.id)?-3:-1)));
  S.res=nmF(R[3]+extra);S.af=nmF(af||AF[k][(S.n*7+S.i*3)%AF[k].length]);S.can=(k=='k'||k=='e')&&x.w&&!x.off&&S.kpn!==S.n?1:0;S.ph='res';save();
  if(c.id=='boss'&&k!='x')return;if(ns&&k!='x')return deed(c,k,()=>{printer();card()});if(x.w&&k!='x')return FO.send().then(()=>{printer();card()});setTimeout(()=>sweep(()=>{printer();card()}),k=='x'?50:750)}
@@ -1485,7 +1486,7 @@ function pay(){medT();wtT();S.ph='pay';S.gone=S.gone||[];SHP.at=0;if(!S.stock||S
  const up=()=>{bkUp();$('bal').textContent=`口袋裡有 ${yuan(S.m)}。${S.sick?'\n你的手臂上，起了一片紅疹。':''}`;$('home').textContent=`回家（剩 ${yuan(S.m-cost())}）`;G.forEach((k,i)=>{const n=L.filter(b=>b[4]==k&&h(b[0])).length;document.querySelector(`[data-g="${i}"] i`).textContent=(n?` ${n}`:'')+(k=='藥房'&&['bp','inh'].some(d=>!count(d)&&!inv(d))?' ！':'')});for(const b of L){const e=$('b-'+b[0]);const off=S.gone.includes(b[0]);e.classList.toggle('gone',off);e.querySelector('small').textContent=off?(S.shut?'店關了':S.none.includes(b[0])?'架上沒有了':'賣完了')+(inv(b[0])?`。家裡還有 ${inv(b[0])} ${b[0]=='water'?'份':'天份'}`:''):b[3]+(inv(b[0])?`　家裡還有 ${inv(b[0])} ${b[0]=='water'?'份':'天份'}`:'');{const q=e.querySelector('.left'),n=S.stock[b[0]];if(n==null||off)q.textContent='';else{const k=n-count(b[0]);q.textContent=`剩 ${k}`+(count(b[0])>1?`　拿了 ${count(b[0])}`:'');q.classList.toggle('low',k<=1)}}e.setAttribute('aria-pressed',h(b[0]));e.disabled=off?true:b[0]=='rent'?broke:!h(b[0])&&!can(b[0])}};
  for(const[id,v]of[['gy','y'],['gn','n']])if($(id))$(id).onclick=()=>{S.gift=v;rel('boss',v=='y'?1:-1);$('gift').innerHTML=`<p>${v=='y'?'你把水收進包包。':'你把水放回督導桌上。'}</p>`;paper();save()};
  for(const b of L)$('b-'+b[0]).onclick=()=>{const i=b[0];if(i=='rent'||S.gone.includes(i))return;const x=swap(i),add=can(i);if(add)S.buy=[...S.buy.filter(j=>!x.includes(j)),i];else if(h(i))S.buy=S.buy.filter(j=>j!=i);else return;hiss(.05,.3,4200,0,'highpass');tone(add?620:300,.09,.1,'triangle');save();up();if(add)fly(i)};up();
- {const hb=$('home'),tense=S.c<45,MAX=tense?5:3;let w=0,next=(S.n?(tense?4:6):10)+Math.random()*4;const iv=setInterval(()=>{if($('home')!==hb||S.ph!='pay')return clearInterval(iv);if(document.hidden||PD.open||!AR.hidden)return;w+=.25;if(w<next)return;w=0;next=(tense?3:4)+Math.random()*(tense?3:5);
+ {const hb=$('home'),tense=S.c<45,MAX=tense?5:3;let w=0,next=20+Math.random()*4,fst=1;const sb=document.createElement('div');sb.id='shb';sb.innerHTML='<span></span><b></b>';hb.parentNode.prepend(sb);const bar=e=>{const T=sb.firstChild,n=Math.max(0,Math.ceil(next-w));T.textContent=e?'店裡的人都走了，慢慢挑':(fst?'其他人還在看貨架　':'下一個人伸手　')+n+' 秒';T.className=e||fst||n>3?'':'hot';sb.lastChild.textContent=`購物籃 ${yuan(cost())}`};bar();const iv=setInterval(()=>{if($('home')!==hb||S.ph!='pay')return clearInterval(iv);if(document.hidden||PD.open||!AR.hidden)return;if(S.grab>=MAX)return bar(1);w+=.25;bar();if(w<next)return;fst=w=0;next=(tense?3:4)+Math.random()*(tense?3:5);
   const hot=shopRules().filter(r=>r[2]<0).flatMap(r=>r[0]),P=L.filter(b=>SHG.includes(b[0])&&S.stock[b[0]]-count(b[0])>0&&!S.gone.includes(b[0])&&b[2]<=S.m&&!(S.n==3&&b[0]=='wmom')).flatMap(b=>hot.includes(b[0])?[b,b,b]:[b]);if(S.grab>=MAX||!P.length)return;
   const b=P[Math.random()*P.length|0],ids=S.n==3&&isW(b[0])?['water','wmom']:[b[0]];if(S.n==3&&ids.some(h))return;
   S.grab++;for(const i of ids)S.stock[i]=Math.max(0,S.stock[i]-1);const n=S.stock[b[0]]-count(b[0]);if(!S.stock[b[0]])S.gone.push(...ids);save();SHP.at=performance.now();$('who').textContent=ids.length>1?'有人拿走了最後一瓶水。':`有人拿走了${b[1].replace(/^送督導|^請警衛喝|^請/,'').replace(/ 2L$/,'')}。${n?`剩 ${n}。`:count(b[0])?'架上沒了。':'賣完了。'}`;tone(1320,.22,.09,'sine');tone(990,.3,.08,'sine',0,.16);up()},250)}
@@ -1573,7 +1574,7 @@ TEL.splice(0,TEL.length,'「喂，借我三千。沒有啦，開玩笑的，我�
 TEL[2]=TEL[2].replace('那是我哥……不是，那是我家人，他','那是我家人，他們');
 // 獨立物件：人物的部分
 const SO=(id,o)=>Object.assign(ALL[id],o);
-SO('note',{b:'「你好，我姓許。茶杯我洗過了，可以用。他們一晚會給你五則，第六則在櫃子裡，我沒膽子看完。對了，椅子左邊的輪子會叫。」'});X.note.v=['紙摺得很整齊，還用尺壓過。'];
+SO('note',{b:'「你好，我姓許。茶杯我洗過了，可以用。他們一晚會給你五則，第六則在櫃子裡，我沒膽子看完，<s class="mis">對布起</s>對不起。對了，椅子左邊的輪子會叫。」'});X.note.v=['紙摺得很整齊，還用尺壓過。'];
 SO('mic',{h:'陳陌在廣告時間問你',b:'「欸，新、新來的。我頭髮後面有沒有翹？」他停了一下，沒轉頭。「……稿子是你改的喔？改得還、還滿順的。我唸的時候，差點就信了。」',l:['把耳機關掉','「對，是我改的。」']});X.mic.v=['「我不播新聞的時候會、會結巴。」','「不要跟別人講。」'];
 SO('report',{b:'陸督導夾了張紙條：「上面要一個名字，說最近有人情緒不穩。我寫過三張了，都是寫我自己，他們不收。你幫我想一個。」下面釘著陳陌的照片。'});X.report.v=['照片是員工旅遊拍的。他戴著草帽。'];
 SO('nine',{h:f=>f.report=='p'?'今晚的主播，不是陳陌':'陳陌：給我九秒',b:f=>f.report=='p'?'他們找了一個很像的人，連頭髮分線都一樣。開播前他小聲問你：「之前那個人，是不是都把講稿放左邊？」':'「我以前幫卡通配音，配一隻松、松鼠。小孩子寫信來，說我是他們最好的朋友。」「給我九秒，我想用那個聲音講一句真、真話。」'});X.nine.v=['他把頭髮撥好，又撥了一次。','「倒數不、不要太快。」'];
@@ -1586,7 +1587,7 @@ const OUT={
 water:['電話響到你把線拔了。最後一通是陸督導：「你第一天欸，拜託。」','你把來電紀錄丟進碎紙機。機器卡紙，你蹲在那裡弄了十分鐘。','林小姐又打來：「所以是可以喝的意思嗎？」總機說對。'],
 crime:['市長很開心，叫人送了一箱蘋果來。大家分著吃，有幾顆是爛的。','市政廳的人問稿子呢。你說印表機壞了。他說他也有一台那樣的印表機。','那行小字被唸出來的時候，導播在對講機裡說了一句髒話，然後問你在哪裡學的膽子。'],
 bus:['有個送報的打來，說看到老余上了一台白車，還跟他揮手。講到一半，說有人來了就掛掉。','夜 12 照常發車。新司機不會按那個很卡的下車鈴，被罵了一整路。','余太太打來問：「他退休我怎麼不知道？」旁邊有煎蛋的聲音。'],
-note:['你把紙條收進口袋。他連「對不起」都寫錯字，塗掉重寫了一次。','紙燒得很快。你忽然想到，椅子輪子那件事還沒看清楚。'],
+note:['你把紙條收進口袋。走到飲水機那邊，你又拿出來看了一次。','紙燒得很快。你忽然想到，椅子輪子那件事還沒看清楚。'],
 er:['有人把 41 這個數字噴在天橋上，寫得很醜。清潔隊的阿伯刷到一半，坐下來抽菸。','隔天的傳真寫 40 人。你算了一下，沒有去問少的那一個。','真的有阿嬤去參加健康日，還領了一條毛巾。'],
 wife:['樓上樓下的人輪流去陪她收攤。她說太多人了，蛋餅都不夠賣。','你把信放進櫃子。裡面還有別人的，有一封貼了三張郵票，怕寄不到。','余太太在店裡看到這則，把電視轉台。客人說他還在看。'],
 curfew:['十點一到，整條街都在關窗。有個小孩問為什麼，他爸說：「因為十點了。」','幾個大學生還坐在便利商店外面喝啤酒。白車停在對面，車上的人也在喝。','「拒絕說明原因」這六個字，陸督導打來問你是不是故意的。你說是排版錯誤。'],
@@ -1715,8 +1716,9 @@ for(const i in HYPE)ALL[i].h=HYPE[i];
 Object.assign(TH,{dove:'專家是哪個專家？',dome:'兩億人都沉默，那留言是誰留的？',dog:'我才不會哭。……好啦。',whistle:'神招是什麼招，標題也不講。',plate:'點進來才知道是在講什麼。'});
 // 打字機：引號內是說話，照人物的速度與音高；其他是敘述，打得快、沒有聲音。點一下可以直接看完
 const VO={boss:[118,64],mom:[255,44],wife:[215,58],xu:[185,50],ning:[290,34],none:[0,40],me:[0,34]};let sayT=0;
-function say(el,text,w,done){clearTimeout(sayT);const[pt,sp]=VO[w]||VO.none,A=document.createElement('span'),B=document.createElement('span');B.style.visibility='hidden';if(!/^(tip|lup)$/.test(el.id)&&!el.closest('#lub'))ffT(text);el.replaceChildren(A,B);let i=0,q=false,over=false;const box=el.closest('#talk,#page section,#cb')||el;
- const fin=()=>{if(over)return;over=true;ff.play=0;clearTimeout(sayT);box.removeEventListener('click',fin);A.textContent=text;B.textContent='';nmT(text);done&&done()};
+const box_=(el,v)=>{const b=el.closest('#talk,#page section,#cb');b&&b.classList.toggle('typ',!!v)};
+function say(el,text,w,done){clearTimeout(sayT);const[pt,sp]=VO[w]||VO.none,A=document.createElement('span'),B=document.createElement('span');B.style.visibility='hidden';box_(el,1);if(!/^(tip|lup)$/.test(el.id)&&!el.closest('#lub'))ffT(text);el.replaceChildren(A,B);let i=0,q=false,over=false;const box=el.closest('#talk,#page section,#cb')||el;
+ const fin=()=>{if(over)return;over=true;box_(el,0);ff.play=0;clearTimeout(sayT);box.removeEventListener('click',fin);A.textContent=text;B.textContent='';nmT(text);done&&done()};
  const st=()=>{if(over||!el.isConnected)return;const ch=text[i++];if(ch=='「')q=true;A.textContent=text.slice(0,i);B.textContent=text.slice(i);nmT(text.slice(0,i));if(i>=text.length)return fin();
   if(q&&pt){lp.t=performance.now();if(/[「」，。？！…、：\s]/.test(ch))lp.v=0;else if(i%2)lp.v=[2,1,2,0,1][(i+ch.charCodeAt(0))%5]}
   if(q&&pt&&!/[「」，。？！…、：\s]/.test(ch))tone(pt+(ch.charCodeAt(0)%7)*pt*.045,.055,.055,'sawtooth',pt*.88);else if(!q&&i%3==0)tone(1700,.01,.012,'square');
@@ -1973,7 +1975,7 @@ const nowc=()=>S.rv&&S.rt.length?ALL[S.rt[0]]:deck()[+S.i],chg=(a,b)=>`<del>${a}
 function rvText(c){const L=RV[c.id]||[],P=L.filter(Array.isArray),Q=L.filter(a=>!Array.isArray(a));let s=full(c)||val(c.b),i=0;s=s.replace(/\{(.*?)\}/g,(_,a)=>Q[i]?`\u0001${i++}\u0002${a}\u0003`:a);for(const[a,b]of P)s=s.replace(a,()=>chg(a,b));return s.replace(/\u0001(\d+)\u0002(.*?)\u0003/g,(_,n,a)=>chg(a,Q[n]))}
 const rvN=()=>`<div class="ntc"><p class="fxh"><span>傳真</span><span>發自 編輯部</span></p><b class="org">修改稿送回</b><p class="no">共 ${S.rn} 件</p><ol><li>退回之稿件已修改完成，紅字為修改處。</li><li>請逐件複審，決定照改稿播，或駁回。</li><li>${S.n==4?'複審逾時，計入上級考核。':'複審完畢，始得打卡下班。'}</li></ol><p class="ft">辛苦了。<br>　</p><i class="seal" style="color:#7a4a00;border-color:#7a4a00">編輯部<br>退改</i></div>`;
 const RVM=['同一件事，換幾個字，就變成另一件事了。','他們改得好快。是不是早就寫好了？','原本寫稿的人，名字不見了。','紅字看久了，反而覺得比較順。','再看一次，我差點就忘了原本是怎麼寫的。'];
-function sendBack(c){if(rg)rg(0);$('read').hidden=true;busy=true;ed=false;S.r--;S.rt.push(c.id);S.rtot=(S.rtot||0)+1;S.i++;S.hit=0;S.ph='card';save();FO.send().then(flow)}
+function sendBack(c){if(rg)rg(0);$('read').hidden=true;busy=true;ed=false;S.r--;S.rt.push(c.id);if(S.hit)(S.rh=S.rh||{})[c.id]=[...(S.hs||[])];S.rtot=(S.rtot||0)+1;S.i++;S.hit=0;S.ph='card';save();FO.send().then(flow)}
 // 下一步是什麼：下一件、複審、打卡
 function flow(){S.ph='card';S.hit=0;const e=S.i>=deck().length,l=!e&&S.n==4&&deck()[+S.i].id=='last';
  if((e||l)&&S.rt.length){if(!S.rv){S.rv=1;S.rn=S.rt.length}busy=false;arr=1;card();if(arr)arrive();return}
@@ -2793,10 +2795,11 @@ async function fire(c){if(still)return;const L=$('look'),r=L.getBoundingClientRe
 // ── 表單 ──
 const lt=c=>LT[c.id]?val(LT[c.id]):'',fr=a=>`<div class="rw" data-k="${a[1]}" data-v="${a[2]}"><span>${a[0]}</span>${a[2]}</div>`;
 const num_=()=>red(c)?'':`霧收 040${S.n+1}－${String(hs(c.id)%180+12).padStart(3,0)}`;
+// 複審：改得了故事，改不了身分，所以蓋一個不予更正
 const ttl=()=>S.rv?chg(val(c.h),c.a):val(c.h),body=()=>(S.rv?rvText(c):pen(full(c)||val(c.b)).replace(/<u>(.*?)<\/u>/g,(_,a)=>{const F=X[c.id].fx,h=F&&a.includes(F[2])&&F[1]!='date';return`<u class="qt" data-k="${h?F[1]:'q:'+a}" data-v="${h?F[2]:a}">${a}</u>`})).split('|').map(t=>`<p>${t}</p>`).join('');
 const sign=()=>`<div class="sg"><div><small>收發</small>${red(c)?'':`<u>4.${S.n+1} 收</u>`}</div><div><small>打字</small><q>秋霞</q></div><div><small>編輯</small>${S.rv?'<u>改</u>':'<q>閱</q>'}</div><div><small>審稿</small></div></div>`;
 const desk=()=>`<div class="fr me"><div>件號　${num_()}</div></div><div class="fr x"><b>來<br>稿</b><div class="bd"><h3>${ttl()}</h3>${body()}</div></div>${f.form.map(fr).join('')}${sign()}`;
-const form=()=>`<div class="tt">霧港電視台來稿審查表</div><div class="no"><span>件號　${num_()}</span><span>${S.rv?'編輯部修改稿':'第 1 頁，共 1 頁'}</span></div><div class="tb"><div class="fr"><b>來源</b><div>${val(c.s)}</div></div><div class="fr"><b>主旨</b><div><h3>${ttl()}</h3></div></div><div class="fr x"><b>內容</b><div>${body()}</div></div><div class="g2">${f.form.map(fr).join('')}</div>${sign()}</div><div class="fn">${S.dim?'燈太暗了，看不清秋霞畫的鉛筆線。':`附件：證件一份${lt(c)?'、其他':c.id=='list'?'、名單十一頁':''}。本表一式一份，審畢隨件送出。`}</div>`;
+const form=()=>`<div class="tt">霧港電視台來稿審查表</div><div class="no"><span>件號　${num_()}</span><span>${S.rv?'編輯部修改稿':'第 1 頁，共 1 頁'}</span></div><div class="tb"><div class="fr"><b>來源</b><div>${val(c.s)}</div></div><div class="fr"><b>主旨</b><div><h3>${ttl()}</h3></div></div><div class="fr x"><b>內容</b><div>${body()}</div>${S.rv?'<i class="lck">身分資料依原登錄<br>不予更正</i>':''}</div><div class="g2">${f.form.map(fr).join('')}</div>${sign()}</div><div class="fn">${S.dim?'燈太暗了，看不清秋霞畫的鉛筆線。':`附件：證件一份${lt(c)?'、其他':c.id=='list'?'、名單十一頁':''}。本表一式一份，審畢隨件送出。`}</div>`;
 // ── 畫面 ──
 const mark=()=>{for(const k of hit)for(const x of document.querySelectorAll(`#fo [data-k="${k}"],#sht [data-k="${k}"],#tv [data-k="${k}"]`))x.classList.add('no')};
 const cls=()=>{T.className=(out?'out ':'')+(out==2?'inb ':'')+(done?'gone':'');$('dwb').className=S.pk.length?'has':''},itemArt=()=>{I.innerHTML=o.it?(ib&&o.it.b||o.it.f):''};

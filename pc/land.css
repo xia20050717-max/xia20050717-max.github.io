@@ -122,3 +122,13 @@
 .pz .net{display:block;font:900 17px/1.5 "Noto Serif TC",serif;margin-top:2px}
 /* 信拿起來讀：紙還是同一張，字放大 */
 .ls #sht .shp.lt{width:640px!important;font-size:18px!important;flex:0 1 auto;margin:auto 0 0}.ls #sht .lt .sc{font-size:18px;overflow-y:auto;touch-action:pan-y;padding:1.6em 1.6em 1.4em!important}.ls #sht .shp.lt{background-position:0 1.5em,0 0}.ls #sht .shp.lt+button{margin-bottom:auto}
+
+/* 右上角留給暫停鍵：每一頁的字都從它下面開始 */
+.ls #over #page>section.ch{padding-top:62px!important}
+/* 打字中的提示 */
+.ls .typ::after{content:"點一下，看整段";position:absolute;right:18px;bottom:10px;font:700 13px/1.4 "Noto Serif TC",serif;color:#8d7a5c;pointer-events:none}.ls #page section.typ::after{right:28px;bottom:26px;color:var(--mute)}
+/* 商店：圖收窄，東西排兩欄，一眼看完 */
+.ls #over #page:has(#bskt)>canvas{width:320px!important;object-position:58% 0}.ls #over #page:has(#bskt)>section{padding:20px 26px 100px 30px!important;justify-content:flex-start}
+.ls #page:has(#bskt) .bd p{margin:0 0 4px;padding-right:50px;font-size:15px;line-height:1.45}.ls #page:has(#bskt) .gr{display:grid;grid-template-columns:1fr 1fr;background:#e9dfc6;margin:0 0 2px}.ls #page:has(#bskt) .gr[hidden]{display:none}.ls #page:has(#bskt) .tab{margin-top:8px}
+.ls #page:has(#bskt) #gift{display:grid;grid-template-columns:1fr 1fr;padding:6px 14px;margin:4px 0;background-image:none}.ls #page:has(#bskt) #gift p{grid-column:1/-1}
+.ls #over #page:has(#bskt)>section>.ft{display:flex;flex-wrap:wrap;gap:6px 14px;bottom:14px}.ls #shb{flex:1 0 100%;display:flex;justify-content:space-between;font:700 15px/1.5 "Noto Serif TC",serif;background:#0d0509;color:var(--yel);padding:3px 14px}.ls #shb .hot{color:#ff6a4c}

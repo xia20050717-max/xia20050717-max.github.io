@@ -12,10 +12,13 @@ let up=1,seenK='';
 function look(v,quiet){v=v?1:0;if(v==up)return;if(turned||P0()||!$('over').hidden)return;up=v;G.classList.toggle('isup',!!up);if(!quiet)hiss(.16,.16,420);if(up)memo(1);lab_()}
 const P0=()=>document.querySelector('#tray .sp.up,#tray .sp.away'),lab_=()=>key.innerHTML=up?'<b>S</b>低頭看稿':'<b>W</b>抬頭';
 key.onclick=()=>look(!up);
+// 對話打到一半：空白鍵、Enter 或點畫面任何地方，整段一次出來；已經整段了就翻下一頁。選項不會被按到
+const skip=()=>{const b=[...document.querySelectorAll('#talk,#page section,#cb')].find(b=>b.getClientRects().length&&(b.classList.contains('typ')||b.querySelector('.nx')));if(b)b.dispatchEvent(new MouseEvent('click'));return!!b};
+addEventListener('click',e=>{if(e.isTrusted&&!e.target.closest('button,a,input,dialog,[role=button],#talk,#page section,#cb'))skip()});
 addEventListener('keydown',e=>{if(e.target.closest?.('input,textarea')||e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase();
  if(k=='w'||k=='arrowup')look(1);else if(k=='s'||k=='arrowdown')look(0);else if(k=='m')$('snd').click();
  else if(/^[123]$/.test(k)&&!up&&$('over').hidden){const b=$(['bk','be','bp'][k-1]);if(!b.hidden&&!b.disabled)b.click()}
- else if((k==' '||k=='enter')&&document.activeElement==document.body){const b=[$('next'),$('ok')].find(b=>b&&b.getClientRects().length);if(b){e.preventDefault();b.click()}}});
+ else if((k==' '||k=='enter')&&!e.repeat&&skip())e.preventDefault();else if((k==' '||k=='enter')&&document.activeElement==document.body){const b=[$('next'),$('ok')].find(b=>b&&b.getClientRects().length);if(b){e.preventDefault();b.click()}}});
 // 滑一下就換：觸控板和手機「往下滑」的方向，每台設定不一樣，所以上下都算。一次滑動只換一次，手停下來才算下一次
 let wy=0,wt=0,wl=0;const slide=dy=>{const n=window.performance.now();if(n-wt>170){wy=0;wl=0}wt=n;if(wl)return;wy+=dy;if(Math.abs(wy)>22){wl=1;look(!up)}};
 addEventListener('wheel',e=>{if(!e.target.closest('#ad,#adT,#over,#sht,#read,#arc,#slip.s3,#dw,#talk,#call,dialog'))slide(e.deltaY*(e.deltaMode?20:1))},{passive:true});
@@ -42,9 +45,11 @@ let wd=0;function head(){wd=!up;if(up)return 0;up=1;G.classList.add('isup');memo
 function back(){if(wd){wd=0;up=0;G.classList.remove('isup');lab_()}return 0}
 // ── 貓眼：鏡頭從門板推進去，推到洞口跟鏡片一樣大，再換成外面的畫面 ──
 let pz=null,pzb=0;const Z=[{transform:'none'},{transform:'translate(-1px,107px) scale(19)'}],wait=ms=>new Promise(r=>window.setTimeout(r,ms));
-async function peek(f){if(pzb)return;pzb=1;const d=$('dr');pz?.remove();pz=document.createElement('canvas');pz.id='pkz';pz.width=Math.round(d.width*961/560);pz.height=d.height;{const x=pz.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(sd,d.width,0,pz.width-d.width,pz.height);x.drawImage(d,0,0)}$('turn').append(pz);
+// 推近、退回的時候按鈕先不能按，不然會同時開門又看貓眼
+const lock=()=>{for(const b of $('talk').querySelectorAll('button'))b.disabled=true};
+async function peek(f){if(pzb)return;if(still)return f();pzb=1;lock();const d=$('dr');pz?.remove();pz=document.createElement('canvas');pz.id='pkz';pz.width=Math.round(d.width*961/560);pz.height=d.height;{const x=pz.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(sd,d.width,0,pz.width-d.width,pz.height);x.drawImage(d,0,0)}$('turn').append(pz);
  await pz.animate(Z,{duration:420,easing:'cubic-bezier(.5,0,.85,.6)',fill:'forwards'}).finished;f();await wait(110);await pz.animate([{opacity:1},{opacity:0}],{duration:160,easing:'steps(4)'}).finished;pz.style.visibility='hidden';pzb=0}
-async function unpeek(f){if(pzb)return;if(!pz)return f();pzb=1;pz.style.visibility='';await pz.animate([{opacity:0},{opacity:1}],{duration:120,easing:'steps(3)'}).finished;$('turn').classList.remove('pk');sd.style.visibility='hidden';
+async function unpeek(f){if(pzb)return;if(!pz||still)return f();pzb=1;lock();pz.style.visibility='';await pz.animate([{opacity:0},{opacity:1}],{duration:120,easing:'steps(3)'}).finished;$('turn').classList.remove('pk');sd.style.visibility='hidden';
  await pz.animate([Z[1],Z[0]],{duration:380,easing:'cubic-bezier(.2,.6,.3,1)',fill:'forwards'}).finished;f();await wait(130);sd.style.visibility='';pz.remove();pz=null;pzb=0}
 // ── 換頁：短短的交叉淡化。瀏覽器不支援就照舊 ──
 function fade(run,end){if(!document.startViewTransition||document.hidden)return 0;let ran=0;const go=()=>{if(!ran){ran=1;run()}},pic=async()=>{go();const s=view.sc,k=s.startsWith?.('pic:')&&BIG[s.slice(4)];if(k&&k.decode)await Promise.race([k.decode().catch(()=>0),wait(500)]);end()};
