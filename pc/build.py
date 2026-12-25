@@ -104,8 +104,8 @@ for a, b in __import__('json').loads((D / 'hooks.json').read_text(encoding='utf8
 if '--game' in sys.argv:            # 只要遊戲那一頁（測試用）
     s = s.replace('<html lang="zh-Hant">', '<html lang="zh-Hant" class="ls">')
     Path(sys.argv[1]).write_text(s, encoding='utf8'); sys.exit()
-# ── 外框：電腦上把 960×540 的畫面放大到整個視窗；手機直接用直版 ──
+# ── 外框：電腦上把 960×540 的畫面放大到整個視窗；直的視窗也是橫版，縮到同寬 ──
 w = (D / 'frame.html').read_text(encoding='utf8')
 if PLAY:
-    w = w.replace('（後台）', '').replace('side=300', 'side=0').replace('；右邊多留一條放測試選單', '')
+    w = w.replace('（後台）', '').replace('side=300', 'side=0').replace('。橫的視窗在右邊多留一條放測試選單；直的視窗縮到同寬，測試選單放在下面', '')
 Path(sys.argv[1]).write_text(w.replace('%GAME%', s.replace('</script', '<\\/script').replace('<!--', '<\\!--')), encoding='utf8')
