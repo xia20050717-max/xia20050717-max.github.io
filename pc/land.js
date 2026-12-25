@@ -21,7 +21,7 @@ let wy=0,wt=0,wl=0;const slide=dy=>{const n=window.performance.now();if(n-wt>170
 addEventListener('wheel',e=>{if(!e.target.closest('#ad,#adT,#over,#sht,#read,#arc,#slip.s3,#dw,#talk,#call,dialog'))slide(e.deltaY*(e.deltaMode?20:1))},{passive:true});
 addEventListener('message',e=>{if(e.source==window.parent&&e.data&&typeof e.data.slide=='number')slide(e.data.slide)});
 // 手指：抬頭時哪裡滑都行；低頭時要從空的桌面滑，才不會跟拖紙張打架
-let tq=null;addEventListener('pointerdown',e=>{tq=e.pointerType!='mouse'&&e.pointerId!=77&&e.isPrimary&&!e.target.closest('#ad,#adT,#over,#sht,#read,#arc,#slip,#dw,#fax,#turn,#call,#talk,#tray,#stpad,dialog')&&(up||!e.target.closest('#cardbox,.fm,#nb,#mm,#item,.C,button'))?[e.clientX,e.clientY]:null},true);
+let tq=null;addEventListener('pointerdown',e=>{tq=e.pointerType!='mouse'&&e.pointerId!=77&&e.isPrimary&&!e.target.closest('#ad,#adT,#over,#sht,#read,#arc,#slip,#dw,#fax,#turn,#call,#talk,#tray,#stpad,dialog')&&(up||!e.target.closest('#cardbox,.fm,#ltr,#nb,#mm,#item,.C,button'))?[e.clientX,e.clientY]:null},true);
 addEventListener('pointermove',e=>{if(!tq)return;const y=e.clientY-tq[1];if(Math.abs(y)>34&&Math.abs(y)>1.3*Math.abs(e.clientX-tq[0])){tq=null;look(!up)}},true);
 addEventListener('pointerup',()=>tq=null,true);
 // 抬頭時看得到一截稿子，點它也會低頭
@@ -50,10 +50,13 @@ function slot(e){const r=sl.getBoundingClientRect(),i=!sl.hidden&&e.clientY<r.bo
 // ── 認出照片上的人：用鉛筆把照片圈起來，旁邊的廢紙寫一句。不擋路，也不用按「記住了」 ──
 function meet(L){$('wom')?.remove();const p=$('cardbox').querySelector('.ph'),a=p&&p.getBoundingClientRect(),c=$('cardbox').getBoundingClientRect(),D=mk('wom',N);D.innerHTML=`<b>${L.n}</b><small>${L.r}</small><p>${L.p}</p>`;D.onclick=()=>D.remove();D.dataset.k=kOf();
  if(a){const s=document.createElement('div');s.id='wor';s.style.cssText=`left:${a.x-c.x-9}px;top:${a.y-c.y-8}px;width:${a.width+18}px;height:${a.height+16}px`;s.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="1" d="M58 4C22 0 3 22 4 52C5 84 28 97 54 96C84 95 98 72 96 44C94 18 74 5 40 7"/></svg>';$('wor')?.remove();$('cardbox').append(s)}hiss(.3,.07,2300);hiss(.22,.06,2000,.45)}
+// ── 夾在後面的信件：從審查表後面拿出來，自己一張紙 ──
+const lq=document.createElement('div');lq.id='ltr';lq.hidden=true;lq.setAttribute('role','button');lq.tabIndex=0;lq.setAttribute('aria-label','拿起夾帶的信來讀');$('fo').insertBefore(lq,$('cardbox'));lq.addEventListener('keydown',e=>{if(e.key=='Enter')lq.click()});
+function letter(l,f){lq.hidden=!l;lq.className='';if(!l){lq.innerHTML='';return}l.remove();l.querySelector('.zm')?.remove();lq.className=f.classList.contains('hb')?'hb':'';lq.innerHTML=l.innerHTML;f.classList.remove('h2')}
 // ── 審完的夾子疊在桌子左邊 ──
 function pile(fo){const i=document.createElement('i');i.className=fo.className.includes('gd')?'gd':'kr';i.style.rotate=(Math.random()*7-3.5).toFixed(1)+'deg';i.style.translate=(Math.random()*12|0)+'px '+(Math.random()*10|0)+'px';i.innerHTML='<s class="C"></s>';if(done.children.length>7)done.firstChild.remove();done.append(i);done.dataset.n=(+done.dataset.n||0)+1;lbl()}
 const lbl=()=>done.style.setProperty('--n',`"已審 ${done.dataset.n||0} 件"`);let nt=null;
 setInterval(()=>{if(!S||!S.d)return;const n=S.n+'.'+(S.rv|0);if(n!=nt){nt=n;done.innerHTML='';done.dataset.n=0}done.hidden=!+done.dataset.n||S.ph!='card'&&S.ph!='res';if(up&&!turned&&$('over').hidden)seenK=kOf();memo();{const w=$('wom');if(w&&(w.dataset.k!=kOf()||S.ph!='card')){w.remove();$('wor')?.remove()}}
  const b=!turned&&$('over').hidden&&S.ph!='end';key.hidden=!b||!!P0()||!$('fax').hidden||!$('call').hidden||!$('sht').hidden||!$('dw').hidden||!!$('tup');G.classList.toggle('solo',!$('form').hidden)},200);
 G.classList.add('isup');lab_();
-return{look,pile,head,back,slot,meet,get up(){return up}}})();
+return{look,pile,letter,head,back,slot,meet,get up(){return up}}})();

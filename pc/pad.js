@@ -16,7 +16,7 @@ function move(){put();const t=dn?dn.el:at();fire(t,'pointermove');const h=dn?nul
 function down_(){if(dn)return;const el=at();dn={el,x,y};H.classList.add('dn');fire(el,'pointerdown');el.closest?.('button,[tabindex]')?.focus?.({preventScroll:true})}
 function up_(cancel){if(!dn)return;const d=dn;dn=null;H.classList.remove('dn');fire(d.el.isConnected?d.el:document.body,cancel?'pointercancel':'pointerup');if(cancel||!d.el.isConnected)return;let t=at();while(t&&!t.contains(d.el))t=t.parentElement;if(!t||t==document.body||t==document.documentElement)return;t.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,composed:true,detail:1,clientX:x,clientY:y}))}
 // ── 點得到的東西：十字鍵在它們之間跳，游標靠近時會慢下來 ──
-const Q='button,a[href],[role=button],input,textarea,[tabindex="0"],.fm [data-k],#cardbox [data-k],#mm .rw,#tv [data-k],#cardbox .pk,#ctb',hot_=e=>e&&e.closest&&e.closest(Q);
+const Q='button,a[href],[role=button],input,textarea,[tabindex="0"],.fm [data-k],#cardbox [data-k],#mm .rw,#tv [data-k],#cardbox .pk,#ltr,#ctb',hot_=e=>e&&e.closest&&e.closest(Q);
 function spots(){const R=[];for(const e of document.querySelectorAll(Q)){if(e.disabled||e.closest('#ad,#adT'))continue;const r=e.getBoundingClientRect(),a=r.x+r.width/2,b=r.y+r.height/2;if(!r.width||a<0||a>960||b<0||b>540)continue;const h=document.elementFromPoint(a,b);if(h&&(e==h||e.contains(h)||hot_(h)==e))R.push([a,b,e])}return R}
 function jump(dx,dy){let best=null,bs=1e9;for(const[a,b]of spots()){const u=a-x,v=b-y,f=u*dx+v*dy,s=Math.abs(u*dy)+Math.abs(v*dx);if(f<6||s>f*2.2+30)continue;const c=f+s*2;if(c<bs){bs=c;best=[a,b]}}if(best){[x,y]=best;move()}else if(dy&&!dn&&!document.querySelector('dialog[open]'))LSP.look(dy<0)}
 // ── 右搖桿：捲得動就捲，捲不動就是抬頭低頭 ──
