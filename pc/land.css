@@ -139,3 +139,14 @@
 .ls .tl .ln{white-space:pre-line;margin:0 0 9px;transition:opacity .4s}.ls .tl .ln.old{opacity:.6}.ls .tl .ln.me{margin-left:auto;width:fit-content;max-width:82%;font-family:"LXGW WenKai TC",serif;font-weight:700;color:#8e2415;border-right:3px solid #b3200f;padding-right:9px;text-align:right}.ls #page .tl .ln.me{color:var(--yel);border-color:var(--yel)}.ls .tl .ln.em{font-family:"LXGW WenKai TC",serif;font-weight:700;color:#7a3f5e}
 .ls .tl .tps{flex:none}.ls .tl .tps[hidden],.ls .tl .askq[hidden]{display:none!important}.ls .tl .ops{flex:none}.ls .tl .ops.off{display:none!important}.ls .tl .tps .qu{opacity:.75}.ls .tl.typ::after{display:none!important}
 .ls #cb.tl .ops.off{display:none!important}.ls .tl.typ>em{visibility:hidden}.ls .tl .tlog{padding-top:8px;-webkit-mask:linear-gradient(#0000,#000 14px);mask:linear-gradient(#0000,#000 14px)}
+.ls #over .buy{padding-right:8px;gap:0 5px}.ls #over .buy b s{display:block;font-size:12px;text-align:right}.ls #over .buy .ctl,.ls #over .buy .left{margin-left:5px}
+.ls #page:has(#bskt) .bd p.why{display:inline;margin-right:8px;padding:0}
+.ls .logs{background:#efe6d0;color:var(--dark);padding:12px 16px 10px;rotate:-.5deg;box-shadow:0 6px 0 #0005;font-family:"Noto Serif TC",serif}
+.ls .logs header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px double #b3200f;padding-bottom:5px;margin-bottom:3px;font-size:13px}.ls .logs header b{font-size:18px;color:#b3200f}
+.ls .logs ol{list-style:none;margin:0;padding:0}.ls .logs li{display:flex;align-items:center;gap:10px;height:31px;border-bottom:1px solid #1f121626;font-size:15px;font-weight:500;animation:lgin .3s both;animation-delay:calc(var(--i)*.12s)}
+.ls .logs li>span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ls .logs li time{font:700 12px/1 ui-monospace,Menlo,monospace;opacity:.6}
+.ls .logs li b{flex:none;font-size:13px;line-height:1;letter-spacing:2px;padding:3px 3px 3px 5px;border:2px solid;color:#17685f;rotate:calc((var(--i)*37 - 60)*.03deg)}.ls .logs li.k b{color:#b3200f}.ls .logs li.e b{color:#8a5a12}.ls .logs li.k>span{text-decoration:line-through;text-decoration-color:#b3200fb0;text-decoration-thickness:2px}
+.ls .logs footer{padding-top:7px;font-size:13px;text-align:right}
+.ls .day p{animation:lgin .5s both}.ls .day p:nth-of-type(2){animation-delay:.5s}.ls .day p:nth-of-type(3){animation-delay:1s}.ls .day p:nth-of-type(4){animation-delay:1.5s}.ls .day p:nth-of-type(n+5){animation-delay:2s}
+@keyframes lgin{from{opacity:0;translate:0 5px}}
+@media (prefers-reduced-motion:reduce){.ls .logs li,.ls .day p{animation:none}}

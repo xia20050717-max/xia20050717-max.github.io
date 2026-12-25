@@ -94,3 +94,13 @@ setInterval(()=>{if(!S||!S.d)return;const n=S.n+'.'+(S.rv|0);if(n!=nt){nt=n;done
  const b=!turned&&$('over').hidden&&S.ph!='end';key.hidden=!b||!!P0()||!$('fax').hidden||!$('call').hidden||!$('sht').hidden||!$('dw').hidden||!!$('tup');G.classList.toggle('solo',!$('form').hidden)},200);
 G.classList.add('isup');lab_();
 return{peek,unpeek,lens,fade,look,pile,letter,head,back,slot,meet,get up(){return up}}})();
+// ── 前情提要：先看昨晚的播出紀錄，再看今天 ──
+{const o=intro,WD={p:'播出',k:'駁回',e:'改寫'},DAY=['','shop','stairs','chair','door'];let seen=-1;
+ const rc=recap;recap=()=>LS?'':rc();
+ intro=function(){
+  const n=S.n,L=n?S.d[n-1].filter(i=>WD[S.f[i]]&&i!='note'):[];
+  if(LS&&L.length&&seen!=n){seen=n;setRun();S.ph='intro';save();
+   show('city',['','nit','pur','mus','tea'][n],`<h1>昨晚</h1><div class="logs"><header><b>播出紀錄</b><span>${['','第一夜','第二夜','第三夜','第四夜'][n]}</span></header><ol>${L.map((i,k)=>`<li class="${S.f[i]}" style="--i:${k}"><time>${k+1}</time><span>${val(ALL[i].h)}</span><b>${WD[S.f[i]]}</b></li>`).join('')}</ol><footer>窗外還有 ${S.l} 扇燈</footer></div><button class="go" id="go">繼續</button>`,'wind');
+   $('go').onclick=()=>{paper();intro()};return}
+  seen=-1;o()};
+ const sh=show;show=function(sc,...a){const d=LS&&S&&S.ph=='intro'&&S.n&&!a[1].includes('"logs"');sh(d&&sc=='city'?DAY[S.n]:sc,...a);if(d)$('page').querySelector('section').classList.add('day')}}

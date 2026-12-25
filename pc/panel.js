@@ -20,6 +20,7 @@ const spots=n=>[['打卡上班',()=>{S=base(n);S.i=0;punch(0)}],['開場',()=>{S
 const UPN=id=>{const n=night0(id);return n<0?1:n};
 function upC(id,k,o={}){const n=o.n??UPN(id);S=base(n);if(!S.d[n].includes(id)){const j=S.d[n].findIndex(i=>!core.has(i));S.d[n].splice(j<0?0:j,1,id)}setRun();S.i=Math.max(0,deck().findIndex(c=>c.id==id));MX.key='';S.u.lb=n>2&&!o.lb?1:0;if(k){S.f[id]=k;S.ph='res';S.fa=1;S.fl=o.ad?{[id]:o.ad}:{};S.res=nmF(val(ALL[id][k][3]));S.af='';S.can=0;S.slip=''}else S.ph='card';card()}
 const upH=(n,f)=>{upC(['water','er','report','ning2','street'][n]=='report'?'ning':['water','er','report','ning2','street'][n],0,{n});setTimeout(()=>{MX.cur&&mxStop(0);hum()},1300);f&&setTimeout(f,6200)};
+function upQ(r){S=base(1);S.qr=r;S.i=Math.max(0,S.d[1].indexOf('wife'));if(r>3){LP.qx=LP.qx||{};LP.qx.wife=LP.qx.wife||[3,'k']}S.ph='card';setRun();card()}
 const UPS=[['壓下稿子之後',0],
 ['第一次壓稿：便當廣告','第一次一定播完整版，讓玩家認得這首歌。播完接回城市夜景。',()=>upC('water','k',{ad:'lunch*'}),20],
 ['壓稿：城市夜景','有人死亡或失蹤的新聞，固定只播夜景，不插廣告。',()=>upC('bus','k',{ad:'city'}),9],
@@ -29,6 +30,10 @@ const UPS=[['壓下稿子之後',0],
 ['壓稿：照相館','隨機出現。',()=>upC('lotto','k',{ad:'photo'}),9.5],
 ['壓稿：門鎖','白色廂型車的新聞被壓下，接著播這支。最後兩聲是敲門。',()=>upC('van','k',{ad:'lock'}),9],
 ['壓稿：電視機','隨機出現。',()=>upC('library','k',{ad:'tvset'}),9],
+['秋霞記得每一輪',0],
+['第二輪','「打字」那格多了鉛筆記號，稿子上有一句話。',()=>upQ(2),9],
+['第三輪','記號多一筆，換一句話。',()=>upQ(3),9],
+['第四輪','她寫出你上一輪蓋了什麼。',()=>upQ(4),9],
 ['主角哼歌',0],
 ['摸魚時哼便當歌','停下來約二十秒，有一半機會會哼。一碰螢幕就停，收音機也會先讓開。',()=>upH(1),14],
 ['哼到一半，電話響了','哼歌馬上斷掉，收音機也安靜。',()=>upH(1,()=>phone()),13],
