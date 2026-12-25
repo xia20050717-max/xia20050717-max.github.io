@@ -110,13 +110,12 @@
 .ls .fm .qt{border-radius:0;padding:1px 2px;margin:0 -2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}.fm .qt{cursor:pointer}.fm .qt.on{background:#1f1216;color:#ecdfc2}.fm .qt.no{display:inline;margin:0 -2px;padding:1px 2px;border:0;background:#d8351f;color:#fff}.fm .qt.eq{background:#2f726b;color:#fff}
 .ls #pick{position:absolute;z-index:41;left:112px;top:8px;max-width:220px;min-height:30px;padding:3px 12px;font:700 14px/1.5 "Noto Serif TC",serif;background:#1f1216;color:#ecdfc2;outline:2px solid #e6c566;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ls .isup #pick{left:auto;right:12px;top:auto;bottom:52px}.ls #pick[hidden]{display:none}
 /* 貓眼推近 */
-.ls #pkz{position:absolute;z-index:1;left:0;top:-51px;width:961px;height:607px;image-rendering:pixelated;transform-origin:281px 214px;pointer-events:none}
+.ls #turn #pkz{margin:0!important;max-width:none;object-fit:fill;position:absolute;z-index:1;left:0;top:-51px;width:961px;height:607px;image-rendering:pixelated;transform-origin:281px 214px;pointer-events:none}
 .ls #turn.pk{background:var(--pit)!important}
 /* 「繼續」固定在右下角 */
 .ls #over #page>section:has(>.ft .go){padding-bottom:104px!important}.ls #over #page>section>.ft:has(.go){position:absolute;right:26px;left:30px;bottom:26px}
 ::view-transition{pointer-events:none}::view-transition-old(root),::view-transition-new(root){animation-duration:.24s}
 /* 對話框 */
-.ls #turn .tps,.ls #call .tps{gap:8px!important;margin:4px 0 8px!important}.ls #turn .tps button{border:2px solid #1f1216!important;padding:5px 12px!important;min-height:38px!important;background:#fbf5e4!important;text-decoration:none!important}.ls #turn .tps button::before{content:"問　";color:#a5190c}.ls #turn .tps button:hover{background:#1f1216!important;color:#ecdfc2!important}
 .ls #turn .ops button:hover,.ls #talk>button:hover{background:#a5190c!important}
 .pz .net{display:block;font:900 17px/1.5 "Noto Serif TC",serif;margin-top:2px}
 /* 信拿起來讀：紙還是同一張，字放大 */

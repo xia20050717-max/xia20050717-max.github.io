@@ -44,13 +44,14 @@ setInterval(glow,120);
 let wd=0;function head(){wd=!up;if(up)return 0;up=1;G.classList.add('isup');memo(1);lab_();return 0}
 function back(){if(wd){wd=0;up=0;G.classList.remove('isup');lab_()}return 0}
 // ── 貓眼：鏡頭從門板推進去，推到洞口跟鏡片一樣大，再換成外面的畫面 ──
-let pz=null,pzb=0;const Z=[{transform:'none'},{transform:'translate(-1px,107px) scale(19)'}],wait=ms=>new Promise(r=>window.setTimeout(r,ms));
+let pz=null,pzb=0;// 倍率照等比放大，看起來才是用同樣的速度湊過去，不會一開頭就衝到底
+const Z=Array.from({length:25},(_,i)=>{const t=i/24;return{transform:`translate(${-t}px,${107*t}px) scale(${19**t})`}}),wait=ms=>new Promise(r=>window.setTimeout(r,ms));
 // 推近、退回的時候按鈕先不能按，不然會同時開門又看貓眼
 const lock=()=>{for(const b of $('talk').querySelectorAll('button'))b.disabled=true};
 async function peek(f){if(pzb)return;if(still)return f();pzb=1;lock();const d=$('dr');pz?.remove();pz=document.createElement('canvas');pz.id='pkz';pz.width=Math.round(d.width*961/560);pz.height=d.height;{const x=pz.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(sd,d.width,0,pz.width-d.width,pz.height);x.drawImage(d,0,0)}$('turn').append(pz);
- await pz.animate(Z,{duration:420,easing:'cubic-bezier(.5,0,.85,.6)',fill:'forwards'}).finished;f();await wait(110);await pz.animate([{opacity:1},{opacity:0}],{duration:160,easing:'steps(4)'}).finished;pz.style.visibility='hidden';pzb=0}
-async function unpeek(f){if(pzb)return;if(!pz||still)return f();pzb=1;lock();pz.style.visibility='';await pz.animate([{opacity:0},{opacity:1}],{duration:120,easing:'steps(3)'}).finished;$('turn').classList.remove('pk');sd.style.visibility='hidden';
- await pz.animate([Z[1],Z[0]],{duration:380,easing:'cubic-bezier(.2,.6,.3,1)',fill:'forwards'}).finished;f();await wait(130);sd.style.visibility='';pz.remove();pz=null;pzb=0}
+ await pz.animate(Z,{duration:1300,easing:'cubic-bezier(.45,.05,.55,.95)',fill:'forwards'}).finished;f();await wait(160);await pz.animate([{opacity:1},{opacity:0}],{duration:360,easing:'steps(6)'}).finished;pz.style.visibility='hidden';pzb=0}
+async function unpeek(f){if(pzb)return;if(!pz||still)return f();pzb=1;lock();pz.style.visibility='';await pz.animate([{opacity:0},{opacity:1}],{duration:240,easing:'steps(5)'}).finished;$('turn').classList.remove('pk');sd.style.visibility='hidden';
+ await pz.animate([...Z].reverse(),{duration:1000,easing:'cubic-bezier(.35,.1,.3,1)',fill:'forwards'}).finished;f();await wait(130);sd.style.visibility='';pz.remove();pz=null;pzb=0}
 // ── 換頁：短短的交叉淡化。瀏覽器不支援就照舊 ──
 function fade(run,end){if(!document.startViewTransition||document.hidden)return 0;let ran=0;const go=()=>{if(!ran){ran=1;run()}},pic=async()=>{go();const s=view.sc,k=s.startsWith?.('pic:')&&BIG[s.slice(4)];if(k&&k.decode)await Promise.race([k.decode().catch(()=>0),wait(500)]);end()};
  let v;try{v=document.startViewTransition(pic)}catch(e){return 0}v.ready.catch(()=>0);v.finished.catch(()=>0);return 1}
