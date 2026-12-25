@@ -71,6 +71,8 @@ sub("for(const[i,l]of E3)$(i).style.transform=`translate3d(${((l-172*q)*W)", "fo
 # 貓眼：從門板推進去，開門時退回來
 sub("$('pk').onclick=()=>cut(()=>{", "$('pk').onclick=()=>(LS?LSP.peek:cut)(()=>{")
 sub("$('op').onclick=()=>cut(open,170)}", "$('op').onclick=()=>(LS?LSP.unpeek:cut)(open,170)}")
+# 橫版的貓眼用自己的鏡片
+sub("/*PEEK*/", "if(LS)return LSP.lens(w,t);")
 # 換頁：舊的那頁直接淡成新的，中間不全黑
 sub("/*CUT*/", "if(LS&&LSP.fade(()=>{cs=2;try{while(cq.length)cq.shift()()}finally{$('page').inert=false}},()=>cs=0))return;")
 # 教學放在左邊固定的一欄

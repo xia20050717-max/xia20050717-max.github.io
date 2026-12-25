@@ -1736,7 +1736,7 @@ function peek(t){const w=VIS[S.n].who,W=360,H=390;g.fillStyle=v2(150);g.fillRect
   else if(S.n==2){const k=t%12;o.turn=-ph_(k,2.2,3.2)+ph_(k,3.7,4.7);o.bend=ph_(k,5.6,11,.5);o.puff=sn(t*4.2)>0}
   else{const k=t%11;o.turn=-ph_(k,2,4.4,.45)+ph_(k,5.6,7.6,.45)}}
   body(B?'boss':'yu',120+sn(t*.8)*.5,B?226:224,B?192:178,o)}
- if(!lens){lens=new Int32Array(W*H).fill(-1);const cx=W/2,cy=H*.5,Q=W*.485;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const a=(x-cx)/Q,b=(y-cy)/Q,d=Math.hypot(a,b);if(d<1){const f=(.84+.18*d*d*d)*1.02,sx=cx+a*f*Q*1.04,sy=H*.47+b*f*Q*1.12;const ix=Math.max(0,Math.min(W-1,sx|0)),iy=Math.max(0,Math.min(H-1,sy|0));lens[y*W+x]=(iy*W+ix)*4|0}}}
+ /*PEEK*/if(!lens){lens=new Int32Array(W*H).fill(-1);const cx=W/2,cy=H*.5,Q=W*.485;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const a=(x-cx)/Q,b=(y-cy)/Q,d=Math.hypot(a,b);if(d<1){const f=(.84+.18*d*d*d)*1.02,sx=cx+a*f*Q*1.04,sy=H*.47+b*f*Q*1.12;const ix=Math.max(0,Math.min(W-1,sx|0)),iy=Math.max(0,Math.min(H-1,sy|0));lens[y*W+x]=(iy*W+ix)*4|0}}}
  const im=g.getImageData(0,0,W,H),q=new Uint8ClampedArray(im.data),d=im.data,cx=W/2,cy=H/2,Q=W*.485;for(let y=0,i=0;y<H;y++)for(let x=0;x<W;x++,i++){const l=lens[i],e=Math.hypot(x-cx,y-cy)/Q;let v=0;if(l>=0)v=q[l]*(1-.75*e**5)+(e>.93?25:0);else v=e<1.035?150-(x+y-cx-cy)*.35:e<1.09?40:Math.max(0,22-(e-1.09)*60);d[i*4]=d[i*4+1]=d[i*4+2]=v}g.putImageData(im,0,0)}
 SC.peek=peek;// ══ 左邊那扇窗：永遠同一條街、同一間店、同一棟住宅、同一個路口 ══
 // 街景只在每晚開始與後半夜各換一次，不跟著每次蓋章變。S.ws 是那一刻的城市

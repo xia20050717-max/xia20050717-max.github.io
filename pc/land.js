@@ -45,13 +45,25 @@ let wd=0;function head(){wd=!up;if(up)return 0;up=1;G.classList.add('isup');memo
 function back(){if(wd){wd=0;up=0;G.classList.remove('isup');lab_()}return 0}
 // ── 貓眼：鏡頭從門板推進去，推到洞口跟鏡片一樣大，再換成外面的畫面 ──
 let pz=null,pzb=0;// 倍率照等比放大，看起來才是用同樣的速度湊過去，不會一開頭就衝到底
-const Z=Array.from({length:25},(_,i)=>{const t=i/24;return{transform:`translate(${-t}px,${107*t}px) scale(${19**t})`}}),wait=ms=>new Promise(r=>window.setTimeout(r,ms));
+const Z=Array.from({length:25},(_,i)=>{const t=i/24;return{transform:`translate(${9*t}px,${107*t}px) scale(${21**t})`}}),wait=ms=>new Promise(r=>window.setTimeout(r,ms));
 // 推近、退回的時候按鈕先不能按，不然會同時開門又看貓眼
 const lock=()=>{for(const b of $('talk').querySelectorAll('button'))b.disabled=true};
 async function peek(f){if(pzb)return;if(still)return f();pzb=1;lock();const d=$('dr');pz?.remove();pz=document.createElement('canvas');pz.id='pkz';pz.width=Math.round(d.width*961/560);pz.height=d.height;{const x=pz.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(sd,d.width,0,pz.width-d.width,pz.height);x.drawImage(d,0,0)}$('turn').append(pz);
  await pz.animate(Z,{duration:1300,easing:'cubic-bezier(.45,.05,.55,.95)',fill:'forwards'}).finished;f();await wait(160);await pz.animate([{opacity:1},{opacity:0}],{duration:360,easing:'steps(6)'}).finished;pz.style.visibility='hidden';pzb=0}
 async function unpeek(f){if(pzb)return;if(!pz||still)return f();pzb=1;lock();pz.style.visibility='';await pz.animate([{opacity:0},{opacity:1}],{duration:240,easing:'steps(5)'}).finished;$('turn').classList.remove('pk');sd.style.visibility='hidden';
  await pz.animate([...Z].reverse(),{duration:1000,easing:'cubic-bezier(.35,.1,.3,1)',fill:'forwards'}).finished;f();await wait(130);sd.style.visibility='';pz.remove();pz=null;pzb=0}
+// 貓眼的鏡片：中間鼓起來、臉很大，越靠邊擠得越扁、越糊、越暗。湊過去先是黑的，再慢慢看清楚；眼睛會跟著滑鼠偏一點
+let eyx=0,eyy=0,ex=0,ey=0;addEventListener('pointermove',e=>{eyx=e.clientX/960-.3;eyy=e.clientY/540-.5},{passive:true});
+function lens(w,t){const W=360,H=390,im=g.getImageData(0,0,W,H),d=im.data,s=new Uint8Array(W*H);for(let i=0;i<s.length;i++)s[i]=d[i*4];
+ const mv=still?0:1,cx=W/2,cy=H/2,Q=W*.485,N=w=='none';ex+=(eyx*mv-ex)*.12;ey+=(eyy*mv-ey)*.12;
+ const X0=cx+ex*26+Math.sin(t*.9)*1.6*mv,Y0=H*(N?.56:w=='yu'?.36:.34)+ey*18+Math.sin(t*1.3)*2*mv,op=still?1:Math.min(1,Math.max(0,(t-1.15)/.75)),A=op*op*(3-2*op);
+ const at=(x,y)=>{x=Math.max(0,Math.min(W-1.01,x));y=Math.max(0,Math.min(H-1.01,y));const a=x|0,b=y|0,u=x-a,v=y-b,i=b*W+a;return(s[i]*(1-u)+s[i+1]*u)*(1-v)+(s[i+W]*(1-u)+s[i+W+1]*u)*v};
+ for(let y=0,i=0;y<H;y++)for(let x=0;x<W;x++,i++){const a=(x-cx)/Q,b=(y-cy)/Q,e=Math.hypot(a,b);let v;
+  if(e<1){const f=(N?.72:.5)+(N?.36:.62)*e**2.2,sx=X0+a*f*Q,sy=Y0+b*f*Q*1.08;v=at(sx,sy);if(e>.62){const k=(e-.62)*13;v=(v*2+at(sx+a*k,sy+b*k)+at(sx-a*k,sy-b*k)+at(sx-b*k,sy+a*k)+at(sx+b*k,sy-a*k))/6}
+   v*=1-.92*e**5;if(e>.8&&e<.875&&a<-.1&&b<-.1)v+=46*(1-Math.abs(e-.8375)/.0375);if(e>.9&&e<.93&&a>.3&&b>.3)v+=30;
+   if(A<1){const o=e-A*1.12;v*=o<0?1:Math.max(0,1-o*9)}}
+  else v=e<1.03?(120-(x+y-cx-cy)*.4)*(.25+.75*A):0;
+  d[i*4]=d[i*4+1]=d[i*4+2]=v}g.putImageData(im,0,0)}
 // ── 換頁：短短的交叉淡化。瀏覽器不支援就照舊 ──
 function fade(run,end){if(!document.startViewTransition||document.hidden)return 0;let ran=0;const go=()=>{if(!ran){ran=1;run()}},pic=async()=>{go();const s=view.sc,k=s.startsWith?.('pic:')&&BIG[s.slice(4)];if(k&&k.decode)await Promise.race([k.decode().catch(()=>0),wait(500)]);end()};
  let v;try{v=document.startViewTransition(pic)}catch(e){return 0}v.ready.catch(()=>0);v.finished.catch(()=>0);return 1}
@@ -79,4 +91,4 @@ const lbl=()=>done.style.setProperty('--n',`"已審 ${done.dataset.n||0} 件"`);
 setInterval(()=>{if(!S||!S.d)return;const n=S.n+'.'+(S.rv|0);if(n!=nt){nt=n;done.innerHTML='';done.dataset.n=0}done.hidden=!+done.dataset.n||S.ph!='card'&&S.ph!='res';if(up&&!turned&&$('over').hidden)seenK=kOf();memo();{const w=$('wom');if(w&&(w.dataset.k!=kOf()||S.ph!='card')){w.remove();$('wor')?.remove()}}
  const b=!turned&&$('over').hidden&&S.ph!='end';key.hidden=!b||!!P0()||!$('fax').hidden||!$('call').hidden||!$('sht').hidden||!$('dw').hidden||!!$('tup');G.classList.toggle('solo',!$('form').hidden)},200);
 G.classList.add('isup');lab_();
-return{peek,unpeek,fade,look,pile,letter,head,back,slot,meet,get up(){return up}}})();
+return{peek,unpeek,lens,fade,look,pile,letter,head,back,slot,meet,get up(){return up}}})();
