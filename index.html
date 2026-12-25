@@ -1446,7 +1446,7 @@ function fallout(){const f=S.f,L=[];S.kok=S.kok||{};const hit=i=>!S.kok[i]&&(f[i
 const fallLine=()=>(S.knk||[]).map(t=>`<p>${t}</p>`).join('');
 function aft(){S.ph='aft';save();film(shots(),()=>{S.ph='pay';S.buy=[];S.gone=[];S.stock=null;walkDown(()=>coatMan(pay))})}
 // [代號, 名稱, 價格, 說明, 分類, 出現條件, 效果]；own 表示只買一次
-const own=i=>S.own[i],BUY=[
+const own=i=>S.own[i],feed=()=>{S.own.cat=1;(S.fed=S.fed||{})[S.n]=1},BUY=[
 ['rent','房租',3,'一定要繳','過日子'],
 ['water','礦泉水 2000ml',.3,'不買，就得喝水龍頭的水','過日子'],
 ['wmom','礦泉水 600ml',2,'最後一瓶。給媽媽，你喝水龍頭的','過日子',()=>S.n==3],
@@ -1457,7 +1457,8 @@ const own=i=>S.own[i],BUY=[
 ['slp','助眠錠 1 日份',.5,'給媽媽。你還沒回家，她睡不著','藥房'],
 ['food','陽春麵（外帶）',.6,'自己吃。明晚第一次出錯不扣錢','過日子'],
 ['balm','止癢藥膏 15g',1,'自己擦。紅疹會退一點','藥房',()=>S.sick>0,()=>S.sick--],
-['cat','鮪魚貓罐頭 80g',.3,'給巷口的貓。沒有任何好處','過日子',()=>!own('cat'),()=>S.own.cat=1],
+['cat','鮪魚貓罐頭 80g',.3,'給巷口的貓。沒有任何好處','過日子',null,feed],
+['meat','貓肉條 15g',.2,'給巷口的貓。牠比較愛這個，也沒有任何好處','過日子',null,feed],
 ['smoke','香菸 一條',10,'送陸督導。上級信任上升','人情',null,()=>{S.b=clamp(S.b+10);rel('boss',1)}],
 ['yu','現金袋',4,'裝四百元寄給余太太，不寫名字。平靜、知情上升','人情',()=>S.n>0,()=>{S.c=clamp(S.c+6);S.t=clamp(S.t+4);S.own.yu=1;rel('yu',2)}],
 ['guard','高粱酒 600ml',4,'請警衛喝。明晚的急件傳真會晚到','人情',()=>S.n<3,()=>S.late=S.n+1],
@@ -1468,13 +1469,14 @@ const PX={pill:'....................oooooooo........ollllmmo........oooooooo....
 // 一個字元一格像素，同色的連續格併成一條
 Object.assign(PX,{"rent":".......................................oo.............olmo...........ollmmo.........ollmmmmo.......ollmmmmmmo.....ollmmmmmmmmo...oooooooooooooo....ollllllllo......ollloodllo......ollloodllo......ollloodllo......oooooooooo...................................","food":".....................................l....l...........l....l.........l....l.......................oooooooooooo...olmlmlmlmlmlmo..oooooooooooooo..ommmmmmmmmmmdo...ommmmmmmmmdo....ommmmmmmmddo.....oddddddddo.......oooooooo....................................","balm":".....................................................oooooo..........ommmdo.........oooooooo.......ollllllllo......olllmmlllo......ollmmmmllo......olllmmlllo......ollllllllo......oddddddddo.......oooooooo....................................................","cat":"..................................oo........oo....olo......olo....olmo....omlo....olmmoooommlo....ommmmmmmmmmo...ommmmmmmmmmmmo..ommloommmmoolmo.ommmmmmmmmmmmo..ommmmmoommmmmo...ommmlmmlmmmo.....oommmmmmoo........oooooo.....................................","smoke":"......................................oo.oo...........olooloo.........olooloo......ooooooooooo.....ommmmmmmmdo.....ommmmmmmmdo.....olllllllllo.....olloooolllo.....olllllllllo.....ommmmmmmmdo.....ommmmmmmmdo.....ooooooooooo..................................","yu":".................................................................oooooooooooooo..odlllllllllldo..oloollllllooll..olllooooooolllo.olllllloolllllo.ollllllllllllo..ollllllllllllo..oooooooooooooo.................................................................","guard":".......................oo.............oddo.............oo.............olmo............olmo...........olmmdo.........olmmmmdo........ollllllo........olloollo........ollllllo........olmmmmdo........olmmmmdo........oooooooo....................................","ink":"......................................................................oooo..........oollllloo......ollllollllo....ollollolollo....ollllllllllo...ollllllllllllo..ommllllllllmmo..oddmmmmmmmmddo...oooooooooooo..................................................","lens":"....................................ooooo..........ollllmo........ollmmmmmo.......olmmmmmmo.......olmmmmmmo.......ommmmmmmo........ommmmmo..........ooooodo..............oddo.............oddo.............oddo.............oo..................................","tape":".................................................oooooooooooooo..ommmmmmmmmmmmo..ollllllllllllo..olloollllloolo..olodoolloodolo..olloollllloolo..ollllllllllllo..ommmooooooommo..ommommmmmmommo..oooooooooooooo................................................."});PX.wmom=PX.water;PX.med=PX.pill;PX.power=PX.bulb;PX.tel=PX.phone;
 Object.assign(PX,{"inh": "....................................oooooo..........olllmo..........olllmo..........oooooo..........ommmdo..........ommmdo..........ommmdo..........ommmdooooo......ommmmmmmmdo.....ommmmmmmmdo.....oddddddddoo.....oooooooooo..................................", "slp": "..................................................oooooooooooo....ommmmmmmmmmo....omllomllomlo....omllomllomlo....ommmmmmmmmmo....omllomllomlo....omllomllomlo....ommmmmmmmmmo....oddddddddddo....oooooooooooo.................................................."});PX.bp=PX.pill;
+PX.meat='............................................................oo............oollo..........ollmmo........oollmmo........ollmmoo........ollmmo........oollmmo........ollmmoo.........olmmdo...........oddo.............oo..........................................';
 const pxSvg=k=>{const g=PX[k];let r='';for(let y=0;y<16;y++)for(let x=0;x<16;){const c=g[y*16+x];let w=1;while(x+w<16&&g[y*16+x+w]==c)w++;if(c!='.')r+=`<rect class="p${c}" x="${x}" y="${y}" width="${w}" height="1"/>`;x+=w}return`<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`};
 // 水價每晚漲；水的新聞准播過，全城搶水，漲得更快。第四夜架上只剩一瓶，給媽媽或自己喝
 const wtPr=n=>(S.f.water=='p'?[.5,1,2,3]:[.3,.5,1,2])[Math.min(3,n)],wtOld=()=>S.n?wtPr(S.n-1):S.f.water=='p'?.3:0,isW=i=>i=='water'||i=='wmom',
 wtT=()=>{const w=BUY.find(a=>a[0]=='water'),m=BUY.find(a=>a[0]=='wmom'),last=S.n==3;w[2]=m[2]=wtPr(S.n);w[1]=last?'礦泉水 600ml':'礦泉水 2000ml';w[3]=last?'最後一瓶。自己喝，媽媽喝水龍頭的':'不買，就得喝水龍頭的水'},
 stGrid=()=>{const t=S.st;if(!t||!S.n)return'';const c=(k,i,ok)=>`<figure class="${ok?'':'x'}" role="img" aria-label="${k}${ok?'':'，斷了'}">${pxSvg(i)}<figcaption>${k}</figcaption></figure>`;return`<div id="stg"><div><small>家</small>${c('藥','pill',t.med)}${c('水','water',t.mom)}${c('燈','bulb',t.power)}</div><div><small>你</small>${c('水','water',t.me)}${c('手','hand',!S.sick)}</div><div><small>阿寧</small>${c('話','phone',t.tel)}</div></div>`},
 rentLine=()=>{const t=S.st;return!S.n||!t||t.rent!==false?'':`<p>${S.hos?'房租沒繳出來。房東把電話打到病房找她，說明天要六百。':'房租沒繳出來。房東在門上貼了紙條：明天要繳六百。'}</p>`}, wtLine=()=>S.n!=4||!S.wt?'':`<p>${S.wt=='mom'?'出門的時候，媽媽床頭那瓶水還沒打開。':'出門的時候，媽媽正在接水龍頭的水。'}</p>`;
-function pay(){medT();wtT();S.ph='pay';S.gone=S.gone||[];SHP.at=0;if(!S.stock||S.stock.bp==null){S.stock=mkStock();S.grab=0;S.none=Object.keys(S.stock).filter(i=>!S.stock[i]);S.gone=[...S.none]}S.none=S.none||[];if(S.shut){S.gone=[...SHG,'cat'];S.none=[...SHG,'cat']}else if(S.dfn>0&&S.helped!==S.n){S.helped=S.n;S.hlp=S.n<2?'water':'bp';S.inv=S.inv||{};S.inv[S.hlp]=(S.inv[S.hlp]||0)+1;save()}S.buy=(S.buy||[]).filter(i=>typeof i=='string'&&i!='rent'&&!S.gone.includes(i));
+function pay(){medT();wtT();S.ph='pay';S.gone=S.gone||[];SHP.at=0;if(!S.stock||S.stock.bp==null){S.stock=mkStock();S.grab=0;S.none=Object.keys(S.stock).filter(i=>!S.stock[i]);S.gone=[...S.none]}S.none=S.none||[];if(S.shut){S.gone=[...SHG,'cat','meat'];S.none=[...SHG,'cat','meat'];(S.fed=S.fed||{})[S.n]=1}else if(S.dfn>0&&S.helped!==S.n){S.helped=S.n;S.hlp=S.n<2?'water':'bp';S.inv=S.inv||{};S.inv[S.hlp]=(S.inv[S.hlp]||0)+1;save()}S.buy=(S.buy||[]).filter(i=>typeof i=='string'&&i!='rent'&&!S.gone.includes(i));
  const R=BUY.find(b=>b[0]=='rent'),due=S.owe?6:3,broke=Math.round(S.m*10)/10<due;R[2]=due;
  R[3]=broke?(S.owe?'繳不出來。今晚就得搬走':'錢不夠，先欠著。明天要繳六百'):S.owe?'含昨天欠的三百。一定要繳':'一定要繳';
  if(!broke){S.buy.unshift('rent');let left=S.m;S.buy=S.buy.filter(i=>{const v=BUY.find(b=>b[0]==i)[2];if(v>left+1e-9)return false;left-=v;return true})}save();const L=BUY.filter(b=>!b[5]||b[5]()),price=i=>BUY.find(b=>b[0]==i)[2],cost=()=>Math.round(S.buy.reduce((a,i)=>a+price(i),0)*10)/10,h=i=>S.buy.includes(i),swap=i=>S.n==3&&isW(i)?S.buy.filter(j=>j!=i&&isW(j)):[];
@@ -2326,8 +2328,8 @@ E.failed=['不予錄用','測驗不合格。你走下五層樓，下一個來應
 E.evict=['退租','房東把鎖換了。你和媽媽的東西裝在兩個紙箱裡，放在樓梯口。\n藥袋壓在最上面。媽媽問今晚睡哪裡，你說先坐一下。\n副控室打電話來，問你怎麼還沒到。你看著它響到停。'];HOW.evict='房租欠了一次，隔天要繳六百，還是繳不出來。';
 // ══ 彩蛋結局：貓咪拯救世界。餵過貓、同一輪摸滿十次，走到第五夜最後一則。走到以前，數量裡不會算它 ══
 E.cat=['感謝貓咪的努力','黑衣人再也沒有回來。督導室的燈全部熄了，因為貓把插頭拔了。\n水也變清了。牠不喝有味道的水，市政廳連夜修好。\n市長頒了一張獎狀給牠，牠坐在上面。陸督導問可不可以摸一下，他抽到兩百一十七號。\n媽媽說，早就叫你多餵牠一點。\n典禮最後，牠把獎盃推下桌子。全國轉播，沒有人敢剪。'];
-HOW.cat='餵過巷口的貓，同一輪摸滿十次，走到第五夜最後一則。蓋哪顆章都可以。';
-const CATN=10,catOK=()=>own('cat')&&(S.pet||0)>=CATN;
+HOW.cat='前四夜每晚都買貓罐頭或肉條，同一輪摸貓超過二十五次，走到第五夜最後一則。蓋哪顆章都可以。店關門的那晚不算漏餵。';
+const CATN=26,catOK=()=>own('cat')&&(S.pet||0)>=CATN&&[0,1,2,3].every(n=>S.fed&&S.fed[n]);
 let catT=0;const catU=()=>still?1.6:(performance.now()-catT)/1000;
 // i 是貓的姿勢（同 CTP），x、y 是腳底中間，h 是高
 const catPic=(i,x,y,h,a=0)=>{const im=CTI[i];if(!im.complete||!im.naturalWidth)return;const w=h*im.naturalWidth/im.naturalHeight;g.save();g.translate(x,y);g.rotate(a);g.imageSmoothingQuality='high';g.drawImage(im,-w/2,-h,w,h);g.restore()},
