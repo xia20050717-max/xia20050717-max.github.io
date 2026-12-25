@@ -54,9 +54,6 @@ async function unpeek(f){if(pzb)return;if(!pz||still)return f();pzb=1;lock();pz.
 // ── 換頁：短短的交叉淡化。瀏覽器不支援就照舊 ──
 function fade(run,end){if(!document.startViewTransition||document.hidden)return 0;let ran=0;const go=()=>{if(!ran){ran=1;run()}},pic=async()=>{go();const s=view.sc,k=s.startsWith?.('pic:')&&BIG[s.slice(4)];if(k&&k.decode)await Promise.race([k.decode().catch(()=>0),wait(500)]);end()};
  let v;try{v=document.startViewTransition(pic)}catch(e){return 0}v.ready.catch(()=>0);v.finished.catch(()=>0);return 1}
-// ── 核對結果：在畫面中間停一下 ──
-const vsb=mk('vsb',G);vsb.hidden=true;let vst=0;
-function vs(V,bad){window.clearTimeout(vst);const t=['','',''].map((_,i)=>document.createElement(i==1?'i':'b'));t[0].textContent=V[0];t[1].textContent=bad==1?'≠':bad?'／':'＝';t[2].textContent=V[1];vsb.className=bad==1?'bad':'';vsb.replaceChildren(...t);vsb.hidden=true;void vsb.offsetWidth;vsb.hidden=false;vst=window.setTimeout(()=>vsb.hidden=true,1900)}
 // ── 已經選了哪一項：抬頭低頭都看得到，點一下取消 ──
 const pick=document.createElement('button');pick.id='pick';pick.hidden=true;G.append(pick);pick.onclick=()=>{if(sel)FO.cmp(sel)};
 function picked(){let h='';if(sel&&S.ph=='card'&&$('over').hidden&&!turned){if(!sel.isConnected){const{k,v}=sel.dataset,m=[...document.querySelectorAll('#mm .rw,#fo .fm [data-k],#cardbox .cb [data-k],#tv .fd')].find(e=>e.dataset.k==k&&e.dataset.v==v);if(m){sel=m;m.classList.add('on')}}
@@ -81,4 +78,4 @@ const lbl=()=>done.style.setProperty('--n',`"已審 ${done.dataset.n||0} 件"`);
 setInterval(()=>{if(!S||!S.d)return;const n=S.n+'.'+(S.rv|0);if(n!=nt){nt=n;done.innerHTML='';done.dataset.n=0}done.hidden=!+done.dataset.n||S.ph!='card'&&S.ph!='res';if(up&&!turned&&$('over').hidden)seenK=kOf();memo();{const w=$('wom');if(w&&(w.dataset.k!=kOf()||S.ph!='card')){w.remove();$('wor')?.remove()}}
  const b=!turned&&$('over').hidden&&S.ph!='end';key.hidden=!b||!!P0()||!$('fax').hidden||!$('call').hidden||!$('sht').hidden||!$('dw').hidden||!!$('tup');G.classList.toggle('solo',!$('form').hidden)},200);
 G.classList.add('isup');lab_();
-return{peek,unpeek,fade,vs,look,pile,letter,head,back,slot,meet,get up(){return up}}})();
+return{peek,unpeek,fade,look,pile,letter,head,back,slot,meet,get up(){return up}}})();

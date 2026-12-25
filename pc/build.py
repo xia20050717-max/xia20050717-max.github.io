@@ -76,9 +76,6 @@ sub("/*CUT*/", "if(LS&&LSP.fade(()=>{cs=2;try{while(cq.length)cq.shift()()}final
 # 教學放在左邊固定的一欄
 sub("B.hidden=true;$('desk').append(B);", "B.hidden=true;(LS?$('game'):$('desk')).append(B);")
 sub("const tuNb=(h,k)=>{", "const tuNb=(h,k)=>{if(LS)h=0;")
-# 核對結果寫在畫面中間
-sub("mark();buzzr();", "mark();buzzr();if(LS)LSP.vs(V,1);")
-sub("e.classList.add('eq');tip(t)}", "e.classList.add('eq');tip(t);if(LS)LSP.vs(V,V[0]==V[1]?0:2)}")
 sub(" to?run():setTimeout(run,still?1:280)}", " to&&!w0?run():setTimeout(run,still?1:to?w0:280)}")
 # 傳真：紙一有聲音就看得到，聲音晚多少（藍牙耳機）畫面就跟著晚多少
 sub("let h=0,n=0;\n const fin=", "const lag=LS&&ac?Math.min(400,1e3*(ac.outputLatency||ac.baseLatency||0)):0;let h=LS?38:0,n=0;if(LS)for(const a of[0,.17,.34,.5,.67,.84,1.05,1.45,1.75])setTimeout(()=>F.hidden||faxArt(a*100|0),a*1e3+lag);\n const fin=")
