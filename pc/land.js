@@ -94,13 +94,39 @@ setInterval(()=>{if(!S||!S.d)return;const n=S.n+'.'+(S.rv|0);if(n!=nt){nt=n;done
  const b=!turned&&$('over').hidden&&S.ph!='end';key.hidden=!b||!!P0()||!$('fax').hidden||!$('call').hidden||!$('sht').hidden||!$('dw').hidden||!!$('tup');G.classList.toggle('solo',!$('form').hidden)},200);
 G.classList.add('isup');lab_();
 return{peek,unpeek,lens,fade,look,pile,letter,head,back,slot,meet,get up(){return up}}})();
-// ── 前情提要：先看昨晚的播出紀錄，再看今天 ──
-{const o=intro,WD={p:'播出',k:'駁回',e:'改寫'},DAY=['','shop','stairs','chair','door'];let seen=-1;
+// ── 前情提要：昨晚的播出紀錄，今天發生的事，阿寧的電話。每夜一張圖（GPT 畫的灰階圖，這裡上四色網點） ──
+{const o=intro,WD={p:'播出',k:'駁回',e:'改寫'},INK=['','pur','mus','tea','red'],D=270;let seen=-1,ph=0;
+ const IM={},SRC=%DAY%;for(const k in SRC){IM[k]=new Image();IM[k].src=SRC[k]}
+ const BY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v=>(v+.5)/16-.5),px={};
+ const gray=n=>{if(px[n])return px[n];if(!IM[n].complete||!IM[n].naturalWidth)return null;const c=document.createElement('canvas');c.width=c.height=D;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(IM[n],0,0,D,D);const d=x.getImageData(0,0,D,D).data,a=px[n]=new Float32Array(D*D);const f=(r,g)=>{x.filter=`blur(${r}px)`;x.drawImage(IM[n],0,0,D,D);return g(x.getImageData(0,0,D,D).data)},B=f(5,e=>Float32Array.from({length:D*D},(_,i)=>e[i*4]));
+  // 壓掉底黑，把輪廓提出來，暗處的貓才看得見
+  for(let i=0;i<a.length;i++){const v=Math.max(0,d[i*4]-15)/240+(d[i*4]-B[i])/255*.8;a[i]=Math.max(0,Math.min(1,Math.pow(Math.max(0,v),.66)*1.1))}return a};
+ // 會動的地方：[左, 上, 右, 下, 種類]，單位是整張圖的比例；1 積水 2 蒸氣 3 雨 4 電話的光
+ const MOVE={1:[[.17,.86,.8,1,1]],2:[[.33,.46,.47,.6,2],[.3,.84,.95,1,1]],3:[[.17,.02,.4,.35,3],[.19,.53,.3,.62,4]],4:[]},mk={};
+ const mask=n=>{if(mk[n])return mk[n];const m=mk[n]=new Uint8Array(D*D);for(const[l,u,r,b,k]of MOVE[n])for(let y=u*D|0;y<b*D;y++)m.fill(k,y*D+(l*D|0),y*D+Math.min(D,r*D|0));return m};
+ const paint=(n,cv)=>{const x=cv.getContext('2d'),im=x.createImageData(D,D),q=im.data.fill(255),C=PAL[INK[n]],M=mask(n);return t=>{const a=gray(n);if(!a)return;
+  const dip=!still&&Math.sin(t*2.1)+Math.sin(t*5.7)>1.86?.74:1,gl=.86+.14*Math.sin(t*4),rt=Math.floor(t*90);
+  for(let y=0,i=0;y<D;y++){const wv=Math.round(Math.sin(y*.6+t*2.4)*2);for(let X=0;X<D;X++,i++){let v=a[i];const k=still?0:M[i];
+   if(k==1)v=a[y*D+Math.max(0,Math.min(D-1,X+wv))];
+   else if(k==2)v+=.16*Math.sin(X*.37+y*.21+t*3.2)*Math.min(1,v*2);
+   else if(k==3){if(v<.45&&(X*7+X*X%11*5+D*4-(y-rt)%D)%53<4)v+=.2}
+   else if(k==4)v*=gl;
+   if(v>.12)v*=dip;const m=Math.round(v*3+BY[(y&3)*4+(X&3)]*.95+(still?0:(Math.random()-.5)*.07)),c=C[m<0?0:m>3?3:m],o=i*4;q[o]=c[0];q[o+1]=c[1];q[o+2]=c[2]}}
+  x.putImageData(im,0,0)}};
  const rc=recap;recap=()=>LS?'':rc();
+ // ph：0 今天發生的事，1 接阿寧的電話
  intro=function(){
   const n=S.n,L=n?S.d[n-1].filter(i=>WD[S.f[i]]&&i!='note'):[];
-  if(LS&&L.length&&seen!=n){seen=n;setRun();S.ph='intro';save();
+  if(LS&&L.length&&seen!=n){seen=n;ph=0;setRun();S.ph='intro';save();
    show('city',['','nit','pur','mus','tea'][n],`<h1>昨晚</h1><div class="logs"><header><b>播出紀錄</b><span>${['','第一夜','第二夜','第三夜','第四夜'][n]}</span></header><ol>${L.map((i,k)=>`<li class="${S.f[i]}" style="--i:${k}"><time>${k+1}</time><span>${val(ALL[i].h)}</span><b>${WD[S.f[i]]}</b></li>`).join('')}</ol><footer>窗外還有 ${S.l} 扇燈</footer></div><button class="go" id="go">繼續</button>`,'wind');
    $('go').onclick=()=>{paper();intro()};return}
-  seen=-1;o()};
- const sh=show;show=function(sc,...a){const d=LS&&S&&S.ph=='intro'&&S.n&&!a[1].includes('"logs"');sh(d&&sc=='city'?DAY[S.n]:sc,...a);if(d)$('page').querySelector('section').classList.add('day')}}
+  if(LS&&n&&n<4&&!ph&&S.call){S.hold=S.call;S.call=''}
+  if(ph&&S.hold){S.call=S.hold;S.hold=''}
+  o()};
+ const sh=show;show=function(sc,pal,h,...a){const d=LS&&S&&S.ph=='intro'&&S.n&&!h.includes('"logs"');if(!d)return sh(sc,pal,h,...a);
+  if(ph){const b=document.createElement('div');b.innerHTML=h;for(const e of[...b.children])if(!/^(H1|BUTTON)$/.test(e.tagName)&&e.id!='tk'&&!e.classList.contains('pcs'))e.remove();sh(sc,pal,b.innerHTML,...a);ph=0;seen=-1;return}
+  sh('city',pal,h,...a);const cv=view.cv;cv.width=cv.height=D;view.fx=paint(S.n,cv);cv.setAttribute('aria-label',['','快空了的水架','蛋餅攤旁的三張空椅子','床邊的電話和貓','桌上兩個茶杯和打卡鐘'][S.n]);
+  $('page').querySelector('section').classList.add('day');
+  if(!S.hold){seen=-1;return}
+  $('page').querySelector('.pcs')?.remove();
+  queueMicrotask(()=>{const g=$('go');g.textContent='接阿寧的電話';g.onclick=()=>{paper();ph=1;intro()}})}}

@@ -16,6 +16,7 @@ def sub(a, b, n=1):
     s = s.replace(a, b)
 
 art = {p.stem: 'data:image/png;base64,' + base64.b64encode(p.read_bytes()).decode() for p in (D / 'art').glob('*.png')}
+day = '{' + ','.join(f'{p.stem[3:]}:"data:image/webp;base64,' + base64.b64encode(p.read_bytes()).decode() + '"' for p in sorted((D / 'art').glob('day*.webp'))) + '}'
 css = re.sub(r'%(\w+)%', lambda m: art[m[1]], (D / 'land.css').read_text(encoding='utf8')) + (D / 'set.css').read_text(encoding='utf8')
 
 # ── 後台版自己的存檔，不和正式版混在一起 ──
@@ -94,7 +95,7 @@ sub("function tuMeet(id){", "function tuMeet(id){if(LS){S.tu[id]=2;save();return
 sub("if(S.ph=='res'||S.hit||z==1){", "if(LS?!LSP.up:S.ph=='res'||S.hit||z==1){")
 sub("/*ADMIN*/", '' if PLAY else (D / 'panel.js').read_text(encoding='utf8'))
 i = s.rindex('hot?.ready?hot.ready')
-s = s[:i] + ''.join((D / f).read_text(encoding='utf8') + '\n' for f in ('land.js', 'talk.js', 'set.js', 'pad.js')) + s[i:]
+s = s[:i] + ''.join((D / f).read_text(encoding='utf8') + '\n' for f in ('land.js', 'talk.js', 'set.js', 'pad.js')).replace('%DAY%', day) + s[i:]
 sub("if(navigator.vibrate)navigator.vibrate(70);", "if(LS)PCS.pad.rumble(1,110);else if(navigator.vibrate)navigator.vibrate(70);")
 sub("tip('電話響了。點一下電話接起來。',2)}", "tip('電話響了。點一下電話接起來。',2);if(LS)LSP.look(1)}")  # 桌上沒有稿子，先抬頭才看得到電話
 for a, b in __import__('json').loads((D / 'hooks.json').read_text(encoding='utf8')):
