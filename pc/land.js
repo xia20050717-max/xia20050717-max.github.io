@@ -2,14 +2,14 @@
 var LSP=null;
 if(LS)LSP=(()=>{
 // 稿子整張攤在桌上，不用再放大
-Object.assign(LU[0],{t:'「先整張讀完。小許第一天也是只看標題。」',g:()=>[],c:'',b:'讀完了'});LU[1].c='點稿子的「離開人數」，再抬頭點電視上的「門口人數」';
+Object.assign(LU[0],{t:'「先整張讀完。小許第一天也是只看標題。」',g:()=>[],c:'',b:'讀完了'});LU[1].c='點稿子的「離開人數」，再點右上角小螢幕的「門口人數」';
 const G=$('game'),mk=(i,p)=>{const e=document.createElement('div');e.id=i;p.append(e);return e},W=mk('wld',G),U=mk('up',W),N=mk('dn',W);
 G.prepend(W);U.append($('tv'),$('shelf'));const fr=mk('lfr',U);U.append($('top'));N.append($('desk'),$('tray'));
 const g2=document.createElement('canvas');g2.id='glow';g2.width=320;g2.height=180;$('desk').insertBefore(g2,$('dk').nextSibling);
-G.append($('ost'),$('tip'));const done=mk('done',N),mm=mk('mm',N),key=document.createElement('button');key.id='lk';G.append(key);
-let up=1,seenK='';
+G.append($('ost'),$('tip'));const done=mk('done',N),stv=mk('stv',N),mm=mk('mm',stv),key=document.createElement('button');key.id='lk';G.append(key);
+let up=1;
 // ── 抬頭、低頭 ──
-function look(v,quiet){v=v?1:0;if(v==up)return;if(turned||P0()||!$('over').hidden)return;up=v;G.classList.toggle('isup',!!up);if(!quiet)hiss(.16,.16,420);if(up)memo(1);lab_()}
+function look(v,quiet){v=v?1:0;if(v==up)return;if(turned||P0()||!$('over').hidden)return;up=v;G.classList.toggle('isup',!!up);if(!quiet)hiss(.16,.16,420);if(up)memo();lab_()}
 const P0=()=>document.querySelector('#tray .sp.up,#tray .sp.away'),lab_=()=>key.innerHTML=up?'<b>S</b>低頭看稿':'<b>W</b>抬頭';
 key.onclick=()=>look(!up);
 // 對話打到一半：空白鍵、Enter 或點畫面任何地方，整段一次出來；已經整段了就翻下一頁。選項不會被按到
@@ -30,9 +30,11 @@ addEventListener('pointerup',()=>tq=null,true);
 // 抬頭時看得到一截稿子，點它也會低頭
 N.addEventListener('click',e=>{if(up&&!turned){e.stopPropagation();e.preventDefault();look(0)}},true);
 let ed_=0;addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;const y=e.clientY,t=up?y>512:y<4;if(!t||e.buttons||e.clientX>955){clearTimeout(ed_);ed_=0;return}if(!ed_)ed_=setTimeout(()=>{ed_=0;look(!up)},160)});
-// ── 抬頭看過，電視上的日期和數字就抄在桌上的便條 ──
+// ── 嵌在桌面的小螢幕：跟電視播同一個畫面，下面是同樣的日期和數字；點畫面就抬頭看大的 ──
+const sb_=document.createElement('button'),sc_=document.createElement('canvas');sb_.id='stb';sb_.type='button';sb_.setAttribute('aria-label','抬頭看電視');sb_.append(sc_);stv.prepend(sb_);sb_.onclick=()=>look(1);
+setInterval(()=>{if(document.hidden||up||turned||!$('over').hidden)return;const s=$('scr');if(sc_.width!=s.width||sc_.height!=s.height){sc_.width=s.width;sc_.height=s.height}sc_.getContext('2d').drawImage(s,0,0)},80);
 const tvs=()=>['tc','tg'].map($).filter(e=>!e.hidden&&e.dataset.k),kOf=()=>S&&S.d?[S.n,S.i,S.ph,S.rv].join():'';
-function memo(now){const k=kOf();if(now)seenK=k;const L=seenK==k&&S.ph=='card'?tvs():[],h=L.map(e=>`<div class="rw" data-k="${e.dataset.k}" data-v="${e.dataset.v}">${e.innerHTML}</div>`).join('');if(mm.dataset.h!==h){mm.dataset.h=h;mm.innerHTML=h}mm.hidden=!h}
+function memo(){const L=S&&S.ph=='card'?tvs():[],h=L.map(e=>`<div class="rw" data-k="${e.dataset.k}" data-v="${e.dataset.v}">${e.innerHTML}</div>`).join('');if(mm.dataset.h!==h){mm.dataset.h=h;mm.innerHTML=h}mm.hidden=!h}
 mm.onclick=e=>{const w=e.target.closest('.rw');if(w)FO.cmp(w)};
 // ── 電視的光：拿當下那一格畫面，上下翻過來鋪在桌上 ──
 const sm=document.createElement('canvas');sm.width=20;sm.height=10;const sx=sm.getContext('2d',{willReadFrequently:true}),BY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
@@ -41,7 +43,7 @@ function glow(){if(document.hidden||up||!$('over').hidden||turned)return;const c
  for(let y=0;y<170;y++){const t=y/170,h=125+65*t,f=(1-t)**.85;for(let i=0;i<320;i++){const u=(i-150)/h,e=1-Math.max(0,Math.abs(u)-.72)/.42;if(e<=0)continue;const a=Math.max(0,Math.min(19,(u*.5+.5)*19|0)),b=Math.max(0,9-(t*9|0)),o=(b*20+a)*4,m=Math.max(d[o],d[o+1],d[o+2]),v=(m/255)**1.2*f*e*gn*16,z=BY[(y&3)*4+(i&3)];if(v<=z+.5)continue;const n=(y*320+i)*4,k=Math.min(1.5,215/(m+20));D[n]=d[o]*k;D[n+1]=d[o+1]*k;D[n+2]=d[o+2]*k;D[n+3]=v>z+7?190:115}}x.putImageData(im,0,0)}
 setInterval(glow,120);
 // ── 轉頭：先抬起頭才轉，轉回來再低回去 ──
-let wd=0;function head(){wd=!up;if(up)return 0;up=1;G.classList.add('isup');memo(1);lab_();return 0}
+let wd=0;function head(){wd=!up;if(up)return 0;up=1;G.classList.add('isup');memo();lab_();return 0}
 function back(){if(wd){wd=0;up=0;G.classList.remove('isup');lab_()}return 0}
 // ── 貓眼：鏡頭從門板推進去，推到洞口跟鏡片一樣大，再換成外面的畫面 ──
 let pz=null,pzb=0;// 倍率照等比放大，看起來才是用同樣的速度湊過去，不會一開頭就衝到底
@@ -88,7 +90,7 @@ function letter(l,f){lq.hidden=!l;lq.className='';if(!l){lq.innerHTML='';return}
 // ── 審完的夾子疊在桌子左邊 ──
 function pile(fo){const i=document.createElement('i');i.className=fo.className.includes('gd')?'gd':'kr';i.style.rotate=(Math.random()*7-3.5).toFixed(1)+'deg';i.style.translate=(Math.random()*12|0)+'px '+(Math.random()*10|0)+'px';i.innerHTML='<s class="C"></s>';if(done.children.length>7)done.firstChild.remove();done.append(i);done.dataset.n=(+done.dataset.n||0)+1;lbl()}
 const lbl=()=>done.style.setProperty('--n',`"已審 ${done.dataset.n||0} 件"`);let nt=null;
-setInterval(()=>{if(!S||!S.d)return;const n=S.n+'.'+(S.rv|0);if(n!=nt){nt=n;done.innerHTML='';done.dataset.n=0}done.hidden=!+done.dataset.n||S.ph!='card'&&S.ph!='res';if(up&&!turned&&$('over').hidden)seenK=kOf();memo();{const w=$('wom');if(w&&(w.dataset.k!=kOf()||S.ph!='card')){w.remove();$('wor')?.remove()}}
+setInterval(()=>{if(!S||!S.d)return;const n=S.n+'.'+(S.rv|0);if(n!=nt){nt=n;done.innerHTML='';done.dataset.n=0}done.hidden=!+done.dataset.n||S.ph!='card'&&S.ph!='res';memo();{const w=$('wom');if(w&&(w.dataset.k!=kOf()||S.ph!='card')){w.remove();$('wor')?.remove()}}
  const b=!turned&&$('over').hidden&&S.ph!='end';key.hidden=!b||!!P0()||!$('fax').hidden||!$('call').hidden||!$('sht').hidden||!$('dw').hidden||!!$('tup');G.classList.toggle('solo',!$('form').hidden)},200);
 G.classList.add('isup');lab_();
 return{peek,unpeek,lens,fade,look,pile,letter,head,back,slot,meet,get up(){return up}}})();

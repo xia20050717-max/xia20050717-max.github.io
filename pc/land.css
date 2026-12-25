@@ -38,7 +38,10 @@
 .ls #cardbox{left:466px!important;top:18px!important;font-size:14px}
 .ls #tbl #item{font-size:9.6px}
 .ls #nb{right:auto;bottom:auto;left:662px;top:326px;width:284px;height:auto;max-height:112px;padding:5px 20px 8px;font-size:13px;line-height:1.5}.ls #nb b{font-size:14px}.ls #nb span{white-space:normal!important}
-.ls #mm{position:absolute;left:842px;top:62px;width:106px;padding:8px 7px 7px;background:#e6c566;color:#1f1216;box-shadow:3px 4px 0 #1208128c;font:700 14px/1.35 "LXGW WenKai TC",serif;rotate:2.4deg;-webkit-text-stroke:0;z-index:2}.ls #mm .rw{display:block;padding:3px;border-bottom:1px dotted #1f121677;cursor:pointer;white-space:normal}.ls #mm .rw:last-child{border:0}.ls #mm span{display:block;font-size:11.5px}
+.ls #stv{position:absolute;left:802px;top:54px;width:152px;box-sizing:border-box;padding:10px;background:#4a3a42;box-shadow:inset 0 0 0 2px #1a1018,inset 0 0 0 4px #7d6470,inset 0 0 0 6px #35272f,0 2px 0 2px #120a12;z-index:2}.ls #stv::before,.ls #stv::after{content:"";position:absolute;top:6px;width:4px;height:4px;background:#b59aa6}.ls #stv::before{left:6px}.ls #stv::after{right:6px}
+.ls #stb{display:block;width:132px;height:74px;min-height:0;padding:0;margin:0;border:0;background:#0a0509;outline:2px solid #120a12;clip-path:none;cursor:pointer}.ls #stb:hover{outline-color:#e6c566}.ls #stb canvas{display:block;width:132px;height:74px;image-rendering:auto}
+.ls #mm{margin-top:8px;color:#ecdfc2;font:700 14px/1.35 "Noto Serif TC",serif;-webkit-text-stroke:0}.ls #mm[hidden]{display:none}.ls #mm .rw{display:block;background:#0b1a18;padding:2px 7px 3px;margin-top:4px;cursor:pointer;white-space:normal}.ls #mm span{display:block;font-size:12px;font-weight:400;color:#8fc4b4}.ls #mm .rw:hover{background:#17352f!important}
+
 .ls #pile{font-size:18px;top:60px;height:440px}.ls #pile.in{translate:58px 0}
 .ls #done{position:absolute;left:-250px;top:84px;width:290px;height:352px;pointer-events:none!important;z-index:0}.ls #done i{position:absolute;inset:0;font-size:20px;background-size:580px 450px;background-size:290px 450px;image-rendering:pixelated;box-shadow:4px 5px 0 #1208128c}.ls #done::after{content:var(--n);position:absolute;left:252px;top:-34px;background:#0d0509e6;color:var(--yel);font-size:13px;line-height:1.5;padding:1px 7px;white-space:nowrap}
 .ls #dn>#done{order:-1}.ls #tbl{z-index:1}
