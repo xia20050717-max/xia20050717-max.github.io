@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>今晚沒有壞消息（後台）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cactus+Classical+Serif&family=LXGW+WenKai+TC:wght@700&family=Noto+Serif+TC:wght@900&display=swap">
+<style>html,body{margin:0;height:100%;background:#0b060b;overflow:hidden;color-scheme:dark}iframe{position:absolute;border:0;transform-origin:0 0;background:#0b060b}</style></head><body>
+<script type="text/plain" id="g">%GAME%</script>
+<script>
+// 電腦：遊戲畫在 960×540 裡，再整個放大；右邊多留一條放測試選單。手機直拿：直版
+const T=document.getElementById('g').textContent.replace(/<\\\/script/g,'</script').replace(/<\\!--/g,'<!--'),tall=()=>innerHeight>innerWidth&&innerWidth<900;let F=null,mode=null,side=300;
+function fit(){const m=tall()?'p':'ls';if(m!=mode){mode=m;F?.remove();F=document.createElement('iframe');F.title='今晚沒有壞消息';F.allow='autoplay';F.srcdoc=m=='ls'?T.replace('<html lang="zh-Hant">','<html lang="zh-Hant" class="ls">'):T;document.body.append(F)}
+ if(m=='p'){F.style.cssText='width:100%;height:100%;left:0;top:0';return}
+ const w=960+side,k=Math.min(innerWidth/w,innerHeight/540);F.style.cssText=`width:${w}px;height:540px;transform:scale(${k});left:${(innerWidth-w*k)/2}px;top:${(innerHeight-540*k)/2}px`}
+addEventListener('resize',fit);addEventListener('message',e=>{if(e.source==F?.contentWindow&&e.data&&typeof e.data.side=='number'){side=Math.max(0,Math.min(400,e.data.side));fit()}});fit();
+</script></body></html>

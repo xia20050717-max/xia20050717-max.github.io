@@ -1,0 +1,10 @@
+[
+[
+"m=(box.id=='talk'?H-(H<700&&VIS[S.n].x?.()?166:200)*unit():H*.57)",
+"m=(box.id=='talk'?LS?430:H-(H<700&&VIS[S.n].x?.()?166:200)*unit():LS?460:H*.57)"
+],
+[
+"const H=Math.max(400,Math.min(620,Math.round(240*document.body.clientHeight/Math.min(innerWidth,560))));",
+"const H=LS?250:Math.max(400,Math.min(620,Math.round(240*document.body.clientHeight/Math.min(innerWidth,560))));"
+]
+]
