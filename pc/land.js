@@ -38,8 +38,25 @@ function glow(){if(document.hidden||up||!$('over').hidden||turned)return;const c
  for(let y=0;y<170;y++){const t=y/170,h=125+65*t,f=(1-t)**.85;for(let i=0;i<320;i++){const u=(i-150)/h,e=1-Math.max(0,Math.abs(u)-.72)/.42;if(e<=0)continue;const a=Math.max(0,Math.min(19,(u*.5+.5)*19|0)),b=Math.max(0,9-(t*9|0)),o=(b*20+a)*4,m=Math.max(d[o],d[o+1],d[o+2]),v=(m/255)**1.2*f*e*gn*16,z=BY[(y&3)*4+(i&3)];if(v<=z+.5)continue;const n=(y*320+i)*4,k=Math.min(1.5,215/(m+20));D[n]=d[o]*k;D[n+1]=d[o+1]*k;D[n+2]=d[o+2]*k;D[n+3]=v>z+7?190:115}}x.putImageData(im,0,0)}
 setInterval(glow,120);
 // ── 轉頭：先抬起頭才轉，轉回來再低回去 ──
-let wd=0;function head(){wd=!up;if(up)return 0;up=1;G.classList.add('isup');memo(1);lab_();return 330}
-function back(){if(wd){wd=0;window.setTimeout(()=>look(0),260)}}
+let wd=0;function head(){wd=!up;if(up)return 0;up=1;G.classList.add('isup');memo(1);lab_();return 0}
+function back(){if(wd){wd=0;up=0;G.classList.remove('isup');lab_()}return 0}
+// ── 貓眼：鏡頭從門板推進去，推到洞口跟鏡片一樣大，再換成外面的畫面 ──
+let pz=null,pzb=0;const Z=[{transform:'none'},{transform:'translate(-1px,107px) scale(19)'}],wait=ms=>new Promise(r=>window.setTimeout(r,ms));
+async function peek(f){if(pzb)return;pzb=1;const d=$('dr');pz?.remove();pz=document.createElement('canvas');pz.id='pkz';pz.width=Math.round(d.width*961/560);pz.height=d.height;{const x=pz.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(sd,d.width,0,pz.width-d.width,pz.height);x.drawImage(d,0,0)}$('turn').append(pz);
+ await pz.animate(Z,{duration:420,easing:'cubic-bezier(.5,0,.85,.6)',fill:'forwards'}).finished;f();await wait(110);await pz.animate([{opacity:1},{opacity:0}],{duration:160,easing:'steps(4)'}).finished;pz.style.visibility='hidden';pzb=0}
+async function unpeek(f){if(pzb)return;if(!pz)return f();pzb=1;pz.style.visibility='';await pz.animate([{opacity:0},{opacity:1}],{duration:120,easing:'steps(3)'}).finished;$('turn').classList.remove('pk');sd.style.visibility='hidden';
+ await pz.animate([Z[1],Z[0]],{duration:380,easing:'cubic-bezier(.2,.6,.3,1)',fill:'forwards'}).finished;f();await wait(130);sd.style.visibility='';pz.remove();pz=null;pzb=0}
+// ── 換頁：短短的交叉淡化。瀏覽器不支援就照舊 ──
+function fade(run,end){if(!document.startViewTransition||document.hidden)return 0;let ran=0;const go=()=>{if(!ran){ran=1;run()}},pic=async()=>{go();const s=view.sc,k=s.startsWith?.('pic:')&&BIG[s.slice(4)];if(k&&k.decode)await Promise.race([k.decode().catch(()=>0),wait(500)]);end()};
+ let v;try{v=document.startViewTransition(pic)}catch(e){return 0}v.ready.catch(()=>0);v.finished.catch(()=>0);return 1}
+// ── 核對結果：在畫面中間停一下 ──
+const vsb=mk('vsb',G);vsb.hidden=true;let vst=0;
+function vs(V,bad){window.clearTimeout(vst);const t=['','',''].map((_,i)=>document.createElement(i==1?'i':'b'));t[0].textContent=V[0];t[1].textContent=bad==1?'≠':bad?'／':'＝';t[2].textContent=V[1];vsb.className=bad==1?'bad':'';vsb.replaceChildren(...t);vsb.hidden=true;void vsb.offsetWidth;vsb.hidden=false;vst=window.setTimeout(()=>vsb.hidden=true,1900)}
+// ── 已經選了哪一項：抬頭低頭都看得到，點一下取消 ──
+const pick=document.createElement('button');pick.id='pick';pick.hidden=true;G.append(pick);pick.onclick=()=>{if(sel)FO.cmp(sel)};
+function picked(){let h='';if(sel&&S.ph=='card'&&$('over').hidden&&!turned){if(!sel.isConnected){const{k,v}=sel.dataset,m=[...document.querySelectorAll('#mm .rw,#fo .fm [data-k],#cardbox .cb [data-k],#tv .fd')].find(e=>e.dataset.k==k&&e.dataset.v==v);if(m){sel=m;m.classList.add('on')}}
+  const n=sel.querySelector('span');h=(n?n.textContent+'　':'')+sel.dataset.v}if(pick.dataset.h!==h){pick.dataset.h=h;pick.textContent=h?`已選　${h}`:'';pick.hidden=!h}}
+CK.si(picked,100);
 // 門的右邊接著同一面牆：拿門那張圖最右邊一條壁紙往右鋪，越遠越暗
 const sd=document.createElement('canvas');sd.id='dside';sd.width=172;sd.height=260;$('turn').append(sd);
 function side(){if(!turned)return;const d=$('dr');if(!d||!d.width)return;const w=d.width,h=d.height,k=7*w/240|0,x=sd.getContext('2d');if(sd.height!=h)sd.height=h;x.imageSmoothingEnabled=false;for(let i=0;i<sd.width;i+=k)x.drawImage(d,w-k,0,k,h,i,0,k,h);for(let y=0;y<h;y++)for(let i=40;i<sd.width;i++)if(BY[(y&3)*4+(i&3)]<(i-40)/9){x.fillStyle='#160c16';x.fillRect(i,y,1,1)}}
@@ -59,4 +76,4 @@ const lbl=()=>done.style.setProperty('--n',`"已審 ${done.dataset.n||0} 件"`);
 setInterval(()=>{if(!S||!S.d)return;const n=S.n+'.'+(S.rv|0);if(n!=nt){nt=n;done.innerHTML='';done.dataset.n=0}done.hidden=!+done.dataset.n||S.ph!='card'&&S.ph!='res';if(up&&!turned&&$('over').hidden)seenK=kOf();memo();{const w=$('wom');if(w&&(w.dataset.k!=kOf()||S.ph!='card')){w.remove();$('wor')?.remove()}}
  const b=!turned&&$('over').hidden&&S.ph!='end';key.hidden=!b||!!P0()||!$('fax').hidden||!$('call').hidden||!$('sht').hidden||!$('dw').hidden||!!$('tup');G.classList.toggle('solo',!$('form').hidden)},200);
 G.classList.add('isup');lab_();
-return{look,pile,letter,head,back,slot,meet,get up(){return up}}})();
+return{peek,unpeek,fade,vs,look,pile,letter,head,back,slot,meet,get up(){return up}}})();

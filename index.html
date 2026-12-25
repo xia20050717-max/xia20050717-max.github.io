@@ -1361,11 +1361,13 @@ function pick(k){
  if(k=='k'&&x.w)S.rj=(S.rj||0)+1;const z=core.has(c.id)?1:.55,sk=S.stk&&S.stk.id==c.id?S.stk:null,free=S.n&&!core.has(c.id)&&x.w&&!x.off&&!sk,lk=free&&(k=='k'||k=='e')&&S.lkn!==S.n&&S.i>=3&&S.t>=30;let extra='',af='';
  if(lk){S.lkn=S.n;S.lk++;S.t=clamp(S.t+5);S.c=clamp(S.c-2);extra+='<br><br>早上你去買早餐，看到有人把它抄在牆上，還抄錯兩個字。';af='不是我喔。真的不是我。……字寫得滿好看的。'}
  if(sk){const C=CALL[sk.n],p=k=='p',v=C[p?5:6];if(!sk.n&&p)S.sub=1;if(sk.n==1)S.son=k;if(sk.a)rel(C[2],(C[2]=='boss')==p?-1:1);S.b=clamp(S.b+v[0]);S.c=clamp(S.c+v[1]);S.t=clamp(S.t+v[2]);clampH(v[3]);extra+=`<br><br>${clead(sk.n,p,sk.a)}${val(C[p?7:8])}`;S.stk=null;document.querySelector('.stk')?.remove()}
- pfPick(c,k,x,sk);S.b=clamp(S.b+Math.round(R[0]*z));S.c=clamp(S.c+Math.round(R[1]*z));S.t=clamp(S.t+Math.round(R[2]*z));S.slip='';
+ const q0=[S.b,S.c,S.t];pfPick(c,k,x,sk);S.b=clamp(S.b+Math.round(R[0]*z));S.c=clamp(S.c+Math.round(R[1]*z));S.t=clamp(S.t+Math.round(R[2]*z));S.slip='';
  if(x.w){const[o,why]=order(c),ok=k==o||(k=='e'&&(o=='k'||S.rv)),sv=!ok&&S.full;if(k=='p'&&!ok){S.df=(S.df||0)+1;S.dfn=(S.dfn||0)+1}if(sv)S.full=0;if(!ok&&!sv)dock=1;vh=1;S.cq=S.cq||[0,0];S.cq[1]++;if(ok)S.cq[0]++;
   if(S.hit){if(k=='p'&&!x.off)S.t=clamp(S.t+4);else if(k=='e'&&x.off)S.t=clamp(S.t+4);else S.b=clamp(S.b+3)}
   const pay=(ok?1.8:sv?0:-1)+(S.hit|0);S.m=Math.max(0,Math.round((S.m+pay)*10)/10);if(!ok&&!sv)S.b=clamp(S.b-2);
-  S.slip=`<small class="${ok?'':'bad'}">${ok?'已依通知辦理，工資 +180 元':'督導室批示：'+why+(sv?'。你在送出前及時補正，沒有扣錢':'。扣 100 元')}${S.hit?`<br>查出${S.hit>1?` ${S.hit} 處`:''}不符，獎金 +${S.hit*100} 元`:''}</small>`}
+  S.slip=`<small class="${ok?'':'bad'}">${ok?'已依通知辦理，工資 +180 元':'督導室批示：'+why+(sv?'。你在送出前及時補正，沒有扣錢':'。扣 100 元')}${S.hit?`<br>查出${S.hit>1?` ${S.hit} 處`:''}不符，獎金 +${S.hit*100} 元`:''}</small>`;
+  // 有扣有加的時候，把實際拿到多少、還留下什麼一次講清楚
+  if(!ok||S.hit){const n=Math.round(pay*100),A=[S.b,S.c,S.t].map((v,i)=>v>q0[i]?['上級','城市','知情'][i]+' ↑':v<q0[i]?['上級','城市','知情'][i]+' ↓':'').filter(Boolean).join('　');S.slip+=`<b class="net">這一件${n<0?'倒扣':'實領'} ${Math.abs(n)} 元</b>${ok?'':`<small>${k=='p'?`違規准播登記在案，累計 ${S.df} 次`:'已登記一次未依通知'}${A?'<br>'+A:''}</small>`}`}}
  if(c.dark)S.l=Math.max(3,Math.min(48,S.l+((x.off?k=='e'||k=='k':k=='p')?(c.id=='list'?6:core.has(c.id)?-1:0):core.has(c.id)?-3:-1)));
  S.res=nmF(R[3]+extra);S.af=nmF(af||AF[k][(S.n*7+S.i*3)%AF[k].length]);S.can=(k=='k'||k=='e')&&x.w&&!x.off&&S.kpn!==S.n?1:0;S.ph='res';save();
  if(c.id=='boss'&&k!='x')return;if(ns&&k!='x')return deed(c,k,()=>{printer();card()});if(x.w&&k!='x')return FO.send().then(()=>{printer();card()});setTimeout(()=>sweep(()=>{printer();card()}),k=='x'?50:750)}
@@ -2012,7 +2014,7 @@ function examFail(){busy=true;S.ph='exf';save();got.failed=1;pfEnds();try{localS
 {const o=CALL[3][3];CALL[3][3]=c=>{const t=typeof o=='function'?o(c):o,a='我講話比較囉唆，不好意思。」\n';return S.f.exam=='p'?t.replace(a,a+'「我那張離職公告，是你蓋的吧？沒關係啦，寫得很好，我從來沒有心情那麼愉快過。」\n'):t}}
 // ══ 打卡：測驗合格才有卡。上班打一次，下班打一次；最後一夜沒有下班 ══
 const PIN=['23:52','23:49','23:55','23:50','23:31'],POUT=['04:03','04:04','04:02','04:05',''];let pT=0;
-const PL=[['人事室的人把一張新的卡片塞給你，墨水還沒乾。\n「上班打一次，下班打一次。沒打，那天就不算有來。」','卡片架上有四十二格，只有你這格是新的。'],['許先生的卡還插在你隔壁那格。','今晚的時間打歪了一點。'],['許先生的卡，昨天也有打。','打卡鐘慢了一分鐘。你站在那裡等它。'],['你的照片被重新貼過，貼得很正。','警衛先看了你的卡，才開門。'],['第五格的下班時間，已經有人幫你打好了。','']];
+const PL=[['人事室的人把一張新的卡片塞給你，墨水還沒乾。\n「上、下班各打一次。卡片別弄丟，薪水照這張算。」','卡片架上有四十二格，只有你這格是新的。'],['許先生的卡還插在你隔壁那格。','今晚的時間打歪了一點。'],['許先生的卡，昨天也有打。','打卡鐘慢了一分鐘。你站在那裡等它。'],['你的照片被重新貼過，貼得很正。','警衛先看了你的卡，才開門。'],['第五格的下班時間，已經有人幫你打好了。','']];
 SC.punch=function(t){sky(66,40);r(0,0,240,135,58);for(let i=0;i<6;i++)r(0,i*24,240,1,44);
  // 卡片架
  r(2,14,44,112,26);for(let i=0;i<14;i++){const x=5+i%2*21,y=18+(i/2|0)*15;r(x,y+4,18,10,46);if(i!=5||pT){r(x+2,y,14,9,rn(i+4)*50+150);r(x+4,y+3,10,1,60)}}r(194,14,44,112,26);for(let i=0;i<14;i++){const x=197+i%2*21,y=18+(i/2|0)*15;r(x,y+4,18,10,46);if(rn(i)>.35){r(x+2,y,14,9,rn(i+9)*50+130);r(x+4,y+3,10,1,60)}}
@@ -2032,7 +2034,7 @@ function punch(k){busy=true;S.ph=k?'pout':'pin';if(k){S.ots=S.ots||{};S.ots[S.n]
 // ══ 換畫面：先暗下去，換好、圖解完再亮 ══
 const CU=document.createElement('div');CU.id='cut';CU.className='on';document.body.append(CU);let cs=2;const cq=[],later=CK.st;
 const lit=()=>{const k=view.sc.startsWith?.('pic:')&&BIG[view.sc.slice(4)],dn=()=>{if(cs!=2)return;cs=0;CU.className=''};if(k&&k.decode)k.decode().then(()=>later(dn,90),dn);else later(dn,70);later(dn,600)};
-function cut(f,o=230){if(still||cs==2)return f();cq.push(f);if(cs)return;cs=1;$('page').inert=true;CU.className='on';later(()=>{cs=2;try{while(cq.length)cq.shift()()}finally{$('page').inert=false;lit()}},o)}
+function cut(f,o=230){if(still||cs==2)return f();cq.push(f);if(cs)return;cs=1;/*CUT*/$('page').inert=true;CU.className='on';later(()=>{cs=2;try{while(cq.length)cq.shift()()}finally{$('page').inert=false;lit()}},o)}
 {const W=f=>(...a)=>cut(()=>f(...a));intro=W(intro);pay=W(pay);homeNight=W(homeNight);jiang=W(jiang);end=W(end);title=W(title);gallery=W(gallery);reveal=W(reveal);pro=W(pro);aft=W(aft);examFail=W(examFail);punch=W(punch);pfile=W(pfile);const c0=card;card=(...a)=>$('over').hidden||cs==2?c0(...a):cut(()=>c0(...a))}
 later(lit,120);
 // ══ 他們記得你怎麼對他 ══
@@ -2791,7 +2793,7 @@ async function fire(c){if(still)return;const L=$('look'),r=L.getBoundingClientRe
 // ── 表單 ──
 const lt=c=>LT[c.id]?val(LT[c.id]):'',fr=a=>`<div class="rw" data-k="${a[1]}" data-v="${a[2]}"><span>${a[0]}</span>${a[2]}</div>`;
 const num_=()=>red(c)?'':`霧收 040${S.n+1}－${String(hs(c.id)%180+12).padStart(3,0)}`;
-const ttl=()=>S.rv?chg(val(c.h),c.a):val(c.h),body=()=>(S.rv?rvText(c):pen(full(c)||val(c.b))).split('|').map(t=>`<p>${t}</p>`).join('');
+const ttl=()=>S.rv?chg(val(c.h),c.a):val(c.h),body=()=>(S.rv?rvText(c):pen(full(c)||val(c.b)).replace(/<u>(.*?)<\/u>/g,(_,a)=>{const F=X[c.id].fx,h=F&&a.includes(F[2])&&F[1]!='date';return`<u class="qt" data-k="${h?F[1]:'q:'+a}" data-v="${h?F[2]:a}">${a}</u>`})).split('|').map(t=>`<p>${t}</p>`).join('');
 const sign=()=>`<div class="sg"><div><small>收發</small>${red(c)?'':`<u>4.${S.n+1} 收</u>`}</div><div><small>打字</small><q>秋霞</q></div><div><small>編輯</small>${S.rv?'<u>改</u>':'<q>閱</q>'}</div><div><small>審稿</small></div></div>`;
 const desk=()=>`<div class="fr me"><div>件號　${num_()}</div></div><div class="fr x"><b>來<br>稿</b><div class="bd"><h3>${ttl()}</h3>${body()}</div></div>${f.form.map(fr).join('')}${sign()}`;
 const form=()=>`<div class="tt">霧港電視台來稿審查表</div><div class="no"><span>件號　${num_()}</span><span>${S.rv?'編輯部修改稿':'第 1 頁，共 1 頁'}</span></div><div class="tb"><div class="fr"><b>來源</b><div>${val(c.s)}</div></div><div class="fr"><b>主旨</b><div><h3>${ttl()}</h3></div></div><div class="fr x"><b>內容</b><div>${body()}</div></div><div class="g2">${f.form.map(fr).join('')}</div>${sign()}</div><div class="fn">${S.dim?'燈太暗了，看不清秋霞畫的鉛筆線。':`附件：證件一份${lt(c)?'、其他':c.id=='list'?'、名單十一頁':''}。本表一式一份，審畢隨件送出。`}</div>`;
@@ -2824,15 +2826,18 @@ function off(){T.hidden=true;$('tray').classList.remove('off');cur='';done=1;op=
 let au=0;const auto=t=>{clearTimeout(au);const k=cur;au=setTimeout(()=>{if(op||done||k!=cur)return;if(bz()||mv||turned||!$('over').hidden||!$('sht').hidden||!$('dw').hidden||document.hidden)return auto(300);open()},still?0:t)};
 async function open(){clearTimeout(au);if(bz()||op||done)return;const k=cur;fb=1;op=1;$('pile').className='in';fo.classList.add('mv');set(fo,0,Math.max(0,Math.min(T.clientHeight-fo.offsetHeight-4,pos(fo)[1])));await an(q('.C'),ry(0,-90),170,4);fo.classList.add('op');await an(q('.L'),ry(90,0),170,4);fb=0;if(k!=cur)return;$('tray').classList.remove('off');const m=(SPC[c.id]||{}).mind;if(m&&!S.hit&&!S.rv&&!tuI())tip(m,2)}
 // ── 核對：點兩個欄位，同一種才比 ──
-const vis=()=>[...document.querySelectorAll('#fo .fm .rw,#cardbox .cb [data-k],#tv .fd')].filter(e=>!e.hidden&&e.dataset.k);
+const vis=()=>[...document.querySelectorAll('#fo .fm .rw,#fo .fm .qt,#cardbox .cb [data-k],#tv .fd')].filter(e=>!e.hidden&&e.dataset.k);
+// 正文裡的句子，跟哪一欄對得出矛盾（數字一樣的句子不用寫，會自動算成同一欄）
+const SAY={letter:['還算不算數','已作廢'],nanfang:['自己沒有改過','快炒三分鐘'],books:['店休三天','61 天'],whistle:['刪了又有','14 種'],dome:['沒有壞','0 段'],pillar:['前一晚就有聲音','上午九點'],port:['今天全部客滿','0 戶受損'],cams:['從頭到尾是黑的','9 支正常'],mag:['每期不同','1 個'],crime:['維修中','63 號'],night:['座位每天少一張','30 人'],coats:['沒有這些人','217 件'],booth:['三年前就剪了','通話中']},
+ said=V=>{const L=SAY[c.id];return!!L&&V.includes(L[0])&&V.includes(L[1])};
 function cmp(e){if(S.ph!='card'||bz()||done||!op)return;for(const x of document.querySelectorAll('.eq'))x.classList.remove('eq');tone(520,.05,.06,'square');
  if(sel==e){e.classList.remove('on');sel=null;return tip('')}
- if(!sel||!sel.isConnected){sel=e;e.classList.add('on');return tip('再點另一個欄位來比對')}
- const a=sel;sel=null;a.classList.remove('on');const K=[a,e].map(x=>x.dataset.k),V=[a,e].map(x=>x.dataset.v),r=clash(['',K[0],V[0]],['',K[1],V[1]]),x=X[c.id];
+ if(!sel){sel=e;e.classList.add('on');return tip('再點另一個欄位來比對')}
+ const a=sel;sel=null;a.classList.remove('on');const K=[a,e].map(x=>x.dataset.k),V=[a,e].map(x=>x.dataset.v),r=said(V)||clash(['',K[0],V[0]],['',K[1],V[1]]),x=X[c.id];
  const ok=t=>{a.classList.add('eq');e.classList.add('eq');tip(t)},v=k=>V[K.indexOf(k)];
- if(!r){if(K.includes('exp')&&K.includes('date'))return ok(num(v('exp'))==num(v('date'))?'今天到期。過了今晚，這張證就不能用了。':'還沒到期。');if(r===false)return ok('相符，沒有問題');return tip(V.includes('')?'名字被蓋住了，看不到。':'這兩項不能互相比對')}
+ if(!r){if(K.includes('exp')&&K.includes('date'))return ok(num(v('exp'))==num(v('date'))?'今天到期。過了今晚，這張證就不能用了。':'還沒到期。');if(r===false)return ok('相符，沒有問題');return tip(V.includes('')?'名字被蓋住了，看不到。':K.some(k=>k[1]==':')?'這一句跟這一項，比不出對錯。':'這兩項不能互相比對')}
  const p=idOf(c),m=K.includes('void')?`還沒到期，${v('void').replace(/^\d+年/,'')}就被註銷了。`:K.includes('exp')?`過期了。這張證${v('exp')}就到期。`:K[0]=='name'?p.rel?'不符。同一個姓，不同的名字。是家裡的人借的。':'不符。這是別人的證件。':K[0]=='no'?`不符。${c.id=='bus'||c.id=='ning2'?x.x:'兩個證號不一樣。'}`:'不符。'+(x.x||'');
- for(const k of K)if(k!='date'||K[0]==K[1])hit.add(k);mark();buzzr();burst=performance.now()+250;S.hm=m;if(!S.hit||!S.hs)S.hs=[];if(!S.hs.includes(m))S.hs.push(m);S.hit=S.hs.length;save();tip(m,1)}
+ if(said(V))K.forEach((k,i)=>hit.add(`${k}"][data-v="${V[i]}`));else for(const k of K)if(k!='date'||K[0]==K[1])hit.add(k);mark();buzzr();burst=performance.now()+250;S.hm=m;if(!S.hit||!S.hs)S.hs=[];if(!S.hs.includes(m))S.hs.push(m);S.hit=S.hs.length;save();tip(m,1)}
 // 放大鏡：有不符的欄位會發亮
 function lens(){const L=vis(),z=e=>['',e.dataset.k,e.dataset.v];for(const e of L)if(L.some(y=>y!=e&&clash(z(e),z(y)))){e.classList.add('gl');break}}
 // ── 拖 ──
@@ -2859,7 +2864,7 @@ addEventListener('pointermove',e=>{if(!d||e.pointerId!=d.id)return;const x=e.cli
 const drop=e=>{if(!d||e.pointerId!=d.id)return;const z=d;d=null;T.classList.remove('over','up');$('shelf').classList.remove('up');const u=z.far&&e.type=='pointerup'?onDr(e):0;if(u==1)return stash();if(u)tip('右邊的抽屜鎖著。');if(u||z.far&&e.clientY<T.getBoundingClientRect().top)return rest(1);if(z.k){if(!z.far||over())rest(1)}else if(z.far){if(over())tuck()}else if(!z.low&&o.it.b){ib=!ib;flip(I,itemArt)}};
 addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
 q('.C').onclick=()=>open();
-q('.L').onclick=e=>{if(e.target.closest('.ear')){if(op&&!bz()&&!done)swap();return}const w=e.target.closest('.rw');if(w)cmp(w);else if(e.target.closest('.zm')&&op&&!bz())read(q('.fm').classList.contains('t2'));else if(e.target.closest('.bd')&&op&&!bz())tip('按「放大」，才看得到全文。')};
+q('.L').onclick=e=>{if(e.target.closest('.ear')){if(op&&!bz()&&!done)swap();return}const w=e.target.closest('.rw,.qt');if(w)cmp(w);else if(e.target.closest('.zm')&&op&&!bz())read(q('.fm').classList.contains('t2'));else if(e.target.closest('.bd')&&op&&!bz())tip('按「放大」，才看得到全文。')};
 $('cardbox').onclick=e=>{if(bz()||!op||e.target.closest('.pk'))return;const w=e.target.closest('.cb [data-k]');if(w&&!back)return cmp(w);const B=$('cardbox');flip(B,()=>{const k=sel&&B.contains(sel)?sel.dataset.k:'';back=!back;art();if(k&&!back){sel=B.querySelector('.cb [data-k="'+k+'"]');sel.classList.add('on')}})};
 // ── 放大來讀 ──
 const letter=()=>lt(c).split('|').map(p=>`<p>${p}</p>`).join('');
@@ -2951,7 +2956,7 @@ function draw(){if(!P||!P.dirty)return;P.dirty=0;const c=INKC[P.k];for(const s o
 const pad=document.createElement('div');pad.id='stpad';pad.hidden=true;document.body.append(pad);
 function fit(){const d=T.getBoundingClientRect();pad.style.cssText=`left:${d.left}px;top:${d.top}px;width:${d.width}px;height:${d.height}px`}
 function drop(quiet){if(!held)return;const i=held;held=null;clearInterval(watch);$(i).classList.remove('up');pic(i,'dry');pad.hidden=true;T.classList.remove('aim');if(!quiet){hiss(.06,.3,650);(tip(''),[$('tip').innerHTML,$('tip').className]=oldTip)}}
-function lift(i){if(held==i)return;if(held)drop(1);held=i;$('sht').hidden=$('dw').hidden=true;if(q('.fm').classList.contains('t2'))turn();oldTip=[$('tip').innerHTML,$('tip').className];$(i).classList.add('up');pic(i,'top');fit();pad.hidden=false;T.classList.add('aim');hiss(.05,.4,900,0,'bandpass');tip(i=='be'&&!S.rv?`編輯部會改成「${c.a}」，收播後送回複審。今天還能退 ${S.r} 件。`:'按住稿子蓋下去，放手才算數。再點一次印章就放回去。');
+function lift(i){if(held==i)return;if(held)drop(1);held=i;$('sht').hidden=$('dw').hidden=true;if(q('.fm').classList.contains('t2'))turn();oldTip=[$('tip').innerHTML,$('tip').className];$(i).classList.add('up');pic(i,'top');fit();pad.hidden=false;T.classList.add('aim');hiss(.05,.4,900,0,'bandpass');tip(i=='be'&&!S.rv?`今天還能退 ${S.r} 件。退一件，收播後就要多留下來看一次，晚點下班。`:'按住稿子蓋下去，放手才算數。再點一次印章就放回去。');
  const id=cur;watch=setInterval(()=>{if(!P&&(bz()||done||!op||cur!=id||!$('sht').hidden||!$('dw').hidden))drop();else if(!P)fit()},200)}
 // 蓋下去
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));

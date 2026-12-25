@@ -62,10 +62,23 @@ sub("if(a**5+b**5>=.97)return false;", "if(LS&&(y<8&&(x<16-1.33*y||x>=224+1.33*y
 # 鑰匙放平在台子上，不掛在正中間
 sub(" r(120,Y+3,2,3,200);if(S.f.key!='gone'){c(121", " if(LS){if(S.f.key!='gone'){p(8,120,Y-1,135,Y-1,135,Y+2,121,Y+2);for(const[o,v]of[[1,8],[0,235]]){c(123.5,Y-2+o,3.6,2.4,v);r(126,Y-3+o,9,2,v);r(130,Y-1+o,1.6,2,v);r(133,Y-1+o,1.6,2,v)}c(123.5,Y-2,1.5,1,30)}}else{r(120,Y+3,2,3,200)}if(!LS&&S.f.key!='gone'){c(121")
 # 轉頭：先抬起頭，再平平地轉過去，不晃、不過頭
-sub("T=still?1:1350;wallArt();", "T=still?1:LS?1050:1350,w0=LS&&to?LSP.head():0;wallArt();")
+sub("T=still?1:1350;wallArt();", "T=still?1:LS?450:1350,w0=LS?to?LSP.head():LSP.back():0;wallArt();")
 sub("*Math.PI)*9;for(const[i,l]of E3)", "*Math.PI)*(LS?0:9);for(const[i,l]of E3)")
-sub("if(k>.8)e+=Math.sin((k-.8)/.2*Math.PI)*.007;", "if(LS)e=k<.5?4*k*k*k:1-(2-2*k)**3/2;else if(k>.8)e+=Math.sin((k-.8)/.2*Math.PI)*.007;")
-sub("if(to)$('turn').classList.add('up');done()};", "if(to)$('turn').classList.add('up');else if(LS)LSP.back();done()};")
+sub("if(k>.8)e+=Math.sin((k-.8)/.2*Math.PI)*.007;", "if(LS)e=1-(1-k)**3;else if(k>.8)e+=Math.sin((k-.8)/.2*Math.PI)*.007;")
+# 桌面往左、門口從右邊滑進來；門口那層走得快一點，看起來比較近
+sub("E3=[['game',0],['wall',100],['turn',172]]", "E3=LS?[['game',0,94],['turn',100,100]]:[['game',0,172],['wall',100,172],['turn',172,172]]")
+sub("for(const[i,l]of E3)$(i).style.transform=`translate3d(${((l-172*q)*W)", "for(const[i,l,m]of E3)$(i).style.transform=`translate3d(${((l-m*q)*W)")
+# 貓眼：從門板推進去，開門時退回來
+sub("$('pk').onclick=()=>cut(()=>{", "$('pk').onclick=()=>(LS?LSP.peek:cut)(()=>{")
+sub("$('op').onclick=()=>cut(open,170)}", "$('op').onclick=()=>(LS?LSP.unpeek:cut)(open,170)}")
+# 換頁：舊的那頁直接淡成新的，中間不全黑
+sub("/*CUT*/", "if(LS&&LSP.fade(()=>{cs=2;try{while(cq.length)cq.shift()()}finally{$('page').inert=false}},()=>cs=0))return;")
+# 教學放在左邊固定的一欄
+sub("B.hidden=true;$('desk').append(B);", "B.hidden=true;(LS?$('game'):$('desk')).append(B);")
+sub("const tuNb=(h,k)=>{", "const tuNb=(h,k)=>{if(LS)h=0;")
+# 核對結果寫在畫面中間
+sub("mark();buzzr();", "mark();buzzr();if(LS)LSP.vs(V,1);")
+sub("e.classList.add('eq');tip(t)}", "e.classList.add('eq');tip(t);if(LS)LSP.vs(V,V[0]==V[1]?0:2)}")
 sub(" to?run():setTimeout(run,still?1:280)}", " to&&!w0?run():setTimeout(run,still?1:to?w0:280)}")
 # 傳真：紙一有聲音就看得到，聲音晚多少（藍牙耳機）畫面就跟著晚多少
 sub("let h=0,n=0;\n const fin=", "const lag=LS&&ac?Math.min(400,1e3*(ac.outputLatency||ac.baseLatency||0)):0;let h=LS?38:0,n=0;if(LS)for(const a of[0,.17,.34,.5,.67,.84,1.05,1.45,1.75])setTimeout(()=>F.hidden||faxArt(a*100|0),a*1e3+lag);\n const fin=")

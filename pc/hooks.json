@@ -6,5 +6,9 @@
 [
 "const H=Math.max(400,Math.min(620,Math.round(240*document.body.clientHeight/Math.min(innerWidth,560))));",
 "const H=LS?250:Math.max(400,Math.min(620,Math.round(240*document.body.clientHeight/Math.min(innerWidth,560))));"
+],
+[
+"h=box.id=='talk'&&opened&&VIS[S.n].who!='none'?m:",
+"h=!LS&&box.id=='talk'&&opened&&VIS[S.n].who!='none'?m:"
 ]
 ]

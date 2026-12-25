@@ -97,3 +97,28 @@
 .ls #game #ost{height:auto;background:none;display:flex;justify-content:center}.ls #game #ost #cap{height:auto;line-height:1.45;flex:0 1 auto;width:fit-content!important}
 .ls #win{background:repeating-linear-gradient(90deg,#0000 0 45px,#120910 45px 47px),#24141f}.ls #win::after{inset:0 192px}
 .ls #game #tv{background:none!important}
+
+/* ══ 試玩紀錄（12/25）══ */
+/* 教學：左邊固定一欄，不擋稿子、印章和電視 */
+.ls #lub{inset:62px auto auto 12px;width:228px;border:0;border-left:4px solid #e6c566;padding:10px 14px 12px;box-shadow:4px 5px 0 #0a0509aa}.ls #lub p{font-size:17px;line-height:1.5}.ls #lub small{font-size:15px;margin-top:8px}.ls #lub div{flex-direction:column;gap:4px;margin-top:10px}.ls #lub #lun{min-height:34px;flex:none}.ls #lub #luy{flex:none}
+.ls #game:has(#lub:not([hidden])) #tip.me{display:none}
+/* 能核對的欄位：平常淡淡的點線框，滑過去變實線，選了反白加金框 */
+.ls #game :is(.fm .rw,.fm .qt,#cardbox .cb,#mm,#tv) :is([data-k]),.ls #game :is(.fm,#cardbox .cb,#mm,#tv) [data-k]{cursor:pointer;outline:1px dotted #1f121677;outline-offset:-1px}
+.ls #game #tv .fd[data-k]{outline-color:#ecdfc299}
+.ls #game :is(.fm,#cardbox .cb,#mm,#tv) [data-k]:hover{outline:2px solid #a5190c;outline-offset:0}.ls #game #tv .fd[data-k]:hover{outline-color:#e6c566}
+.ls #game :is(.fm,#cardbox .cb,#mm,#tv) [data-k].on{background:#1f1216!important;color:#ecdfc2!important;outline:3px solid #e6c566!important;outline-offset:0;z-index:2}.ls #game #tv .fd.on *{color:inherit!important}
+.ls .fm .qt{border-radius:0;padding:1px 2px;margin:0 -2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}.fm .qt{cursor:pointer}.fm .qt.on{background:#1f1216;color:#ecdfc2}.fm .qt.no{display:inline;margin:0 -2px;padding:1px 2px;border:0;background:#d8351f;color:#fff}.fm .qt.eq{background:#2f726b;color:#fff}
+.ls #pick{position:absolute;z-index:41;left:112px;top:8px;max-width:220px;min-height:30px;padding:3px 12px;font:700 14px/1.5 "Noto Serif TC",serif;background:#1f1216;color:#ecdfc2;outline:2px solid #e6c566;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ls .isup #pick{left:auto;right:12px;top:auto;bottom:52px}.ls #pick[hidden]{display:none}
+.ls #vsb{position:absolute;z-index:60;left:480px;top:236px;translate:-50% -50%;display:flex;align-items:center;gap:18px;padding:12px 26px;background:#0d0509f2;outline:3px solid #8fc4b4;color:#f4ead2;pointer-events:none;white-space:nowrap;animation:vsb .16s steps(3)}.ls #vsb[hidden]{display:none}.ls #vsb b{font:900 30px/1.3 "Noto Serif TC",serif}.ls #vsb i{font:900 38px/1 "Noto Serif TC",serif;color:#8fc4b4}.ls #vsb.bad{outline-color:#d8351f}.ls #vsb.bad i{color:#ff5a3c}@keyframes vsb{from{scale:1.25;opacity:0}}
+/* 貓眼推近 */
+.ls #pkz{position:absolute;z-index:1;left:0;top:-51px;width:961px;height:607px;image-rendering:pixelated;transform-origin:281px 214px;pointer-events:none}
+.ls #turn.pk{background:var(--pit)!important}
+/* 「繼續」固定在右下角 */
+.ls #over #page>section:has(>.ft .go){padding-bottom:104px!important}.ls #over #page>section>.ft:has(.go){position:absolute;right:26px;left:30px;bottom:26px}
+::view-transition{pointer-events:none}::view-transition-old(root),::view-transition-new(root){animation-duration:.24s}
+/* 對話框 */
+.ls #turn .tps,.ls #call .tps{gap:8px!important;margin:4px 0 8px!important}.ls #turn .tps button{border:2px solid #1f1216!important;padding:5px 12px!important;min-height:38px!important;background:#fbf5e4!important;text-decoration:none!important}.ls #turn .tps button::before{content:"問　";color:#a5190c}.ls #turn .tps button:hover{background:#1f1216!important;color:#ecdfc2!important}
+.ls #turn .ops button:hover,.ls #talk>button:hover{background:#a5190c!important}
+.pz .net{display:block;font:900 17px/1.5 "Noto Serif TC",serif;margin-top:2px}
+/* 信拿起來讀：紙還是同一張，字放大 */
+.ls #sht .shp.lt{width:640px!important;font-size:18px!important;flex:0 1 auto;margin:auto 0 0}.ls #sht .lt .sc{font-size:18px;overflow-y:auto;touch-action:pan-y;padding:1.6em 1.6em 1.4em!important}.ls #sht .shp.lt{background-position:0 1.5em,0 0}.ls #sht .shp.lt+button{margin-bottom:auto}
