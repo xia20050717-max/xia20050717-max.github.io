@@ -133,3 +133,9 @@
 .ls #page:has(#bskt) #gift{display:grid;grid-template-columns:1fr 1fr;padding:6px 14px;margin:4px 0;background-image:none}.ls #page:has(#bskt) #gift p{grid-column:1/-1}
 .ls #over #page:has(#bskt)>section>.ft{display:flex;flex-wrap:wrap;gap:6px 14px;bottom:14px}.ls #shb{display:block;flex:1 0 100%;text-align:right;font:700 15px/1.5 "Noto Serif TC",serif;background:#0d0509;color:var(--yel);padding:3px 14px}
 .ls #talk.typ:has(button)::after{display:none}
+/* 對話：直直一欄往上推，舊的變淡，你說的靠右 */
+.ls #talk.tl{height:auto!important;max-height:452px;padding-bottom:14px}.ls .tl #ct.tlog,.ls .tl #tk.tlog{flex:0 1 auto!important;min-height:3.2em!important;height:auto!important;max-height:none;overflow-y:auto!important;overflow-x:hidden;margin:0 -10px 6px 0!important;padding-right:10px;scrollbar-width:thin;scrollbar-color:#a08c68 #0000;white-space:normal}
+.ls #cb.tl{display:flex;flex-direction:column;max-height:470px;box-sizing:border-box}.ls #page>section.ch.tl{display:flex!important;flex-direction:column;justify-content:flex-end!important}.ls #page>section.ch .tlog{scrollbar-color:#6b5563 #0000}
+.ls .tl .ln{white-space:pre-line;margin:0 0 9px;transition:opacity .4s}.ls .tl .ln.old{opacity:.6}.ls .tl .ln.me{margin-left:auto;width:fit-content;max-width:82%;font-family:"LXGW WenKai TC",serif;font-weight:700;color:#8e2415;border-right:3px solid #b3200f;padding-right:9px;text-align:right}.ls #page .tl .ln.me{color:var(--yel);border-color:var(--yel)}.ls .tl .ln.em{font-family:"LXGW WenKai TC",serif;font-weight:700;color:#7a3f5e}
+.ls .tl .tps{flex:none}.ls .tl .tps[hidden],.ls .tl .askq[hidden]{display:none!important}.ls .tl .ops{flex:none}.ls .tl .ops.off{display:none!important}.ls .tl .tps .qu{opacity:.75}.ls .tl.typ::after{display:none!important}
+.ls #cb.tl .ops.off{display:none!important}.ls .tl.typ>em{visibility:hidden}.ls .tl .tlog{padding-top:8px;-webkit-mask:linear-gradient(#0000,#000 14px);mask:linear-gradient(#0000,#000 14px)}

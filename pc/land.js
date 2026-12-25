@@ -13,7 +13,7 @@ function look(v,quiet){v=v?1:0;if(v==up)return;if(turned||P0()||!$('over').hidde
 const P0=()=>document.querySelector('#tray .sp.up,#tray .sp.away'),lab_=()=>key.innerHTML=up?'<b>S</b>低頭看稿':'<b>W</b>抬頭';
 key.onclick=()=>look(!up);
 // 對話打到一半：空白鍵、Enter 或點畫面任何地方，整段一次出來；已經整段了就翻下一頁。選項不會被按到
-const skip=()=>{const b=[...document.querySelectorAll('#talk,#page section,#cb')].find(b=>b.getClientRects().length&&(b.classList.contains('typ')||b.querySelector('.nx')));if(b)b.dispatchEvent(new MouseEvent('click'));return!!b};
+const skip=()=>{const b=[...document.querySelectorAll('#talk,#page section,#cb')].find(b=>b.getClientRects().length&&(b.classList.contains('typ')||b.querySelector('.nx')));if(b)b.dispatchEvent(new MouseEvent('click',{bubbles:true}));return!!b};
 addEventListener('click',e=>{if(e.isTrusted&&!e.target.closest('button,a,input,dialog,[role=button],#talk,#page section,#cb'))skip()});
 addEventListener('keydown',e=>{if(e.target.closest?.('input,textarea')||e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase();
  if(k=='w'||k=='arrowup')look(1);else if(k=='s'||k=='arrowdown')look(0);else if(k=='m')$('snd').click();
