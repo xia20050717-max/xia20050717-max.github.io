@@ -130,4 +130,4 @@
 .ls #over #page:has(#bskt)>canvas{width:320px!important;object-position:58% 0}.ls #over #page:has(#bskt)>section{padding:20px 26px 100px 30px!important;justify-content:flex-start}
 .ls #page:has(#bskt) .bd p{margin:0 0 4px;padding-right:50px;font-size:15px;line-height:1.45}.ls #page:has(#bskt) .gr{display:grid;grid-template-columns:1fr 1fr;background:#e9dfc6;margin:0 0 2px}.ls #page:has(#bskt) .gr[hidden]{display:none}.ls #page:has(#bskt) .tab{margin-top:8px}
 .ls #page:has(#bskt) #gift{display:grid;grid-template-columns:1fr 1fr;padding:6px 14px;margin:4px 0;background-image:none}.ls #page:has(#bskt) #gift p{grid-column:1/-1}
-.ls #over #page:has(#bskt)>section>.ft{display:flex;flex-wrap:wrap;gap:6px 14px;bottom:14px}.ls #shb{flex:1 0 100%;display:flex;justify-content:space-between;font:700 15px/1.5 "Noto Serif TC",serif;background:#0d0509;color:var(--yel);padding:3px 14px}.ls #shb .hot{color:#ff6a4c}
+.ls #over #page:has(#bskt)>section>.ft{display:flex;flex-wrap:wrap;gap:6px 14px;bottom:14px}.ls #shb{display:block;flex:1 0 100%;text-align:right;font:700 15px/1.5 "Noto Serif TC",serif;background:#0d0509;color:var(--yel);padding:3px 14px}

@@ -7,7 +7,7 @@ function clean(){for(const i of tms)CK.ct(i);tms.clear();tvK=null;hush();kill();
  for(const i of['fax','call','read','bell'])$(i).hidden=true;$('fax').className='';document.querySelectorAll('.stk').forEach(e=>e.remove());document.body.className='';$('turn').classList.remove('up','ta','pk');for(const i of['game','wall','turn'])$(i).style.transform='';
  idWake();$('win')?.remove();$('wwl')?.remove();PB.style.opacity='';if(wB)wB.style.visibility='';luOff();$('lu')?.remove();$('talk').innerHTML=$('call').innerHTML='';$('page').innerHTML='';$('over').hidden=true;$('game').inert=false;turned=false;opened=0;arr=0;busy=false;sel=null;ed=false;burst=0}
 // 做一份走到第 n 夜的存檔：前面幾晚都當作播了，不讓電話、敲門、傳真插隊
-function base(n){const s=fresh();s.n=n;s.m=20;s.t=40;for(let k=0;k<n;k++)for(const i of s.d[k])s.f[i]=ALL[i].dark?'p':'k';s.f.note='p';if(n)s.f.exam='p';delete s.tu;s.kb=2;s.nt={1:'b',2:'b',3:'b',rep:'no'};if(!n)delete s.f.note;for(let k=0;k<5;k++){s.v[k]=s.u[k]=s.u['d'+k]=s.cl[k]=1}s.wk={st:9};return s}
+function base(n){const s=fresh();s.n=n;s.m=[8,8,9,10,2][n]||8;s.t=40;for(let k=0;k<n;k++)for(const i of s.d[k])s.f[i]=ALL[i].dark?'p':'k';s.f.note='p';if(n)s.f.exam='p';delete s.tu;s.kb=2;s.nt={1:'b',2:'b',3:'b',rep:'no'};if(!n)delete s.f.note;for(let k=0;k<5;k++){s.v[k]=s.u[k]=s.u['d'+k]=s.cl[k]=1}s.wk={st:9};return s}
 function go(f){if(!LS)close();clean();f();save()}
 function news(id){let n=night0(id);if(n<0)n=night;go(()=>{S=base(n);if(!S.d[n].includes(id)){const j=S.d[n].findIndex(i=>!core.has(i));S.d[n].splice(j<0?0:j,1,id)}if(id=='tape')S.f.note='p';setRun();S.i=Math.max(0,deck().findIndex(c=>c.id==id));S.ph='card';card()})}
 const bad=()=>{for(const i of['bus','wife','er'])S.f[i]='k';S.son='k'};
