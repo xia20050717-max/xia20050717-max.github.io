@@ -2251,7 +2251,7 @@ const CLD=[
 {p:'小許說，他以前駁回過這種稿子。你照原文播了。',k:'小許說，他以前也沒有播。這一次，你也沒有。',u:'那通電話你沒接。後來才知道，對方姓許。'}];
 const clead=(n,p,a)=>{const L=CLD[n];if(!L)return'';if(a)return L[p?'p':'k']+'<br><br>';return L.u+(n==2&&!p?'他把那一行劃掉了。':'')+'<br><br>'};
 // 結果紙條太長時先收緊間距、再縮一點字；真的還是放不下，才讓紙條自己可以往下滑
-function slipFit(){const e=$('slip'),D=$('desk'),t=$('tip');if(e.hidden)return;const room=D.clientHeight-2-(t.hidden?0:t.offsetHeight);e.style.maxHeight='';e.classList.remove('s1','s2','s3');for(const k of['s1','s2','s3']){if(e.offsetHeight<=room)break;e.classList.add(k)}if(e.classList.contains('s3'))e.style.maxHeight=room+'px'}
+function slipFit(){const e=$('slip'),D=$('desk'),t=$('tip');if(e.hidden)return;const room=D.clientHeight-2-e.offsetTop-(t.hidden?0:t.offsetHeight);e.style.maxHeight='';e.classList.remove('s1','s2','s3');for(const k of['s1','s2','s3']){if(e.offsetHeight<=room)break;e.classList.add(k)}if(e.classList.contains('s3'))e.style.maxHeight=room+'px'}
 new MutationObserver(slipFit).observe($('slip'),{childList:true,attributes:true,attributeFilter:['hidden']});addEventListener('resize',slipFit);
 // ══ 第五夜「上級來電」：真的是督導打來，所以走電話介面。桌上沒有稿子，電話會一直響到你接 ══
 let bcT=0;
