@@ -52,7 +52,7 @@
 .ls #tray .sp .sti{position:absolute;left:21px;top:0;width:60px!important;height:40px!important;margin:0!important;z-index:2}.ls #tray #be .sti{left:12px;width:78px!important}.ls #tray .sp:hover .sti{top:-3px}.ls #tray .sp.up .sti{translate:0 -12px}
 .ls #stghost{width:auto;height:72px;translate:-50% 0}
 .ls #next{position:absolute;right:16px;top:14px;width:220px;min-height:52px;font-size:18px}
-.ls #tray.act{left:300px;top:452px;width:360px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.ls #tray.act .sp{position:static;width:auto;height:56px}.ls #tray.act .sp b{position:static!important;height:56px!important;width:100%;display:grid!important;padding:0 8px!important;background:var(--bone)!important;font-size:17px!important}.ls #tray.act .sti{display:none!important}
+.ls #tray.act{left:300px;top:452px;width:360px;display:grid;grid-template-columns:1fr 1fr;gap:12px}/* 三個選項：排成一列，從左下角那行字的右邊開始 */.ls #tray.act:not(.two){left:280px;top:auto;bottom:16px;width:560px;grid-template-columns:repeat(3,1fr)}.ls #tray.act .sp{position:static;width:auto;height:56px}.ls #tray.act .sp b{position:static!important;height:56px!important;width:100%;display:grid!important;padding:0 8px!important;background:var(--bone)!important;font-size:17px!important}.ls #tray.act .sti{display:none!important}
 .ls #form.solo{left:260px!important;width:440px!important;top:90px}
 .ls #slip{left:262px;right:auto;width:436px;top:42px}
 .ls #idl{left:auto;right:0;bottom:0!important;width:472px;max-width:none;z-index:6}.ls #idl.zz{left:30px;right:auto;width:900px}

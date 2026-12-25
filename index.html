@@ -2814,17 +2814,18 @@ let au=0;const auto=t=>{clearTimeout(au);const k=cur;au=setTimeout(()=>{if(op||d
 async function open(){clearTimeout(au);if(bz()||op||done)return;const k=cur;fb=1;op=1;$('pile').className='in';fo.classList.add('mv');set(fo,0,Math.max(0,Math.min(T.clientHeight-fo.offsetHeight-4,pos(fo)[1])));await an(q('.C'),ry(0,-90),170,4);fo.classList.add('op');await an(q('.L'),ry(90,0),170,4);fb=0;if(k!=cur)return;$('tray').classList.remove('off');const m=(SPC[c.id]||{}).mind;if(m&&!S.hit&&!S.rv&&!tuI())tip(m,2)}
 // ── 核對：點兩個欄位，同一種才比 ──
 const vis=()=>[...document.querySelectorAll('#fo .fm .rw,#fo .fm .qt,#cardbox .cb [data-k],#tv .fd')].filter(e=>!e.hidden&&e.dataset.k);
-// 正文裡的句子，跟哪一欄對得出矛盾（數字一樣的句子不用寫，會自動算成同一欄）
-const SAY={letter:['還算不算數','已作廢'],nanfang:['自己沒有改過','快炒三分鐘'],books:['店休三天','61 天'],whistle:['刪了又有','14 種'],dome:['沒有壞','0 段'],pillar:['前一晚就有聲音','上午九點'],port:['今天全部客滿','0 戶受損'],cams:['從頭到尾是黑的','9 支正常'],mag:['每期不同','1 個'],crime:['維修中','63 號'],night:['座位每天少一張','30 人'],coats:['沒有這些人','217 件'],booth:['三年前就剪了','通話中']},
- said=V=>{const L=SAY[c.id];return!!L&&V.includes(L[0])&&V.includes(L[1])};
+// 正文裡的句子，講的其實是哪一欄：fx 稿件欄、tg 影像欄、date 今天、both 跟兩欄都矛盾。
+// 對照之後跟欄位共用同一套核對規則（數字一樣的句子不用寫，會自動算成同一欄）
+const SAY={plant:['拍攝於今日','date'],curfew:['今日','date'],letter:['還算不算數','fx'],nanfang:['自己沒有改過','fx'],books:['店休三天','fx'],whistle:['刪了又有','tg'],dome:['沒有壞','fx'],pillar:['前一晚就有聲音','tg'],port:['今天全部客滿','tg'],cams:['從頭到尾是黑的','tg'],mag:['每期不同','tg'],crime:['維修中','fx'],night:['座位每天少一張','tg'],coats:['沒有這些人','both'],booth:['三年前就剪了','fx'],song:['不能播','tg'],library:['什麼時候搬回來','tg'],ning:['林寧','name']},
+ mean=e=>{const{k,v}=e.dataset,L=SAY[c.id];if(k[1]!=':'||!L||L[0]!=v)return[k,v];const m=L[1],F=X[c.id][m];if(F)return[F[1],F[2]];if(m=='both')return[X[c.id].fx[1],v];const w=q(`.fm .rw[data-k="${m}"]`);return w?[m,w.dataset.v]:[k,v]};
 function cmp(e){if(S.ph!='card'||bz()||done||!op)return;for(const x of document.querySelectorAll('.eq'))x.classList.remove('eq');tone(520,.05,.06,'square');
  if(sel==e){e.classList.remove('on');sel=null;return tip('')}
  if(!sel){sel=e;e.classList.add('on');return tip('再點另一個欄位來比對')}
- const a=sel;sel=null;a.classList.remove('on');const K=[a,e].map(x=>x.dataset.k),V=[a,e].map(x=>x.dataset.v),r=said(V)||clash(['',K[0],V[0]],['',K[1],V[1]]),x=X[c.id];
+ const a=sel;sel=null;a.classList.remove('on');const E=[a,e],Z=E.map(mean),K=Z.map(z=>z[0]),V=Z.map(z=>z[1]),qt=E.some(x=>x.dataset.k[1]==':'),r=clash(['',K[0],V[0]],['',K[1],V[1]]),x=X[c.id];
  const ok=t=>{a.classList.add('eq');e.classList.add('eq');tip(t)},v=k=>V[K.indexOf(k)];
  if(!r){if(K.includes('exp')&&K.includes('date'))return ok(num(v('exp'))==num(v('date'))?'今天到期。過了今晚，這張證就不能用了。':'還沒到期。');if(r===false)return ok('相符，沒有問題');return tip(V.includes('')?'名字被蓋住了，看不到。':K.some(k=>k[1]==':')?'這一句跟這一項，比不出對錯。':'這兩項不能互相比對')}
  const p=idOf(c),m=K.includes('void')?`還沒到期，${v('void').replace(/^\d+年/,'')}就被註銷了。`:K.includes('exp')?`過期了。這張證${v('exp')}就到期。`:K[0]=='name'?p.rel?'不符。同一個姓，不同的名字。是家裡的人借的。':'不符。這是別人的證件。':K[0]=='no'?`不符。${c.id=='bus'||c.id=='ning2'?x.x:'兩個證號不一樣。'}`:'不符。'+(x.x||'');
- if(said(V))K.forEach((k,i)=>hit.add(`${k}"][data-v="${V[i]}`));else for(const k of K)if(k!='date'||K[0]==K[1])hit.add(k);mark();buzzr();burst=performance.now()+250;S.hm=m;if(!S.hit||!S.hs)S.hs=[];if(!S.hs.includes(m))S.hs.push(m);S.hit=S.hs.length;save();tip(m,1)}
+ if(qt)for(const x of E)hit.add(`${x.dataset.k}"][data-v="${x.dataset.v}`);else for(const k of K)if(k!='date'||K[0]==K[1])hit.add(k);mark();buzzr();burst=performance.now()+250;S.hm=m;if(!S.hit||!S.hs)S.hs=[];if(!S.hs.includes(m))S.hs.push(m);S.hit=S.hs.length;save();tip(m,1)}
 // 放大鏡：有不符的欄位會發亮
 function lens(){const L=vis(),z=e=>['',e.dataset.k,e.dataset.v];for(const e of L)if(L.some(y=>y!=e&&clash(z(e),z(y)))){e.classList.add('gl');break}}
 // ── 拖 ──
