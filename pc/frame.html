@@ -8,8 +8,10 @@
 <script>
 // 電腦：遊戲畫在 960×540 裡，再整個放大；右邊多留一條放測試選單。手機直拿：直版
 const T=document.getElementById('g').textContent.replace(/<\\\/script/g,'</script').replace(/<\\!--/g,'<!--'),tall=()=>innerHeight>innerWidth&&innerWidth<900;let F=null,mode=null,side=300;
-function fit(){const m=tall()?'p':'ls';if(m!=mode){mode=m;F?.remove();F=document.createElement('iframe');F.title='今晚沒有壞消息';F.allow='autoplay';F.srcdoc=m=='ls'?T.replace('<html lang="zh-Hant">','<html lang="zh-Hant" class="ls">'):T;document.body.append(F)}
+function fit(){const m=tall()?'p':'ls';if(m!=mode){mode=m;F?.remove();F=document.createElement('iframe');F.title='今晚沒有壞消息';F.allow='autoplay; gamepad; fullscreen';F.srcdoc=m=='ls'?T.replace('<html lang="zh-Hant">','<html lang="zh-Hant" class="ls">'):T;document.body.append(F)}
  if(m=='p'){F.style.cssText='width:100%;height:100%;left:0;top:0';return}
  const w=960+side,k=Math.min(innerWidth/w,innerHeight/540);F.style.cssText=`width:${w}px;height:540px;transform:scale(${k});left:${(innerWidth-w*k)/2}px;top:${(innerHeight-540*k)/2}px`}
 addEventListener('resize',fit);addEventListener('message',e=>{if(e.source==F?.contentWindow&&e.data&&typeof e.data.side=='number'){side=Math.max(0,Math.min(400,e.data.side));fit()}});fit();
+// 滑在畫面外的黑邊也算
+const tell=y=>{try{F.contentWindow.postMessage({slide:y},'*')}catch(e){}};addEventListener('wheel',e=>tell(e.deltaY),{passive:true});let ty=null;addEventListener('touchstart',e=>ty=e.touches[0].clientY,{passive:true});addEventListener('touchend',e=>{if(ty!=null){const y=ty-e.changedTouches[0].clientY;if(Math.abs(y)>34)tell(y)}ty=null},{passive:true});
 </script></body></html>

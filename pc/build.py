@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""把 index.html（唯一的遊戲本體）做成後台版：電腦是橫版，手機還是直版，都多一個測試面板。
-用法：python3 pc/build.py 輸出.html
+"""把 index.html（唯一的遊戲本體）做成電腦橫版（手機直拿還是直版）。
+用法：python3 pc/build.py 輸出.html          後台版，多一個測試面板
+      python3 pc/build.py 輸出.html --play   正式版，給玩家玩，沒有測試面板
 遊戲內容、文字、規則一律改 index.html；這裡只放橫版排版、面板和兩者的接點。"""
 import base64, re, sys
 from pathlib import Path
 D = Path(__file__).parent
+PLAY = '--play' in sys.argv
 s = (D.parent / 'index.html').read_text(encoding='utf8')
 
 def sub(a, b, n=1):
@@ -14,21 +16,23 @@ def sub(a, b, n=1):
     s = s.replace(a, b)
 
 art = {p.stem: 'data:image/png;base64,' + base64.b64encode(p.read_bytes()).decode() for p in (D / 'art').glob('*.png')}
-css = re.sub(r'%(\w+)%', lambda m: art[m[1]], (D / 'land.css').read_text(encoding='utf8'))
+css = re.sub(r'%(\w+)%', lambda m: art[m[1]], (D / 'land.css').read_text(encoding='utf8')) + (D / 'set.css').read_text(encoding='utf8')
 
 # ── 後台版自己的存檔，不和正式版混在一起 ──
-for k in ('run', 'pf', 'loop'):
-    s = s.replace(f"'fog-{k}'", f"'fogb-{k}'")
+if not PLAY:
+    for k in ('run', 'pf', 'loop'):
+        s = s.replace(f"'fog-{k}'", f"'fogb-{k}'")
 
 # ── 頁首：不當成手機程式安裝 ──
 s = re.sub(r'<link rel="(manifest|apple-touch-icon|icon)"[^>]*>\n|<meta name="(apple-)?mobile[^>]*>\n|<meta name="apple-mobile[^>]*>\n', '', s)
-sub('<title>今晚沒有壞消息</title>', '<title>今晚沒有壞消息（後台）</title>')
+if not PLAY:
+    sub('<title>今晚沒有壞消息</title>', '<title>今晚沒有壞消息（後台）</title>')
 
 pre = '''<script>var LS=document.documentElement.classList.contains('ls'),LSA=%s;
 if(LS){Object.defineProperty(window,'innerWidth',{get:()=>960});Object.defineProperty(window,'innerHeight',{get:()=>540})}</script>
 ''' % ('{' + ','.join(f'{k}:"{v}"' for k, v in art.items() if k[:2] in ('bk', 'be', 'bp')) + '}')
 sub('<style>\n:root{', pre + '<style>\n:root{') if s.count('<style>\n:root{') == 1 else sub('</title>', '</title>\n' + pre)
-sub('</head>', '<style>\n' + (D / 'panel.css').read_text(encoding='utf8') + '</style>\n<style id="lscss">\n' + css + '</style>\n</head>')
+sub('</head>', ('' if PLAY else '<style>\n' + (D / 'panel.css').read_text(encoding='utf8') + '</style>\n') + '<style id="lscss">\n' + css + '</style>\n</head>')
 
 # ── 橫版接點 ──
 sub("$('game').append(wB)", "(LS?$('up'):$('game')).append(wB)")
@@ -41,10 +45,35 @@ sub("ghost.src=ART[i].top", "ghost.src=LS?LSA[i+'_gh']:ART[i].top")
 sub("m.src=ART[i][w]", "m.src=LS?LSA[i+'_top']:ART[i][w]")
 sub("place=(x,y)=>{", "place=(x,y)=>{if(LS){P.ghost.style.left=x+P.off.x+'px';P.ghost.style.top=y+P.off.y-48+'px';return}")
 sub("done=1;op=0;cur='';cls();setTimeout(()=>$('rlr').className='',200)", "if(LS)LSP.pile(fo);done=1;op=0;cur='';cls();setTimeout(()=>$('rlr').className='',200)")
-sub("await an(q('.C'),ry(-90,0),150,4);$('pile').className='';await wait(190);", "if(LS)LSP.seal(q('.C'),c);await an(q('.C'),ry(-90,0),LS?300:150,4);$('pile').className='';await wait(LS?700:190);")
-sub("/*ADMIN*/", (D / 'panel.js').read_text(encoding='utf8'))
+sub("await an(q('.C'),ry(-90,0),150,4);$('pile').className='';await wait(190);", "await an(q('.C'),ry(-90,0),LS?300:150,4);$('pile').className='';await wait(LS?420:190);")
+# 電視：木殼以外的四個角和腳邊不塗黑
+sub("if(a**5+b**5>=.97)return false;", "if(LS&&(y<8&&(x<16-1.33*y||x>=224+1.33*y)||y>=H-4&&!(x>=14&&x<40||x>=200&&x<226)))return false;if(a**5+b**5>=.97)return false;")
+# 鑰匙放平在台子上，不掛在正中間
+sub(" r(120,Y+3,2,3,200);if(S.f.key!='gone'){c(121", " if(LS){if(S.f.key!='gone'){p(8,120,Y-1,135,Y-1,135,Y+2,121,Y+2);for(const[o,v]of[[1,8],[0,235]]){c(123.5,Y-2+o,3.6,2.4,v);r(126,Y-3+o,9,2,v);r(130,Y-1+o,1.6,2,v);r(133,Y-1+o,1.6,2,v)}c(123.5,Y-2,1.5,1,30)}}else{r(120,Y+3,2,3,200)}if(!LS&&S.f.key!='gone'){c(121")
+# 轉頭：先抬起頭，再平平地轉過去，不晃、不過頭
+sub("T=still?1:1350;wallArt();", "T=still?1:LS?1050:1350,w0=LS&&to?LSP.head():0;wallArt();")
+sub("*Math.PI)*9;for(const[i,l]of E3)", "*Math.PI)*(LS?0:9);for(const[i,l]of E3)")
+sub("if(k>.8)e+=Math.sin((k-.8)/.2*Math.PI)*.007;", "if(LS)e=k<.5?4*k*k*k:1-(2-2*k)**3/2;else if(k>.8)e+=Math.sin((k-.8)/.2*Math.PI)*.007;")
+sub("if(to)$('turn').classList.add('up');done()};", "if(to)$('turn').classList.add('up');else if(LS)LSP.back();done()};")
+sub(" to?run():setTimeout(run,still?1:280)}", " to&&!w0?run():setTimeout(run,still?1:to?w0:280)}")
+# 傳真：紙一有聲音就看得到，聲音晚多少（藍牙耳機）畫面就跟著晚多少
+sub("let h=0,n=0;\n const fin=", "const lag=LS&&ac?Math.min(400,1e3*(ac.outputLatency||ac.baseLatency||0)):0;let h=LS?38:0,n=0;if(LS)for(const a of[0,.17,.34,.5,.67,.84,1.05,1.45,1.75])setTimeout(()=>F.hidden||faxArt(a*100|0),a*1e3+lag);\n const fin=")
+sub("h+=n%9==0?0:H>240?17:10;faxArt(n);if(n%9)hiss(.07,.2,n%2?2300:1700,0,'bandpass');else tone(70,.09,.2,'sine',50);P.style.height=Math.min(h,mx)+'px';P.firstElementChild.style.translate=`${n%2?.8:-.8}px 0`;", "h+=n%9==0?0:H>240?17:10;if(n%9)hiss(.07,.2,n%2?2300:1700,0,'bandpass');else tone(70,.09,.2,'sine',50);{const N=n,Z=h,f=()=>{faxArt(N);P.style.height=Math.min(Z,mx)+'px';P.firstElementChild.style.translate=`${N%2?.8:-.8}px 0`};lag>12?setTimeout(f,lag):f()}")
+# 證件有套子：印泥沾在套子外面，套子的邊也會沾到
+sub("if(C)L.push([$('cardbox'),surf(C,C,'card')]);", "if(C){const v=LS&&$('cardbox').querySelector('.sv');L.push([$('cardbox'),v?surf(v,v,'card'):surf(C,C,'card')])}")
+sub("if(o.ink)B.querySelector('.cd').append(...o.ink[back?1:0])}", "if(o.ink)(LS&&B.querySelector('.sv')||B.querySelector('.cd')).append(...o.ink[back?1:0])}")
+# 拖東西去抽屜：低頭時抽屜從桌子上緣拉出來一截
+sub("const onDr=e=>{", "const onDr=e=>{if(LS)return LSP.slot(e);")
+# 點欄位時手稍微晃一下，不要變成拖走整張稿子
+sub("if(!mv.far){if(Math.hypot(x,y)<8)return;mv.far=1;", "if(!mv.far){if(Math.hypot(x,y)<(LS?16:8))return;mv.far=1;")
+sub("const tuUp=L=>{", "const tuUp=L=>{if(LS)return;")
+sub("function tuMeet(id){", "function tuMeet(id){if(LS){S.tu[id]=2;save();return LSP.meet(TU[id])}")
+sub("if(S.ph=='res'||S.hit||z==1){", "if(LS?!LSP.up:S.ph=='res'||S.hit||z==1){")
+sub("/*ADMIN*/", '' if PLAY else (D / 'panel.js').read_text(encoding='utf8'))
 i = s.rindex('hot?.ready?hot.ready')
-s = s[:i] + (D / 'land.js').read_text(encoding='utf8') + '\n' + s[i:]
+s = s[:i] + ''.join((D / f).read_text(encoding='utf8') + '\n' for f in ('land.js', 'set.js', 'pad.js')) + s[i:]
+sub("if(navigator.vibrate)navigator.vibrate(70);", "if(LS)PCS.pad.rumble(1,110);else if(navigator.vibrate)navigator.vibrate(70);")
+sub("tip('電話響了。點一下電話接起來。',2)}", "tip('電話響了。點一下電話接起來。',2);if(LS)LSP.look(1)}")  # 桌上沒有稿子，先抬頭才看得到電話
 for a, b in __import__('json').loads((D / 'hooks.json').read_text(encoding='utf8')):
     sub(a, b)
 
@@ -53,4 +82,6 @@ if '--game' in sys.argv:            # 只要遊戲那一頁（測試用）
     Path(sys.argv[1]).write_text(s, encoding='utf8'); sys.exit()
 # ── 外框：電腦上把 960×540 的畫面放大到整個視窗；手機直接用直版 ──
 w = (D / 'frame.html').read_text(encoding='utf8')
+if PLAY:
+    w = w.replace('（後台）', '').replace('side=300', 'side=0').replace('；右邊多留一條放測試選單', '')
 Path(sys.argv[1]).write_text(w.replace('%GAME%', s.replace('</script', '<\\/script').replace('<!--', '<\\!--')), encoding='utf8')

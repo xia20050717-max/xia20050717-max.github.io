@@ -760,6 +760,8 @@ let lgT=0;function frame(n){requestAnimationFrame(frame);if(!document.hidden&&$(
 let burst=0,turned=false;
 function idface(cv,q){g.save();r(0,0,88,100,165);r(0,0,88,30,190);const ID={yu:[43,47,36],ning:[51,47,35]}[q];if(ID){const a=g.getImageData(0,0,88,100).data;g.save();g.beginPath();g.rect(0,0,88,100);g.clip();face(ID[0],ID[1],ID[2],q,{});g.restore();const im=g.getImageData(0,0,88,100),d=im.data;for(let i=0;i<d.length;i+=4)if(d[i]!=a[i])d[i]=d[i+1]=d[i+2]=Math.max(0,Math.min(255,(d[i]-120)*1.35+128));g.putImageData(im,0,0)}else face(44,46,29,q,{});g.restore();ink({width:88,height:100,getContext:()=>cv.getContext('2d')},'bon');}
 // ── 聲音：全部即時合成 ──
+// 音量：a 全部、m 音樂、s 音效，0 到 1。設定選單（pc/set.js）會改，手機版固定全開
+const VOL={a:1,m:1,s:1};let volM,volS;const volSet=()=>{if(volM){volM.gain.value=VOL.a*VOL.m;volS.gain.value=VOL.a*VOL.s}};
 let ac,on=true,bus,bed,bedF,osc,oscG,evT;
 const AU={room:[380,.05,0,0],drip:[520,.05,0,0,.8],crowd:[640,.2,0,0,1.5],engine:[210,.28,58,.13],wings:[900,.1,0,0,.35],beep:[420,.06,120,.03,1.4],knock:[300,.06,0,0,3.4],siren:[340,.1,0,0,5],hum:[260,.05,100,.1],ring:[1900,.03,0,0,3],wind:[460,.2,0,0],heart:[240,.05,0,0,1],whisper:[2600,.05,0,0,.5],static:[4200,.09,0,0,1.8],press:[700,.16,74,.08,.45]};
 // iPhone 切走、鎖屏或來電後，音效可能「看似在跑卻沒聲音」。回來後的第一次觸控就整組重建，不靠 resume
@@ -772,17 +774,17 @@ function init(){if(CK.on)return;hold();if(ac&&(dead||ac.state=='closed')){kill()
  clearTimeout(chk);const a=ac,t=ac?ac.currentTime:0;chk=setTimeout(()=>{if(document.hidden)return;if(!ac||(a==ac&&(ac.state!='running'||ac.currentTime<=t))){dead=true;lamp()}},900)}
 // 每秒檢查：該有音樂卻完全無聲，就標記重建
 setInterval(()=>{if(!ac||!probe||!on||document.hidden||ac.state!='running'){quiet=0;return}const a=new Float32Array(probe.fftSize);probe.getFloatTimeDomainData(a);let m=0;for(const v of a)m=Math.max(m,Math.abs(v)),v!=v&&(m=NaN);quiet=m>1e-5?0:quiet+1;if(quiet>3){quiet=0;dead=true;lamp()}},1000);
-function build(){born=performance.now();try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}try{ac=new(window.AudioContext||window.webkitAudioContext)();bus=ac.createGain();bus.gain.value=on?.9:0;{const k=ac.createDynamicsCompressor();probe=ac.createAnalyser();probe.fftSize=1024;bus.connect(k).connect(ac.destination);k.connect(probe)}ac.onstatechange=()=>{if(ac&&!CK.on&&!document.hidden&&(ac.state=='interrupted'||ac.state=='suspended')&&performance.now()-born>1500){dead=true;lamp()}};
+function build(){born=performance.now();try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}try{ac=new(window.AudioContext||window.webkitAudioContext)();bus=ac.createGain();bus.gain.value=on?.9:0;volM=ac.createGain();volS=ac.createGain();volM.connect(bus);volS.connect(bus);volSet();{const k=ac.createDynamicsCompressor();probe=ac.createAnalyser();probe.fftSize=1024;bus.connect(k).connect(ac.destination);k.connect(probe)}ac.onstatechange=()=>{if(ac&&!CK.on&&!document.hidden&&(ac.state=='interrupted'||ac.state=='suspended')&&performance.now()-born>1500){dead=true;lamp()}};
  const b=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate),a=b.getChannelData(0);let q=0;for(let i=0;i<a.length;i++){q=q*.9+(Math.random()*2-1)*.35;a[i]=q}
- const s=ac.createBufferSource();s.buffer=b;s.loop=true;bedF=ac.createBiquadFilter();bedF.type='bandpass';bedF.Q.value=.6;bed=ac.createGain();bed.gain.value=0;s.connect(bedF).connect(bed).connect(bus);s.start();
+ const s=ac.createBufferSource();s.buffer=b;s.loop=true;bedF=ac.createBiquadFilter();bedF.type='bandpass';bedF.Q.value=.6;bed=ac.createGain();bed.gain.value=0;s.connect(bedF).connect(bed).connect(volS);s.start();
  const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=.13;lg.gain.value=90;l.connect(lg).connect(bedF.frequency);l.start();
- osc=ac.createOscillator();osc.type='sawtooth';oscG=ac.createGain();oscG.gain.value=0;const f=ac.createBiquadFilter();f.frequency.value=420;osc.connect(f).connect(oscG).connect(bus);osc.start();
- for(const[h,v]of[[110,.018],[116.5,.014],[164.8,.008]]){const o=ac.createOscillator(),u=ac.createGain();o.type='triangle';o.frequency.value=h;u.gain.value=v;o.connect(u).connect(bus);o.start()}
+ osc=ac.createOscillator();osc.type='sawtooth';oscG=ac.createGain();oscG.gain.value=0;const f=ac.createBiquadFilter();f.frequency.value=420;osc.connect(f).connect(oscG).connect(volS);osc.start();
+ for(const[h,v]of[[110,.018],[116.5,.014],[164.8,.008]]){const o=ac.createOscillator(),u=ac.createGain();o.type='triangle';o.frequency.value=h;u.gain.value=v;o.connect(u).connect(volS);o.start()}
  mInit();ac.resume().catch(()=>{});amb(cur)}catch(e){ac=null;dead=true}}
 let cur='room';
 function amb(k){cur=k;if(!ac)return;const[f,v,h,u,ev]=AU[k],T=ac.currentTime;bedF.frequency.setTargetAtTime(f,T,.4);bed.gain.setTargetAtTime(v,T,.4);osc.frequency.setTargetAtTime(h||60,T,.1);oscG.gain.setTargetAtTime(u,T,.4);clearTimeout(evT);const go=()=>{if(!document.hidden)fx(k);if(Math.random()<.05)tone(82,1.8,.08,'sine',60);evT=setTimeout(go,(ev||6)*(600+Math.random()*800))};evT=setTimeout(go,500)}
-function tone(f,d,v,ty='sine',to,at=0){if(!on||asleep())return;const o=ac.createOscillator(),u=ac.createGain(),T=ac.currentTime+at;o.type=ty;o.frequency.setValueAtTime(f,T);if(to)o.frequency.exponentialRampToValueAtTime(to,T+d);u.gain.setValueAtTime(0,T);u.gain.linearRampToValueAtTime(v,T+Math.min(.02,d/4));u.gain.exponentialRampToValueAtTime(.0008,T+d);o.connect(u).connect(bus);o.start(T);o.stop(T+d)}
-function hiss(d,v,f,at=0,ty='lowpass'){if(!on||asleep())return;const n=ac.sampleRate*d|0,b=ac.createBuffer(1,n,ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n)**2;const s=ac.createBufferSource(),q=ac.createBiquadFilter(),u=ac.createGain();s.buffer=b;q.type=ty;q.frequency.value=f;u.gain.value=v;s.connect(q).connect(u).connect(bus);s.start(ac.currentTime+at)}
+function tone(f,d,v,ty='sine',to,at=0){if(!on||asleep())return;const o=ac.createOscillator(),u=ac.createGain(),T=ac.currentTime+at;o.type=ty;o.frequency.setValueAtTime(f,T);if(to)o.frequency.exponentialRampToValueAtTime(to,T+d);u.gain.setValueAtTime(0,T);u.gain.linearRampToValueAtTime(v,T+Math.min(.02,d/4));u.gain.exponentialRampToValueAtTime(.0008,T+d);o.connect(u).connect(volS);o.start(T);o.stop(T+d)}
+function hiss(d,v,f,at=0,ty='lowpass'){if(!on||asleep())return;const n=ac.sampleRate*d|0,b=ac.createBuffer(1,n,ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n)**2;const s=ac.createBufferSource(),q=ac.createBiquadFilter(),u=ac.createGain();s.buffer=b;q.type=ty;q.frequency.value=f;u.gain.value=v;s.connect(q).connect(u).connect(volS);s.start(ac.currentTime+at)}
 function fx(k){const R=Math.random;({drip:()=>tone(700+R()*700,.09,.12,'sine',1900),crowd:()=>tone(150+R()*110,.35,.03,'sawtooth',120),wings:()=>{for(let i=0;i<5;i++)hiss(.06,.13,900,i*.07)},beep:()=>tone(980,.12,.05),knock:()=>{for(let i=0;i<3;i++){hiss(.12,.6,260,i*.42);tone(120,.12,.3,'sine',70,i*.42)}},siren:()=>{tone(420,2.2,.04,'triangle',660);tone(660,2.2,.04,'triangle',420,2.1)},ring:()=>{for(let i=0;i<8;i++)tone(i%2?860:1020,.06,.03,'square',0,i*.055)},heart:()=>{tone(95,.18,.4,'sine',55);tone(85,.2,.28,'sine',50,.24)},whisper:()=>hiss(.25+R()*.3,.1,2600,0,'bandpass'),static:()=>hiss(.3,.12,5000),press:()=>{hiss(.08,.3,1200);hiss(.06,.2,2400,.2)}})[k]?.()}
 // 扣錢聲：直接算波形。甲 破音蜂鳴、乙 刮鐵皮、丙 故障
 function makeBuzz(sr,v='甲'){const n=sr*.85|0,a=new Float32Array(n),TAU=Math.PI*2,sq=p=>Math.sin(TAU*p)>0?1:-1,saw=p=>2*(p-Math.floor(p))-1,clip=(x,k)=>Math.tanh(x*k)/Math.tanh(k);
@@ -799,7 +801,7 @@ function makeBuzz(sr,v='甲'){const n=sr*.85|0,a=new Float32Array(n),TAU=Math.PI
    const f=low?156:622;p1+=f/sr;p2+=f*1.414/sr;if(i%(sr/5200|0)==0)hold=clip(sq(p1)+saw(p2)+noise()*.35,2);x=Math.round(hold*5)/5}
   a[i]=x*env*.82}
  return a}
-const buzz=()=>{if(!on||asleep())return;const d=makeBuzz(ac.sampleRate),b=ac.createBuffer(1,d.length,ac.sampleRate),s=ac.createBufferSource();b.getChannelData(0).set(d);s.buffer=b;s.connect(ac.destination);s.start()},thunk=()=>{hiss(.14,.9,420);tone(130,.2,.6,'sine',48);hiss(.05,.3,3000)},paper=()=>{hiss(.18,.14,3800,0,'highpass');hiss(.1,.1,2400,.08,'highpass')},printer=()=>{for(let i=0;i<9;i++)hiss(.04,.22,2600,i*.075,'bandpass')},buzzr=()=>{tone(118,.4,.16,'sawtooth');tone(125,.4,.14,'square')};
+const buzz=()=>{if(!on||asleep())return;const d=makeBuzz(ac.sampleRate),b=ac.createBuffer(1,d.length,ac.sampleRate),s=ac.createBufferSource();b.getChannelData(0).set(d);s.buffer=b;{const u=ac.createGain();u.gain.value=VOL.a*VOL.s;s.connect(u).connect(ac.destination)}s.start()},thunk=()=>{hiss(.14,.9,420);tone(130,.2,.6,'sine',48);hiss(.05,.3,3000)},paper=()=>{hiss(.18,.14,3800,0,'highpass');hiss(.1,.1,2400,.08,'highpass')},printer=()=>{for(let i=0;i<9;i++)hiss(.04,.22,2600,i*.075,'bandpass')},buzzr=()=>{tone(118,.4,.16,'sawtooth');tone(125,.4,.14,'square')};
 // ── 真實檔案：每晚最後從前任的櫃子裡取出。內容只寫有來源的事，並列官方說法 ──
 const RC=(id,h,b)=>({id,s:'真實檔案',h,b,l:['鎖回櫃子','播出'],p:[-3,-2,6,''],k:[5,1,-4,'']});
 N[0].push(RC('sars','北京的病例數','官方通報北京有 37 例。一名退休軍醫已經告訴外國媒體，實際情況嚴重得多。'));
@@ -890,7 +892,7 @@ function ledge(){const cv=$('lg');if(!DK.ok)return;const t=performance.now()/100
 // ── 音樂：慢速小調鋼琴與和弦，逐晚走音 ──
 let mus=true,mg=null,mT=0,mB=0;try{mus=localStorage.getItem('fog-mus')!='0'}catch(e){}
 const CH=[[57,60,64],[53,57,60],[50,57,65],[52,56,62],[57,60,64],[55,59,62],[53,57,64],[52,56,59]],ML=[76,0,72,71, 72,0,69,0, 74,0,72,69, 71,0,68,0, 76,0,79,76, 74,0,71,0, 72,69,65,0, 64,0,68,0];
-function mInit(){mg=ac.createGain();mg.gain.value=mus?1:0;const d=ac.createDelay(1.500),f=ac.createGain(),w=ac.createGain(),q=ac.createBiquadFilter();d.delayTime.value=.62;f.gain.value=.42;w.gain.value=.5;q.frequency.value=1800;mg.connect(bus);mg.connect(q);q.connect(d);d.connect(f).connect(q);d.connect(w).connect(bus);mT=ac.currentTime+.3;clearInterval(mIv);mIv=setInterval(mTick,250)}
+function mInit(){mg=ac.createGain();mg.gain.value=mus?1:0;const d=ac.createDelay(1.500),f=ac.createGain(),w=ac.createGain(),q=ac.createBiquadFilter();d.delayTime.value=.62;f.gain.value=.42;w.gain.value=.5;q.frequency.value=1800;mg.connect(volM);mg.connect(q);q.connect(d);d.connect(f).connect(q);d.connect(w).connect(volM);mT=ac.currentTime+.3;clearInterval(mIv);mIv=setInterval(mTick,250)}
 const hz=m=>440*2**((m-69-(S.n||0)*.5)/12);
 function note(m,T,d,v,ty){for(const[k,a]of ty=='pad'?[[1,1],[1.004+.002*S.n,.8]]:[[1,1],[2,.35],[3.01,.12]]){const o=ac.createOscillator(),u=ac.createGain();o.type=ty=='pad'?'triangle':'sine';o.frequency.value=hz(m)*k;if(ty!='pad')o.detune.value=(Math.random()-.5)*8*(1+S.n*2);u.gain.setValueAtTime(0,T);if(ty=='pad'){u.gain.linearRampToValueAtTime(v*a,T+1.2);u.gain.linearRampToValueAtTime(0,T+d)}else{u.gain.linearRampToValueAtTime(v*a,T+.012);u.gain.exponentialRampToValueAtTime(.0006,T+d/k**.5)}o.connect(u).connect(mg);o.start(T);o.stop(T+d+.05)}}
 function mTick(){if(!ac||ac.state!='running')return;if(mT<ac.currentTime)mT=ac.currentTime+.1;while(mT<ac.currentTime+.8){const b=mB%32,c=CH[b>>2];if(b%4==0)for(const m of c)note(m,mT,4.2,.034,'pad');note(c[b%4==3?1:b%4]+(b%4==0?-12:0)||c[0],mT,2.4,.07);const l=ML[b];if(l&&(mB<32||Math.random()>.18))note(l,mT+(Math.random()*.03),3,.13);mB++;mT+=.86}}
@@ -2327,7 +2329,7 @@ const RISK=/^(forb|mama|mamafar|island|patriot)\d?$/,earLow=()=>EAR.m=='low';
 function mxHint(n,o){if(on&&!MX.mt&&!(earLow()&&RISK.test(n)))return;const t=HINT[n.replace(/\d/,'')];if(!t||o.lv==3)return;const sc=o.scope||'desk';if(sc=='hum'||S.ph=='card')return tip(t,2);if(sc=='desk'){if(view.cv.id=='scr')cap={L:[t],i:0,n:0,h:0};return}$('mxh')?.remove();const e=document.createElement('div');e.id='mxh';e.setAttribute('role','status');e.textContent=t;document.body.append(e);window.setTimeout(()=>e.remove(),6500)}
 function mxPlay(n,o={}){if(!SND[n])return;if(MX.cur&&(MX.cur.lv||0)>(o.lv||0))return;if(!EAR.m&&on&&RISK.test(n))return whisper(n,o);mxHint(n,o);if(!ac)return;mxStop(.2);const mz=earLow()&&RISK.test(n);const id=++MX.id,q=MX.cur={n,lv:o.lv||0,scope:o.scope||'desk',src:null};MX.ac=ac;
  const fin=()=>{if(MX.cur!==q)return;mxStop(.35);o.end&&o.end()};q.tm=setTimeout(fin,mz?5e3:1e3*(o.dur||60)+400);if(mz)return;
- sndB(n).then(b=>{if(MX.cur!==q||id!==MX.id||!ac)return;if(!b)return;try{const s=ac.createBufferSource(),u=ac.createGain(),T=ac.currentTime+.02,v=o.vol||.55;s.buffer=b;s.playbackRate.value=o.rate||1;u.gain.setValueAtTime(0,T);u.gain.linearRampToValueAtTime(v,T+(o.fi||.03));if(o.lp){const f=ac.createBiquadFilter();f.frequency.value=o.lp;s.connect(f).connect(u)}else s.connect(u);u.connect(bus);s.start(T);q.src=s;q.g=u;
+ sndB(n).then(b=>{if(MX.cur!==q||id!==MX.id||!ac)return;if(!b)return;try{const s=ac.createBufferSource(),u=ac.createGain(),T=ac.currentTime+.02,v=o.vol||.55;s.buffer=b;s.playbackRate.value=o.rate||1;u.gain.setValueAtTime(0,T);u.gain.linearRampToValueAtTime(v,T+(o.fi||.03));if(o.lp){const f=ac.createBiquadFilter();f.frequency.value=o.lp;s.connect(f).connect(u)}else s.connect(u);u.connect(volM);s.start(T);q.src=s;q.g=u;
   clearTimeout(q.tm);q.tm=setTimeout(fin,1e3*Math.min(o.dur||99,b.duration/(o.rate||1)-.05))}catch(e){}})}
 const lbOff=()=>S.n>3||S.n==3&&!!S.u.lb;
 // 廣告：[配樂, 油墨, 短版秒數, 字幕]
@@ -2688,7 +2690,7 @@ function idOf(c){const x=X[c.id],no=x.w[1],P=PPL[no]||{n:x.w[0]},K=SPC[c.id]||{}
  if(P.n=='匿名')v.name='';for(const k of['name','no','exp','void'])if(K[k]!=null)v[k]=K[k];return v}
 const who=c=>{const P=PPL[X[c.id].w[1]];return P?P.n:X[c.id].w[0]};
 function rows(c){const x=X[c.id];if(!x.w)return null;const v=idOf(c),D=`${ERA}${Y}年${day()}`;
- return{form:[['日期','date',D],['發稿人','name',who(c)],['證號','no',x.w[1]],...(x.fx?[x.fx]:[])],id:[['姓名','name',v.name],['證號','no',v.no],['到期','exp',v.exp],...(v.void?[['註銷','void',v.void]]:[])],tv:[['時間碼','date',D],...(x.tg?[x.tg]:[])]}}
+ return{form:[['日期','date',D],['發稿人','name',who(c)],['證號','no',x.w[1]],...(x.fx?[x.fx]:[])],id:[['姓名','name',v.name],['證號','no',v.no],['到期','exp',v.exp],...(v.void?[['註銷','void',v.void]]:[])],tv:[['錄影日期','date',D],...(x.tg?[x.tg]:[])]}}
 // ── 證件 ──
 function card_(c){const x=X[c.id],no=x.w[1],P=PPL[no]||{n:x.w[0]},K=SPC[c.id]||{},r=rec(no),z={...idOf(c),f:P.f&&A[P.f]?P.f:P.f||WHO[no]||'crew',w:P.w,t:P.t,fold:P.fold,no_:no},cp=P.cp!=null,u={k:c.id,sv:cp?'':K.sv||P.sv||(x.off?'new':'nu'),cl:cp||K.cl,it:K.it,pk:K.pk,in:K.in,me:K.me,m:K.m};
  if(cp){u.f=cpF(z);u.b=cpB(z,SCR[P.cp])}else if(P.w){u.f=wkF(z);u.b=wkB(z)}else{u.f=idF(z);u.b=idB({r:K.bk||[['住址',`${AREA[r.a%4]}${RD[r.a%6]} ${3+r.a} 號`],['同戶',r.r+' 人'],['補辦','無']]})}
@@ -2882,7 +2884,7 @@ function makeThunk(sr, kind, v = '乙', pitch = 1) {
 }
 
 // 紙聲：悶的、慢慢起來再慢慢沒有，不是「嘶」。d 長度，v 大小，f 到 g 是越來越悶
-function paper(d,v,f,g,at){if(!on||asleep())return;const n=ac.sampleRate*d|0,b=ac.createBuffer(1,n,ac.sampleRate),a=b.getChannelData(0);let y=0,w=0;for(let i=0;i<n;i++){y+=.16*(Math.random()*2-1-y);if(i%180==0)w=.55+Math.random()*.45;a[i]=y*w*3*Math.sin(Math.PI*Math.pow(i/n,.6))**2}const s=ac.createBufferSource(),l=ac.createBiquadFilter(),u=ac.createGain(),T=ac.currentTime+at;s.buffer=b;l.type='lowpass';l.Q.value=.3;l.frequency.setValueAtTime(f,T);l.frequency.exponentialRampToValueAtTime(g,T+d);u.gain.value=v;s.connect(l).connect(u).connect(bus);s.start(T)}
+function paper(d,v,f,g,at){if(!on||asleep())return;const n=ac.sampleRate*d|0,b=ac.createBuffer(1,n,ac.sampleRate),a=b.getChannelData(0);let y=0,w=0;for(let i=0;i<n;i++){y+=.16*(Math.random()*2-1-y);if(i%180==0)w=.55+Math.random()*.45;a[i]=y*w*3*Math.sin(Math.PI*Math.pow(i/n,.6))**2}const s=ac.createBufferSource(),l=ac.createBiquadFilter(),u=ac.createGain(),T=ac.currentTime+at;s.buffer=b;l.type='lowpass';l.Q.value=.3;l.frequency.setValueAtTime(f,T);l.frequency.exponentialRampToValueAtTime(g,T+d);u.gain.value=v;s.connect(l).connect(u).connect(volS);s.start(T)}
 sfx={page(){paper(.2,.13,900,380,0);paper(.07,.16,420,260,.25)},burn(){hiss(.09,.22,2600,0,'bandpass');hiss(.02,.3,5200,.04,'highpass')},coin(){tone(880,.07,.08,'triangle');tone(1180,.1,.08,'triangle',0,.07)}};
 const PX=2,DWELL=460,INKC={k:[165,25,12],p:[29,95,88],e:[150,92,0]},KEY={bk:'k',be:'e',bp:'p'};
 let lock=0,held=null,P=null,watch=0;
@@ -2896,7 +2898,7 @@ function wav(a){const b=new DataView(new ArrayBuffer(44+a.length*2)),w=(o,t)=>[.
 const snd=new Audio(),SRC={};snd.preload='auto';snd.setAttribute('playsinline','');let unlocked=0;
 const load=k=>{const v=k=='p'?'bp':'bk';SRC[v]=SRC[v]||wav(makeThunk(44100,v,'重',.9));if(snd.dataset.v!=v){snd.dataset.v=v;snd.src=SRC[v]}};
 function unlock(){if(unlocked)return;unlocked=1;load('k');snd.muted=true;const q=snd.play();if(q)q.then(()=>{if(!snd.want){snd.pause();snd.currentTime=0}snd.muted=false},()=>{snd.muted=false;unlocked=0})}
-function boom(k){if(!on||asleep())return;load(k);snd.want=1;snd.muted=false;snd.preservesPitch=snd.webkitPreservesPitch=false;snd.playbackRate=(k=='e'?1.05:1)*(.97+Math.random()*.06);try{snd.currentTime=0}catch(_){}const q=snd.play();if(q)q.catch(()=>{});setTimeout(()=>snd.want=0,500);
+function boom(k){if(!on||asleep())return;load(k);snd.want=1;snd.muted=false;snd.volume=VOL.a*VOL.s;snd.preservesPitch=snd.webkitPreservesPitch=false;snd.playbackRate=(k=='e'?1.05:1)*(.97+Math.random()*.06);try{snd.currentTime=0}catch(_){}const q=snd.play();if(q)q.catch(()=>{});setTimeout(()=>snd.want=0,500);
  if(bus){const t=ac.currentTime;bus.gain.setTargetAtTime(.25,t,.01);bus.gain.setTargetAtTime(on?.9:0,t+.5,.08)}}
 // 印子：兩格一塊的粗像素，寬度和章底一樣
 // a：紙歪的角度。印子畫在紙上，本來就跟著紙轉；手蓋的再往同一邊多歪一點，才不會剛好抵銷成正的
@@ -2945,7 +2947,7 @@ function splat(){const s=P;for(let i=0;i<26;i++){const a=Math.random()*6.283,r=1
 // 拖墨的聲音：一條不斷的紙面摩擦，很悶很輕。手快一點就大聲一點，停下來就沒聲音
 let rub=null;
 function scrape(v){if(!on||asleep())return;if(!rub){const n=ac.sampleRate*3|0,b=ac.createBuffer(1,n,ac.sampleRate),a=b.getChannelData(0);let y=0,w=0;for(let i=0;i<n;i++){y+=.12*(Math.random()*2-1-y);w+=.0006*(Math.random()*2-1-w);a[i]=y*(1+w*26)}const m=4000;for(let i=0;i<m;i++)a[n-m+i]=a[n-m+i]*(1-i/m)+a[i]*(i/m);
-  const s=ac.createBufferSource(),h=ac.createBiquadFilter(),l=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;s.loop=true;s.loopStart=m/ac.sampleRate;h.type='highpass';h.frequency.value=180;l.type='lowpass';l.frequency.value=700;l.Q.value=.3;g.gain.value=0;s.connect(h).connect(l).connect(g).connect(bus);s.start();rub={s,l,g,t:0}}
+  const s=ac.createBufferSource(),h=ac.createBiquadFilter(),l=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;s.loop=true;s.loopStart=m/ac.sampleRate;h.type='highpass';h.frequency.value=180;l.type='lowpass';l.frequency.value=700;l.Q.value=.3;g.gain.value=0;s.connect(h).connect(l).connect(g).connect(volS);s.start();rub={s,l,g,t:0}}
  const T=ac.currentTime,q=Math.min(1,v/1.2);rub.g.gain.cancelScheduledValues(T);rub.g.gain.setTargetAtTime(.1+.22*q,T,.05);rub.g.gain.setTargetAtTime(0,T+.09,.07);rub.l.frequency.setTargetAtTime(520+420*q,T,.08)}
 function hush(){if(!rub)return;const r=rub,T=ac.currentTime;rub=null;r.g.gain.cancelScheduledValues(T);r.g.gain.setTargetAtTime(0,T,.04);r.s.stop(T+.3)}
 let rubT=0;
@@ -2961,12 +2963,14 @@ async function finish(){const s=P;if(!s||s.lifting)return;s.lifting=1;hush();con
  P=null;$(s.i).classList.remove('away');fb=0;// 一次只蓋一下：沒蓋在稿子上，印章也放回去，要再蓋得重新拿。剛蓋完的半秒，手滑多點的都不算
  drop(1);if(!s.ok){(tip(''),[$('tip').innerHTML,$('tip').className]=oldTip);fit();pad.hidden=false;lock=performance.now()+500;setTimeout(()=>{if(!held)pad.hidden=true},500);return}stamp(s.k)}
 function release(e){const s=P;if(!s||s.released||e&&e.pointerId!==undefined&&s.id!=null&&e.pointerId!=s.id)return;s.released=1;if(s.contact&&!s.frozen)finish()}
-pad.addEventListener('pointerdown',e=>{if(!e.isPrimary||P)return;e.preventDefault();unlock();try{pad.setPointerCapture(e.pointerId)}catch(_){}down(e.clientX,e.clientY,e.pointerId)});
+// 手上拿著一顆，又按到另一顆印章：換拿那一顆，不會蓋在它上面
+const onSp=e=>[...document.querySelectorAll('#tray .sp')].find(b=>{const r=b.getBoundingClientRect();return!b.hidden&&r.width&&e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom});
+pad.addEventListener('pointerdown',e=>{if(!e.isPrimary||P)return;e.preventDefault();{const b=onSp(e);if(b){if(b.id==held)drop();else if(!b.disabled&&kind(b.id))lift(b.id);return}}unlock();try{pad.setPointerCapture(e.pointerId)}catch(_){}down(e.clientX,e.clientY,e.pointerId)});
 addEventListener('pointermove',e=>{const s=P;if(!s||s.released||e.pointerId!=s.id)return;const L=e.getCoalescedEvents?e.getCoalescedEvents():[];for(const q of L.length?L:[e])s.queue.push({x:q.clientX,y:q.clientY,t:q.timeStamp});follow()});
 for(const k of['pointerup','pointercancel'])addEventListener(k,release);addEventListener('blur',()=>release());addEventListener('pagehide',()=>release());document.addEventListener('visibilitychange',()=>{if(document.hidden)release()});
 // 三顆鈕：蓋章的拿起／放回；也保留原本「拖到稿子上」的手勢
 for(const i of['bk','be','bp']){const el=$(i);let q=null,mv=false,tapped=-1e9;
- const over=e=>{const a=T.getBoundingClientRect();return e.clientX>a.left&&e.clientX<a.right&&e.clientY>a.top&&e.clientY<a.bottom};
+ const over=e=>{const a=T.getBoundingClientRect();return e.clientX>a.left&&e.clientX<a.right&&e.clientY>a.top&&e.clientY<a.bottom&&!onSp(e)};
  const tap=()=>{if(P||performance.now()<lock)return;if(solo()){if(!busy&&!$(i).disabled)act[i]();return}if(!kind(i))return;unlock();held==i?drop():lift(i)};
  el.onpointerdown=e=>{if(bz()||P||solo())return;q=[e.clientX,e.clientY];mv=false;unlock();try{el.setPointerCapture(e.pointerId)}catch(_){}};
  el.onpointermove=e=>{if(!q)return;const x=e.clientX-q[0],y=e.clientY-q[1];if(!mv&&Math.hypot(x,y)<9||performance.now()<lock)return;mv=true;if(kind(i))lift(i)};
