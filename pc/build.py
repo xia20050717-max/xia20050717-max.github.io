@@ -102,6 +102,9 @@ sub("if(!mv.far){if(Math.hypot(x,y)<8)return;mv.far=1;", "if(!mv.far){if(Math.hy
 # 桌上的電話：沒在響的時候，拿起來自己撥
 sub("()=>rg?rg(1):MU('tel')", "()=>rg?rg(1):LS&&!PACK.busy()?DIAL.dial():MU('tel')")
 sub("if(r0)return;tone(400,.05,.08);tip(x)", "if(r0||x==null)return;tone(400,.05,.08);tip(x)")
+# 前情提要：不放「跳過」鈕，空白鍵（手機點一下）把這頁的字全部跑完
+sub("""${i<PRO.length-1?'<button id="ps">跳過</button>':''}`,m);say($('tk'),t,'none');""", """${!LS&&i<PRO.length-1?'<button id="ps">跳過</button>':''}`,m);if(LS)$('page').querySelector('section').classList.add('pro');say($('tk'),t,'none');""")
+sub("if(i<PRO.length-1)$('ps').onclick=intro", "if($('ps'))$('ps').onclick=intro")
 # 稿子寫成新聞稿：標籤小框、欄名改成標題／稿文
 sub(".split('|').map(t=>`<p>${t}</p>`).join('');", ".split('|').map(t=>`<p>${t.replace(/^([^｜<]{1,12})｜/,'<b class=\"sb\">$1</b>')}</p>`).join('');")
 sub('<div class="fr"><b>主旨</b>', '<div class="fr"><b>標題</b>')
