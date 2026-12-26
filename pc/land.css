@@ -320,7 +320,7 @@
 /* 描邊照東西的外形，圖在 mkset.py 畫 */
 .ls #game:not(.nohl) :is(.xo:not(#xo-off),#dwb):is(:hover,:focus-visible,.hov),.ls #game.all:not(.nohl) :is(.xo:not(#xo-off),#dwb){background:url(%hl%) var(--hx) var(--hy)/960px 540px no-repeat!important;image-rendering:pixelated}
 .ls #game:not(.nohl) #xo-off:is(:hover,:focus-visible,.hov),.ls #game.all:not(.nohl) #xo-off{outline:2px solid #ffe2ad;outline-offset:0}
-.ls #xo-off{transform:skewY(-6deg)}.ls #xo-off{background:radial-gradient(circle at 30% 25%,#2a2433,#0c0910 60%);border-radius:26px/20px;box-shadow:inset 0 0 0 4px #0a0509}.ls #game.tvo #lfr{opacity:0}
+.ls #xo-off{transform:skewY(-6deg)}.ls #xo-off{background:radial-gradient(circle at 30% 25%,#2a2433,#0c0910 60%);border-radius:26px/20px;box-shadow:inset 0 0 0 4px #0a0509}.ls #game.tvo #lfr,.ls #game.tvo #glow,.ls #game.tvo #rigGlow{opacity:0!important}
 .dtx.mur{color:#e6c566}.ls #game.tvo #ost{visibility:hidden}
 /* 紙放在層板上：縮成小張 */
 .ls :is(.fm,#cardbox,#nb).mini,.ls :is(.fm,#cardbox,#nb).mini *{visibility:hidden!important;pointer-events:none!important}
@@ -348,3 +348,57 @@
 .pun .sal{text-shadow:1px 1px 0 #160a16}.ls .slo{position:absolute;left:208px;top:288px;width:184px;height:116px;min-height:0;padding:0;border:0;background:none;cursor:pointer}.slo:is(:hover,:focus-visible){outline:3px solid #ffe2ad}
 .ls #over #page.fly :is(section,.bd){overflow:visible!important}.ls #over #page.fly{overflow:hidden}
 .ls #over #page.pun.out>section{padding-top:34px!important}.pun.out .pcd{padding:9px 16px}.pun.out .pcd :is(th,td){height:26px}
+/* 公事包：使用正俯視素材，上蓋是夾層，下方才是隨身物品槽。 */
+.ls #arc:has(.bgv.bag){padding:0;align-items:center;justify-content:center}
+.ls #arc:has(.bgv.bag)>.arb{position:absolute;right:12px;bottom:16px;width:92px;z-index:4}
+.ls #arc:has(.bgv.bag)>.arb button{min-height:42px;padding:0 4px;font-size:15px}
+.ls .bgv.bag{flex:none;width:840px;height:500px;display:block;padding:0;border:0;box-shadow:none;background:url(%casein%) 0 0/100% 100% no-repeat;image-rendering:pixelated}
+.ls .bag .slots{position:absolute;left:124px;top:268px;width:590px;height:171px;margin:0;background:none;box-shadow:none}
+.ls .bag .slots button svg{width:74px;height:74px}
+.ls .bag .lin{position:absolute;left:124px;top:42px;width:590px;height:193px;margin:0;background:none;box-shadow:none}
+.ls .bag .seam{inset:0;height:auto;background:none;box-shadow:none}
+.ls .bag .seam::before,.ls .bag .seam::after{display:none}
+.ls .bag .lin.op{background:#101c18e8;box-shadow:inset 4px 5px 0 #0009}
+.ls .bag .op .seam{inset:auto 0 0;height:28px;background:#31463e;border-top:2px dashed #b69b63;z-index:9}
+.ls .bag .op .seam::after{content:"";display:block;position:absolute;left:calc(50% - 16px);top:9px;width:32px;height:3px;background:#c9b58a;rotate:0}
+.ls .bag .pps{inset:8px 10px 32px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px;overflow:auto;padding:4px}
+.ls .bag .pps button{position:relative;inset:auto;flex:0 0 calc((100% - 12px)/3);height:64px;min-width:0;padding:5px 8px;rotate:0;text-align:left;overflow:hidden}
+.ls .bag .pps button:is(:hover,:focus-visible){translate:0 -2px}
+.ls .bag .bsay{left:100px;right:100px;bottom:1px;text-shadow:1px 2px #12090f;background:#12090fb0;z-index:3}
+.ls .bag .bsay:empty{display:none}
+/* 回家：先以整頁玄關呈現，再進入原本媽媽的對話。 */
+.ls #over #page:has(#homeenter){position:relative;width:960px!important;height:540px!important;max-width:none!important;overflow:hidden;background:#160c16}
+.ls #over #page:has(#homeenter)>canvas{position:absolute!important;inset:0!important;width:960px!important;height:540px!important;min-height:0!important;object-fit:fill!important;object-position:0 0!important;image-rendering:pixelated;cursor:pointer;margin:0!important;transform:none!important}
+.ls #over #page:has(#homeenter)>section{position:absolute!important;left:auto!important;right:22px!important;top:auto!important;bottom:20px!important;inset:auto 22px 20px auto!important;width:140px!important;height:auto!important;max-height:none!important;min-height:0!important;padding:0!important;background:none!important;box-shadow:none!important;display:block!important;pointer-events:none}
+.ls #over #page:has(#homeenter)>section>.bd{display:none!important}
+.ls #over #page:has(#homeenter)>section>.ft{position:static!important;margin:0;padding:0;display:block!important}
+.ls #over #page #homeenter{width:140px;min-height:44px;margin:0;padding:10px 12px;pointer-events:auto;background:#efe1c3;color:#281825;clip-path:none;border:2px solid #25141b;box-shadow:3px 4px #100810;font-size:19px}
+.ls #over #page #homeenter:is(:hover,:focus-visible){background:#fff0d0;outline:2px solid #c78f47}
+/* 打卡機重繪：獨立出勤卡素材，保留所有動態文字及印卡流程 */
+.ls #over #page.pun .pcd{box-sizing:border-box;width:236px;min-height:294px;max-width:100%;margin:4px auto 12px;padding:18px 17px 18px;background:transparent url(%pcard%) center/100% 100% no-repeat;color:#35201b;rotate:0deg;box-shadow:4px 6px 0 #09050988;image-rendering:pixelated}
+.ls #over #page.pun .pcd header{display:grid;gap:4px;text-align:center;padding:0 0 7px;border-bottom:2px solid #963a29;color:#592e22}
+.ls #over #page.pun .pcd header span:first-child{font:900 16px/1.25 "Noto Serif TC",serif;letter-spacing:.5px}
+.ls #over #page.pun .pcd header span:last-child{font:700 12px/1.2 "Noto Serif TC",serif;letter-spacing:.1px}
+.ls #over #page.pun .pcd table{margin:6px 0 0;border:1px solid #96533b;width:100%;table-layout:fixed}
+.ls #over #page.pun .pcd th,.ls #over #page.pun .pcd td{height:24px;font-size:12px;color:#563224;border:1px solid #96533b99}
+.ls #over #page.pun .pcd tr:first-child th{color:#84372b;background:#b95b3714;font-weight:900}
+.ls #over #page.pun .pcd th:first-child{width:32%}
+.ls #over #page.pun .pcd b{font-size:16px;color:#493e5d;letter-spacing:0}
+.ls #over #page.pun .pcd .on{background:#aa4a2320}
+.ls #over #page.pun .pcd .pn{font:700 10.5px/1.32 "Noto Serif TC",serif;margin:8px 1px 0;color:#6a3e2b;text-shadow:none;letter-spacing:0}
+.ls #over #page.pun.out .pcd{min-height:270px}
+/* 打卡排版修正：獨立點擊區、窄紙卡與機械色帶印字 */
+.ls #over #page.pun{width:960px!important;height:540px!important;max-width:none!important}
+.ls #over #page.pun>canvas{margin:0!important;left:0!important;top:0!important;right:auto!important;bottom:auto!important;object-position:0 0!important;transform:none!important}
+.ls #over #page.pun>.slo{position:absolute!important;left:263px!important;top:296px!important;width:154px!important;max-width:154px!important;min-width:0!important;height:36px!important;min-height:0!important;max-height:36px!important;box-sizing:border-box!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;z-index:2}
+.ls #over #page.pun>.slo:is(:hover,:focus-visible){outline:2px solid #e7c98a;outline-offset:0}
+.ls #over #page.pun:has(#pun[disabled])>.slo{outline:none;pointer-events:none}
+.ls #over #page.pun .pcd,.ls #over #page.pun.out .pcd{width:201px;min-height:265px;padding:18px 13px 20px;margin:6px auto 7px}
+.ls #over #page.pun .pcd header span:first-child{font-size:14px;letter-spacing:0}
+.ls #over #page.pun .pcd header span:last-child{font-size:11px}
+.ls #over #page.pun .pcd b{font:700 16px/1 "Courier New",Courier,monospace;letter-spacing:-.65px;color:#382e35;text-shadow:.35px .25px 0 #382e3544;font-variant-numeric:tabular-nums}
+.ls #over #page.pun .punch-rule{font:600 13px/1.45 "Noto Serif TC",serif;color:#c0a98e;text-shadow:1px 1px 0 #160a16;margin:6px auto 4px;max-width:360px;text-align:left}
+/* 字離打卡鐘遠一點；卡片抬頭兩行置中 */
+.ls #over #page.pun>section{left:462px!important;width:498px}.ls #over #page.pun .pcd header{justify-content:stretch}
+/* 下班多了結算那幾行：卡片矮一點，最長的一夜也放得下 */
+.ls #over #page.pun.out .pcd{min-height:0;padding:14px 13px 13px;margin:2px auto 4px}.ls #over #page.pun.out .pcd :is(th,td){height:22px}.ls #over #page.pun.out .pcd table{margin-top:4px}

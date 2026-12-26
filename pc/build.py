@@ -16,6 +16,7 @@ def sub(a, b, n=1):
     s = s.replace(a, b)
 
 art = {p.stem: 'data:image/png;base64,' + base64.b64encode(p.read_bytes()).decode() for p in (D / 'art').glob('*.png')}
+art |= {p.stem: 'data:image/webp;base64,' + base64.b64encode(p.read_bytes()).decode() for p in (D / 'art').glob('*.webp') if not p.stem.startswith('day')}
 day = '{' + ','.join(f'{p.stem[3:]}:"data:image/webp;base64,' + base64.b64encode(p.read_bytes()).decode() + '"' for p in sorted((D / 'art').glob('day*.webp'))) + '}'
 css = re.sub(r'%(\w+)%', lambda m: art[m[1]], (D / 'land.css').read_text(encoding='utf8')) + (D / 'set.css').read_text(encoding='utf8')
 
@@ -93,6 +94,8 @@ sub("if(o.ink)B.querySelector('.cd').append(...o.ink[back?1:0])}", "if(o.ink)(LS
 # 放在層板上的紙不在桌上，墨不會落在它原本的位置
 sub("const top_=(X,Y)=>{for(const s of P.S){", "const top_=(X,Y)=>{for(const s of P.S){if(LS&&s.host.closest('.mini'))continue;")
 # 拖東西去抽屜：放到電視下面那個抽屜上
+# 蓋章震桌子的時候，左下角的滾輪不跟著動
+sub("dn(T,1,330);", "dn(T,1,330);if(LS)dn($('rlr'),-1,330);")
 sub("const onDr=e=>{", "const onDr=e=>{if(LS)return LSP.slot(e);")
 # 點欄位時手稍微晃一下，不要變成拖走整張稿子
 sub("if(!mv.far){if(Math.hypot(x,y)<8)return;mv.far=1;", "if(!mv.far){if(Math.hypot(x,y)<(LS?16:8))return;mv.far=1;")
@@ -124,7 +127,7 @@ sub("function tuMeet(id){", "function tuMeet(id){if(LS){S.tu[id]=2;save();return
 sub("if(S.ph=='res'||S.hit||z==1){", "if(LS||S.ph=='res'||S.hit||z==1){")
 sub("/*ADMIN*/", '' if PLAY else (D / 'panel.js').read_text(encoding='utf8').replace('/*LOG*/', (D / 'log.js').read_text(encoding='utf8')))
 i = s.rindex('hot?.ready?hot.ready')
-s = s[:i] + ''.join((D / f).read_text(encoding='utf8') + '\n' for f in ('land.js', 'talk.js', 'set.js', 'bag.js', 'dial.js', 'plug.js', 'park.js', 'fake.js', 'punch.js', 'pad.js')).replace('%DAY%', day).replace('%ROOM%', art['room']).replace('%LEAF%', art['leaf']).replace('%DIAL%', art['dial']).replace('%CLOCK%', art['clock']) + s[i:]
+s = s[:i] + ''.join((D / f).read_text(encoding='utf8') + '\n' for f in ('land.js', 'talk.js', 'set.js', 'bag.js', 'dial.js', 'plug.js', 'park.js', 'fake.js', 'punch.js', 'entry.js', 'pad.js')).replace('%DAY%', day).replace('%ROOM%', art['room']).replace('%LEAF%', art['leaf']).replace('%DIAL%', art['dial']).replace('%CLOCK%', art['clock']).replace('%ENTRY%', art['entry']) + s[i:]
 sub("if(navigator.vibrate)navigator.vibrate(70);", "if(LS)PCS.pad.rumble(1,110);else if(navigator.vibrate)navigator.vibrate(70);")
 for a, b in __import__('json').loads((D / 'hooks.json').read_text(encoding='utf8')):
     sub(a, b)

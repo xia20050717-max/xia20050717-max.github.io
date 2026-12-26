@@ -17,13 +17,40 @@ addEventListener('keydown',e=>{if(e.target.closest?.('input,textarea')||e.metaKe
  if($('bk2')&&/^(a|arrowleft)$/.test(k))$('bk2').click();else if(k=='a'||k=='arrowleft'||$('wx')&&(k=='d'||k=='arrowright'))win_();else if(k=='d'||k=='arrowright')door_();else if(k=='m')$('snd').click();
  else if(/^[123]$/.test(k)&&$('over').hidden){const b=$(['bk','be','bp'][k-1]);if(!b.hidden&&!b.disabled)b.click()}
  else if((k==' '||k=='enter')&&!e.repeat&&skip())e.preventDefault();else if((k==' '||k=='enter')&&document.activeElement==document.body){const b=[$('next'),$('ok')].find(b=>b&&b.getClientRects().length);if(b){e.preventDefault();b.click()}}});
-// ── 電視的光：螢幕朝前面照，所以光落在電視前方和右邊的桌面。顏色跟著當下的畫面，用網點鋪 ──
+// ── 電視的散射光：從螢幕的位置照到木台與桌面，顏色跟著當下的畫面，用網點鋪 ──
 const sm=document.createElement('canvas');sm.width=20;sm.height=10;const sx=sm.getContext('2d',{willReadFrequently:true}),BY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
-function glow(){if(document.hidden||!$('over').hidden||turned)return;sx.drawImage($('scr'),0,0,20,10);const d=sx.getImageData(0,0,20,10).data,x=g2.getContext('2d'),im=x.createImageData(320,180),D=im.data;let mx=60,ar=0,ag=0,ab=0,aw=1;
- for(let i=0;i<800;i+=4){const w=Math.max(d[i],d[i+1],d[i+2]);mx=Math.max(mx,w);ar+=d[i]*w;ag+=d[i+1]*w;ab+=d[i+2]*w;aw+=w}const A=[ar/aw,ag/aw,ab/aw],gn=1.15*Math.min(2,235/mx);
- for(let y=18;y<180;y++)for(let i=0;i<320;i++){const dx=Math.max(0,i-85,2-i),dy=Math.max(0,y-100,25-y),e=1-Math.hypot(dx*.8,dy*1.1)/150;if(e<=0||!dx&&!dy)continue;// 正前方看得出畫面的顏色分布，旁邊只剩整片的光
-  const a=Math.max(0,Math.min(19,(i-7)/79*19|0)),o=(Math.max(0,9-(dy/5|0))*20+a)*4,k=dy>0&&i<94?.6:0,r_=Math.max(A[0]*.6,d[o]*k+A[0]*(1-k)),g_=Math.max(A[1]*.6,d[o+1]*k+A[1]*(1-k)),b_=Math.max(A[2]*.6,d[o+2]*k+A[2]*(1-k)),m=Math.max(r_,g_,b_),v=(m/255)**1.1*e**1.5*gn*15,z=BY[(y&3)*4+(i&3)];if(v<=z+.5)continue;const n=(y*320+i)*4,q=Math.min(1.5,215/(m+20));D[n]=r_*q;D[n+1]=g_*q;D[n+2]=b_*q;D[n+3]=v>z+7?180:110}
- x.putImageData(im,0,0)}
+const rig=$('rig'),rgL=document.createElement('canvas');rgL.id='rigGlow';rgL.width=100;rgL.height=124;rig.append(rgL);
+Object.assign(rgL.style,{position:'absolute',inset:'0',width:'100%',height:'100%',pointerEvents:'none',imageRendering:'pixelated',opacity:'.46',maskImage:getComputedStyle(rig).backgroundImage,maskSize:'100% 100%',maskRepeat:'no-repeat'});
+const gx=g2.getContext('2d'),rx=rgL.getContext('2d'),light=gx.createImageData(320,180),D=light.data;
+const clampL=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));let lastLight=null;
+function glow(){
+ const off=document.hidden||!$('over').hidden||turned||G.classList.contains('tvo')||(typeof S!=='undefined'&&S?.pl===1);
+ if(off){if(lastLight){gx.clearRect(0,0,320,180);rx.clearRect(0,0,100,124);lastLight=null}return}
+ const sr=$('glass').getBoundingClientRect(),gr=G.getBoundingClientRect();
+ if(!sr.width||!sr.height||!gr.width||!gr.height)return;
+ const x0=(sr.left-gr.left)/gr.width*320,x1=(sr.right-gr.left)/gr.width*320,y1=(sr.bottom-gr.top)/gr.height*180,cx=(x0+x1)*.5;
+ sx.drawImage($('scr'),0,0,20,10);const d=sx.getImageData(0,0,20,10).data;
+ let ar=0,ag=0,ab=0,aw=0,lum=0;
+ const cols=Array.from({length:20},()=>[0,0,0,0]);
+ for(let n=0;n<200;n++){const i=n*4,r=d[i],g=d[i+1],b=d[i+2],v=Math.max(r,g,b),w=v/255;lum+=w;ar+=r*w;ag+=g*w;ab+=b*w;aw+=w;const c=cols[n%20];c[0]+=r*w;c[1]+=g*w;c[2]+=b*w;c[3]+=w}
+ const L=lum/200,A=aw?[ar/aw,ag/aw,ab/aw]:[0,0,0],target=[...A,L];lastLight=lastLight?lastLight.map((v,i)=>v*.5+target[i]*.5):target;
+ D.fill(0);const [R,GG,B,energy]=lastLight,sourceW=Math.max(1,x1-x0),start=y1-3;
+ for(let y=0;y<180;y++)for(let x=0;x<320;x++){
+  // 螢幕朝向前方略偏右，越遠越寬；層板以上只保留弱漏光。
+  const dy=y-start,spread=sourceW*.57+Math.max(0,dy)*.85,axis=cx+Math.max(0,dy)*.65;
+  const lateral=(x-axis)/spread,forward=dy>=0?Math.exp(-Math.pow(dy/83,1.5)):Math.exp(dy/10)*.16;
+  const side=Math.exp(-lateral*lateral*1.65),floor=clampL((y-38)/12),fall=forward*side*(.08+.92*floor);
+  // 木台遮光，桌面在台腳之外才逐漸受光。
+  const shadow=1-.52*Math.exp(-Math.pow((x-cx+4)/28,2))*clampL(1-Math.abs(y-96)/35);
+  const a=clampL(energy*fall*shadow*1.9),v=a*16,z=BY[(y&3)*4+(x&3)];
+  if(v<=z+.35)continue;
+  const ci=clampL(Math.round((x-axis)/spread*9+9.5),0,19),c=cols[ci],k=c[3]&&dy>=0?.24*Math.exp(-dy/50):0;
+  const i=(y*320+x)*4;D[i]=clampL((R*(1-k)+(c[3]?c[0]/c[3]:R)*k)*1.12,0,255);D[i+1]=clampL((GG*(1-k)+(c[3]?c[1]/c[3]:GG)*k)*1.12,0,255);D[i+2]=clampL((B*(1-k)+(c[3]?c[2]/c[3]:B)*k)*1.12,0,255);D[i+3]=Math.min(160,70+v*5);
+ }
+ gx.putImageData(light,0,0);
+ // 同一光場弱反射在木台表面，原始素材的透明處不會顯示光。
+ rx.clearRect(0,0,100,124);rx.imageSmoothingEnabled=false;rx.drawImage(g2,0,0,100,370/3,0,0,100,124);
+}
 setInterval(glow,120);
 // ── 貓眼：鏡頭從門板推進去，推到洞口跟鏡片一樣大，再換成外面的畫面 ──
 let pz=null,pzb=0;// 倍率照等比放大，看起來才是用同樣的速度湊過去，不會一開頭就衝到底
