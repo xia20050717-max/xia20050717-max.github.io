@@ -17,7 +17,6 @@
 .ls #desk{position:absolute;inset:0;overflow:visible;background:url(%desk%) 0 0/960px 540px;image-rendering:pixelated}.ls #dk{display:none}
 .ls #glow{position:absolute;left:0;top:30px;width:960px;height:510px;pointer-events:none;image-rendering:pixelated;opacity:.85}
 .ls #tbl{inset:0!important;background:none!important;overflow:visible}
-.ls #rlr{display:none}
 .ls #tip{inset:auto auto 11px 12px;max-width:250px;text-align:left;font-size:15px;padding:4px 12px;z-index:40;background:#0d0509e6;text-wrap:balance}.ls #tip:empty{display:none}.ls #tip.bad{background:var(--red)}
 .ls #fo,.ls #fo.op{left:190px!important;top:44px!important;margin:0!important;width:580px;height:450px;font-size:20px!important;translate:var(--fx) var(--fy)}
 .ls #fo:not(.op){scale:.95;translate:calc(-25% + var(--fx)) var(--fy)}
@@ -154,7 +153,7 @@
 .ls #desk::before{content:"";position:absolute;inset:0;background:url(%set%) 0 0/960px 540px;image-rendering:pixelated;pointer-events:none}
 .ls #glow{left:0;top:0;width:960px;height:540px}
 /* 電視和木台一起往右轉 6 度，螢幕朝著人；頂面、側面和台子在 set.png */
-.ls #game #tv{left:30px;top:116px;width:296px!important;height:196px!important;padding:12px 36px 40px 10px!important;z-index:2;transform:skewY(-6deg);transform-origin:-30px 0}
+.ls #game #tv{left:30px;top:90px;width:240px!important;height:150px!important;padding:9px 30px 36px 8px!important;z-index:2;transform:skewY(-6deg);transform-origin:-30px 0}
 .ls #tv .fd{top:auto!important;bottom:4px!important;padding:1px 7px 2px;font-size:13.5px;line-height:1.25;text-align:left;white-space:nowrap;max-width:158px}.ls #tv .fd span{display:block!important;margin:0;font-size:11px}
 .ls #game #tv #tc{left:10px;bottom:4px}.ls #game #tv #tg{left:auto!important;right:38px!important;bottom:4px}
 .ls #shelf{left:4px;top:314px;height:124px!important;z-index:3;transform:skewY(-6deg) scale(.68);transform-origin:-4px 0}
@@ -210,14 +209,14 @@
 .ls #game:not(.nohl) #cardbox:is(:hover,.hov):not(:has([data-k]:hover,.pk:hover)){filter:drop-shadow(1.5px 0 0 #f3b03c) drop-shadow(-1.5px 0 0 #f3b03c) drop-shadow(0 1.5px 0 #f3b03c) drop-shadow(0 -1.5px 0 #f3b03c) drop-shadow(3px 7px 0 #12081266);margin-top:5px}
 .ls #game:not(.nohl) #ltr:is(:hover,.hov),.ls #game:not(.nohl) #nb:is(:hover,.hov){filter:drop-shadow(1.5px 0 0 #f3b03c) drop-shadow(-1.5px 0 0 #f3b03c) drop-shadow(0 1.5px 0 #f3b03c) drop-shadow(0 -1.5px 0 #f3b03c) drop-shadow(3px 7px 0 #12081266);margin-top:-3px;}
 .ls #game:not(.nohl) #fo:not(.op) .C:is(:hover,.hov),.ls #game:not(.nohl) #next:is(:hover,.hov),.ls #game:not(.nohl) #snd:is(:hover,.hov){filter:drop-shadow(1.5px 0 0 #ffe2ad) drop-shadow(-1.5px 0 0 #ffe2ad) drop-shadow(0 1.5px 0 #ffe2ad) drop-shadow(0 -1.5px 0 #ffe2ad)}
-.ls #game:not(.nohl) #tray .sp:not(:disabled):is(:hover,.hov) .sti{filter:drop-shadow(1.5px 0 0 #ffe2ad) drop-shadow(-1.5px 0 0 #ffe2ad) drop-shadow(0 1.5px 0 #ffe2ad) drop-shadow(0 -1.5px 0 #ffe2ad);top:-4px}
-.ls #game:not(.nohl) #dwb:is(:hover,.hov){box-shadow:0 0 0 3px #ffe2ad,inset 0 9px 0 #0a0509}
+.ls #game:not(.nohl) #tray .sp:not(:disabled):is(:hover,.hov){filter:drop-shadow(1.5px 0 0 #ffe2ad) drop-shadow(-1.5px 0 0 #ffe2ad) drop-shadow(0 1.5px 0 #ffe2ad) drop-shadow(0 -1.5px 0 #ffe2ad);z-index:2}.ls #game:not(.nohl) #tray .sp:not(:disabled):is(:hover,.hov) .sti{top:-4px}
+.ls #game:not(.nohl) #dwb:is(:hover,.hov){box-shadow:0 0 0 3px #ffe2ad}
 }
 /* 按住 Q：全部標出來 */
 .ls #game.all:not(.nohl) #cardbox{filter:drop-shadow(1.5px 0 0 #f3b03c) drop-shadow(-1.5px 0 0 #f3b03c) drop-shadow(0 1.5px 0 #f3b03c) drop-shadow(0 -1.5px 0 #f3b03c);}
 .ls #game.all:not(.nohl) #ltr,.ls #game.all:not(.nohl) #nb{filter:drop-shadow(1.5px 0 0 #f3b03c) drop-shadow(-1.5px 0 0 #f3b03c) drop-shadow(0 1.5px 0 #f3b03c) drop-shadow(0 -1.5px 0 #f3b03c);}
 .ls #game.all:not(.nohl) #fo:not(.op) .C,.ls #game.all:not(.nohl) #next,.ls #game.all:not(.nohl) #snd{filter:drop-shadow(1.5px 0 0 #ffe2ad) drop-shadow(-1.5px 0 0 #ffe2ad) drop-shadow(0 1.5px 0 #ffe2ad) drop-shadow(0 -1.5px 0 #ffe2ad)}
-.ls #game.all:not(.nohl) #tray .sp:not(:disabled) .sti{filter:drop-shadow(1.5px 0 0 #ffe2ad) drop-shadow(-1.5px 0 0 #ffe2ad) drop-shadow(0 1.5px 0 #ffe2ad) drop-shadow(0 -1.5px 0 #ffe2ad);}
+.ls #game.all:not(.nohl) #tray .sp:not(:disabled){filter:drop-shadow(1.5px 0 0 #ffe2ad) drop-shadow(-1.5px 0 0 #ffe2ad) drop-shadow(0 1.5px 0 #ffe2ad) drop-shadow(0 -1.5px 0 #ffe2ad);}
 .ls #game.all:not(.nohl) #dwb{box-shadow:0 0 0 3px #ffe2ad}
 .ls #talk button:not(#pk,#op,#ub):is(:hover,.hov){filter:brightness(1.35)}
 /* 教學欄在左下角的時候，那行字移到電視上緣 */
@@ -227,20 +226,36 @@
 /* ══ 長層板：從電視右邊一路到底。稿子、證件、通知和印章都放在層板前面的桌面上 ══ */
 .ls #shelf{left:326px;top:24px;width:634px;height:108px!important;transform:none;pointer-events:none}.ls #shelf>button{pointer-events:auto}
 .ls #game #shelf #lg{width:634px!important;height:108px!important}
-.ls #game #shelf button:not(#dwb){top:auto!important;bottom:14px!important;height:58px!important}
-.ls #game #shelf [aria-label="電話"]{left:28px!important;width:88px!important;bottom:12px!important}
-.ls #game #shelf [aria-label="照片"]{left:146px!important;width:74px!important;bottom:18px!important}
-.ls #game #shelf [aria-label="茶杯"]{left:214px!important;width:100px!important;height:46px!important}
-.ls #game #shelf [aria-label="鑰匙"]{left:316px!important;width:26px!important;height:30px!important;bottom:0!important;top:auto!important}
-.ls #game #shelf [aria-label="收音機"]{left:382px!important;width:82px!important;height:72px!important;bottom:10px!important}
-.ls #game #shelf [aria-label="時鐘"]{left:488px!important;width:62px!important;bottom:38px!important}
-.ls #game #shelf #dwb{left:-308px;top:317px;width:300px;height:38px;transform:skewY(-6deg);transform-origin:-18px 0}
-.ls #slot{left:16px;top:339px;width:304px;height:40px;transform:skewY(-6deg);transform-origin:-16px 0}
+.ls #game #shelf button:not(#dwb)[aria-label="電話"]{left:36px!important;top:36px!important;bottom:auto!important;width:82px!important;height:54px!important}
+.ls #game #shelf button:not(#dwb)[aria-label="照片"]{left:146px!important;top:31px!important;bottom:auto!important;width:70px!important;height:54px!important}
+.ls #game #shelf button:not(#dwb)[aria-label="茶杯"]{left:214px!important;top:48px!important;bottom:auto!important;width:100px!important;height:44px!important}
+.ls #game #shelf button:not(#dwb)[aria-label="鑰匙"]{left:314px!important;top:74px!important;bottom:auto!important;width:28px!important;height:34px!important}
+.ls #game #shelf button:not(#dwb)[aria-label="收音機"]{left:382px!important;top:20px!important;bottom:auto!important;width:90px!important;height:72px!important}
+.ls #game #shelf button:not(#dwb)[aria-label="時鐘"]{left:490px!important;top:14px!important;bottom:auto!important;width:60px!important;height:52px!important}
+.ls #game #shelf #dwb{left:-312px;top:249px;width:250px;height:66px;transform:skewY(-6deg);transform-origin:-14px 0}
+.ls #slot{left:14px;top:270px;width:250px;height:34px;transform:skewY(-6deg);transform-origin:-14px 0}
 .ls #top{top:2px}
 .ls #fo,.ls #fo.op{top:128px!important;height:404px}.ls #fo .p{height:404px!important}.ls #fo .fm{height:412px!important}
 .ls #cardbox{top:6px!important}.ls #ltr{top:0;height:400px}
 .ls #nb{top:345px}.ls #tray{top:453px}.ls #slip{top:136px}.ls #form.solo{top:136px}.ls #wom{top:140px}
 /* 電視下緣的兩塊牌子：小字在上、數字在下，才不會疊到 */
-.ls #game #tv .fd{flex-direction:column;align-items:flex-start;gap:0;height:33px;padding:2px 7px 0;font-size:14px;line-height:16px;bottom:4px!important}.ls #game #tv .fd span{font-size:11px;line-height:13px;margin:0}
+.ls #game #tv .fd{flex-direction:column;align-items:flex-start;gap:0;height:33px;padding:2px 7px 0;font-size:14px;line-height:16px;bottom:2px!important}.ls #game #tv .fd span{font-size:11px;line-height:13px;margin:0}.ls #game #tv #tc{left:6px}.ls #game #tv #tg{right:6px!important}.ls #ost,.ls #game #ost{top:360px}
 /* 窗外有動靜：左邊的三角形自己會閃，不用再掛牌子 */
 .ls #wka{display:none!important}
+/* 桌面這一層是透明的，空的地方不擋滑鼠；不然層板上的東西只有上半部有反應 */
+.ls #tbl{pointer-events:none}.ls #tbl>*{pointer-events:auto}
+/* 拿著夾帶的東西時，只有紙浮到電視和抽屜前面 */
+.ls #desk:has(#tbl.up){z-index:auto!important}.ls #dn:has(#slot:not([hidden])) #tbl{z-index:7}
+/* 電視外殼和台子：蓋在桌面的紙上面 */
+.ls #rig{position:absolute;left:0;top:0;width:300px;height:370px;z-index:2;background:url(%rig%) 0 0/300px 370px;image-rendering:pixelated;pointer-events:none!important}
+/* 電視下面的滾輪：審完的稿子從這裡往左送，從台子底下出去 */
+.ls #tbl>#rlr{display:block;left:0;top:346px;width:318px;height:184px;background:url(%conv%) 0 0/192px 184px;box-shadow:3px 0 0 #140a12,8px 4px 0 #0a050c88;pointer-events:none}.ls #rlr.run{animation:rlrL .8s steps(16) infinite}@keyframes rlrL{to{background-position:-192px 0}}
+.ls #done{display:none}
+/* 右邊那一疊：還沒審的稿子。攤開稿子的時候往旁邊讓，還是看得到 */
+.ls #tbl>#pile{top:104px;height:240px;font-size:12px!important;pointer-events:none}.ls #pile i{left:868px}.ls #pile.in{translate:44px 0}.ls #pile.in b{visibility:visible}
+.ls #pile b{left:918px;padding:5px 2px;font-size:13px;line-height:1.15;writing-mode:vertical-rl;z-index:9}.ls #pile b br{display:none}.ls #pile.in b{translate:-22px 0}
+.ls #ltr{left:402px}
+.ls #desk{pointer-events:none}.ls #desk>:not(#tbl,canvas){pointer-events:auto}
+/* 看結果的時候，滾輪和還沒審的那疊留在桌上 */
+.ls #tbl[hidden]{display:block!important}.ls #tbl[hidden]>:not(#rlr,#pile){display:none!important}
+.ls #game #shelf{height:108px!important;max-height:none}

@@ -21,7 +21,7 @@ def shade(x, y, k):  # 影子：k 越大越濃，只鋪網點
     if 0 <= x < 480 and 0 <= y < 270 and not px[x, y][3] and BY[(y & 3) * 4 + (x & 3)] < k * 16:
         px[x, y] = (0x0a, 0x05, 0x0c, 255)
 
-L, R, T, F, B = 0, 168, 126, 168, 212  # 台子：左、右、後緣、前緣、落地
+L, R, T, F, B = 0, 139, 104, 132, 171  # 台子：左、右、後緣、前緣、落地
 for y in range(T, F):
     n = (y - T) // 13
     for x in range(L, R):
@@ -29,8 +29,8 @@ for y in range(T, F):
         v = 2.35 + g + .35 * (y - T) / (F - T)
         if (y - T) % 13 == 0: v = .8
         if x == R - 1: v = 3.4
-        if y > 155: v -= max(0, 1.7 - (y - 156) * .22)        # 電視在台子上的影子
-        elif x > 162: v -= max(0, 1.5 - (x - 163) * .3)
+        if y > 119: v -= max(0, 1.7 - (y - 120) * .3)        # 電視在台子上的影子
+        elif x > 134: v -= max(0, 1.5 - (x - 135) * .4)
         tone(x, y, v)
 for x in range(L, R):  # 前緣亮邊、正面
     tone(x, F, 4); tone(x, F + 1, 3)
@@ -48,20 +48,20 @@ def drawer(x0, x1, y0, y1, out=0):  # 一個抽屜的面板；out 是拉出來�
             if y == y1 - 1 or x == x1 - 1: v = .1
             tone(x, y, v)
     c, m = (x0 + x1) // 2, (y0 + y1) // 2
-    for x in range(c - 15, c + 15):  # 把手和它的影子
+    for x in range(c - 12, c + 12):  # 把手和它的影子
         for y in range(m - 2, m + 1): px[x, y] = (P[4] if y == m - 2 else P[3]) + (255,)
         px[x, m + 1] = P[0] + (255,)
-drawer(8, 160, F + 4, F + 23, 3)
-drawer(8, 160, F + 25, B - 2)
-for x, h in ((22, 3), (40, 4), (58, 2), (62, 2)):  # 上面那個沒關好，夾著一疊紙
-    for u in range(x, x + 26 if x < 60 else x + 9):
+drawer(7, 132, F + 4, F + 20, 3)
+drawer(7, 132, F + 22, B - 2)
+for x, h in ((16, 3), (32, 4), (48, 2), (52, 2)):  # 上面那個沒關好，夾著一疊紙
+    for u in range(x, x + 24 if x < 50 else x + 8):
         for y in range(F + 7 - h, F + 7):
             if u % 11 or y > F + 4: px[u, y] = ((0xec, 0xdf, 0xc2) if y > F + 7 - h else (0xc9, 0xb4, 0x8c)) + (255,)
-for x in range(144, 149):  # 鎖孔
-    for y in range(F + 32, F + 37):
-        if (x - 146) ** 2 + (y - F - 34) ** 2 < 7: px[x, y] = (P[4] if (x, y) != (146, F + 34) and (x, y) != (146, F + 35) else P[0]) + (255,)
-# 電視的頂面和左側面：機身往左後方退。正面由遊戲畫，左上角在 (15, 58)，寬 148、高 98
-X0, Y0, W, H, DX, DY = 15, 58, 148, 98, 11, 20
+for x in range(118, 123):  # 鎖孔
+    for y in range(F + 27, F + 32):
+        if (x - 120) ** 2 + (y - F - 29) ** 2 < 7: px[x, y] = (P[4] if (x, y) != (120, F + 29) and (x, y) != (120, F + 30) else P[0]) + (255,)
+# 電視的頂面和左側面：機身往左後方退。正面由遊戲畫，左上角在 (15, 45)，寬 120、高 75
+X0, Y0, W, H, DX, DY = 15, 45, 120, 75, 10, 17
 for k in range(DY + 1):  # 頂面：一排一排往後退
     y, o = Y0 - k, round(DX * k / DY)
     for x in range(X0 - o, X0 + W - o):
@@ -70,16 +70,16 @@ for k in range(DY + 1):  # 頂面：一排一排往後退
         if k == DY or u == 0: v = 3.2
         if u == W - 1: v = .8
         if k < 2: v = 4 - k
-        if 9 <= k <= 14 and 46 <= u <= 94 and u % 4 < 2: v = .2
+        if 8 <= k <= 12 and 36 <= u <= 74 and u % 4 < 2: v = .2
         tone(x, y, v)
-        if 104 <= u < 128 and 5 <= k <= 16:  # 節目表折起來壓在電視上
-            px[x, y] = P[0] + (255,) if k == 5 else ((0xec, 0xdf, 0xc2) if k % 4 or u < 107 or u > 124 else (0x8d, 0x7a, 0x5c)) + (255,)
+        if 82 <= u < 104 and 4 <= k <= 14:  # 節目表折起來壓在電視上
+            px[x, y] = P[0] + (255,) if k == 4 else ((0xec, 0xdf, 0xc2) if k % 4 or u < 85 or u > 100 else (0x8d, 0x7a, 0x5c)) + (255,)
 for o in range(1, DX + 1):  # 左側面：背光，留三道散熱縫
     x, d = X0 - o, round(DY * o / DX)
     for y in range(Y0 - d + 1, Y0 + H - d):
         v = 1.0 - o * .03 + (rn(y // 9 + 5) - .5) * .3
         if o == DX: v = 1.9
-        if 3 <= o <= 8 and 40 <= y - Y0 + d <= 64 and (y + d) % 6 < 2: v = 0
+        if 3 <= o <= 8 and 30 <= y - Y0 + d <= 50 and (y + d) % 6 < 2: v = 0
         tone(x, y, v)
 for y in range(T, B + 9):  # 整組落在桌上的影子
     for x in range(L, R + 9):
@@ -107,7 +107,7 @@ for y in range(WALL, 270):
         if y == EDGE + 1: v = 3
         if y > EDGE + 1: v = .5
         tone(x, y, v)
-S0 = 160
+S0 = 142
 for y in range(SB, SF + 1):
     for x in range(S0 + max(0, 8 - (y - SB)) if y < ST else S0, 480):
         if y < ST: v = 2.0 + (rn(y * 5 + x // 34) - .5) * .7 + (.3 if y > ST - 3 else 0) - (.9 if y < SB + 2 else 0)
@@ -157,7 +157,7 @@ for a in range(-3, 4):  # 揉掉的紙團
     for b in range(-3, 3):
         if a * a + b * b < 11: dot(300 + a, 52 + b, PAPER[2] if a + b < 0 else PAPER[1] if a + b < 3 else PAPER[0])
 # 電線：電話接到牆上的接線盒；收音機和電視的插頭都插在插座上，電視那條垂得比較低
-cord([(163, 41), (185, 45), (215, 41), (262, 44), (300, 41), (322, 40), (331, 31)], (0x7a, 0x55, 0x48))
+cord([(134, 40), (160, 50), (215, 41), (262, 44), (300, 41), (322, 40), (331, 31)], (0x7a, 0x55, 0x48))
 cord([(216, 52), (226, 54), (233, 50), (226, 46), (223, 40), (229, 34), (229, 27)], (0xd0, 0x98, 0x5c))
 cord([(392, 49), (380, 53), (366, 50), (352, 53), (344, 45), (339, 31)], (0x8a, 0x5e, 0x45))
 for a, b in ((329, 28), (337, 28)):  # 插頭
@@ -168,7 +168,24 @@ for r_, X, Y in ((9, 128, 232), (8, 140, 238), (9, 462, 78)):
     for a in range(120):
         t = a / 120 * 6.283
         if rn(a // 9 + X) > .25: dot(X + math.cos(t) * r_, Y + math.sin(t) * r_ * .8, (0x1c, 0x0d, 0x12))
-for X, Y in ((30, 236), (44, 244), (150, 220)):
+for X, Y in ((30, 246), (44, 254), (150, 200)):
     for a, b in ((0, 0), (1, 0), (2, 0), (3, 0), (4, 1), (3, 2), (2, 2), (1, 2), (0, 1), (5, 2), (4, 3), (3, 3)): dot(X + a, Y + b, (0xb8, 0xa0, 0x78))
-im.paste(rig, (0, 0), rig)
 im.save(A / 'set.png')
+rig.crop((0, 0, 150, 185)).save(A / 'rig.png')      # 電視的外殼和台子自己一層：審完的稿子從它底下送走
+
+# ── 滾輪：電視台子前面的輸送滾輪，96×92，左右可以接起來。一根滾輪 12px ──
+im = Image.new('RGBA', (96, 92)); px = im.load()
+P = [(0x14, 0x0a, 0x12), (0x3c, 0x2c, 0x40), (0x6b, 0x55, 0x6e), (0x93, 0x7c, 0x8c), (0xe0, 0xcf, 0xb4)]
+for y in range(92):
+    for x in range(96):
+        u = x % 12
+        if y < 8 or y >= 80:                          # 上下兩條鐵軌，下面那條看得到正面
+            k = y if y < 8 else y - 80
+            v = 3.2 if k == 0 else 1.5 if k < 6 else .2
+            if y >= 87: v = .7
+            if u in (5, 6) and k in (2, 3): v = 4 if (u, k) == (5, 2) else 0
+        else:                                         # 圓的滾輪：左上亮、右邊暗，中間留縫
+            v = [0, 1.4, 2.6, 3.3, 3.0, 2.3, 1.8, 1.3, .9, .4, 0, 0][u] - (.9 if y < 11 else 0)
+            if rn(x // 12 * 7 + y // 9) > .86 and u in (3, 4): v = 4
+        tone(x, y, v)
+im.save(A / 'conv.png')

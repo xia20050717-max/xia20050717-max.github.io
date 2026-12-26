@@ -4,7 +4,7 @@ if(LS)LSP=(()=>{
 // 稿子整張攤在桌上，不用再放大
 Object.assign(LU[0],{t:'「先整張讀完。小許第一天也是只看標題。」',g:()=>[],c:'',b:'讀完了'});LU[1].c='點稿子的「離開人數」，再點左邊電視上的「門口人數」';
 const G=$('game'),mk=(i,p)=>{const e=document.createElement('div');e.id=i;p.append(e);return e},W=mk('wld',G),U=mk('up',W),N=mk('dn',W);
-G.prepend(W);U.append($('tv'),$('shelf'));const fr=mk('lfr',U);U.append($('top'));N.append($('desk'),$('tray'));
+G.prepend(W);U.append($('tv'),$('shelf'));mk('rig',U);U.prepend($('rig'));const fr=mk('lfr',U);U.append($('top'));N.append($('desk'),$('tray'));
 const g2=document.createElement('canvas');g2.id='glow';g2.width=320;g2.height=180;$('desk').insertBefore(g2,$('dk').nextSibling);
 G.append($('ost'),$('tip'));const done=mk('done',N),key=document.createElement('button');key.id='lk';key.type='button';key.setAttribute('aria-label','轉頭看窗戶');key.onclick=()=>win_();G.append(key);
 // ── 轉頭看窗戶，再按一次回到桌前 ──
@@ -21,8 +21,8 @@ addEventListener('keydown',e=>{if(e.target.closest?.('input,textarea')||e.metaKe
 const sm=document.createElement('canvas');sm.width=20;sm.height=10;const sx=sm.getContext('2d',{willReadFrequently:true}),BY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
 function glow(){if(document.hidden||!$('over').hidden||turned)return;sx.drawImage($('scr'),0,0,20,10);const d=sx.getImageData(0,0,20,10).data,x=g2.getContext('2d'),im=x.createImageData(320,180),D=im.data;let mx=60,ar=0,ag=0,ab=0,aw=1;
  for(let i=0;i<800;i+=4){const w=Math.max(d[i],d[i+1],d[i+2]);mx=Math.max(mx,w);ar+=d[i]*w;ag+=d[i+1]*w;ab+=d[i+2]*w;aw+=w}const A=[ar/aw,ag/aw,ab/aw],gn=1.15*Math.min(2,235/mx);
- for(let y=18;y<180;y++)for(let i=0;i<320;i++){const dx=Math.max(0,i-108,2-i),dy=Math.max(0,y-138,34-y),e=1-Math.hypot(dx*.8,dy*1.1)/150;if(e<=0||!dx&&!dy)continue;// 正前方看得出畫面的顏色分布，旁邊只剩整片的光
-  const a=Math.max(0,Math.min(19,(i-4)/104*19|0)),o=(Math.max(0,9-(dy/5|0))*20+a)*4,k=dy>0&&i<118?.6:0,r_=Math.max(A[0]*.6,d[o]*k+A[0]*(1-k)),g_=Math.max(A[1]*.6,d[o+1]*k+A[1]*(1-k)),b_=Math.max(A[2]*.6,d[o+2]*k+A[2]*(1-k)),m=Math.max(r_,g_,b_),v=(m/255)**1.1*e**1.5*gn*15,z=BY[(y&3)*4+(i&3)];if(v<=z+.5)continue;const n=(y*320+i)*4,q=Math.min(1.5,215/(m+20));D[n]=r_*q;D[n+1]=g_*q;D[n+2]=b_*q;D[n+3]=v>z+7?180:110}
+ for(let y=18;y<180;y++)for(let i=0;i<320;i++){const dx=Math.max(0,i-93,2-i),dy=Math.max(0,y-114,28-y),e=1-Math.hypot(dx*.8,dy*1.1)/150;if(e<=0||!dx&&!dy)continue;// 正前方看得出畫面的顏色分布，旁邊只剩整片的光
+  const a=Math.max(0,Math.min(19,(i-4)/89*19|0)),o=(Math.max(0,9-(dy/5|0))*20+a)*4,k=dy>0&&i<102?.6:0,r_=Math.max(A[0]*.6,d[o]*k+A[0]*(1-k)),g_=Math.max(A[1]*.6,d[o+1]*k+A[1]*(1-k)),b_=Math.max(A[2]*.6,d[o+2]*k+A[2]*(1-k)),m=Math.max(r_,g_,b_),v=(m/255)**1.1*e**1.5*gn*15,z=BY[(y&3)*4+(i&3)];if(v<=z+.5)continue;const n=(y*320+i)*4,q=Math.min(1.5,215/(m+20));D[n]=r_*q;D[n+1]=g_*q;D[n+2]=b_*q;D[n+3]=v>z+7?180:110}
  x.putImageData(im,0,0)}
 setInterval(glow,120);
 // ── 貓眼：鏡頭從門板推進去，推到洞口跟鏡片一樣大，再換成外面的畫面 ──
@@ -101,12 +101,14 @@ function ledge(cv){const t=performance.now()/1000,dn=S.f.ning=='k',w=317,h=54,pu
  r(162,42,2,3,200);if(S.f.key!='gone'){c(163,45,4.6,4.6,8);r(161,46,7,8,8);c(163,45,3.5,3.5,235);c(163,45,1.6,1.6,8);r(162,46,2,8,235);r(164,49,3,2,235);r(164,52,2,1.5,235)}
  // 時鐘壓在那疊舊稿上
  put('clock',246,33,.05);{const m=(S.i+.2)/9*6.28,H=S.i/9*3,x=259,y=19.5,hand=(a,l,b)=>{for(let i=0;i<=l;i+=.5)r(Math.round(x+Math.cos(a)*i-b/2),Math.round(y+sn(a)*i-b/2),b,b,10)};hand(H-2.1,4,2);hand(m-1.57,7,1)}
- inkA(cv,w,h,S.dim?'nit':'mus',S.dim?.7:1,Z);if(!dn)PH.forEach((r_,j)=>[...r_].forEach((q,i)=>{const x=cv.getContext('2d');x.fillStyle=PHC[q];x.globalAlpha=S.dim?.55:1;x.fillRect(77+i,21+j,1,1);x.globalAlpha=1}));lift(cv)}
+ const O=g.getImageData(0,0,w,h).data,m=new Uint8Array(w*h);for(let i=0;i<m.length;i++)m[i]=+(O[i*4]!=Z[i*4]||O[i*4+3]!=Z[i*4+3]);
+ inkA(cv,w,h,S.dim?'nit':'mus',S.dim?.7:1,Z);if(!dn)PH.forEach((r_,j)=>[...r_].forEach((q,i)=>{const x=cv.getContext('2d');x.fillStyle=PHC[q];x.globalAlpha=S.dim?.55:1;x.fillRect(77+i,21+j,1,1);x.globalAlpha=1}));lift(cv,m)}
 // ── 滑鼠移過去的東西：台子上的畫在同一張畫布裡，描邊要自己算 ──
 let all=false;const HL=[255,226,173];
-function lift(cv){if(G.classList.contains('nohl'))return;const L=[...document.querySelectorAll('#shelf button:not(#dwb)')].filter(b=>all||b.matches('.hov,:focus-visible')||matchMedia('(hover:hover)').matches&&b.matches(':hover'));if(!L.length)return;const x=cv.getContext('2d'),w=cv.width,h=cv.height,k=w/cv.offsetWidth,im=x.getImageData(0,0,w,h),s=new Uint8ClampedArray(im.data),d=im.data;
- for(const b of L){const a=Math.max(1,b.offsetLeft*k|0),e=Math.min(w-1,(b.offsetLeft+b.offsetWidth)*k|0),u=Math.max(1,b.offsetTop*k|0),v=Math.min(h-1,(b.offsetTop+b.offsetHeight)*k|0),lit=(X,Y)=>{if(X<a||X>=e||Y<u||Y>=v)return 0;const i=(Y*w+X)*4;return s[i+3]&&s[i]+s[i+1]+s[i+2]>150},up=all?0:1;// 影子很暗，不算在東西裡面
-  for(let Y=u-1;Y<v;Y++)for(let X=a-1;X<=e;X++){const i=(Y*w+X)*4,j=((Y+up)*w+X)*4;if(!lit(X,Y+up)&&(lit(X-1,Y+up)||lit(X+1,Y+up)||lit(X,Y+up-1)||lit(X,Y+up+1))&&(!s[j+3]||s[j]<60)){d[i]=HL[0];d[i+1]=HL[1];d[i+2]=HL[2];d[i+3]=255}else if(up&&s[j+3])for(let n=0;n<4;n++)d[i+n]=s[j+n]}}
+// m：這一格有沒有東西（跟只畫影子的底圖不一樣的地方），所以暗的底座、下緣也算在輪廓裡
+function lift(cv,m){if(G.classList.contains('nohl'))return;const L=[...document.querySelectorAll('#shelf button:not(#dwb)')].filter(b=>all||b.matches('.hov,:focus-visible')||matchMedia('(hover:hover)').matches&&b.matches(':hover'));if(!L.length)return;const x=cv.getContext('2d'),w=cv.width,h=cv.height,k=w/cv.offsetWidth,im=x.getImageData(0,0,w,h),d=im.data;
+ for(const b of L){const a=Math.max(1,Math.round(b.offsetLeft*k)),e=Math.min(w-1,Math.round((b.offsetLeft+b.offsetWidth)*k)),u=Math.max(1,Math.round(b.offsetTop*k)),v=Math.min(h-1,Math.round((b.offsetTop+b.offsetHeight)*k)),on=(X,Y)=>X>=a&&X<e&&Y>=u&&Y<v&&m[Y*w+X];
+  for(let Y=u-1;Y<=v;Y++)for(let X=a-1;X<=e;X++){const i=(Y*w+X)*4;if(on(X,Y)){for(let n=0;n<3;n++)d[i+n]=Math.min(255,d[i+n]*1.18+10)}else if(on(X-1,Y)||on(X+1,Y)||on(X,Y-1)||on(X,Y+1)){d[i]=HL[0];d[i+1]=HL[1];d[i+2]=HL[2];d[i+3]=255}}}
  x.putImageData(im,0,0)}
 // 按住 Q：這一頁能點的全部描邊。藏著的線索不算
 const all_=v=>{all=v;G.classList.toggle('all',v)};

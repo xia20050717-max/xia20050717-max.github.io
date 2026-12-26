@@ -3194,6 +3194,8 @@ addEventListener('pointermove',e=>{if(!mv||e.pointerId!=mv.id)return;const x=e.c
  const t=T.getBoundingClientRect(),r=mv.r,X=Math.max(t.left-r.left-r.width*.5,Math.min(t.right-r.right+r.width*.5,x)),Y=Math.max(t.top-r.top+(mv.el==fo?-8:1),Math.min(t.bottom-r.bottom+r.height*.6,y));set(mv.el,mv.ox+X,mv.oy+Y)});
 const land=e=>{if(!mv||e.pointerId!=mv.id)return;const m=mv;mv=null;if(m.far){if(m.el!=fo&&e.type=='pointerup'&&onDr(e))tip(m.el==$('nb')?'通知要放在桌上。':'稿子和證件要一起送出去，不能收進抽屜。');mvT=performance.now();m.el.classList.remove('dr');if(m.el==fo)auto(320);
  if(m.el!=fo&&!S.tu){const o=m.el.getBoundingClientRect().bottom-T.getBoundingClientRect().bottom+4;if(o>0){const[x,y]=pos(m.el);m.el.classList.add('bk0');set(m.el,x,y-o);setTimeout(()=>m.el.classList.remove('bk0'),260)}}}else front(m.el);if(op&&out==1&&m.el!=fo)setTimeout(peek,m.far?240:0)};addEventListener('pointerup',land);addEventListener('pointercancel',land);
+// 照片和圖不能被瀏覽器單獨拖走，拖的一定是整張紙
+addEventListener('dragstart',e=>e.preventDefault());
 for(const e of[T,$('desk')])e.addEventListener('scroll',()=>e.scrollTo(0,0));
 T.addEventListener('click',e=>{if(performance.now()-mvT<80){e.stopPropagation();e.preventDefault()}},true);
 // ── 夾帶的東西：抽出來、塞回去、收進抽屜 ──

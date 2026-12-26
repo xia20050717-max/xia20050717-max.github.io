@@ -98,6 +98,10 @@ sub("if(o.ink)B.querySelector('.cd').append(...o.ink[back?1:0])}", "if(o.ink)(LS
 sub("const onDr=e=>{", "const onDr=e=>{if(LS)return LSP.slot(e);")
 # 點欄位時手稍微晃一下，不要變成拖走整張稿子
 sub("if(!mv.far){if(Math.hypot(x,y)<8)return;mv.far=1;", "if(!mv.far){if(Math.hypot(x,y)<(LS?16:8))return;mv.far=1;")
+# 紙最多往上拖到長層板前緣，不會蓋到電話、收音機那一排
+sub("Y=Math.max(t.top-r.top+(mv.el==fo?-8:1),", "Y=Math.max(LS?122-r.top:t.top-r.top+(mv.el==fo?-8:1),")
+sub("Math.max($('shelf').getBoundingClientRect().top-T.getBoundingClientRect().top-10,Math.min(T.clientHeight-I", "Math.max(LS?122:$('shelf').getBoundingClientRect().top-T.getBoundingClientRect().top-10,Math.min(T.clientHeight-I")
+sub("dg.el.dataset.y=Math.max(-H,", "dg.el.dataset.y=Math.max(LS?-14:-H,")
 sub("const tuUp=L=>{", "const tuUp=L=>{if(LS)return;")
 sub("function tuMeet(id){", "function tuMeet(id){if(LS){S.tu[id]=2;save();return LSP.meet(TU[id])}")
 sub("if(S.ph=='res'||S.hit||z==1){", "if(LS||S.ph=='res'||S.hit||z==1){")
