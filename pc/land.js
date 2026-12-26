@@ -63,9 +63,9 @@ function lens(w,t){const W=360,H=390,im=g.getImageData(0,0,W,H),d=im.data,s=new 
 function fade(run,end){if(!document.startViewTransition||document.hidden)return 0;let ran=0;const go=()=>{if(!ran){ran=1;run()}},pic=async()=>{go();const s=view.sc,k=s.startsWith?.('pic:')&&BIG[s.slice(4)];if(k&&k.decode)await Promise.race([k.decode().catch(()=>0),wait(500)]);end()};
  let v;try{v=document.startViewTransition(pic)}catch(e){return 0}v.ready.catch(()=>0);v.finished.catch(()=>0);return 1}
 // ── 已經選了哪一項，點一下取消 ──
-const pick=document.createElement('button');pick.id='pick';pick.hidden=true;G.append(pick);pick.onclick=()=>{if(sel)FO.cmp(sel)};
+const pkB=document.createElement('button');pkB.id='pick';pkB.hidden=true;G.append(pkB);pkB.onclick=()=>{if(sel)FO.cmp(sel)};
 function picked(){let h='';if(sel&&S.ph=='card'&&$('over').hidden&&!turned){if(!sel.isConnected){const{k,v}=sel.dataset,m=[...document.querySelectorAll('#fo .fm [data-k],#cardbox .cb [data-k],#tv .fd')].find(e=>e.dataset.k==k&&e.dataset.v==v);if(m){sel=m;m.classList.add('on')}}
-  const n=sel.querySelector('span');h=(n?n.textContent+'　':'')+sel.dataset.v}if(pick.dataset.h!==h){pick.dataset.h=h;pick.textContent=h?`已選　${h}`:'';pick.hidden=!h}}
+  const n=sel.querySelector('span');h=(n?n.textContent+'　':'')+sel.dataset.v}if(pkB.dataset.h!==h){pkB.dataset.h=h;pkB.textContent=h?`已選　${h}`:'';pkB.hidden=!h}}
 CK.si(picked,100);
 // 門的右邊接著同一面牆：拿門那張圖最右邊一條壁紙往右鋪，越遠越暗
 const sd=document.createElement('canvas');sd.id='dside';sd.width=172;sd.height=260;$('turn').append(sd);
@@ -78,9 +78,28 @@ const kOf=()=>S&&S.d?[S.n,S.i,S.ph,S.rv].join():'';
 // ── 認出照片上的人：用鉛筆把照片圈起來，旁邊的廢紙寫一句。不擋路，也不用按「記住了」 ──
 function meet(L){$('wom')?.remove();const p=$('cardbox').querySelector('.ph'),a=p&&p.getBoundingClientRect(),c=$('cardbox').getBoundingClientRect(),D=mk('wom',N);D.innerHTML=`<b>${L.n}</b><small>${L.r}</small><p>${L.p}</p>`;D.onclick=()=>D.remove();D.dataset.k=kOf();
  if(a){const s=document.createElement('div');s.id='wor';s.style.cssText=`left:${a.x-c.x-9}px;top:${a.y-c.y-8}px;width:${a.width+18}px;height:${a.height+16}px`;s.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="1" d="M58 4C22 0 3 22 4 52C5 84 28 97 54 96C84 95 98 72 96 44C94 18 74 5 40 7"/></svg>';$('wor')?.remove();$('cardbox').append(s)}hiss(.3,.07,2300);hiss(.22,.06,2000,.45)}
-// ── 夾在後面的信件：從審查表後面拿出來，自己一張紙 ──
-const lq=document.createElement('div');lq.id='ltr';lq.hidden=true;lq.setAttribute('role','button');lq.tabIndex=0;lq.setAttribute('aria-label','拿起夾帶的信來讀');$('fo').insertBefore(lq,$('cardbox'));lq.addEventListener('keydown',e=>{if(e.key=='Enter')lq.click()});
-function letter(l,f){lq.hidden=!l;lq.className='';if(!l){lq.innerHTML='';return}l.remove();l.querySelector('.zm')?.remove();lq.className=f.classList.contains('hb')?'hb':'';lq.innerHTML=l.innerHTML;f.classList.remove('h2')}
+// ── 附在稿子上的信：迴紋針夾在左上角，信從左邊露出一截。點迴紋針或信就翻面 ──
+function letter(l,f){if(!l)return;if(c_()!='list')l.querySelector('.zm')?.remove();const b=document.createElement('button');b.className='ear pcl';b.setAttribute('aria-label','翻到夾著的那張紙');
+ b.innerHTML='<svg viewBox="0 0 14 30" shape-rendering="crispEdges"><path d="M3 9V24H4V26H6V27H9V26H11V24H12V5H11V3H9V2H6V3H5V5H4V20H5V22H9V20H10V9" fill="none" stroke="#1f1216" stroke-width="3"/><path d="M3 9V24H4V26H6V27H9V26H11V24H12V5H11V3H9V2H6V3H5V5H4V20H5V22H9V20H10V9" fill="none" stroke="#c9cfd2" stroke-width="1.2"/></svg>';f.append(b)}
+const c_=()=>nowc().id;
+// ── 不是新聞的事 ──
+// 耳機：陳陌直接跟你說話，走對話框。紙條、便箋、帶子：東西躺在桌上，自己拿起來看。明天的新聞：電視自己跳出來
+let evT=0;const EV={note:['抽屜裡有一張摺好的紙。','拿起紙條'],report:['桌上多了一張便箋。','拿起便箋'],tape:['櫃子裡真的有一捲帶子。','拿起帶子'],tomorrow:['電視自己跳出幾行字。','看電視上的字']};
+const EVA={
+ note(g,r){r(2,6,58,34,'#1f1216');r(4,8,54,30,'#e9dcc0');r(4,8,27,30,'#d9caa8');r(30,8,1,30,'#a08c68');r(4,22,54,1,'#b9a680');r(36,13,16,1,'#8b7a5c');r(36,16,12,1,'#8b7a5c');r(47,29,7,5,'#c8b48c')},
+ report(g,r){r(4,6,54,36,'#1f1216');r(6,8,50,32,'#f0d56a');r(6,8,50,3,'#d9b948');for(let i=0;i<4;i++)r(12,17+i*5,[36,32,38,18][i],1,'#7a5c22');r(28,3,8,8,'#1f1216');r(29,4,6,6,'#a5190c');r(30,5,2,2,'#e2887a')},
+ tape(g,r){r(2,6,60,36,'#0a0509');r(4,8,56,32,'#2a2430');r(4,8,56,1,'#5a5064');r(8,11,48,11,'#ecdfc2');r(11,14,34,1,'#3a2a2c');r(11,18,24,1,'#3a2a2c');r(14,25,36,11,'#141018');for(const x of[19,41]){r(x-3,27,7,7,'#ecdfc2');r(x-1,29,3,3,'#141018')}},
+ tomorrow(){}};
+function ev(c){clearTimeout(evT);$('evo')?.remove();G.classList.remove('evw');if(X[c.id].w||/^(last|boss)$/.test(c.id))return;
+ if(/^(mic|nine)$/.test(c.id)){G.classList.add('evw');evT=window.setTimeout(()=>ear(c,S.ph=='res'),600);return}// 晚一點才開口：敲門、停電要先發生
+ if(S.ph!='card'||S.evo==c.id+S.n)return;G.classList.add('evw');const[t,l]=EV[c.id],b=document.createElement('button');b.id='evo';b.className='e-'+c.id;b.setAttribute('aria-label',l);const q=document.createElement('canvas');q.width=64;q.height=46;const g=q.getContext('2d');EVA[c.id](g,(x,y,w,h,v)=>{g.fillStyle=v;g.fillRect(x,y,w,h)});b.append(q);$('desk').append(b);tip(t,2);
+ b.onclick=()=>{if(busy)return;S.evo=c.id+S.n;save();b.remove();G.classList.remove('evw');paper();const m=mind(c);if(still||m.includes('<'))$('tip').innerHTML=m;else say($('tip'),m,'me');if(!still)$('form').animate([{transform:'scale(.24)'},{transform:'none'}],{duration:240,easing:'steps(6)'})}}
+function ear(c,done){const id=c.id,B=$('call');if(nowc().id!=id||S.ph!=(done?'res':'card'))return;
+ if(!B.hidden||busy||turned||!$('bell').hidden||!$('over').hidden||!$('fax').hidden||$('tup')||rg){evT=window.setTimeout(()=>ear(c,done),500);return}
+ const ov=view,x=X[id],nm=id=='nine'&&S.f.report=='p'?'新主播':'陳陌',hd=`<h2>耳機裡　${nm}</h2>`;busy=true;$('tip').textContent='';hiss(.12,.4,2600);tone(880,.03,.06,'square');B.hidden=false;B.innerHTML='<canvas id="cv" width="240" height="135" role="img" aria-label="'+nm+'坐在主播台"></canvas><div id="cb"></div>';view={cv:$('cv'),sc:x.sc,pal:x.pal};nmSet('#cb h2',0);
+ const res=()=>{$('cb').innerHTML=`${hd}<p id="ct"></p><button id="cx" hidden>拿下耳機</button>`;play($('ct'),S.res.replace(/<br>/g,'\n'),'chen',()=>$('cx').hidden=false);$('cx').onclick=e=>{e.stopPropagation();hiss(.1,.5,900);B.hidden=true;B.innerHTML='';view=ov;busy=false;G.classList.remove('evw');next2()}};
+ if(done)return res();
+ chat($('cb'),{head:hd,who:'chen',text:(id=='mic'?'廣告時間。陳陌坐在鏡頭前，沒有轉頭。\n':'')+val(c.b),topics:[],opts:['k','p'].map((k,i)=>({id:'ev'+i,t:c.l[i],go:()=>{busy=false;pick(k);busy=true;S.ph='res';save();meters();res()}}))})}
 // ── 審完的夾子疊在桌子左邊 ──
 function pile(fo){const i=document.createElement('i');i.className=fo.className.includes('gd')?'gd':'kr';i.style.rotate=(Math.random()*7-3.5).toFixed(1)+'deg';i.style.translate=(Math.random()*12|0)+'px '+(Math.random()*10|0)+'px';i.innerHTML='<s class="C"></s>';if(done.children.length>7)done.firstChild.remove();done.append(i);done.dataset.n=(+done.dataset.n||0)+1;lbl()}
 const lbl=()=>done.style.setProperty('--n',`"已審 ${done.dataset.n||0} 件"`);let nt=null;
@@ -113,7 +132,7 @@ function lift(cv,m){if(G.classList.contains('nohl'))return;const L=[...document.
 // 按住 Q：這一頁能點的全部描邊。藏著的線索不算
 const all_=v=>{all=v;G.classList.toggle('all',v)};
 addEventListener('keydown',e=>{if(e.key.toLowerCase()=='q'&&!e.repeat&&!e.target.closest?.('input,textarea'))all_(true)});addEventListener('keyup',e=>{if(e.key.toLowerCase()=='q')all_(false)});addEventListener('blur',()=>all_(false));
-return{ledge,peek,unpeek,lens,fade,pile,letter,slot,meet,win:win_}})();
+VO.chen=[132,56];return{ledge,peek,unpeek,lens,fade,pile,letter,ev,slot,meet,win:win_}})();
 // ── 前情提要：昨晚的播出紀錄，今天發生的事，阿寧的電話。每夜一張圖（GPT 畫的灰階圖，這裡上四色網點） ──
 {const o=intro,WD={p:'播出',k:'駁回',e:'改寫'},INK=['','pur','mus','tea','red'],D=270;let seen=-1,ph=0;
  const IM={},SRC=%DAY%;for(const k in SRC){IM[k]=new Image();IM[k].src=SRC[k]}

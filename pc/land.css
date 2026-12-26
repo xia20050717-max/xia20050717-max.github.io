@@ -27,7 +27,7 @@
 .ls .fm .a4 .fr>b{font-size:1em;width:2.1em}.ls .fm .a4 .fr h3{font-size:1.3em!important}.ls .fm .a4 .fr.x>div{align-self:stretch}.ls .fm .a4 p{font-size:1em}
 .ls .fm .g2{display:grid;grid-template-columns:1.22fr 1fr}.ls .g2 .rw:nth-child(odd):not(:last-child){border-right:1px solid #1f1216}.ls .g2 .rw:last-child:nth-child(odd){grid-column:1/-1}
 .ls .fm .rw:hover,.ls #cardbox .cb [data-k]:hover,.ls #mm .rw:hover{background:#1f121622}
-.ls #ltr{position:absolute;left:-179px;top:13px;width:280px;height:400px;box-sizing:border-box;rotate:-2.4deg;translate:var(--x) var(--y);padding:30px 20px 0;color:#26304f;font:400 15.5px/22px H1,"LXGW WenKai TC",serif;-webkit-text-stroke:.4px;background:repeating-linear-gradient(#0000 0 21px,#26304f33 21px 22px) 0 28px,#f0e9d6;box-shadow:.2em .28em 0 #1208128c;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;overflow:hidden}.ls #ltr p{margin:0}.ls #ltr.hb{font-family:H2,serif}.ls #fo:not(.op) #ltr,.ls #ltr[hidden]{display:none}.ls #ltr:hover{filter:brightness(1.05)}.ls #ltr s{text-decoration:none;color:#0000;background:repeating-linear-gradient(172deg,#1f1216 0 2px,#1f1216bb 2px 3px);border-radius:.3em .1em;-webkit-text-stroke:0}
+
 .ls #cardbox{left:466px!important;top:18px!important;font-size:14px}
 .ls #tbl #item{font-size:9.6px}
 .ls #nb{right:auto;bottom:auto;left:662px;top:326px;width:284px;height:auto;max-height:112px;padding:5px 20px 8px;font-size:13px;line-height:1.5}.ls #nb b{font-size:14px}.ls #nb span{white-space:normal!important}
@@ -175,7 +175,7 @@
 .ls #tip{left:8px;bottom:9px;max-width:312px}
 .ls #fo,.ls #fo.op{left:251px!important}
 .ls #cardbox{left:437px!important}
-.ls #ltr{left:426px;top:22px;rotate:2.2deg;padding:26px 20px 0}
+
 .ls #nb{left:690px;top:322px;width:262px;padding:5px 14px 8px;font-size:12.5px}
 .ls #tray{left:680px;width:276px}.ls #tray .sp{width:92px}.ls #tray .sp b{width:92px;background-size:92px 63px!important;padding-right:5px!important}.ls #tray .sp .sti{left:15px}.ls #tray #be .sti{left:6px}
 .ls #be{left:92px}.ls #bp{left:184px}.ls #tray.two #bk{left:36px}.ls #tray.two :is(#bp,#be){left:146px}
@@ -207,14 +207,14 @@
 /* ══ 滑過去的反應：能點的東西描一圈細邊、拿起來一點；不能點的不動。設定裡可以關 ══ */
 @media(hover:hover){
 .ls #game:not(.nohl) #cardbox:is(:hover,.hov):not(:has([data-k]:hover,.pk:hover)){filter:drop-shadow(1.5px 0 0 #f3b03c) drop-shadow(-1.5px 0 0 #f3b03c) drop-shadow(0 1.5px 0 #f3b03c) drop-shadow(0 -1.5px 0 #f3b03c) drop-shadow(3px 7px 0 #12081266);margin-top:5px}
-.ls #game:not(.nohl) #ltr:is(:hover,.hov),.ls #game:not(.nohl) #nb:is(:hover,.hov){filter:drop-shadow(1.5px 0 0 #f3b03c) drop-shadow(-1.5px 0 0 #f3b03c) drop-shadow(0 1.5px 0 #f3b03c) drop-shadow(0 -1.5px 0 #f3b03c) drop-shadow(3px 7px 0 #12081266);margin-top:-3px;}
+.ls #game:not(.nohl) #nb:is(:hover,.hov){filter:drop-shadow(1.5px 0 0 #f3b03c) drop-shadow(-1.5px 0 0 #f3b03c) drop-shadow(0 1.5px 0 #f3b03c) drop-shadow(0 -1.5px 0 #f3b03c) drop-shadow(3px 7px 0 #12081266);margin-top:-3px;}
 .ls #game:not(.nohl) #fo:not(.op) .C:is(:hover,.hov),.ls #game:not(.nohl) #next:is(:hover,.hov),.ls #game:not(.nohl) #snd:is(:hover,.hov){filter:drop-shadow(1.5px 0 0 #ffe2ad) drop-shadow(-1.5px 0 0 #ffe2ad) drop-shadow(0 1.5px 0 #ffe2ad) drop-shadow(0 -1.5px 0 #ffe2ad)}
 .ls #game:not(.nohl) #tray .sp:not(:disabled):is(:hover,.hov){filter:drop-shadow(1.5px 0 0 #ffe2ad) drop-shadow(-1.5px 0 0 #ffe2ad) drop-shadow(0 1.5px 0 #ffe2ad) drop-shadow(0 -1.5px 0 #ffe2ad);z-index:2}.ls #game:not(.nohl) #tray .sp:not(:disabled):is(:hover,.hov) .sti{top:-4px}
 .ls #game:not(.nohl) #dwb:is(:hover,.hov){box-shadow:0 0 0 3px #ffe2ad}
 }
 /* 按住 Q：全部標出來 */
 .ls #game.all:not(.nohl) #cardbox{filter:drop-shadow(1.5px 0 0 #f3b03c) drop-shadow(-1.5px 0 0 #f3b03c) drop-shadow(0 1.5px 0 #f3b03c) drop-shadow(0 -1.5px 0 #f3b03c);}
-.ls #game.all:not(.nohl) #ltr,.ls #game.all:not(.nohl) #nb{filter:drop-shadow(1.5px 0 0 #f3b03c) drop-shadow(-1.5px 0 0 #f3b03c) drop-shadow(0 1.5px 0 #f3b03c) drop-shadow(0 -1.5px 0 #f3b03c);}
+.ls #game.all:not(.nohl) #nb{filter:drop-shadow(1.5px 0 0 #f3b03c) drop-shadow(-1.5px 0 0 #f3b03c) drop-shadow(0 1.5px 0 #f3b03c) drop-shadow(0 -1.5px 0 #f3b03c);}
 .ls #game.all:not(.nohl) #fo:not(.op) .C,.ls #game.all:not(.nohl) #next,.ls #game.all:not(.nohl) #snd{filter:drop-shadow(1.5px 0 0 #ffe2ad) drop-shadow(-1.5px 0 0 #ffe2ad) drop-shadow(0 1.5px 0 #ffe2ad) drop-shadow(0 -1.5px 0 #ffe2ad)}
 .ls #game.all:not(.nohl) #tray .sp:not(:disabled){filter:drop-shadow(1.5px 0 0 #ffe2ad) drop-shadow(-1.5px 0 0 #ffe2ad) drop-shadow(0 1.5px 0 #ffe2ad) drop-shadow(0 -1.5px 0 #ffe2ad);}
 .ls #game.all:not(.nohl) #dwb{box-shadow:0 0 0 3px #ffe2ad}
@@ -236,7 +236,7 @@
 .ls #slot{left:14px;top:270px;width:250px;height:34px;transform:skewY(-6deg);transform-origin:-14px 0}
 .ls #top{top:2px}
 .ls #fo,.ls #fo.op{top:128px!important;height:404px}.ls #fo .p{height:404px!important}.ls #fo .fm{height:412px!important}
-.ls #cardbox{top:6px!important}.ls #ltr{top:0;height:400px}
+.ls #cardbox{top:6px!important}
 .ls #nb{top:345px}.ls #tray{top:453px}.ls #slip{top:136px}.ls #form.solo{top:136px}.ls #wom{top:140px}
 /* 電視下緣的兩塊牌子：小字在上、數字在下，才不會疊到 */
 .ls #game #tv .fd{flex-direction:column;align-items:flex-start;gap:0;height:33px;padding:2px 7px 0;font-size:14px;line-height:16px;bottom:2px!important}.ls #game #tv .fd span{font-size:11px;line-height:13px;margin:0}.ls #game #tv #tc{left:6px}.ls #game #tv #tg{right:6px!important}.ls #ost,.ls #game #ost{top:360px}
@@ -254,10 +254,25 @@
 /* 右邊那一疊：還沒審的稿子。攤開稿子的時候往旁邊讓，還是看得到 */
 .ls #tbl>#pile{top:104px;height:240px;font-size:12px!important;pointer-events:none}.ls #pile i{left:868px}.ls #pile.in{translate:44px 0}.ls #pile.in b{visibility:visible}
 .ls #pile b{left:918px;padding:5px 2px;font-size:13px;line-height:1.15;writing-mode:vertical-rl;z-index:9}.ls #pile b br{display:none}.ls #pile.in b{translate:-22px 0}
-.ls #ltr{left:402px}
+
 .ls #desk{pointer-events:none}.ls #desk>:not(#tbl,canvas){pointer-events:auto}
 /* 看結果的時候，滾輪和還沒審的那疊留在桌上 */
 .ls #tbl[hidden]{display:block!important}.ls #tbl[hidden]>:not(#rlr,#pile){display:none!important}
 .ls #game #shelf{height:108px!important;max-height:none}
 /* 那行字讓開左下角的滾輪 */
 .ls #tip{left:84px;max-width:238px}
+/* 抽出夾帶的東西時紙會浮起來，印章也要跟著在最上面，不能被信和通知蓋住 */
+.ls #dn:has(#slot:not([hidden])) #tray,.ls #tray{z-index:8}
+/* ══ 附在稿子上的信：迴紋針夾著，左邊露一截 ══ */
+.ls .fm .l2{transform-origin:14% 0;rotate:4.5deg;padding:52px 20px 0 24px;font-size:20px!important;line-height:25px;background:repeating-linear-gradient(#0000 0 24px,#26304f33 24px 25px) 0 50px,#f0e9d6;cursor:pointer;overflow:hidden}
+.ls .fm.t2 .l2{rotate:-1deg}
+.ls .fm .ear{display:block!important}.ls .fm.t2 .l2 .zm{display:block!important;right:16px!important;top:16px!important;font-size:14px;padding:3px 10px;background:#1f1216;color:#ecdfc2;border:0;cursor:pointer}.ls .fm .pcl{left:26px;right:auto;top:-26px;bottom:auto;width:26px;height:56px;z-index:9;cursor:pointer;rotate:-5deg}.ls .fm .pcl svg{width:26px;height:56px;display:block}
+.ls .fm .ear:not(.pcl){left:-34px;right:auto;bottom:0;width:34px;height:330px;cursor:pointer}.ls .fm.t2 .ear:not(.pcl){display:none!important}.ls .fm .cl1{display:none}
+@media(hover:hover){.ls #game:not(.nohl) .fm:has(.ear:hover,.l2:hover) .l2{filter:drop-shadow(1.5px 0 0 #f3b03c) drop-shadow(-1.5px 0 0 #f3b03c) drop-shadow(0 1.5px 0 #f3b03c) drop-shadow(0 -1.5px 0 #f3b03c)}.ls #game:not(.nohl) .fm:not(.t2):has(.ear:hover,.l2:hover) .l2{rotate:6deg}.ls #game:not(.nohl) .fm:has(.ear:hover,.l2:hover) .pcl{filter:drop-shadow(1px 0 0 #f3b03c) drop-shadow(-1px 0 0 #f3b03c) drop-shadow(0 1px 0 #f3b03c) drop-shadow(0 -1px 0 #f3b03c)}
+.ls #game:not(.nohl) #evo:hover canvas{translate:0 -4px;filter:drop-shadow(1.5px 0 0 #f3b03c) drop-shadow(-1.5px 0 0 #f3b03c) drop-shadow(0 1.5px 0 #f3b03c) drop-shadow(0 -1.5px 0 #f3b03c) drop-shadow(4px 9px 0 #12081266)}}
+.ls #game.all:not(.nohl) .fm :is(.l2,.pcl),.ls #game.all:not(.nohl) #evo canvas{filter:drop-shadow(1.5px 0 0 #f3b03c) drop-shadow(-1.5px 0 0 #f3b03c) drop-shadow(0 1.5px 0 #f3b03c) drop-shadow(0 -1.5px 0 #f3b03c)}
+/* ══ 不是新聞的事：先躺在桌上 ══ */
+.ls #game.evw :is(#form,#tray,#slip){visibility:hidden!important;pointer-events:none!important}
+.ls #evo{position:absolute;z-index:9;left:440px;top:236px;width:128px;height:92px;padding:0;margin:0;border:0;background:none;box-shadow:none;min-height:0;cursor:pointer;pointer-events:auto;rotate:-4deg;clip-path:none}.ls #evo canvas{width:128px;height:92px;image-rendering:pixelated;filter:drop-shadow(4px 5px 0 #12081299);display:block}
+.ls #evo.e-report{left:520px;top:210px;rotate:3deg}.ls #evo.e-tape{left:400px;top:270px;rotate:7deg}
+.ls #evo.e-tomorrow{left:34px;top:78px;width:200px;height:112px;rotate:none;transform:skewY(-6deg);outline:3px solid #8fe08a;animation:evb 1s steps(2) infinite}@keyframes evb{50%{outline-color:#0000}}
