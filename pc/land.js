@@ -203,7 +203,7 @@ VO.chen=[132,56];return{room,ledge,frameIn,spin,stick,peek,unpeek,lens,fade,pile
   if(ph&&S.hold){S.call=S.hold;S.hold=''}
   o()};
  const sh=show;show=function(sc,pal,h,...a){const d=LS&&S&&S.ph=='intro'&&S.n&&!h.includes('"logs"');if(!d)return sh(sc,pal,h,...a);
-  if(ph){const b=document.createElement('div');b.innerHTML=h;for(const e of[...b.children])if(!/^(H1|BUTTON)$/.test(e.tagName)&&e.id!='tk'&&!e.classList.contains('pcs'))e.remove();sh(sc,pal,b.innerHTML,...a);ph=0;seen=-1;return}
+  if(ph){const b=document.createElement('div');b.innerHTML=h;for(const e of[...b.children])if(!/^(H1|BUTTON)$/.test(e.tagName)&&e.id!='tk')e.remove();sh(sc,pal,b.innerHTML,...a);ph=0;seen=-1;return}
   sh('city',pal,h,...a);const cv=view.cv;cv.width=cv.height=D;view.fx=paint(S.n,cv);cv.setAttribute('aria-label',['','快空了的水架','蛋餅攤旁的三張空椅子','床邊的電話和貓','桌上兩個茶杯和打卡鐘'][S.n]);
   $('page').querySelector('section').classList.add('day');
   if(!S.hold){seen=-1;return}
