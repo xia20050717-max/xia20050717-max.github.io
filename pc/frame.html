@@ -14,5 +14,4 @@ function fit(){const c=getComputedStyle(document.getElementById('sa')),[t,r,b,l]
 fit();document.body.append(F);
 addEventListener('resize',fit);addEventListener('message',e=>{if(e.source==F.contentWindow&&e.data&&typeof e.data.side=='number'){side=Math.max(0,Math.min(400,e.data.side));fit()}});
 // 滑在畫面外的黑邊也算
-const tell=y=>{try{F.contentWindow.postMessage({slide:y},'*')}catch(e){}};addEventListener('wheel',e=>tell(e.deltaY),{passive:true});let ty=null;addEventListener('touchstart',e=>ty=e.touches[0].clientY,{passive:true});addEventListener('touchend',e=>{if(ty!=null){const y=ty-e.changedTouches[0].clientY;if(Math.abs(y)>34)tell(y)}ty=null},{passive:true});
 </script></body></html>

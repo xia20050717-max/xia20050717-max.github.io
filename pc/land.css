@@ -3,11 +3,8 @@
 .ls{overflow:hidden;background:#0b060b!important;--vh:5.4px;--p:2px}
 .ls body{position:absolute;inset:0 auto auto 0;top:0;bottom:auto;overflow:hidden;transform:translate(0)}
 .ls #game{--gw:960px;--p:2px;--st:0px;--fc:0px;width:960px;max-width:none;height:540px;margin:0;overflow:hidden;background:#160c16;display:block}
-.ls #wld{position:absolute;left:0;top:0;width:960px;height:1040px;transform:translateY(-500px);transition:transform .34s steps(10)}
-.ls .isup #wld{transform:none}
-.ls #up,.ls #dn{position:absolute;left:0;width:960px;height:540px}.ls #dn{top:500px;pointer-events:none}.ls #dn>*{pointer-events:auto}
-.ls #up{background:url(%up%) 0 0/960px 540px;image-rendering:pixelated}
-.ls #lfr{position:absolute;left:26px;top:28px;width:184px;height:344px;background:url(%frame%) 0 0/184px 344px;image-rendering:pixelated;pointer-events:none;z-index:5}
+.ls #wld{position:absolute;left:0;top:0;width:960px;height:540px}
+.ls #up,.ls #dn{position:absolute;left:0;width:960px;height:540px}.ls #dn{top:0;pointer-events:none}.ls #dn>*{pointer-events:auto}
 .ls #wb{left:42px!important;top:44px!important;width:152px!important;height:300px!important;border:0;box-shadow:none;background:#0e0b1c}.ls #wb::after{display:none}.ls #wb.nw{animation:none;outline:3px solid #c8923a}
 .ls #game #tv{position:absolute;left:240px;top:88px;width:480px;height:308px!important;margin:0!important;padding:34px 88px 60px 26px!important}
 .ls #tv .fd{top:12px;min-height:0;padding:3px 9px;font-size:14px;box-shadow:0 0 0 1px #6f9c92;background:#0b1a18e0}.ls #tv .fd span{display:inline!important;margin-right:6px}.ls #game #tv #tc{left:10px;top:-13px;bottom:auto}.ls #game #tv #tg{left:auto!important;right:10px!important;top:-13px;bottom:auto}
@@ -16,15 +13,12 @@
 .ls #top{position:absolute;left:240px;top:12px;width:560px;background:none;padding:0;font-size:14px;z-index:6;grid-template-columns:repeat(4,1fr) auto 40px!important;gap:14px!important}.ls #top::after{display:none}
 .ls #pz{right:6px;top:6px}
 .ls #ost{position:absolute!important;z-index:20;left:0;top:7px;width:960px;display:flex;justify-content:center;background:none!important;padding:0!important;pointer-events:none}.ls #ost #cap{position:static;min-height:0!important;background:#0d0509e6;padding:2px 12px!important;font-size:15px;line-height:1.45!important;max-width:560px}
-.ls .isup #ost{left:240px;width:434px;top:344px}
-.ls #lk{position:absolute;z-index:30;left:12px;top:7px;min-height:0;padding:4px 11px;font-size:14px;line-height:1.5;background:#0d0509e6;border:1px solid #93603f}.ls #lk b{font-weight:400;background:var(--bone);color:var(--dark);padding:0 6px;margin-right:7px;-webkit-text-stroke:0}.ls .isup #lk{left:auto;right:12px;top:auto;bottom:11px}
 /* 桌面 */
 .ls #desk{position:absolute;inset:0;overflow:visible;background:url(%desk%) 0 0/960px 540px;image-rendering:pixelated}.ls #dk{display:none}
 .ls #glow{position:absolute;left:0;top:30px;width:960px;height:510px;pointer-events:none;image-rendering:pixelated;opacity:.85}
 .ls #tbl{inset:0!important;background:none!important;overflow:visible}
 .ls #rlr{display:none}
 .ls #tip{inset:auto auto 11px 12px;max-width:250px;text-align:left;font-size:15px;padding:4px 12px;z-index:40;background:#0d0509e6;text-wrap:balance}.ls #tip:empty{display:none}.ls #tip.bad{background:var(--red)}
-.ls .isup #tip{left:200px;bottom:14px;max-width:440px}
 .ls #fo,.ls #fo.op{left:190px!important;top:44px!important;margin:0!important;width:580px;height:450px;font-size:20px!important;translate:var(--fx) var(--fy)}
 .ls #fo:not(.op){scale:.95;translate:calc(-25% + var(--fx)) var(--fy)}
 .ls #fo .ftb{display:none}
@@ -38,9 +32,6 @@
 .ls #cardbox{left:466px!important;top:18px!important;font-size:14px}
 .ls #tbl #item{font-size:9.6px}
 .ls #nb{right:auto;bottom:auto;left:662px;top:326px;width:284px;height:auto;max-height:112px;padding:5px 20px 8px;font-size:13px;line-height:1.5}.ls #nb b{font-size:14px}.ls #nb span{white-space:normal!important}
-.ls #stv{position:absolute;left:802px;top:54px;width:152px;box-sizing:border-box;padding:10px;background:#4a3a42;box-shadow:inset 0 0 0 2px #1a1018,inset 0 0 0 4px #7d6470,inset 0 0 0 6px #35272f,0 2px 0 2px #120a12;z-index:2}.ls #stv::before,.ls #stv::after{content:"";position:absolute;top:6px;width:4px;height:4px;background:#b59aa6}.ls #stv::before{left:6px}.ls #stv::after{right:6px}
-.ls #stb{display:block;width:132px;height:74px;min-height:0;padding:0;margin:0;border:0;background:#0a0509;outline:2px solid #120a12;clip-path:none;cursor:pointer}.ls #stb:hover{outline-color:#e6c566}.ls #stb canvas{display:block;width:132px;height:74px;image-rendering:auto}
-.ls #mm{margin-top:8px;color:#ecdfc2;font:700 14px/1.35 "Noto Serif TC",serif;-webkit-text-stroke:0}.ls #mm[hidden]{display:none}.ls #mm .rw{display:block;background:#0b1a18;padding:2px 7px 3px;margin-top:4px;cursor:pointer;white-space:normal}.ls #mm span{display:block;font-size:12px;font-weight:400;color:#8fc4b4}.ls #mm .rw:hover{background:#17352f!important}
 
 .ls #pile{font-size:18px;top:60px;height:440px}.ls #pile.in{translate:58px 0}
 .ls #done{position:absolute;left:-250px;top:84px;width:290px;height:352px;pointer-events:none!important;z-index:0}.ls #done i{position:absolute;inset:0;font-size:20px;background-size:580px 450px;background-size:290px 450px;image-rendering:pixelated;box-shadow:4px 5px 0 #1208128c}.ls #done::after{content:var(--n);position:absolute;left:252px;top:-34px;background:#0d0509e6;color:var(--yel);font-size:13px;line-height:1.5;padding:1px 7px;white-space:nowrap}
@@ -52,7 +43,7 @@
 .ls #bk{left:0}.ls #be{left:106px}.ls #bp{left:212px}.ls #tray.two #bk{left:60px}.ls #tray.two :is(#bp,#be){left:180px}
 .ls #tray .sp b{position:absolute!important;left:0;top:14px;width:108px;height:63px!important;padding:36px 6px 0 0!important;display:block;color:#1f1216;font-size:13px!important;line-height:1.2;letter-spacing:0!important;text-align:center;text-shadow:none!important;background-size:108px 63px!important;overflow:visible}
 .ls #bk b{background-image:url(%bk_pad%)!important}.ls #be b{background-image:url(%be_pad%)!important}.ls #bp b{background-image:url(%bp_pad%)!important}
-.ls #tray .sp .sti{position:absolute;left:21px;top:0;width:60px!important;height:40px!important;margin:0!important;z-index:2}.ls #tray #be .sti{left:12px;width:78px!important}.ls #tray .sp:hover .sti{top:-3px}.ls #tray .sp.up .sti{translate:0 -12px}
+.ls #tray .sp .sti{position:absolute;left:21px;top:0;width:60px!important;height:40px!important;margin:0!important;z-index:2}.ls #tray #be .sti{left:12px;width:78px!important}.ls #tray .sp.up .sti{translate:0 -12px}
 .ls #stghost{width:auto;height:72px;translate:-50% 0}
 .ls #next{position:absolute;right:16px;top:14px;width:220px;min-height:52px;font-size:18px}
 .ls #tray.act{left:300px;top:452px;width:360px;display:grid;grid-template-columns:1fr 1fr;gap:12px}/* 三個選項：排成一列，從左下角那行字的右邊開始 */.ls #tray.act:not(.two){left:280px;top:auto;bottom:16px;width:560px;grid-template-columns:repeat(3,1fr)}.ls #tray.act .sp{position:static;width:auto;height:56px}.ls #tray.act .sp b{position:static!important;height:56px!important;width:100%;display:grid!important;padding:0 8px!important;background:var(--bone)!important;font-size:17px!important}.ls #tray.act .sti{display:none!important}
@@ -111,7 +102,7 @@
 .ls #game :is(.fm,#cardbox .cb,#mm,#tv) [data-k]:hover{outline:2px solid #a5190c;outline-offset:0}.ls #game #tv .fd[data-k]:hover{outline-color:#e6c566}
 .ls #game :is(.fm,#cardbox .cb,#mm,#tv) [data-k].on{background:#1f1216!important;color:#ecdfc2!important;outline:3px solid #e6c566!important;outline-offset:0;z-index:2}.ls #game #tv .fd.on *{color:inherit!important}
 .ls .fm .qt{border-radius:0;padding:1px 2px;margin:0 -2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}.fm .qt{cursor:pointer}.fm .qt.on{background:#1f1216;color:#ecdfc2}.fm .qt.no{display:inline;margin:0 -2px;padding:1px 2px;border:0;background:#d8351f;color:#fff}.fm .qt.eq{background:#2f726b;color:#fff}
-.ls #pick{position:absolute;z-index:41;left:112px;top:8px;max-width:220px;min-height:30px;padding:3px 12px;font:700 14px/1.5 "Noto Serif TC",serif;background:#1f1216;color:#ecdfc2;outline:2px solid #e6c566;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ls .isup #pick{left:auto;right:12px;top:auto;bottom:52px}.ls #pick[hidden]{display:none}
+.ls #pick{position:absolute;z-index:41;left:112px;top:8px;max-width:220px;min-height:30px;padding:3px 12px;font:700 14px/1.5 "Noto Serif TC",serif;background:#1f1216;color:#ecdfc2;outline:2px solid #e6c566;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ls #pick[hidden]{display:none}
 /* 貓眼推近 */
 .ls #turn #pkz{margin:0!important;max-width:none;object-fit:fill;position:absolute;z-index:1;left:0;top:-51px;width:961px;height:607px;image-rendering:pixelated;transform-origin:281px 214px;pointer-events:none}
 .ls #turn.pk{background:var(--pit)!important}
@@ -156,6 +147,78 @@
 .ls #film.cat #fh{left:28px;top:20px;padding:0;background:none;writing-mode:vertical-rl;font-size:20px}
 .ls #film.cat #fc{left:89px;right:89px;top:444px;bottom:auto;padding:0;background:none;font-size:18px;line-height:25px}
 .ls #film.cat #fd{bottom:9px}.ls #film.cat button{right:10px;top:16px}
-/* 蓋完章低著頭也看得到四條狀態；其他時候還是要抬頭才看得到 */
-.ls #game:not(.isup):has(#next:not([hidden])) #top{top:938px;left:262px;width:436px;padding:8px 14px 12px;background:#160c16e8;grid-template-columns:repeat(4,1fr)!important}
-.ls #game:not(.isup):has(#next:not([hidden])) #top>:is(#cash,button){display:none}
+
+/* ══ 一頁式桌面：電視在左，稿子在中，證件和印章在右。全部是同一個角度（從前上方斜看，沒有消失點） ══ */
+.ls #up{z-index:auto;pointer-events:none}.ls #up>*{pointer-events:auto}
+.ls #dn{z-index:auto}
+.ls #desk::before{content:"";position:absolute;inset:0;background:url(%set%) 0 0/960px 540px;image-rendering:pixelated;pointer-events:none}
+.ls #glow{left:0;top:0;width:960px;height:540px}
+/* 電視和木台一起往右轉 6 度，螢幕朝著人；頂面、側面和台子在 set.png */
+.ls #game #tv{left:30px;top:116px;width:296px!important;height:196px!important;padding:12px 36px 40px 10px!important;z-index:2;transform:skewY(-6deg);transform-origin:-30px 0}
+.ls #tv .fd{top:auto!important;bottom:4px!important;padding:1px 7px 2px;font-size:13.5px;line-height:1.25;text-align:left;white-space:nowrap;max-width:158px}.ls #tv .fd span{display:block!important;margin:0;font-size:11px}
+.ls #game #tv #tc{left:10px;bottom:4px}.ls #game #tv #tg{left:auto!important;right:38px!important;bottom:4px}
+.ls #shelf{left:4px;top:314px;height:124px!important;z-index:3;transform:skewY(-6deg) scale(.68);transform-origin:-4px 0}
+.ls #game #shelf #dwb{left:35px;top:84px;width:300px;height:64px}
+.ls #top{left:344px;top:7px;width:530px;grid-template-columns:repeat(4,1fr) auto 36px!important}
+/* 轉頭：畫面左右邊緣的三角形。平常不出來，滑鼠靠近才浮出；手機沒有滑鼠，淡淡地一直在 */
+.ls :is(#lk,#dk2,#wx,#bk2){position:fixed!important;z-index:30;left:auto!important;right:auto!important;top:252px!important;bottom:auto!important;width:40px!important;height:72px!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;clip-path:none!important;font-size:0!important;transform:none!important;translate:none;cursor:pointer}
+.ls :is(#lk,#bk2){left:0!important}.ls :is(#dk2,#wx){right:0!important}
+.ls :is(#lk,#dk2,#wx,#bk2)::after{content:"";position:absolute;top:12px;width:24px;height:48px;background:#ffe2ad;filter:none;clip-path:polygon(75% 0,100% 0,100% 100%,75% 100%,75% 91.67%,50% 91.67%,50% 75%,25% 75%,25% 58.33%,0 58.33%,0 41.67%,25% 41.67%,25% 25%,50% 25%,50% 8.33%,75% 8.33%)}
+.ls :is(#lk,#bk2)::after{left:6px}.ls :is(#dk2,#wx)::after{right:6px;scale:-1 1}
+.ls :is(#lk,#dk2){opacity:0;transition:opacity .12s steps(3);filter:drop-shadow(0 0 0 #0a0509) drop-shadow(2px 2px 0 #0a0509)}.ls :is(#lk,#dk2)[hidden]{display:none}
+.ls .eL #lk,.ls .eR #dk2,.ls .all :is(#lk,#dk2),.ls :is(#lk,#dk2):is(.hov,:focus-visible){opacity:.85}
+.ls :is(#lk,#dk2,#wx,#bk2):hover{opacity:1}.ls :is(#lk,#dk2,#wx,#bk2):hover::after{background:#fff3d6;animation:nudge .5s steps(2) infinite alternate}@keyframes nudge{to{translate:var(--n,-4px) 0}}.ls :is(#dk2,#wx){--n:4px}
+.ls #lk.nw{opacity:1;animation:lknw .6s steps(2) infinite}@keyframes lknw{50%{opacity:.35}}
+@media(hover:none){.ls :is(#lk,#dk2){opacity:.45}}
+.ls #wb{left:10px!important;top:8px!important;width:96px!important;height:32px!important;opacity:0;pointer-events:none}
+.ls #pick{left:10px;top:8px;max-width:312px}
+.ls #ost,.ls #game #ost{left:8px;top:421px;width:318px;justify-content:flex-start}.ls #game #ost #cap{font-size:14px;max-width:318px}
+.ls #tip{left:8px;bottom:9px;max-width:312px}
+.ls #fo,.ls #fo.op{left:251px!important}
+.ls #cardbox{left:437px!important}
+.ls #ltr{left:426px;top:22px;rotate:2.2deg;padding:26px 20px 0}
+.ls #nb{left:690px;top:322px;width:262px;padding:5px 14px 8px;font-size:12.5px}
+.ls #tray{left:680px;width:276px}.ls #tray .sp{width:92px}.ls #tray .sp b{width:92px;background-size:92px 63px!important;padding-right:5px!important}.ls #tray .sp .sti{left:15px}.ls #tray #be .sti{left:6px}
+.ls #be{left:92px}.ls #bp{left:184px}.ls #tray.two #bk{left:36px}.ls #tray.two :is(#bp,#be){left:146px}
+.ls #next{right:10px;width:220px}
+.ls #tray.act{left:344px}.ls #tray.act:not(.two){left:344px;width:600px}
+.ls #slip{left:344px;width:360px}
+.ls #form.solo{left:344px!important;width:420px!important}
+.ls #slot{left:28px;top:371px;width:206px;height:44px;background:none;outline:3px dashed #e6c566;box-shadow:none;animation:none}.ls #slot.on{translate:none;outline:3px solid #e6c566;background:#e6c56633}
+.ls #done{left:26px;top:512px;width:230px;height:280px}.ls #done::after{left:236px;top:4px}
+.ls #lub{inset:auto auto 8px 8px;width:318px;z-index:45}
+.ls #wom{left:836px;top:52px;width:118px}
+.ls #tv::before,.ls #tv::after{display:none}
+/* 夾子的左頁塞在電視後面，只露出一條邊 */
+.ls #fo.op .L::before{clip-path:inset(0 0 0 76px)}
+.ls #cardbox{margin-top:8px}
+/* 門口：貓眼和門把直接點。滑過去會亮，平常隔幾秒閃一下 */
+.ls #talk>:is(#pk,#op,#ub){position:fixed;margin:0;padding:0;border:0;background:none;box-shadow:none;clip-path:none;font-size:0;min-height:0;opacity:1!important;translate:none}
+.ls #talk>#pk{left:248px;top:130px;width:66px;height:66px;cursor:zoom-in}
+.ls #talk>#op{left:358px;top:216px;width:68px;height:82px;cursor:pointer}
+.ls #talk>#ub{left:0;top:0;width:900px;height:540px;cursor:zoom-out}
+.ls #talk>:is(#pk,#op)::after{content:"";position:absolute;box-sizing:border-box;border:3px solid #ffd9a0;opacity:0;animation:dgl 4.2s steps(1) infinite}
+.ls #talk>#pk::after{left:19px;top:19px;width:28px;height:28px;border-radius:50%}
+.ls #talk>#op::after{left:25px;top:29px;width:18px;height:26px;border-radius:50%;background:#ffd9a0;border:0;animation-delay:.5s}
+.ls #talk>:is(#pk,#op):is(:hover,:focus-visible)::after{animation:none;opacity:1;box-shadow:0 0 0 5px #ffd9a044,0 0 0 11px #ffd9a01f}.ls #talk>:is(#pk,#op,#ub){outline:0!important}
+.ls #talk>:is(#pk,#op):disabled::after{animation:none;opacity:0}
+@keyframes dgl{0%,100%{opacity:0}4%{opacity:.5}7%{opacity:1}11%{opacity:.5}14%{opacity:0}}
+.ls #turn #mzk{position:absolute;left:0;top:0;z-index:1;width:554px;height:600px;margin:-30px 0 0 13px!important;pointer-events:none}.ls #mzk[hidden]{display:none}
+
+/* ══ 滑過去的反應：能點的東西描一圈細邊、拿起來一點；不能點的不動。設定裡可以關 ══ */
+@media(hover:hover){
+.ls #game:not(.nohl) #cardbox:is(:hover,.hov):not(:has([data-k]:hover,.pk:hover)){filter:drop-shadow(1.5px 0 0 #f3b03c) drop-shadow(-1.5px 0 0 #f3b03c) drop-shadow(0 1.5px 0 #f3b03c) drop-shadow(0 -1.5px 0 #f3b03c) drop-shadow(3px 7px 0 #12081266);margin-top:5px}
+.ls #game:not(.nohl) #ltr:is(:hover,.hov),.ls #game:not(.nohl) #nb:is(:hover,.hov){filter:drop-shadow(1.5px 0 0 #f3b03c) drop-shadow(-1.5px 0 0 #f3b03c) drop-shadow(0 1.5px 0 #f3b03c) drop-shadow(0 -1.5px 0 #f3b03c) drop-shadow(3px 7px 0 #12081266);margin-top:-3px;}
+.ls #game:not(.nohl) #fo:not(.op) .C:is(:hover,.hov),.ls #game:not(.nohl) #next:is(:hover,.hov),.ls #game:not(.nohl) #snd:is(:hover,.hov){filter:drop-shadow(1.5px 0 0 #ffe2ad) drop-shadow(-1.5px 0 0 #ffe2ad) drop-shadow(0 1.5px 0 #ffe2ad) drop-shadow(0 -1.5px 0 #ffe2ad)}
+.ls #game:not(.nohl) #tray .sp:not(:disabled):is(:hover,.hov) .sti{filter:drop-shadow(1.5px 0 0 #ffe2ad) drop-shadow(-1.5px 0 0 #ffe2ad) drop-shadow(0 1.5px 0 #ffe2ad) drop-shadow(0 -1.5px 0 #ffe2ad);top:-4px}
+.ls #game:not(.nohl) #dwb:is(:hover,.hov){box-shadow:0 0 0 3px #ffe2ad,inset 0 9px 0 #0a0509}
+}
+/* 按住 Q：全部標出來 */
+.ls #game.all:not(.nohl) #cardbox{filter:drop-shadow(1.5px 0 0 #f3b03c) drop-shadow(-1.5px 0 0 #f3b03c) drop-shadow(0 1.5px 0 #f3b03c) drop-shadow(0 -1.5px 0 #f3b03c);}
+.ls #game.all:not(.nohl) #ltr,.ls #game.all:not(.nohl) #nb{filter:drop-shadow(1.5px 0 0 #f3b03c) drop-shadow(-1.5px 0 0 #f3b03c) drop-shadow(0 1.5px 0 #f3b03c) drop-shadow(0 -1.5px 0 #f3b03c);}
+.ls #game.all:not(.nohl) #fo:not(.op) .C,.ls #game.all:not(.nohl) #next,.ls #game.all:not(.nohl) #snd{filter:drop-shadow(1.5px 0 0 #ffe2ad) drop-shadow(-1.5px 0 0 #ffe2ad) drop-shadow(0 1.5px 0 #ffe2ad) drop-shadow(0 -1.5px 0 #ffe2ad)}
+.ls #game.all:not(.nohl) #tray .sp:not(:disabled) .sti{filter:drop-shadow(1.5px 0 0 #ffe2ad) drop-shadow(-1.5px 0 0 #ffe2ad) drop-shadow(0 1.5px 0 #ffe2ad) drop-shadow(0 -1.5px 0 #ffe2ad);}
+.ls #game.all:not(.nohl) #dwb{box-shadow:0 0 0 3px #ffe2ad}
+.ls #talk button:not(#pk,#op,#ub):is(:hover,.hov){filter:brightness(1.35)}
+/* 教學欄在左下角的時候，那行字移到電視上緣 */
+.ls #game:has(#lub:not([hidden])) #tip{bottom:auto;top:40px}

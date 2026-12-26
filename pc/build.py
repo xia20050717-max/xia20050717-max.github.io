@@ -52,7 +52,7 @@ sub("if(out==1)L.push([I,surf(I,I,'item')]);", "if(J)L.push([J,surf(J,J,'ltr')])
 sub("await an(q('.L'),ry(0,90),150,4);fo.classList.remove('op');", "if(LS)$('ltr').style.zIndex=2;await Promise.all([an(q('.L'),ry(0,90),150,4),LS&&an($('ltr'),ry(0,90),150,4)]);fo.classList.remove('op');")
 sub("fo.classList.add('op');await an(q('.L'),ry(90,0),170,4);", "fo.classList.add('op');await Promise.all([an(q('.L'),ry(90,0),170,4),LS&&an($('ltr'),ry(90,0),170,4)]);")
 sub("q('.L').onclick=e=>{", "if(LS)T.addEventListener('click',e=>{if(e.target.closest('#ltr')&&op&&!bz()&&!done)read(true)});q('.L').onclick=e=>{")
-sub("""[data-k="${k}"],#tv [data-k="${k}"]`""", """[data-k="${k}"],#tv [data-k="${k}"],#mm [data-k="${k}"]`""")
+sub("""[data-k="${k}"],#tv [data-k="${k}"]`""", """[data-k="${k}"],#tv [data-k="${k}"]`""")
 sub("ghost.src=ART[i].top", "ghost.src=LS?LSA[i+'_gh']:ART[i].top")
 sub("m.src=ART[i][w]", "m.src=LS?LSA[i+'_top']:ART[i][w]")
 sub("place=(x,y)=>{", "place=(x,y)=>{if(LS){P.ghost.style.left=x+P.off.x+'px';P.ghost.style.top=y+P.off.y-48+'px';return}")
@@ -62,16 +62,24 @@ sub("await an(q('.C'),ry(-90,0),150,4);$('pile').className='';await wait(190);",
 sub("if(a**5+b**5>=.97)return false;", "if(LS&&(y<8&&(x<16-1.33*y||x>=224+1.33*y)||y>=H-4&&!(x>=14&&x<40||x>=200&&x<226)))return false;if(a**5+b**5>=.97)return false;")
 # 鑰匙放平在台子上，不掛在正中間
 sub(" r(120,Y+3,2,3,200);if(S.f.key!='gone'){c(121", " if(LS){if(S.f.key!='gone'){p(8,120,Y-1,135,Y-1,135,Y+2,121,Y+2);for(const[o,v]of[[1,8],[0,235]]){c(123.5,Y-2+o,3.6,2.4,v);r(126,Y-3+o,9,2,v);r(130,Y-1+o,1.6,2,v);r(133,Y-1+o,1.6,2,v)}c(123.5,Y-2,1.5,1,30)}}else{r(120,Y+3,2,3,200)}if(!LS&&S.f.key!='gone'){c(121")
-# 轉頭：先抬起頭，再平平地轉過去，不晃、不過頭
-sub("T=still?1:1350;wallArt();", "T=still?1:LS?450:1350,w0=LS?to?LSP.head():LSP.back():0;wallArt();")
+# 轉頭：平平地轉過去，不晃、不過頭
+sub("T=still?1:1350;wallArt();", "T=still?1:LS?450:1350,w0=0;wallArt();")
 sub("*Math.PI)*9;for(const[i,l]of E3)", "*Math.PI)*(LS?0:9);for(const[i,l]of E3)")
 sub("if(k>.8)e+=Math.sin((k-.8)/.2*Math.PI)*.007;", "if(LS)e=1-(1-k)**3;else if(k>.8)e+=Math.sin((k-.8)/.2*Math.PI)*.007;")
 # 桌面往左、門口從右邊滑進來；門口那層走得快一點，看起來比較近
 sub("E3=[['game',0],['wall',100],['turn',172]]", "E3=LS?[['game',0,94],['turn',100,100]]:[['game',0,172],['wall',100,172],['turn',172,172]]")
 sub("for(const[i,l]of E3)$(i).style.transform=`translate3d(${((l-172*q)*W)", "for(const[i,l,m]of E3)$(i).style.transform=`translate3d(${((l-m*q)*W)")
-# 貓眼：從門板推進去，開門時退回來
+# 貓眼：從門板推進去，看完退回門前
 sub("$('pk').onclick=()=>cut(()=>{", "$('pk').onclick=()=>(LS?LSP.peek:cut)(()=>{")
-sub("$('op').onclick=()=>cut(open,170)}", "$('op').onclick=()=>(LS?LSP.unpeek:cut)(open,170)}")
+sub("'<h2>貓眼</h2><p id=\"tk\"></p><button id=\"op\">開門</button>'", "'<h2>貓眼</h2><p id=\"tk\"></p>'+(LS?'<button id=\"ub\">退後一步</button>':'<button id=\"op\">開門</button>')")
+sub("$('op').onclick=()=>cut(open,170)}", "if(LS)$('ub').onclick=()=>LSP.unpeek(atDoor);else $('op').onclick=()=>cut(open,170)}")
+# 門上的貓眼和門把直接點，沒有按鈕；沒有人來的時候也可以走過去看
+sub("function peek(t){const w=VIS[S.n].who,", "function peek(t){const w=LS&&S.ph!='visit'?'idle':VIS[S.n].who,")
+sub(" if(w=='none'){const a=t%7;", " if(w=='idle');else if(w=='none'){const a=t%7;")
+# 滑鼠移到台子上的東西：拿起來一點、描一圈亮邊
+sub("inkA(cv,240,62,S.dim?'nit':'mus',S.dim?.7:1,Z)}", "inkA(cv,240,62,S.dim?'nit':'mus',S.dim?.7:1,Z);if(LS)LSP.lift(cv)}")
+# 電視斜著放：機殼照沒斜的尺寸畫，斜的部分交給 CSS
+sub("function tvArt(){const cv=$('box'),T=$('tv').getBoundingClientRect(),G=$('glass').getBoundingClientRect(),K=", "function tvArt(){const cv=$('box'),[T,G]=['tv','glass'].map((i,n)=>{const e=$(i);if(!LS)return e.getBoundingClientRect();const l=n?e.offsetLeft:0,t=n?e.offsetTop:0,w=e.offsetWidth,h=e.offsetHeight;return{left:l,top:t,x:l,y:t,width:w,height:h,right:l+w,bottom:t+h}}),K=")
 # 橫版的貓眼用自己的鏡片
 sub("/*PEEK*/", "if(LS)return LSP.lens(w,t);")
 # 換頁：舊的那頁直接淡成新的，中間不全黑
@@ -86,18 +94,17 @@ sub("h+=n%9==0?0:H>240?17:10;faxArt(n);if(n%9)hiss(.07,.2,n%2?2300:1700,0,'bandp
 # 證件有套子：印泥沾在套子外面，套子的邊也會沾到
 sub("if(C)L.push([$('cardbox'),surf(C,C,'card')]);", "if(C){const v=LS&&$('cardbox').querySelector('.sv');L.push([$('cardbox'),v?surf(v,v,'card'):surf(C,C,'card')])}")
 sub("if(o.ink)B.querySelector('.cd').append(...o.ink[back?1:0])}", "if(o.ink)(LS&&B.querySelector('.sv')||B.querySelector('.cd')).append(...o.ink[back?1:0])}")
-# 拖東西去抽屜：低頭時抽屜從桌子上緣拉出來一截
+# 拖東西去抽屜：放到電視下面那個抽屜上
 sub("const onDr=e=>{", "const onDr=e=>{if(LS)return LSP.slot(e);")
 # 點欄位時手稍微晃一下，不要變成拖走整張稿子
 sub("if(!mv.far){if(Math.hypot(x,y)<8)return;mv.far=1;", "if(!mv.far){if(Math.hypot(x,y)<(LS?16:8))return;mv.far=1;")
 sub("const tuUp=L=>{", "const tuUp=L=>{if(LS)return;")
 sub("function tuMeet(id){", "function tuMeet(id){if(LS){S.tu[id]=2;save();return LSP.meet(TU[id])}")
-sub("if(S.ph=='res'||S.hit||z==1){", "if(LS?!LSP.up:S.ph=='res'||S.hit||z==1){")
+sub("if(S.ph=='res'||S.hit||z==1){", "if(LS||S.ph=='res'||S.hit||z==1){")
 sub("/*ADMIN*/", '' if PLAY else (D / 'panel.js').read_text(encoding='utf8'))
 i = s.rindex('hot?.ready?hot.ready')
 s = s[:i] + ''.join((D / f).read_text(encoding='utf8') + '\n' for f in ('land.js', 'talk.js', 'set.js', 'pad.js')).replace('%DAY%', day) + s[i:]
 sub("if(navigator.vibrate)navigator.vibrate(70);", "if(LS)PCS.pad.rumble(1,110);else if(navigator.vibrate)navigator.vibrate(70);")
-sub("tip('電話響了。點一下電話接起來。',2)}", "tip('電話響了。點一下電話接起來。',2);if(LS)LSP.look(1)}")  # 桌上沒有稿子，先抬頭才看得到電話
 for a, b in __import__('json').loads((D / 'hooks.json').read_text(encoding='utf8')):
     sub(a, b)
 

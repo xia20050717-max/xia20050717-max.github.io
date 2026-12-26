@@ -1,4 +1,4 @@
-// 假手把：開場 → 看電視 → 低頭 → 核對 → 拖 → 蓋章；另外看設定選單
+// 假手把：開場 → 核對 → 拖 → 蓋章；另外看設定選單
 const{chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1280,height:800}});p.on('pageerror',e=>console.log('ERR',e.message,(e.stack||'').split('\n')[1]));
 await p.addInitScript(()=>{const T=(()=>{try{return window.top}catch(e){return window}})();T.GP=T.GP||{id:'Xbox (STANDARD GAMEPAD)',index:0,connected:true,mapping:'standard',axes:[0,0,0,0],buttons:Array.from({length:17},()=>({pressed:false,value:0}))};navigator.getGamepads=()=>[T.GP]});
 await p.route('**/x.html',r=>r.fulfill({contentType:'text/html; charset=utf-8',body:fs.readFileSync(process.argv[2]||'/tmp/w/pc.html')}));await p.goto('http://x.test/x.html');await p.waitForTimeout(2500);const f=p.frames()[1],w=ms=>p.waitForTimeout(ms),S=n=>p.screenshot({path:`/tmp/w/g_${n}.png`});
@@ -8,7 +8,7 @@ const pos=()=>f.evaluate(()=>{const m=new DOMMatrix(document.querySelector('#han
 const go=async(t,k=4)=>{if(typeof t=='string'){const s=t;t=await box(t);if(!t)return console.log('找不到',s)}for(let i=0;i<160;i++){const[a,c]=await pos(),u=t[0]-a,v=t[1]-c,d=Math.hypot(u,v);if(d<k)break;const m=Math.max(.38,Math.min(1,d/130));await ax([u/d*m,v/d*m,0,0]);await w(16)}await ax([0,0,0,0]);await w(60);const[a,c]=await pos();return Math.hypot(t[0]-a,t[1]-c)<14};
 const txt=s=>f.evaluate(s=>document.querySelector(s)?.innerText||'',s);
 await btn(13);await S('a');await go('#setb');await btn(0);await w(300);await S('b');await go('[data-k=m][data-d="-1"]');await btn(0);await btn(0);console.log('音樂',await f.evaluate(()=>localStorage.getItem('fog-set')));await btn(1);console.log('設定關了',await f.evaluate(()=>!document.querySelector('#set').open));
-await f.evaluate(()=>document.querySelector('#ad [data-p=nw]').click());await f.evaluate(()=>document.querySelector('#ad [data-i=bus]').click());await w(2600);await S('c');await btn(3);await w(800);
+await f.evaluate(()=>document.querySelector('#ad [data-p=nw]').click());await f.evaluate(()=>document.querySelector('#ad [data-i=bus]').click());await w(2600);await S('c');
 console.log('到證號',await go('.fm [data-k=no]'));await btn(0);await go('#cardbox [data-k=no]');await btn(0);await w(300);console.log('核對',await txt('#tip'));
 const c0=await box('#cardbox');await go('#cardbox .ph');await p.evaluate(()=>GP.buttons[0].pressed=true);await w(80);await ax([-.7,.5,0,0]);await w(350);await ax([0,0,0,0]);await p.evaluate(()=>GP.buttons[0].pressed=false);await w(400);const c1=await box('#cardbox');console.log('證件移動',Math.round(c1[0]-c0[0]),Math.round(c1[1]-c0[1]));
 await btn(4);await w(300);console.log('拿起',await f.evaluate(()=>document.querySelector('.sp.up')?.id));await S('d');await btn(1);await w(200);console.log('B 放回',await f.evaluate(()=>!document.querySelector('.sp.up')));

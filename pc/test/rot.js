@@ -7,6 +7,6 @@ const M=async(x,y)=>p.evaluate(([x,y])=>{const F=document.querySelector('iframe'
 drag=async(A,B)=>{const a=await M(...A),z=await M(...B);await T('touchStart',[a]);for(let i=1;i<9;i++){await T('touchMove',[{x:a.x+(z.x-a.x)*i/8,y:a.y+(z.y-a.y)*i/8}]);await w(25)}await w(250);await T('touchEnd',[]);await w(900)};
 console.log('外框',await p.evaluate(()=>document.querySelector('iframe').style.cssText),await f.evaluate(()=>document.documentElement.className));await shot('r1');
 console.log('選單在下面',await f.evaluate(()=>!document.querySelector('#ad').hidden&&Math.round(document.querySelector('#ad').getBoundingClientRect().top)));await tap('#ad [data-p=nw]');await f.evaluate(()=>document.querySelector('#ad [data-i=bus]').click());await w(2800);await shot('r2');
-await drag([905,300],[905,480]);console.log('手指往下滑，抬頭',await f.evaluate(()=>!!LSP.up));await shot('r3');await drag([905,200],[905,60]);console.log('手指往上滑，低頭',await f.evaluate(()=>!LSP.up));
+await shot('r3');
 await drag(await mid('#bp'),[480,330]);await w(1800);console.log('蓋章後',await f.evaluate(()=>document.querySelector('#med').textContent));await shot('r4');
 await p.setViewportSize({width:844,height:390});await w(500);await shot('r5');console.log('橫拿',await p.evaluate(()=>document.querySelector('iframe').style.cssText));await f.evaluate(()=>{});await b.close()})().catch(e=>{console.log('FAIL',e.message.slice(0,300));process.exit()})
