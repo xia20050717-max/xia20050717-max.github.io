@@ -340,3 +340,4 @@
 .ls #stpad{clip-path:inset(117px 0 0 0)}
 /* 點電視畫面看仔細 */
 .ls #glass{cursor:zoom-in}#ring{position:absolute;inset:0;pointer-events:none;z-index:3}#ring[hidden]{display:none}
+.ls #over #page h1>.en{right:-50px;font-size:16.5px}
