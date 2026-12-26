@@ -1446,7 +1446,7 @@ function fallout(){const f=S.f,L=[];S.kok=S.kok||{};const hit=i=>!S.kok[i]&&(f[i
 const fallLine=()=>(S.knk||[]).map(t=>`<p>${t}</p>`).join('');
 function aft(){S.ph='aft';save();film(shots(),()=>{S.ph='pay';S.buy=[];S.gone=[];S.stock=null;walkDown(()=>coatMan(pay))})}
 // [代號, 名稱, 價格, 說明, 分類, 出現條件, 效果]；own 表示只買一次
-const own=i=>S.own[i],feed=()=>{S.own.cat=1;(S.fed=S.fed||{})[S.n]=1},BUY=[
+const own=i=>S.own[i],feed=k=>()=>{S.own.cat=1;S.fed=S.fed||{};S.fed[S.n]=(S.fed[S.n]||0)|k},BUY=[
 ['rent','房租',3,'一定要繳','過日子'],
 ['water','礦泉水 2000ml',.3,'不買，就得喝水龍頭的水','過日子'],
 ['wmom','礦泉水 600ml',2,'最後一瓶。給媽媽，你喝水龍頭的','過日子',()=>S.n==3],
@@ -1457,8 +1457,8 @@ const own=i=>S.own[i],feed=()=>{S.own.cat=1;(S.fed=S.fed||{})[S.n]=1},BUY=[
 ['slp','助眠錠 1 日份',.5,'給媽媽。你還沒回家，她睡不著','藥房'],
 ['food','陽春麵（外帶）',.6,'自己吃。明晚第一次出錯不扣錢','過日子'],
 ['balm','止癢藥膏 15g',1,'自己擦。紅疹會退一點','藥房',()=>S.sick>0,()=>S.sick--],
-['cat','鮪魚貓罐頭 80g',.3,'給巷口的貓。沒有任何好處','過日子',null,feed],
-['meat','貓條 15g',.2,'給巷口的貓。牠比較愛這個，也沒有任何好處','過日子',null,feed],
+['cat','鮪魚貓罐頭 80g',.3,'給巷口的貓。沒有任何好處','過日子',null,feed(1)],
+['meat','貓條 15g',.2,'給巷口的貓。牠比較愛這個，也沒有任何好處','過日子',null,feed(2)],
 ['smoke','香菸 一條',10,'送陸督導。上級信任上升','人情',null,()=>{S.b=clamp(S.b+10);rel('boss',1)}],
 ['yu','現金袋',4,'裝四百元寄給余太太，不寫名字。平靜、知情上升','人情',()=>S.n>0,()=>{S.c=clamp(S.c+6);S.t=clamp(S.t+4);S.own.yu=1;rel('yu',2)}],
 ['guard','高粱酒 600ml',4,'請警衛喝。明晚的急件傳真會晚到','人情',()=>S.n<3,()=>S.late=S.n+1],
@@ -2328,34 +2328,328 @@ E.failed=['不予錄用','測驗不合格。你走下五層樓，下一個來應
 E.evict=['退租','房東把鎖換了。你和媽媽的東西裝在兩個紙箱裡，放在樓梯口。\n藥袋壓在最上面。媽媽問今晚睡哪裡，你說先坐一下。\n副控室打電話來，問你怎麼還沒到。你看著它響到停。'];HOW.evict='房租欠了一次，隔天要繳六百，還是繳不出來。';
 // ══ 彩蛋結局：貓咪拯救世界。餵過貓、同一輪摸滿十次，走到第五夜最後一則。走到以前，數量裡不會算它 ══
 E.cat=['感謝貓咪的努力','黑衣人再也沒有回來。督導室的燈全部熄了，因為貓把插頭拔了。\n水也變清了。牠不喝有味道的水，市政廳連夜修好。\n市長頒了一張獎狀給牠，牠坐在上面。陸督導問可不可以摸一下，他抽到兩百一十七號。\n媽媽說，早就叫你多餵牠一點。\n典禮最後，牠把獎盃推下桌子。全國轉播，沒有人敢剪。'];
-HOW.cat='前四夜每晚都買貓罐頭或貓條，同一輪摸貓超過二十五次，走到第五夜最後一則。蓋哪顆章都可以。喝茶喝到店關門，那晚就餵不到。';
-const CATN=26,catOK=()=>own('cat')&&(S.pet||0)>=CATN&&[0,1,2,3].every(n=>S.fed&&S.fed[n]);
-let catT=0;const catU=()=>still?1.6:(performance.now()-catT)/1000;
+HOW.cat='第二輪以後才會發生。前四夜每晚都買貓罐頭和貓條，兩樣都要。同一輪摸貓超過二十五次，可是牠一晚只給摸七次，所以從第二夜到第五夜都要摸。最後走到第五夜最後一則，蓋哪顆章都可以。';
+// fed 每晚一格：1 罐頭、2 貓條，兩樣都買是 3；一晚最多算 CATD 下
+const CATN=26,CATD=7,catOK=()=>LP.n>0&&(S.pet||0)>=CATN&&[0,1,2,3].every(n=>S.fed&&S.fed[n]==3);
+let catT=0;const catU=()=>still?2.6:(performance.now()-catT)/1000;
 // i 是貓的姿勢（同 CTP），x、y 是腳底中間，h 是高
 const catPic=(i,x,y,h,a=0)=>{const im=CTI[i];if(!im.complete||!im.naturalWidth)return;const w=h*im.naturalWidth/im.naturalHeight;g.save();g.translate(x,y);g.rotate(a);g.imageSmoothingQuality='high';g.drawImage(im,-w/2,-h,w,h);g.restore()},
- suit=(x,y,s,a=0)=>{g.save();g.translate(x,y);g.rotate(a);man(0,0,s,8,1);c(0,-s*1.02,s*.13,s*.16,190);r(-s*.2,-s*1.19,s*.4,s*.045,4);r(-s*.12,-s*1.27,s*.24,s*.09,4);r(-s*.13,-s*1.07,s*.26,s*.07,4);p(225,-s*.07,-s*.84,s*.07,-s*.84,0,-s*.62);g.restore()},
- paw=(x,y,s,v,q)=>{c(x,y+s*.18,s*.42,s*.34,v);for(const[a,b]of[[-.46,-.2],[-.17,-.44],[.17,-.44],[.46,-.2]])c(x+a*s,y+b*s,s*.15,s*.19,v);if(q)gl(x,y,s*1.5,q)},
- hall=v=>{r(0,0,240,135,v);p(v*.55,0,135,60,96,180,96,240,135);p(v*1.5,60,14,180,14,180,96,60,96);r(98,26,44,70,v*.45);r(118,2,4,8,220);gl(120,8,60,.5)};
-Object.assign(SC,{
-catA(){const u=catU(),k=Math.min(1,u/1.2);hall(70);suit(76-(1-k)*50,126,92);suit(164+(1-k)*50,126,92);c(120,97,17,3,20);catPic(0,120,98,21)},
-catB(){const u=catU(),k=Math.min(1,Math.max(0,u-.5)/1.3),h=30+k*40,q=k*26;sky(40,110);for(let i=0;i<22;i++){const a=i*.2856+u*.12;p(i%2?150:70,120,84,120+Math.cos(a)*190,84+sn(a)*190,120+Math.cos(a+.29)*190,84+sn(a+.29)*190)}c(120,112,50,6,30);for(const d of[-1,1]){r(120+d*9-6,108-q,12,q+2,25);r(120+d*9-4.5,108-q,9,q,225);c(120+d*10,110,8,3.5,25);c(120+d*10,109.5,6.5,2.5,235)}catPic(3,120,112-q,h);if(k>.9)for(const d of[-1,1]){const x=120+d*h*.075,y=112-q-h*.75;gl(x,y,7+sn(u*12)*2,1);ln(255,1.2,x-9,y,x+9,y);ln(255,1.2,x,y-6,x,y+6)}},
-catC(){const u=catU(),q=Math.min(1,u/3);sky(14,50);for(let i=0;i<34;i++){const a=rn(i)*6.28,d=100*(1-(u*.7+rn(i+50))%1);ln(230,1.5,158+Math.cos(a)*d,52+sn(a)*d,158+Math.cos(a)*(d+9),52+sn(a)*(d+9))}
- for(let i=0;i<3;i++){g.strokeStyle=v2(200-i*45);g.lineWidth=3;g.beginPath();g.ellipse(158,52,32+i*12+q*9,(32+i*12+q*9)*.36,u*(2.4-i*.6),0,5.2);g.stroke()}
- catPic(3,78,134,94);p(120,96,96,108,84,146,56,154,66);paw(158,52,34+q*16,235,.6+q*.4);r(7,18,68,9,20);r(8,19,66*q,7,q>.98&&sn(u*20)>0?255:200);g.fillStyle='#fff';g.font='900 13px "Noto Serif TC",serif';g.textAlign='left';g.fillText((q*120|0)+'%',7,41)},
-catD(){const u=catU(),b=Math.min(1,u/.35),z=still?0:sn(u*70)*2;r(0,0,240,135,40);g.save();g.translate(z,-z);for(let i=0;i<26;i++){const y=rn(i)*135,x=(rn(i+9)*300+u*520)%300-40;r(x,y,34,1.5,120)}
- const w=26+sn(u*34)*4;p(150,58,70,58+182*b,70-w-20,58+182*b,70+w+20,58,78);p(250,58,71,58+182*b,72-w,58+182*b,72+w,58,77);for(let i=0;i<4;i++)paw(66+((u*150+i*50)%185)*b,72,24+i*3,120);
- catPic(3,34,134,88);const f=Math.max(0,u-1.3);suit(166+f*46,98-f*34,56,f*3.2);suit(202+f*54,96-f*46,56,-f*4);g.restore();if(u<.16)r(0,0,240,135,255)},
-catE(){const u=catU();sky(8,46);for(let i=0;i<46;i++)r(rn(i)*240,rn(i+70)*104,1.5,1.5,120+rn(i+9)*130*Math.abs(sn(u*1.6+i)));c(196,30,17,17,235);c(190,26,4,4,200);c(201,36,3,3,200);
- for(let i=0;i<12;i++){const h=16+rn(i+3)*26;r(i*21,135-h,19,h,18);for(let j=0;j<4;j++)if(rn(i*5+j)>.45)r(i*21+4+j%2*8,135-h+5+(j>>1)*9,4,5,215)}
- for(const[i,x,y]of[[0,78,40],[1,122,28]]){const k=Math.min(1,Math.max(0,u-i*.45)/1),px=x-(1-k)*120,py=y+(1-k)*90;if(k<1){ln(200,2,px-26,py+20,px,py);suit(px,py+8,18*(1.1-k*.6),u*9)}else{const f=9+sn(u*5+i)*3;gl(px,py,24,.9);ln(255,1.6,px-f,py,px+f,py);ln(255,1.6,px,py-f,px,py+f);if(i){r(px-5,py-2,4,3,0);r(px+1,py-2,4,3,0);r(px-5,py-2,10,1,0)}}}},
-catF(t){const u=still?2:t;for(let i=0;i<24;i++){const a=i*.2618+u*.1;p(i%2?238:176,120,70,120+Math.cos(a)*200,70+sn(a)*200,120+Math.cos(a+.27)*200,70+sn(a+.27)*200)}for(let i=0;i<13;i++){const h=12+rn(i+4)*24;r(i*19,135-h,17,h,60);for(let j=0;j<4;j++)r(i*19+3+j%2*7,135-h+4+(j>>1)*8,4,5,235)}
- r(68,108,104,27,95);r(64,103,112,7,150);p(250,84,107,156,107,164,99,76,99);catPic(3,120,103+sn(u*2)*.6,80);
- const q=(u*.33)%1;for(let i=0;i<30;i++){const y=(rn(i)*150+u*(16+rn(i+8)*20))%150-8;g.save();g.translate(rn(i+30)*240+sn(u*2+i)*5,y);g.rotate(u*2+i);r(-2,-1.2,4,2.4,i%3?20:130);g.restore()}
- g.save();g.translate(180+Math.min(1,q*3)*12,102+Math.max(0,q-.3)*90);g.rotate(Math.max(0,q-.25)*5);p(30,-7,-20,7,-20,4,-9,-4,-9);r(-1.5,-9,3,6,30);r(-5,-3,10,3,30);g.restore()}});
-const CATS={catA:()=>{},catB:()=>{purr(18);tone(220,1.2,.12,'sawtooth',880,.5);tone(880,.7,.08,'square',0,1.8)},catC:()=>{tone(70,3,.3,'sawtooth',620);for(let i=0;i<14;i++)tone(330+i*60,.09,.05,'square',0,i*.21)},catD:()=>{hiss(1.6,.6,1400);tone(160,1.7,.5,'sawtooth',32);tone(60,1.2,.5,'sine',28);tone(900,1,.07,'square',2400,.9)},catE:()=>{for(const a of[1,1.45]){tone(1760,.5,.09,'sine',0,a);tone(2637,.7,.07,'sine',0,a+.09)}},catF:()=>{[523,523,523,698,880,1047].forEach((f,i)=>tone(f,i>4?.9:.16,.12,'square',0,[0,.17,.34,.51,.72,.95][i]))}};
+ paw=(x,y,s,v,q)=>{c(x,y+s*.18,s*.42,s*.34,v);for(const[a,b]of[[-.46,-.2],[-.17,-.44],[.17,-.44],[.46,-.2]])c(x+a*s,y+b*s,s*.15,s*.19,v);if(q)gl(x,y,s*1.5,q)};
+// 熱血肉球砲版：六格動畫，外面傳進來的，u 是這一格開始後的秒數
+const CATS=(()=>{
+// u 是這一格開始後過了幾秒。所有動畫可從 u 直接重建。
+const lim=x=>Math.max(0,Math.min(1,x)), step=(u,a,b)=>lim((u-a)/(b-a)),
+ ease=x=>x*x*(3-2*x), out=x=>1-(1-x)**3, mix=(a,b,k)=>a+(b-a)*k,
+ TAU=Math.PI*2;
+function at(x,y,z,a,fn){g.save();g.translate(x,y);g.rotate(a);g.scale(z,z);fn();g.restore()}
+function ring(x,y,rx,ry,a,v,w=2,start=0,end=TAU){
+  g.strokeStyle=v2(v);g.lineWidth=w;g.beginPath();
+  g.ellipse(x,y,Math.max(.1,rx),Math.max(.1,ry),a,start,end);g.stroke();
+}
+function burst(x,y,u,n=24,lo=34,hi=180,v=170){
+  for(let i=0;i<n;i++){
+    const a=i*TAU/n+u*.08, b=a+.035+rn(i+2)*.05, d=lo+rn(i+9)*18;
+    p(v+(i%3)*15,x+Math.cos(a)*d,y+sn(a)*d,x+Math.cos(a)*hi,y+sn(a)*hi,x+Math.cos(b)*hi,y+sn(b)*hi);
+  }
+}
+function star(x,y,s,v=250,rot=0){
+  const pts=[];for(let k=0;k<8;k++){const a=k*Math.PI/4-Math.PI/2+rot,d=k%2?s*.27:s;pts.push(x+Math.cos(a)*d,y+sn(a)*d)}p(v,...pts);
+}
+function label(s,x,y,size=10,v=245,align='center'){
+  g.fillStyle=v2(v);g.font='bold '+size+'px "Noto Serif TC",serif';g.textAlign=align;g.fillText(s,x,y);
+}
+function catHead(x,y,w){
+  const im=CTI[3];if(!im.complete||!im.naturalWidth){c(x,y,w*.36,w*.32,180);return}
+  const h=w*74/104;
+  g.drawImage(im,0,0,104,74,x-w/2,y-h/2,w,h);
+}
+function tube(x1,y1,x2,y2,w,v=165){
+  g.save();g.lineCap='round';ln(18,w+4,x1,y1,x2,y2);ln(v,w,x1,y1,x2,y2);g.restore()
+}
+// 手腳、尾巴另畫，但面部始終直接使用原本那張虎斑貓素材。
+function upright(x,y,h,pose={}){
+  const a=pose.lean||0, reach=pose.reach||0, lift=pose.lift||0, leg=pose.leg||0;
+  at(x,y,h/100,a,()=>{
+    g.save();g.lineCap='round';
+    const wag=pose.tail||0;
+    g.strokeStyle=v2(14);g.lineWidth=12;g.beginPath();g.moveTo(13,-31);g.bezierCurveTo(49,-9,58,-35,37+wag,-48);g.stroke();
+    g.strokeStyle=v2(137);g.lineWidth=8;g.stroke();g.restore();
+    ln(40,4,29,-22,33,-30);ln(40,4,43,-22,48,-28);ln(40,4,43+wag,-40,38+wag,-44);
+    for(const d of [-1,1]){
+      const fx=d*(13+leg);tube(d*10,-30,fx,-6,11,174);ln(76,3,fx-4,-17,fx+4,-16);
+      c(fx,-4,10,6,14);c(fx,-5,8,4,235);ln(105,1,fx-2,-8,fx-2,-3);ln(105,1,fx+2,-8,fx+2,-3);
+    }
+    c(0,-46,23,29,12);c(0,-46,20,26,155);c(-1,-46,13,23,232);
+    for(const d of [-1,1]){p(58,d*19,-62,d*10,-57,d*18,-52);p(58,d*19,-45,d*11,-42,d*18,-37);p(65,d*15,-26,d*6,-27,d*13,-22)}
+    const ex=-21-4*lift,ey=-35-12*lift;
+    tube(-15,-62,ex,ey,10,158);c(ex,ey,7,8,16);c(ex,ey,5,6,232);
+    const px=22+reach*27,py=-40-reach*21;
+    tube(15,-61,px,py,11,170);ln(62,3,20,-51,25,-54);
+    c(px,py,9+reach*3,9+reach*3,16);c(px,py,7+reach*3,7+reach*3,232);
+    if(reach>.3)paw(px,py,6+reach*4,77);
+    catHead(0,-79,57);
+  })
+}
+function agent(x,y,h,a=0,stepPhase=0,flail=0,glasses=true){
+  at(x,y,h/100,a,()=>{
+    const swing=sn(stepPhase)*6, knee=flail?18:0;
+    // 清楚分離的兩條腿、兩隻手，飛出去時才甩開。
+    tube(-12,-39,-14-swing-knee,-6,14,22);tube(12,-39,14+swing+knee,-6,14,22);
+    r(-25-swing-knee,-7,20,7,9);r(9+swing+knee,-7,20,7,9);
+    p(13,-20,-77,20,-77,29,-62,23,-33,-23,-33,-29,-62);
+    p(48,-18,-74,-4,-61,-12,-39,-20,-45);p(52,18,-74,4,-61,12,-39,20,-45);
+    p(225,-8,-77,8,-77,0,-54);p(12,0,-74,4,-67,0,-57,-4,-67);
+    for(const d of [-1,1]){
+      const ax=d*(28+flail*19),ay=-35-flail*31;
+      tube(d*23,-64,ax,ay,10,26);c(ax,ay,6,7,168);
+    }
+    c(0,-91,16,20,12);c(0,-91,13,16,176);p(105,0,-103,11,-101,12,-84,0,-82);
+    r(-18,-102,36,5,14);p(15,-15,-102,-10,-116,10,-116,15,-102);
+    if(glasses){r(-14,-95,12,7,5);r(2,-95,12,7,5);r(-3,-93,6,2,5);ln(227,1,-12,-94,-8,-94)}
+    r(-4,-82,8,2,42);
+  })
+}
+function corridor(u){
+  r(0,0,240,135,29);
+  p(73,0,0,92,29,148,29,240,0);
+  p(41,0,135,92,85,148,85,240,135);
+  p(17,0,0,92,29,92,85,0,135);
+  p(22,240,0,148,29,148,85,240,135);
+  r(92,29,56,56,56);r(106,34,28,51,13);r(110,37,20,48,25);
+  for(let i=0;i<5;i++){
+    const y=86+i*i*3;ln(72,1,0,y,240,y)
+  }
+  for(const d of [-1,1]){
+    ln(93,1,120+d*26,85,120+d*98,135);
+    p(70,120+d*84,27,120+d*46,36,120+d*46,91,120+d*84,109);
+    p(12,120+d*81,31,120+d*50,39,120+d*50,89,120+d*81,103);
+    r(120+d*57-2,65,4,3,152);
+  }
+  p(230,108,8,132,8,129,19,111,19);
+  gl(120,17,59,.28);
+}
+function shock(x,y,u,a,b){
+  const k=step(u,a,b);if(k>0&&k<1)ring(x,y,8+k*130,5+k*76,0,245-145*k,3-k*2)
+}
+function impactLines(x,y,u,k){
+  for(let j=0;j<14;j++){
+    const a=j*TAU/14+u*.1,R=14+k*105;
+    ln(j%3?190:248,j%3?1:3,x+Math.cos(a)*R,y+sn(a)*R,x+Math.cos(a)*(R+20),y+sn(a)*(R+20))
+  }
+}
+
+// A — 走廊，兩個黑衣人的嚴肅登場被熟睡的貓打斷。
+function drawA(u){
+  const k=ease(step(u,.15,2.55)), phase=u*8, stop=1-step(u,2.4,2.7);
+  const shake=sn(phase)*stop*.8*k;
+  r(0,0,240,135,20);
+  at(120,67,1,0,()=>{g.translate(-120+shake,-67);corridor(u);
+    for(const d of [-1,1]){
+      const x=120+d*mix(31,62,k),y=mix(83,128,k),h=mix(32,95,k);
+      c(x,y,19*k+6,4,7);agent(x,y-Math.abs(sn(phase+d))*3*stop,h,0,phase+d,0);
+    }
+    c(120,120,37,6,8);
+    const b=sn(u*2.8)*.8;
+    catPic(0,120,121,32+b);
+    // 非常認真地睡著。
+    for(let i=0;i<3;i++){
+      const q=lim((u-.5-i*.35)/2.2);
+      if(q>0)label('z',136+i*6+q*3,84-i*8-q*13,7+i*2,125+i*28)
+    }
+  })
+}
+function soundA(){
+  for(let i=0;i<6;i++){const t=.25+i*.37;tone(78,.14,.18,'sine',36,t);hiss(.11,.15,300,t)}
+  purr(55);
+}
+
+// B — 先睜眼，再伸懶腰，最後用兩條腿站起，完全不笑。
+function drawB(u){
+  if(u<1.1){
+    corridor(u);agent(56,128,99);agent(184,128,99);
+    const h=mix(34,59,ease(step(u,0,.7)));
+    c(120,130,41,4,10);catPic(u<.32?0:u<.68?1:2,120,129,h);
+    return;
+  }
+  const k=ease(step(u,1.1,2.35)),slam=step(u,2.35,2.58),scale=mix(.65,1.16,k);
+  r(0,0,240,135,22);
+  burst(120,72,u,30,26,190,90);
+  c(120,124,55,6,15);
+  if(k<1){
+    const pre=1-k;catPic(3,120,124,58+14*k);
+    if(k>.45){g.save();g.globalAlpha=step(k,.45,1);upright(120,123,104*scale,{tail:sn(u*4)*4,leg:3*k});g.restore()}
+  }else{
+    const bounce=(1-slam)*sn(slam*Math.PI)*3;
+    upright(120,123-bounce,104*scale,{tail:sn(u*3)*4,leg:5});
+  }
+  if(u>2.22){shock(120,120,u,2.22,2.8);impactLines(120,69,u,step(u,2.22,2.8))}
+  if(u>3.0){
+    // 極嚴肅的英雄特寫；只有眼睛有很短的反光。
+    const f=ease(step(u,3,3.35));
+    g.save();g.globalAlpha=f;r(0,0,240,135,12);burst(120,73,u,30,40,170,92);catHead(120,69,165);
+    for(const x of[93,143]){const t=step(u,3.3,3.7);if(t>0&&t<1)star(x,77,8*sn(t*Math.PI),250)}g.restore()
+  }
+}
+function soundB(){
+  purr(14);tone(95,.28,.12,'triangle',58,.75);
+  tone(78,1.12,.16,'sawtooth',420,1.1);hiss(.34,.17,700,2.16);
+  tone(95,.5,.24,'sine',36,2.25);tone(910,.14,.08,'sine',460,3.35)
+}
+
+// C — 近景大肉球、旋風、能量量表溢出；貓仍面無表情。
+function drawC(u){
+  const k=ease(step(u,.25,2.75)),over=step(u,2.75,3.48),q=.12+.88*k;
+  r(0,0,240,135,11);
+  const x=161,y=68;
+  for(let i=0;i<28;i++){
+    const a=i*TAU/28+u*1.9,dist=14+(1-(u*(.48+rn(i)*.28)+rn(i+80))%1)*117;
+    ln(110+i%3*50,1+i%3*.65,x+Math.cos(a)*dist,y+sn(a)*dist,x+Math.cos(a-.12)*(dist+16),y+sn(a-.12)*(dist+16))
+  }
+  for(let i=0;i<4;i++)ring(x,y,20+i*10+q*15,9+i*6+q*7,u*(i%2?-2.2:1.7)+i,110+i*32,2,0,5.2);
+  upright(61,133,109,{reach:.7,lift:.6,leg:6,lean:-.12,tail:sn(u*4)*5});
+  // 前臂被透視誇大，肉球是主要畫面。
+  const size=24+q*19+over*5,throb=1+.045*sn(u*15)*q;
+  p(17,73,83,128,82,154,60,142,102,82,99);
+  p(170,78,85,132,85,151,69,139,97,85,95);
+  c(x,y,34*throb,31*throb,19);c(x,y,31*throb,28*throb,225);
+  paw(x,y,size*.75,74);paw(x,y,size*.53,118);
+  ring(x,y,34+q*9,34+q*9,u,235,2);
+  for(let i=0;i<7;i++){const a=u*3+i*TAU/7,R=37+q*8;star(x+Math.cos(a)*R,y+sn(a)*R,2+q*3,235)}
+  // 量表固定留在畫面左上角，不擋住貓臉。
+  r(7,5,79,20,6);r(9,7,75,5,70);r(10,8,73*Math.min(1,k+over*.2),3,235);
+  label(Math.round(k*100+over*20)+'%',45,22,11,245);
+  if(over>.5){label('超載',106,13,12,250);shock(x,y,u,3,3.65)}
+}
+function soundC(){
+  tone(52,3.6,.19,'sawtooth',680,.12);
+  tone(110,3.2,.11,'triangle',950,.3);
+  for(let j=0;j<14;j++)tone(240+j*40,.08,.075,'square',460+j*48,.35+j*.2);
+  hiss(.35,.17,1400,3.0);tone(1300,.5,.1,'sine',410,3.27)
+}
+
+// D — 發射前一拍死寂，肉球衝擊波、黑衣人翻滾、飛離畫面。
+function drawD(u){
+  const launch=.48, f=Math.max(0,u-launch),k=out(step(u,launch,1.12)),recoil=sn(Math.PI*step(u,launch,.96))*13;
+  const shake=sn(f*38)*Math.max(0,1-f/1.2)*2;
+  r(0,0,240,135,24);
+  at(120+shake,67-shake,1,0,()=>{g.translate(-120,-67);
+    // 斜向速度線，動作方向由左下飛向右上。
+    for(let i=0;i<28;i++){const x=(rn(i+2)*310-f*220)%310,y=rn(i+50)*150;ln(60+i%3*40,1,x-27,y+8,x+12,y-5)}
+    c(47,127,30,4,9);
+    upright(42-recoil,127,104,{reach:1,lift:.4,leg:6,lean:-.12-recoil*.018,tail:sn(u*12)*8});
+    const a=step(u,launch+.14,2.88),b=step(u,launch+.25,3.05);
+    const fly=(j,t)=>{
+      const x=mix(j?202:165,j?320:282,ease(t)),y=mix(j?114:123,j?-65:-34,out(t))+sn(t*Math.PI*2)*9;
+      if(t>.05&&t<1){ln(164,2,x-35,y+12,x,y);ln(99,1,x-50,y+19,x-8,y+3)}
+      if(t<1)agent(x,y,(j?61:69)*(1-t*.59),t*(j?-9:10),0,t>0?1:0)
+    };
+    if(f>0&&f<2.1){
+      const w=8+Math.min(f*70,38),alpha=1-step(f,.95,2.05);
+      if(alpha>0){
+        p(73+alpha*68,78,73,78+170*k,54-w,78+170*k,54+w,78,80);
+        p(140+alpha*105,78,74,78+170*k,54-w*.65,78+170*k,54+w*.65,78,80);
+        for(let j=0;j<4;j++){
+          const z=step(f,j*.15,1.5+j*.15);
+          if(z>0&&z<1){const x=mix(83,265,z),y=mix(74,48,z)+sn(z*12+j)*10;
+            at(x,y,.55+z*.5,z*6,()=>{c(0,0,23,23,238);paw(0,0,29,55)})
+          }
+        }
+      }
+      shock(84,74,f,0,.8);impactLines(84,74,f,step(f,0,1))
+    }
+    fly(0,a);fly(1,b);
+    if(u>=launch&&f<.19){
+      // 一次明亮的衝擊格，不做反覆全屏閃爍。
+      g.save();g.globalAlpha=.5*(1-f/.19);r(0,0,240,135,245);g.restore()
+    }
+  })
+}
+function soundD(){
+  tone(46,.28,.13,'sine',32,.04);
+  hiss(.85,.38,1450,.48);tone(200,.85,.33,'sawtooth',35,.48);
+  tone(85,.75,.28,'sine',24,.52);
+  for(let j=0;j<2;j++){hiss(.4,.16,850,.88+j*.21);tone(370,.88,.11,'triangle',1800,.9+j*.25)}
+}
+
+// E — 黑衣人飛向夜空，化成兩顆星；墨鏡保留。
+function drawE(u){
+  r(0,0,240,135,14);c(204,27,15,15,151);c(210,23,13,13,14);
+  for(let j=0;j<27;j++){const x=rn(j)*240,y=rn(j+61)*100,s=.7+rn(j+4)*1.4;star(x,y,s,120+90*Math.abs(sn(u*.9+j)))}
+  for(let j=0;j<12;j++){const h=14+rn(j+3)*27;r(j*21,135-h,19,h,29);r(j*21+5,135-h-3,9,3,29);
+    for(let a=0;a<4;a++)if(rn(j*5+a)>.55)r(j*21+4+a%2*8,135-h+5+(a>>1)*9,4,4,125)}
+  for(const j of[0,1]){
+    const k=out(step(u,.1+j*.24,1.6+j*.3)),x=mix(-22+j*37,j?157:88,k),y=mix(124,j?40:52,k)-sn(k*Math.PI)*17;
+    if(k<1){ln(212,2,x-28,y+23,x,y);ln(91,1,x-45,y+34,x-10,y+10);agent(x,y+7,39*(1-.65*k),u*(j?-7:8),0,1)}
+    else{
+      const t=u-(1.6+j*.3),s=17+2*sn(t*3+j);
+      const pts=[];for(let a=0;a<10;a++){const ang=a*Math.PI/5-Math.PI/2,d=a%2?s*.55:s;pts.push(x+Math.cos(ang)*d,y+sn(ang)*d)}p(250,...pts);star(x+20,y-12,2+2*Math.abs(sn(t*4)),185);
+      if(t<.65)shock(x,y,t,0,.65);
+      if(j){r(x-9,y-3,8,5,5);r(x+1,y-3,8,5,5);r(x-2,y-2,4,1,5);ln(225,1,x-8,y-2,x-6,y-2);ln(225,1,x+3,y-2,x+5,y-2)}
+    }
+  }
+  if(u>3.0){catPic(1,33,133,25);label('…',35,100,13,190)}
+}
+function soundE(){
+  for(const t of[1.6,1.9]){tone(1550,.32,.085,'sine',2100,t);tone(2637,.42,.051,'sine',0,t+.08)}
+  tone(880,.18,.055,'sine',0,3.15)
+}
+
+// F — 慶典、獎章、獎盃真的被貓掌推倒；牠坐回去像沒事。
+function trophy(x,y,a=0,z=1){
+  at(x,y,z,a,()=>{
+    r(-13,-6,26,6,24);r(-10,-9,20,3,158);r(-3,-22,6,14,206);
+    ring(-12,-31,7,9,0,218,3);ring(12,-31,7,9,0,218,3);
+    p(25,-14,-44,14,-44,12,-28,6,-21,-6,-21,-12,-28);
+    p(240,-12,-42,12,-42,9,-29,5,-24,-5,-24,-9,-29);p(145,5,-40,12,-40,9,-29,5,-24);
+    star(0,-34,5,100)
+  })
+}
+function drawF(u){
+  r(0,0,240,135,65);burst(113,61,u,28,21,185,130);
+  // 觀眾以大型剪影表示，保留貓和獎盃的空間。
+  for(let i=0;i<14;i++){
+    const x=8+i*18,y=106+rn(i+2)*12;
+    c(x,y,7,9,25);p(21,x-10,y+10,x+10,y+10,x+13,135,x-13,135)
+  }
+  p(145,53,112,172,112,184,100,66,100);
+  r(53,112,119,23,74);p(32,172,112,184,100,184,135,172,135);
+  r(91,117,42,13,30);label('1',112,128,13,235);
+  const push=ease(step(u,1.85,2.5)),fall=step(u,2.5,3.25),done=step(u,3.25,3.6);
+  const x=mix(144,181,push)+fall*36,y=100+fall*fall*47,angle=push*.10+fall*1.78;
+  if(fall<.97)trophy(x,y,angle,.79);
+  const sittingH=73;
+  catPic(u>4.25&&u<4.95?4:3,98,105,sittingH);
+  // 獎章正經地掛在胸口。
+  p(80,88,60,94,73,102,73,109,60,105,59,98,68,91,59);
+  c(98,76,6,6,23);c(98,76,4.3,4.3,238);star(98,76,3,115);
+  // 手從胸前伸出，接觸獎盃，推落後收回。身體和表情始終不動。
+  const arm=(19*ease(step(u,1.45,1.85))+40*push)*(1-ease(step(u,2.85,3.45)));
+  if(arm>1){
+    const px=113+arm,py=83-9*Math.min(1,arm/19);
+    tube(109,78,px,py,10,155);ln(62,3,117+arm*.3,76,120+arm*.3,83);c(px,py,7,6,16);c(px,py,5,4,231)
+  }
+  if(fall>.7&&fall<1)impactLines(228,131,u,step(fall,.7,1)*.7);
+  for(let i=0;i<22;i++){
+    const x=rn(i+40)*240+sn(u*1.8+i)*6,y=(rn(i)*148+u*(12+rn(i+9)*20))%148-10;
+    if(x>62&&x<179&&y>17&&y<110)continue;
+    at(x,y,1,u*(i%2?1:-1)+i,()=>r(-2,-1,4,2,i%3?28:230))
+  }
+  if(done>0){
+    // 停頓後舔一下腳，像什麼事都沒有發生。
+    if(u>4.95)label('…',98,24,12,235)
+  }
+}
+function soundF(){
+  // 保留原版提供的六音勝利號角；新增推獎盃與掉落的音效。
+  [523,523,523,698,880,1047].forEach((f,i)=>tone(f,i>4?.9:.16,.12,'square',0,[0,.17,.34,.51,.72,.95][i]));
+  hiss(.28,.09,480,2.1);tone(440,.35,.08,'triangle',260,2.52);
+  tone(170,.23,.23,'triangle',63,3.18);hiss(.28,.2,620,3.2);tone(630,.13,.075,'sine',280,3.32)
+}
+Object.assign(SC,{catA:()=>drawA(catU()),catB:()=>drawB(catU()),catC:()=>drawC(catU()),catD:()=>drawD(catU()),catE:()=>drawE(catU()),catF:()=>drawF(catU())});
+return{catA:soundA,catB:soundB,catC:soundC,catD:soundD,catE:soundE,catF:soundF}})();
 for(const k in CATS){const o=CATS[k];CATS[k]=()=>{catT=performance.now();o()}}
-const CATF=[['catA','nit','knock','兩個穿黑衣服的人來了。\n「請你喝杯茶。」'],['catB','red','room','貓醒了。牠站起來，用兩隻腳。'],['catC','pur','heart','「旋風迴轉噴射肉球砲，充填百分之一百二十。」\n牠會講話。'],['catD','red','static','「等一下，茶可以改天喝。」\n來不及了。'],['catE','nit','wind','他們變成了兩顆星星。\n右邊那顆有戴墨鏡。'],['catF','mus','room','世界得救了。\n大家都不知道，世界剛才有危險。']];
-{const o=end;end=function(k){if(k!='cat'||S.ph=='end')return o(k);busy=true;film(CATF,()=>o(k));$('fh').textContent='同一時間，門外'}}
+const CATF=[['catA','nit','knock','兩個黑衣人走過來。\n「請你喝杯茶。」\n貓沒有起來。'],['catB','red','room','貓醒了。牠站了起來。\n用兩隻腳。\n兩個黑衣人一時不知道該說什麼。'],['catC','pur','heart','「旋風迴轉噴射肉球砲，充填百分之一百二十。」\n牠講得很清楚。'],['catD','red','static','「等一下，茶可以改天喝。」\n來不及了。兩個人都飛了出去。'],['catE','nit','wind','他們變成了夜空的兩顆星星。\n右邊那顆還戴著墨鏡。'],['catF','mus','room','世界得救了。貓獲頒一座獎盃。\n牠把獎盃推下去。\n頒獎典禮照常結束。']];
+{const o=end;end=function(k){if(k!='cat'||S.ph=='end')return o(k);busy=true;film(CATF,()=>o(k));$('film').classList.add('cat');$('fh').textContent='同一時間，門外'}}
 {const o=endT;endT=k=>k=='evict'&&S.hos?o(k).replace('媽媽問今晚睡哪裡，你說先坐一下。','媽媽還在醫院，不知道家已經進不去了。'):o(k)}
 const EL=()=>Object.keys(E).filter(k=>!/^(hired|cat)$/.test(k)||got[k]),cqR=()=>S.cq&&S.cq[1]>=15?S.cq[0]/S.cq[1]:0,cqT=k=>/^(ours|hired)$/.test(k)&&S.cq&&S.cq[1]?`\n這幾天，照通知蓋章的稿子有 ${Math.floor(S.cq[0]/S.cq[1]*100)}%。${k=='ours'&&cqR()<.9?'人事室說，還差一點。':''}`:'';
 // ══ 檔案碼：個人檔案、走過的結局、教學紀錄壓成一小段字，換手機、換瀏覽器、被清掉都能拿回來 ══
@@ -2560,7 +2854,7 @@ doorCat=function(t){const N=performance.now(),u=opened?(N-opened)/1000:-1;let p=
 const CTB=document.createElement('button');CTB.id='ctb';CTB.hidden=true;CTB.setAttribute('aria-label','摸貓');const CTM=document.createElement('p');CTM.id='ctm';CTM.hidden=true;CTM.setAttribute('role','status');$('turn').append(CTB,CTM);
 const CTT=[['look','牠看了你一眼。'],['belly','呼嚕、呼嚕。'],['belly','肚子是溫的。'],['lick','牠把你摸過的地方舔了一遍。'],['sit','牠假裝不認識你。'],['belly','呼嚕、呼嚕、呼嚕。'],['sleep','牠睡著了，尾巴還壓著你的鞋帶。']];
 function purr(n){for(let i=0;i<n;i++){const a=.5+.5*Math.sin(i*.42);tone(i%2?52:47,.055,.05+.05*a,'triangle',0,i*.052);if(i%2)hiss(.04,.035*a,260,i*.052)}}
-CTB.onclick=e=>{e.stopPropagation();init();S.pet=(S.pet||0)+1;save();const[p,m]=S.pet==CATN?['sit','牠看著門外，好像下定了什麼決心。']:CTT[ct.n++%CTT.length];ct.pp=p;ct.pu=performance.now()+(p=='sleep'?5200:3400);p=='sit'?tone(620,.16,.05,'triangle',480):purr(p=='belly'?46:20);CTM.textContent=m;CTM.hidden=false;clearTimeout(ct.mt);ct.mt=setTimeout(()=>CTM.hidden=true,2400)};
+CTB.onclick=e=>{e.stopPropagation();init();S.pn=S.pn||{};const pn=S.pn[S.n]=(S.pn[S.n]||0)+1,fd=S.fed&&S.fed[S.n-1];if(pn<=CATD)S.pet=(S.pet||0)+1;save();const[p,m]=pn>CATD?['sit','牠輕輕咬了你一口。今天就到這裡。']:S.pet==CATN?['sit','牠看著門外，好像下定了什麼決心。']:pn==1&&S.n&&fd!=3?['look',fd?'牠聞了聞你的手，好像還少一樣。':'牠看了看牠的碗。']:CTT[ct.n++%CTT.length];ct.pp=p;ct.pu=performance.now()+(p=='sleep'?5200:3400);p=='sit'?tone(620,.16,.05,'triangle',480):purr(p=='belly'?46:20);CTM.textContent=m;CTM.hidden=false;clearTimeout(ct.mt);ct.mt=setTimeout(()=>CTM.hidden=true,2400)};
 CK.si(()=>{const v=turned&&own('cat')&&view.sc=='door';if(!v){if(!CTB.hidden)CTB.hidden=CTM.hidden=true;return}const R=$('dr').getBoundingClientRect(),T=$('turn').getBoundingClientRect(),k=R.width/240,x=R.left-T.left,y=R.top-T.top;CTB.hidden=false;CTB.style.cssText=`left:${x+6*k}px;top:${y+158*k}px;width:${56*k}px;height:${58*k}px`;CTM.style.cssText=`left:${x+6*k}px;top:${y+(/sit|lick|belly/.test(ct.p)?138:158)*k}px`},120);
 // ══ 輪數：走完一個結局算一輪。以前就走過結局的人，直接從第二輪算起 ══
 const LPK='fog-loop';let LP={n:0};try{const o=JSON.parse(localStorage.getItem(LPK));LP=o&&o.n>=0?o:{n:Object.keys(got).some(k=>k!='failed'&&got[k])?1:0}}catch(e){}

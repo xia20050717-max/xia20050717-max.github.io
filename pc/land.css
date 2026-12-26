@@ -150,3 +150,9 @@
 .ls .day p{animation:lgin .5s both}.ls .day p:nth-of-type(2){animation-delay:.5s}.ls .day p:nth-of-type(3){animation-delay:1s}.ls .day p:nth-of-type(4){animation-delay:1.5s}.ls .day p:nth-of-type(n+5){animation-delay:2s}
 @keyframes lgin{from{opacity:0;translate:0 5px}}
 @media (prefers-reduced-motion:reduce){.ls .logs li,.ls .day p{animation:none}}
+
+/* 貓咪結局：畫面縮到上面，字幕放下面，不蓋住動畫 */
+.ls #film.cat canvas{width:782px;height:440px;margin:0 auto;animation:none}
+.ls #film.cat #fh{left:28px;top:20px;padding:0;background:none;writing-mode:vertical-rl;font-size:20px}
+.ls #film.cat #fc{left:89px;right:89px;top:444px;bottom:auto;padding:0;background:none;font-size:18px;line-height:25px}
+.ls #film.cat #fd{bottom:9px}.ls #film.cat button{right:10px;top:16px}
