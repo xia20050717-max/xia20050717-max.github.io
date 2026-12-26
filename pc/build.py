@@ -91,14 +91,14 @@ sub("const onDr=e=>{", "const onDr=e=>{if(LS)return LSP.slot(e);")
 # 點欄位時手稍微晃一下，不要變成拖走整張稿子
 sub("if(!mv.far){if(Math.hypot(x,y)<8)return;mv.far=1;", "if(!mv.far){if(Math.hypot(x,y)<(LS?16:8))return;mv.far=1;")
 # 桌上的電話：沒在響的時候，拿起來自己撥
-sub("()=>rg?rg(1):S.f.ning?", "()=>rg?rg(1):LS&&!PACK.busy()?DIAL.dial():S.f.ning?")
+sub("()=>rg?rg(1):MU('tel')", "()=>rg?rg(1):LS&&!PACK.busy()?DIAL.dial():MU('tel')")
 sub("if(r0)return;tone(400,.05,.08);tip(x)", "if(r0||x==null)return;tone(400,.05,.08);tip(x)")
 # 本子收在公事包的夾層，抽屜裡就不放了
 sub("const bkd=()=>S.n>3&&S.f.nobk;", "const bkd=()=>0;")
 sub("S.pk.length||S.n>3&&S.f.nobk?", "S.pk.length?")
 # 紙往左碰到電視的木台就停，不會鑽到電視底下；木台前面的桌面還是可以放
-sub("X=Math.max(t.left-r.left-r.width*.5,", "X=Math.max((LS?r.top+y<300?278:4:t.left-r.width*.5)-r.left,")
-sub("const u=z.far&&e.type=='pointerup'?onDr(e):0;", "const u=z.far&&e.type=='pointerup'?onDr(e):0;if(LS&&!u&&I.offsetLeft<278&&I.offsetTop<300)put(278,I.offsetTop);")
+sub("X=Math.max(t.left-r.left-r.width*.5,", "X=Math.max((LS?r.top+y<272?278:4:t.left-r.width*.5)-r.left,")
+sub("const u=z.far&&e.type=='pointerup'?onDr(e):0;", "const u=z.far&&e.type=='pointerup'?onDr(e):0;if(LS&&!u&&I.offsetLeft<278&&I.offsetTop<272)put(278,I.offsetTop);")
 sub("dg.el.dataset.x=Math.max(-W,", "dg.el.dataset.x=Math.max(LS?-60:-W,")
 # 摸魚的手在印章上面
 sub("cv.setAttribute('aria-hidden','true');$('desk').append(cv);if(ID.kind", "cv.setAttribute('aria-hidden','true');(LS?$('game'):$('desk')).append(cv);if(ID.kind")
@@ -111,7 +111,7 @@ sub("function tuMeet(id){", "function tuMeet(id){if(LS){S.tu[id]=2;save();return
 sub("if(S.ph=='res'||S.hit||z==1){", "if(LS||S.ph=='res'||S.hit||z==1){")
 sub("/*ADMIN*/", '' if PLAY else (D / 'panel.js').read_text(encoding='utf8').replace('/*LOG*/', (D / 'log.js').read_text(encoding='utf8')))
 i = s.rindex('hot?.ready?hot.ready')
-s = s[:i] + ''.join((D / f).read_text(encoding='utf8') + '\n' for f in ('land.js', 'talk.js', 'set.js', 'bag.js', 'dial.js', 'pad.js')).replace('%DAY%', day) + s[i:]
+s = s[:i] + ''.join((D / f).read_text(encoding='utf8') + '\n' for f in ('land.js', 'talk.js', 'set.js', 'bag.js', 'dial.js', 'plug.js', 'pad.js')).replace('%DAY%', day) + s[i:]
 sub("if(navigator.vibrate)navigator.vibrate(70);", "if(LS)PCS.pad.rumble(1,110);else if(navigator.vibrate)navigator.vibrate(70);")
 for a, b in __import__('json').loads((D / 'hooks.json').read_text(encoding='utf8')):
     sub(a, b)

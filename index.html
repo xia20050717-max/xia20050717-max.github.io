@@ -1559,8 +1559,18 @@ function end(k){if(S.n==4&&S.ph!='end'&&!/fired|riot|sick|evict/.test(k))pfNight
 function resume(){pzV(!/^(end|exf)$/.test(S.ph));({intro,pay,visit,aft,hm:homeNight,jy:jiang,hx:dawnNext,pro:()=>pro(0),coat:()=>coatMan(pay),end:()=>end(S.e),exf:examFail,card:flow,pin:()=>punch(0),pout:()=>punch(1)}[S.ph]||card)()}
 // ── 操作：拖文件、點欄位、蓋章 ──
 const act={bk:()=>ed?unedit():pick('k'),be:()=>pick('e'),bp:()=>pick('p')};
+// 點桌上的東西：心裡唸一句，每晚不一樣
+const MUR={tel:['我來的時候它就在了。','話筒有菸味。不是我的。','要不要打回家。','線又纏在一起了。','想打給誰呢。'],
+pic:['我跟阿寧。那天風超大。','她說這張很醜，叫我拿掉。','該擦一下了。','……晚點再看。','我那天站左邊喔？'],
+cup:['前一個人的。應該洗過了吧。','哪一杯是我的？','三個了。誰放的啊。','不要再拿杯子來了。','隨便啦，都一樣。'],
+key:['這什麼的鑰匙？','插得進去，轉不動。','放回去好了。','還在。','還在。'],
+rad:['又是這首。','又走音了。','開小聲一點。','這首叫什麼啊。','開著好了。'],rof:['好安靜。'],
+clk:['才這個時間喔。','都幾點了，我還沒下班。','媽應該睡了。','好想回家。','快天亮了吧。'],
+plg:['不要亂碰好了。'],box:['電話線。灰塵好厚。'],nts:['前一個人貼的。字好醜。','「記得買牛奶」。誰的牛奶。','又少一張。','這張是我寫的嗎？','不想看了。'],
+lok:['鎖著。'],rol:['轉起來很吵。'],tvn:['字都糊掉了。'],off:['沒電，當然沒畫面。']},
+MU=k=>k=='key'&&S.f.key=='gone'?'他拿走了。':k=='pic'&&S.f.ning=='k'?'倒了。等一下再扶。':k=='tel'&&S.f.ning?'阿寧那邊一直在講話中。':MUR[k][Math.min(S.n,MUR[k].length-1)];
 // 儀表台上的東西可以點
-[['收音機',4.5,17,()=>{mus=!mus;try{localStorage.setItem('fog-mus',mus?1:0)}catch(e){}MX.rd=-1;return mus?'收音機打開了。這首歌每晚都走音一點。':'收音機關了。安靜得有點太清楚。'}],['電話',22,15.5,()=>rg?rg(1):S.f.ning?'話筒裡是忙線聲，和你自己的回音。':'阿寧的號碼，你背得出來。'],['照片',38.5,11,()=>S.f.ning=='k'?'照片倒下了。你沒有把它扶起來。':'你和阿寧。她站的那一半，顏色比較淡。'],['茶杯',56.5,23,()=>S.n?`${S.n+1} 個杯子。你只喝過其中一杯。`:'前任的杯子，洗得很乾淨。杯底還有一點溫。'],['鑰匙',46,8,()=>S.f.key=='gone'?'釘子上空空的。':'前任的抽屜鑰匙。'],['時鐘',84,12,()=>'秒針走得很準，只是每晚都少一格。']].forEach(([n,l,w,f])=>{const b=document.createElement('button');b.setAttribute('aria-label',n);b.style.cssText=`left:${l}%;width:${w}%`;b.onclick=()=>{const r0=rg,x=f();if(r0)return;tone(400,.05,.08);tip(x)};$('shelf').append(b)});
+[['收音機',4.5,17,()=>{mus=!mus;try{localStorage.setItem('fog-mus',mus?1:0)}catch(e){}MX.rd=-1;return MU(mus?'rad':'rof')}],['電話',22,15.5,()=>rg?rg(1):MU('tel')],['照片',38.5,11,()=>MU('pic')],['茶杯',56.5,23,()=>MU('cup')],['鑰匙',46,8,()=>MU('key')],['時鐘',84,12,()=>MU('clk')]].forEach(([n,l,w,f])=>{const b=document.createElement('button');b.setAttribute('aria-label',n);b.style.cssText=`left:${l}%;width:${w}%`;b.onclick=()=>{const r0=rg,x=f();if(r0)return;tone(400,.05,.08);tip(x)};$('shelf').append(b)});
 addEventListener('resize',()=>{if($('over').hidden&&!turned){deskArt();tvArt()}});
 $('next').onclick=next;
 let dg=null,z=5,moved=false;

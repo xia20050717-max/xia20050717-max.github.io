@@ -22,7 +22,7 @@ def shade(x, y, k):  # 影子：k 越大越濃，只鋪網點
         px[x, y] = (0x0a, 0x05, 0x0c, 255)
 
 # 台子和電視用同一個方向：正面、左側面、頂面三個面，都是完整的長方形。(SX, F) 是正面的左上角，往後退 (SD, SH)
-SX, SW, F, B, SD, SH = 14, 116, 112, 152, 13, 22
+SX, SW, F, B, SD, SH = 14, 116, 112, 138, 13, 22
 R = SX + SW
 for k in range(SH, 0, -1):  # 頂面：一排一排往後退
     y, o = F - k, round(SD * k / SH)
@@ -64,15 +64,15 @@ def drawer(x0, x1, y0, y1, out=0):  # 一個抽屜的面板；out 是拉出來�
     for x in range(c - 12, c + 12):  # 把手和它的影子
         for y in range(m - 2, m + 1): px[x, y] = (P[4] if y == m - 2 else P[3]) + (255,)
         px[x, m + 1] = P[0] + (255,)
-drawer(18, 126, F + 4, F + 20, 3)
-drawer(18, 126, F + 21, B - 5)
-for x, h in ((28, 3), (44, 4), (60, 2), (64, 2)):  # 上面那個沒關好，夾著一疊紙
-    for u in range(x, x + 24 if x < 62 else x + 8):
+drawer(18, 71, F + 4, B - 4, 3)  # 左邊沒關好，右邊鎖著
+drawer(73, 126, F + 4, B - 4)
+for x, h in ((22, 3), (34, 4), (42, 2)):  # 左邊那個沒關好，夾著一疊紙
+    for u in range(x, x + 24):
         for y in range(F + 7 - h, F + 7):
             if u % 11 or y > F + 4: px[u, y] = ((0xec, 0xdf, 0xc2) if y > F + 7 - h else (0xc9, 0xb4, 0x8c)) + (255,)
 for x in range(112, 117):  # 鎖孔
-    for y in range(F + 23, F + 28):
-        if (x - 114) ** 2 + (y - F - 25) ** 2 < 7: px[x, y] = (P[4] if (x, y) != (114, F + 25) and (x, y) != (114, F + 26) else P[0]) + (255,)
+    for y in range(F + 6, F + 11):
+        if (x - 114) ** 2 + (y - F - 8) ** 2 < 7: px[x, y] = (P[4] if (x, y) != (114, F + 8) and (x, y) != (114, F + 9) else P[0]) + (255,)
 for y in range(F - 8, B + 9):  # 台子落在桌上的影子
     for x in range(SX - 6, R + 9):
         if x >= R or y >= B: shade(x, y, .95 - (max(x - R, 0) + max(y - B, 0)) * .09)

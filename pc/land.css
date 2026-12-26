@@ -229,17 +229,17 @@
 .ls #game #shelf button:not(#dwb)[aria-label="電話"]{left:36px!important;top:36px!important;bottom:auto!important;width:82px!important;height:54px!important}
 .ls #game #shelf button:not(#dwb)[aria-label="照片"]{left:146px!important;top:31px!important;bottom:auto!important;width:70px!important;height:54px!important}
 .ls #game #shelf button:not(#dwb)[aria-label="茶杯"]{left:214px!important;top:48px!important;bottom:auto!important;width:100px!important;height:44px!important}
-.ls #game #shelf button:not(#dwb)[aria-label="鑰匙"]{left:314px!important;top:74px!important;bottom:auto!important;width:28px!important;height:34px!important}
+.ls #game #shelf button:not(#dwb)[aria-label="鑰匙"]{left:468px!important;top:64px!important;bottom:auto!important;width:28px!important;height:22px!important}
 .ls #game #shelf button:not(#dwb)[aria-label="收音機"]{left:382px!important;top:20px!important;bottom:auto!important;width:90px!important;height:72px!important}
 .ls #game #shelf button:not(#dwb)[aria-label="時鐘"]{left:490px!important;top:14px!important;bottom:auto!important;width:60px!important;height:52px!important}
-.ls #game #shelf #dwb{left:-290px;top:209px;width:216px;height:62px;transform:skewY(-6deg);transform-origin:-36px 0}
-.ls #slot{left:36px;top:232px;width:216px;height:32px;transform:skewY(-6deg);transform-origin:-36px 0}
+.ls #game #shelf #dwb{left:-290px;top:209px;width:106px;height:44px;transform:skewY(-6deg);transform-origin:-36px 0}
+.ls #slot{left:36px;top:232px;width:106px;height:44px;transform:skewY(-6deg);transform-origin:-36px 0}
 .ls #top{top:2px}
 .ls #fo,.ls #fo.op{top:128px!important;height:404px}.ls #fo .p{height:404px!important}.ls #fo .fm{height:412px!important}
 .ls #cardbox{top:6px!important}
 .ls #nb{top:345px}.ls #tray{top:453px}.ls #slip{top:136px}.ls #form.solo{top:136px}.ls #wom{top:140px}
 /* 電視下緣的兩塊牌子：小字在上、數字在下，才不會疊到 */
-.ls #game #tv .fd{flex-direction:column;align-items:flex-start;gap:0;height:33px;padding:2px 7px 0;font-size:14px;line-height:16px;bottom:2px!important}.ls #game #tv .fd span{font-size:11px;line-height:13px;margin:0}.ls #game #tv #tc{left:6px}.ls #game #tv #tg{right:6px!important}.ls #ost,.ls #game #ost{top:316px}
+.ls #game #tv .fd{flex-direction:column;align-items:flex-start;gap:0;height:33px;padding:2px 7px 0;font-size:14px;line-height:16px;bottom:2px!important}.ls #game #tv .fd span{font-size:11px;line-height:13px;margin:0}.ls #game #tv #tc{left:6px}.ls #game #tv #tg{right:6px!important}.ls #ost,.ls #game #ost{top:292px}
 /* 窗外有動靜：左邊的三角形自己會閃，不用再掛牌子 */
 .ls #wka{display:none!important}
 /* 桌面這一層是透明的，空的地方不擋滑鼠；不然層板上的東西只有上半部有反應 */
@@ -309,3 +309,7 @@
 .dph button{position:absolute;width:44px;height:44px;min-height:0;padding:0;border:0;background:none;translate:-50% -50%;border-radius:50%;cursor:grab;touch-action:none}.dph button:is(:hover,:focus-visible){outline:3px solid #ffe2ad;outline-offset:-2px}.dph button:active{cursor:grabbing}
 .dstop{position:absolute;left:224px;top:180px;width:66px;height:12px;background:#c9cfd2;box-shadow:inset 0 -4px 0 #6c7478,0 0 0 2px #12090f;rotate:25deg;pointer-events:none}
 .dno{position:absolute;right:22px;bottom:14px;width:300px;margin:0;text-align:center;font:700 26px/1.3 ui-monospace,Menlo,monospace;color:#f6e3ae;letter-spacing:4px}.dtx{grid-column:1/2;color:#efe0c4;font-size:17px;line-height:1.6;white-space:pre-line;min-width:0}
+/* 桌上其他點得到的東西 */
+.ls .xo{position:absolute;z-index:19;min-height:0;padding:0;border:0;background:none;cursor:pointer}.ls .xo[hidden]{display:none}.ls #game:not(.nohl) .xo:is(:hover,:focus-visible,.hov),.ls #game.all .xo{outline:2px solid #ffe2ad;outline-offset:0}
+.ls #xo-lok,.ls #xo-tvn,.ls #xo-off{transform:skewY(-6deg)}.ls #xo-off{background:radial-gradient(circle at 30% 25%,#2a2433,#0c0910 60%);border-radius:26px/20px;box-shadow:inset 0 0 0 4px #0a0509}.ls #game.tvo #lfr{opacity:0}
+.dtx.mur{color:#e6c566}.ls #game.tvo #ost{visibility:hidden}

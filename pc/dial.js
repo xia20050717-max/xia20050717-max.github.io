@@ -19,7 +19,7 @@ function dial(){if(rg||busy)return;clearTimeout(tm);num='';rot=0;hold=anim=null;
  AR.hidden=false;hiss(.08,.4,1200);tone(170,.08,.2,'sine',90);$('arx').onclick=off;
  for(const b of AR.querySelectorAll('[data-dg]')){b.onpointerdown=e=>{if(anim||e.button)return;b.setPointerCapture(e.pointerId);hold={k:+b.dataset.dg,a:ang(e),t:0,mv:0}};b.onpointermove=e=>{if(!hold)return;const a=ang(e);let d=a-hold.a;d=(d+540)%360-180;hold.a=a;hold.t=Math.max(0,Math.min(TR(hold.k),hold.t+d));if(hold.t>5)hold.mv=1;rot=hold.t;tick();draw()};
   b.onpointerup=b.onpointercancel=()=>{const h=hold;hold=null;if(!h)return;if(h.mv){b.dataset.mv=1;let_(h.t>=TR(h.k)-12?h.k:0)}};b.onclick=()=>{if(b.dataset.mv){delete b.dataset.mv;return}auto(+b.dataset.dg)}}
- draw();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
+ mode='mur';el('.dtx').classList.add('mur');say(el('.dtx'),MU('tel'),'me',()=>{if(mode=='mur')mode='tone'});draw();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
 const ang=e=>{const r=el('.dph canvas').getBoundingClientRect();return Math.atan2(e.clientY-r.y-r.height/2,e.clientX-r.x-r.width/2)*180/Math.PI};
 const tick=()=>{const q=rot/13.5|0;if(q!=last){last=q;hiss(.012,.12,2600)}};
 // 自動轉一個數字（點一下、鍵盤、手把）
@@ -31,7 +31,7 @@ function loop(){if(AR.hidden||!el('.dl'))return stop();raf=requestAnimationFrame
  if(!anim)return;rot+=anim.dir*dt*(anim.dir>0?.75:.42);if(anim.dir>0&&rot>=anim.to){rot=anim.to;tone(120,.03,.12,'square');const k=anim.k;let_(k)}else if(anim.dir<0){const q=anim.k&&Math.min(anim.k,Math.floor((TR(anim.k)-rot)/27+.2));if(anim.k&&q>anim.p){anim.p=q;tone(90,.02,.1,'square')}if(rot<=0){rot=0;const k=anim.k;anim=null;if(k)add(k%10)}}tick();draw()}
 const stop=()=>{cancelAnimationFrame(raf);clearTimeout(tm);clearTimeout(sayT);hold=anim=null;back=0};
 const off=()=>{stop();hiss(.1,.5,700);AR.hidden=true;typeof view!='undefined'&&save()};
-function add(d){if(mode=='ring')return;if(mode!='tone'){num='';mode='tone';clearTimeout(sayT);el('.dtx').replaceChildren()}num+=d;const L=out(num)?5:num[0]=='1'||num[0]=='4'?3:5;show();if(num.length==L){mode='ring';const u=num;tm=setTimeout(()=>ringing(u,WHO[u]&&u!='20733'?2:1),500)}}
+function add(d){if(mode=='ring')return;if(mode!='tone'||!num){num='';mode='tone';clearTimeout(sayT);el('.dtx').className='dtx';el('.dtx').replaceChildren()}num+=d;const L=out(num)?5:num[0]=='1'||num[0]=='4'?3:5;show();if(num.length==L){mode='ring';const u=num;tm=setTimeout(()=>ringing(u,WHO[u]&&u!='20733'?2:1),500)}}
 const show=()=>{const e=el('.dno');if(e)e.textContent=out(num)&&num.length>1?num[0]+'-'+num.slice(1):num};
 function ringing(u,k){if(out(u)&&S.n&&S.st&&S.st.tel!=null&&!S.st.tel)return ans('none','「您的外線因費用逾期，暫停使用。」');if(!k)return pick_(u);tone(440,.9,.05,'sine');tone(480,.9,.04,'sine');tm=setTimeout(()=>ringing(u,k-1),1900)}
 function pick_(u){const w=WHO[u];if(!w)return ans('none','「您撥的號碼是空號，請查明後再撥。」');const D=DG();if(D[u]==S.n&&u!='20733')return ans('none',u=='20417'||u=='27119'&&!S.f.ning?'響了很久。剛剛才講過，沒有人再接。':'沒有人接。');const r=w[2]();D[u]=S.n;if(r[2])(S.dn=S.dn||[]).push([w[0],r[2]]);if(u=='102')for(let i=0;i<14;i++)tm=setTimeout(()=>hiss(.02,.2,3000),i*130+(i>6?500:0));ans(r[0],r[1])}
