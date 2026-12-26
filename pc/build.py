@@ -149,4 +149,8 @@ if '--game' in sys.argv:            # 只要遊戲那一頁（測試用）
 w = (D / 'frame.html').read_text(encoding='utf8')
 if PLAY:
     w = w.replace('（後台）', '').replace('side=300', 'side=0').replace('。橫的視窗在右邊多留一條放測試選單；直的視窗縮到同寬，測試選單放在下面', '')
+    # 放上網站：保留原本的圖示、加到主畫面的設定；手機直拿的時候提醒轉橫
+    head = ''.join(m[0] for m in re.finditer(r'<(?:link rel="(?:manifest|apple-touch-icon|icon)"|meta name="(?:apple-mobile|mobile-web|theme-color))[^>]*>\n', (D.parent / 'index.html').read_text(encoding='utf8')))
+    w = w.replace('<title>', head + '<title>', 1)
+    w = w.replace('<i id="sa"></i>', '<i id="sa"></i><style>#rt{display:none}@media(orientation:portrait) and (pointer:coarse){#rt{display:block;position:fixed;left:0;right:0;bottom:12%;text-align:center;color:#e6c566;font:700 17px/1.6 "Noto Serif TC",serif}}</style><p id="rt">把手機轉成橫的，畫面比較大。</p>', 1)
 Path(sys.argv[1]).write_text(w.replace('%GAME%', s.replace('</script', '<\\/script').replace('<!--', '<\\!--')), encoding='utf8')
