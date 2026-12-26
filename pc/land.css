@@ -313,3 +313,6 @@
 .ls .xo{position:absolute;z-index:19;min-height:0;padding:0;border:0;background:none;cursor:pointer}.ls .xo[hidden]{display:none}.ls #game:not(.nohl) .xo:is(:hover,:focus-visible,.hov),.ls #game.all .xo{outline:2px solid #ffe2ad;outline-offset:0}
 .ls #xo-lok,.ls #xo-tvn,.ls #xo-off{transform:skewY(-6deg)}.ls #xo-off{background:radial-gradient(circle at 30% 25%,#2a2433,#0c0910 60%);border-radius:26px/20px;box-shadow:inset 0 0 0 4px #0a0509}.ls #game.tvo #lfr{opacity:0}
 .dtx.mur{color:#e6c566}.ls #game.tvo #ost{visibility:hidden}
+/* 紙放在層板上：縮成小張 */
+.ls :is(.fm,#cardbox,#nb).mini{scale:var(--ms)!important;transform-origin:50% 50%!important;cursor:pointer!important;filter:drop-shadow(0 0 0 #0000)}.ls :is(.fm,#cardbox,#nb).mini *{pointer-events:none}.ls :is(.fm,#cardbox,#nb).mini:hover{outline:6px solid #ffe2ad}
+.ls #tbl.shl{overflow:visible;z-index:7}.ls #desk:has(#tbl.shl){z-index:auto!important}.ls #nb.bk0{transition:translate .18s steps(4)}

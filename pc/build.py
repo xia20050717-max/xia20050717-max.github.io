@@ -96,6 +96,11 @@ sub("if(r0)return;tone(400,.05,.08);tip(x)", "if(r0||x==null)return;tone(400,.05
 # 本子收在公事包的夾層，抽屜裡就不放了
 sub("const bkd=()=>S.n>3&&S.f.nobk;", "const bkd=()=>0;")
 sub("S.pk.length||S.n>3&&S.f.nobk?", "S.pk.length?")
+# 拖過邊界越來越重，放手彈回；拖上層板就變小張放著，見 park.js
+sub("set(mv.el,mv.ox+X,mv.oy+Y)}", "if(LS)return PARK.move(mv,e,x,y,X,Y);set(mv.el,mv.ox+X,mv.oy+Y)}")
+sub("mv.r=(mv.el==fo?q('.C'):mv.el).getBoundingClientRect();", "mv.r=(mv.el==fo?q('.C'):mv.el).getBoundingClientRect();if(LS)PARK.grab(mv,pos(mv.el));")
+sub("mvT=performance.now();m.el.classList.remove('dr');", "mvT=performance.now();m.el.classList.remove('dr');if(LS&&PARK.land(m,e))return;")
+sub("function home(){let m=0;", "function home(){let m=0;if(LS)PARK.all();")
 # 紙往左碰到電視的木台就停，不會鑽到電視底下；木台前面的桌面還是可以放
 sub("X=Math.max(t.left-r.left-r.width*.5,", "X=Math.max((LS?r.top+y<272?278:4:t.left-r.width*.5)-r.left,")
 sub("const u=z.far&&e.type=='pointerup'?onDr(e):0;", "const u=z.far&&e.type=='pointerup'?onDr(e):0;if(LS&&!u&&I.offsetLeft<278&&I.offsetTop<272)put(278,I.offsetTop);")
@@ -111,7 +116,7 @@ sub("function tuMeet(id){", "function tuMeet(id){if(LS){S.tu[id]=2;save();return
 sub("if(S.ph=='res'||S.hit||z==1){", "if(LS||S.ph=='res'||S.hit||z==1){")
 sub("/*ADMIN*/", '' if PLAY else (D / 'panel.js').read_text(encoding='utf8').replace('/*LOG*/', (D / 'log.js').read_text(encoding='utf8')))
 i = s.rindex('hot?.ready?hot.ready')
-s = s[:i] + ''.join((D / f).read_text(encoding='utf8') + '\n' for f in ('land.js', 'talk.js', 'set.js', 'bag.js', 'dial.js', 'plug.js', 'pad.js')).replace('%DAY%', day) + s[i:]
+s = s[:i] + ''.join((D / f).read_text(encoding='utf8') + '\n' for f in ('land.js', 'talk.js', 'set.js', 'bag.js', 'dial.js', 'plug.js', 'park.js', 'pad.js')).replace('%DAY%', day) + s[i:]
 sub("if(navigator.vibrate)navigator.vibrate(70);", "if(LS)PCS.pad.rumble(1,110);else if(navigator.vibrate)navigator.vibrate(70);")
 for a, b in __import__('json').loads((D / 'hooks.json').read_text(encoding='utf8')):
     sub(a, b)
