@@ -99,6 +99,8 @@ sub("if(!mv.far){if(Math.hypot(x,y)<8)return;mv.far=1;", "if(!mv.far){if(Math.hy
 # 桌上的電話：沒在響的時候，拿起來自己撥
 sub("()=>rg?rg(1):MU('tel')", "()=>rg?rg(1):LS&&!PACK.busy()?DIAL.dial():MU('tel')")
 sub("if(r0)return;tone(400,.05,.08);tip(x)", "if(r0||x==null)return;tone(400,.05,.08);tip(x)")
+# 電視畫面是假的，被抓到以後才算資料不符，見 fake.js
+sub("return wrong(c)?['k','資料前後不符']", "return wrong(c)||LS&&LOOK.got(c)?['k','資料前後不符']")
 # 本子收在公事包的夾層，抽屜裡就不放了
 sub("const bkd=()=>S.n>3&&S.f.nobk;", "const bkd=()=>0;")
 sub("S.pk.length||S.n>3&&S.f.nobk?", "S.pk.length?")
@@ -122,7 +124,7 @@ sub("function tuMeet(id){", "function tuMeet(id){if(LS){S.tu[id]=2;save();return
 sub("if(S.ph=='res'||S.hit||z==1){", "if(LS||S.ph=='res'||S.hit||z==1){")
 sub("/*ADMIN*/", '' if PLAY else (D / 'panel.js').read_text(encoding='utf8').replace('/*LOG*/', (D / 'log.js').read_text(encoding='utf8')))
 i = s.rindex('hot?.ready?hot.ready')
-s = s[:i] + ''.join((D / f).read_text(encoding='utf8') + '\n' for f in ('land.js', 'talk.js', 'set.js', 'bag.js', 'dial.js', 'plug.js', 'park.js', 'pad.js')).replace('%DAY%', day).replace('%ROOM%', art['room']).replace('%LEAF%', art['leaf']) + s[i:]
+s = s[:i] + ''.join((D / f).read_text(encoding='utf8') + '\n' for f in ('land.js', 'talk.js', 'set.js', 'bag.js', 'dial.js', 'plug.js', 'park.js', 'fake.js', 'pad.js')).replace('%DAY%', day).replace('%ROOM%', art['room']).replace('%LEAF%', art['leaf']) + s[i:]
 sub("if(navigator.vibrate)navigator.vibrate(70);", "if(LS)PCS.pad.rumble(1,110);else if(navigator.vibrate)navigator.vibrate(70);")
 for a, b in __import__('json').loads((D / 'hooks.json').read_text(encoding='utf8')):
     sub(a, b)

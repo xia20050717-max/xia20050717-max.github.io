@@ -100,11 +100,13 @@ CK.si(picked,100);
 // ── 門口那面牆：牆和門框一張圖，門板另外一張，開門時往左邊的鉸鏈收。走廊和站在外面的人照原本的畫，從門洞看出去；
 // 走進來的人、貓、門縫底下的紙條畫在最前面 ──
 const rn=document.createElement('canvas'),rt=document.createElement('canvas'),pic_=u=>{const i=new Image();i.src=u;return i},ROOM=pic_('%ROOM%'),LEAF=pic_('%LEAF%');rn.id='drn';rn.width=960;rn.height=540;$('dr').after(rn);
+// 門外的光跟桌面同一組顏色：紫棕的暗部、檯燈的暖色。來的人不同，只偏一點點；貓睡在屋裡，開門不會變色
+Object.assign(PAL,{hal:['#1d0c1a','#5b3032','#b57a50','#f3dcb2'].map(rgb),hab:['#1c0a18','#692a2c','#b8654a','#f2d6b0'].map(rgb),han:['#170c20','#46325a','#94788a','#ecdac4'].map(rgb),cat:['#1f0e1b','#66382f','#bd8455','#f0d8ae'].map(rgb)});Object.assign(HUE,{wife:'hal',boss:'hab',none:'han'});
 function room(t){if(!turned||!/^(door|slit)$/.test(view.sc)||!ROOM.naturalWidth||!LEAF.naturalWidth)return;const x=rn.getContext('2d'),o=opened?Math.max(0,Math.min(1,(performance.now()-opened)/1100))**1.6:0,W=Math.round(122*(1-o*.82));x.imageSmoothingEnabled=false;x.clearRect(0,0,960,540);
  for(let i=0;i<W;i++){const u=i/W,a=Math.round(o*14*u)*2,b=Math.round(o*8*u)*2;x.drawImage(LEAF,Math.floor(u*122),0,1,202,168+i*2,60+a,2,404-a-b)}
  if(o>.02){x.fillStyle='#12060e';x.fillRect(168+W*2,60+Math.round(o*14)*2,4,404-Math.round(o*22)*2)}x.drawImage(ROOM,0,0,960,540);
  const cat=own('cat'),fr=VIS[S.n].who!='none'&&walkin()>=.34,sl=view.sc=='slit';if(!cat&&!fr&&!sl)return;
- g.save();blank(360,390);g.scale(1.5,1.5);if(cat){g.save();g.translate(12,17);doorCat(t);g.restore()}if(sl)SC.slip(t);if(fr)caller(t);g.restore();inkA(rt,360,390,view.pal,1);x.drawImage(rt,0,-29,560,607)}
+ const lay=(f,pal)=>{g.save();blank(360,390);g.scale(1.5,1.5);f();g.restore();inkA(rt,360,390,pal,1);x.drawImage(rt,0,-29,560,607)};if(cat)lay(()=>{g.translate(12,17);doorCat(t)},'cat');if(sl||fr)lay(()=>{if(sl)SC.slip(t);if(fr)caller(t)},view.pal)}
 // ── 抽屜：拖照片或錢的時候，電視下面那個抽屜會亮框 ──
 const sl=mk('slot',N);sl.hidden=true;addEventListener('pointerdown',e=>{if(e.target.closest('.pk,#item'))sl.hidden=false},true);for(const k of['pointerup','pointercancel'])addEventListener(k,()=>window.setTimeout(()=>{sl.hidden=true;sl.className=''},260));
 function slot(e){const r=sl.getBoundingClientRect(),i=!sl.hidden&&e.clientY<r.bottom+6&&e.clientX>r.left-12&&e.clientX<r.right+12;sl.className=i?'on':'';return i?1:0}
