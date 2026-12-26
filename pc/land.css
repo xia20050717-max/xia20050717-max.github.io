@@ -222,3 +222,4 @@
 .ls #talk button:not(#pk,#op,#ub):is(:hover,.hov){filter:brightness(1.35)}
 /* 教學欄在左下角的時候，那行字移到電視上緣 */
 .ls #game:has(#lub:not([hidden])) #tip{bottom:auto;top:40px}
+.ls #talk:empty{visibility:hidden}
