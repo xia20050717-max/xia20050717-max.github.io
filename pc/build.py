@@ -76,8 +76,8 @@ sub("$('op').onclick=()=>cut(open,170)}", "if(LS)$('ub').onclick=()=>LSP.unpeek(
 # 門上的貓眼和門把直接點，沒有按鈕；沒有人來的時候也可以走過去看
 sub("function peek(t){const w=VIS[S.n].who,", "function peek(t){const w=LS&&S.ph!='visit'?'idle':VIS[S.n].who,")
 sub(" if(w=='none'){const a=t%7;", " if(w=='idle');else if(w=='none'){const a=t%7;")
-# 滑鼠移到台子上的東西：拿起來一點、描一圈亮邊
-sub("inkA(cv,240,62,S.dim?'nit':'mus',S.dim?.7:1,Z)}", "inkA(cv,240,62,S.dim?'nit':'mus',S.dim?.7:1,Z);if(LS)LSP.lift(cv)}")
+# 長層板上的東西自己排：擺得亂一點，不照儀表台那一排
+sub("function ledge(){const cv=$('lg');if(!DK.ok)return;", "function ledge(){const cv=$('lg');if(!DK.ok)return;if(LS)return LSP.ledge(cv);")
 # 電視斜著放：機殼照沒斜的尺寸畫，斜的部分交給 CSS
 sub("function tvArt(){const cv=$('box'),T=$('tv').getBoundingClientRect(),G=$('glass').getBoundingClientRect(),K=", "function tvArt(){const cv=$('box'),[T,G]=['tv','glass'].map((i,n)=>{const e=$(i);if(!LS)return e.getBoundingClientRect();const l=n?e.offsetLeft:0,t=n?e.offsetTop:0,w=e.offsetWidth,h=e.offsetHeight;return{left:l,top:t,x:l,y:t,width:w,height:h,right:l+w,bottom:t+h}}),K=")
 # 橫版的貓眼用自己的鏡片

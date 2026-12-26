@@ -223,3 +223,24 @@
 /* 教學欄在左下角的時候，那行字移到電視上緣 */
 .ls #game:has(#lub:not([hidden])) #tip{bottom:auto;top:40px}
 .ls #talk:empty{visibility:hidden}
+
+/* ══ 長層板：從電視右邊一路到底。稿子、證件、通知和印章都放在層板前面的桌面上 ══ */
+.ls #shelf{left:326px;top:24px;width:634px;height:108px!important;transform:none;pointer-events:none}.ls #shelf>button{pointer-events:auto}
+.ls #game #shelf #lg{width:634px!important;height:108px!important}
+.ls #game #shelf button:not(#dwb){top:auto!important;bottom:14px!important;height:58px!important}
+.ls #game #shelf [aria-label="電話"]{left:28px!important;width:88px!important;bottom:12px!important}
+.ls #game #shelf [aria-label="照片"]{left:146px!important;width:74px!important;bottom:18px!important}
+.ls #game #shelf [aria-label="茶杯"]{left:214px!important;width:100px!important;height:46px!important}
+.ls #game #shelf [aria-label="鑰匙"]{left:316px!important;width:26px!important;height:30px!important;bottom:0!important;top:auto!important}
+.ls #game #shelf [aria-label="收音機"]{left:382px!important;width:82px!important;height:72px!important;bottom:10px!important}
+.ls #game #shelf [aria-label="時鐘"]{left:488px!important;width:62px!important;bottom:38px!important}
+.ls #game #shelf #dwb{left:-308px;top:317px;width:300px;height:38px;transform:skewY(-6deg);transform-origin:-18px 0}
+.ls #slot{left:16px;top:339px;width:304px;height:40px;transform:skewY(-6deg);transform-origin:-16px 0}
+.ls #top{top:2px}
+.ls #fo,.ls #fo.op{top:128px!important;height:404px}.ls #fo .p{height:404px!important}.ls #fo .fm{height:412px!important}
+.ls #cardbox{top:6px!important}.ls #ltr{top:0;height:400px}
+.ls #nb{top:345px}.ls #tray{top:453px}.ls #slip{top:136px}.ls #form.solo{top:136px}.ls #wom{top:140px}
+/* 電視下緣的兩塊牌子：小字在上、數字在下，才不會疊到 */
+.ls #game #tv .fd{flex-direction:column;align-items:flex-start;gap:0;height:33px;padding:2px 7px 0;font-size:14px;line-height:16px;bottom:4px!important}.ls #game #tv .fd span{font-size:11px;line-height:13px;margin:0}
+/* 窗外有動靜：左邊的三角形自己會閃，不用再掛牌子 */
+.ls #wka{display:none!important}
