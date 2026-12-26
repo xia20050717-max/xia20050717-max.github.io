@@ -18,3 +18,6 @@
 
 /* 直的視窗：選單在遊戲下面，字放大到手機看得清楚 */
 @media (min-height:600px){.ls #ad{zoom:2.4;left:0;top:225px;bottom:0;width:400px;height:auto;max-width:none;border-left:0;border-top:2px solid var(--edge)}.ls #adT{zoom:2.4;left:8px;top:233px;width:auto;height:36px}.ls #adT span{writing-mode:horizontal-tb;width:auto;height:36px;padding:0 14px;line-height:36px}}
+
+/* 更新列表 */
+.lgE{border-bottom:1px solid var(--edge)}.lgE summary,.lgO summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:8px;padding:8px 0;line-height:1.4}.lgE summary::-webkit-details-marker,.lgO summary::-webkit-details-marker{display:none}.lgE time{flex:none;font-size:12px;color:var(--mute)}.lgE summary b{flex:1;font-weight:700}.lgE summary::after,.lgO summary::after{content:"＋";color:var(--yel);margin-left:auto}.lgE[open]>summary::after,.lgO[open]>summary::after{content:"－"}.lgE em{font:700 11px/1.5 serif;background:var(--teal);color:var(--dark);padding:0 5px}.lgE ul{margin:0 0 6px;padding-left:1.2em}.lgE li{line-height:1.5;margin:3px 0}.lgE .adG{margin:0 0 10px}.lgE summary:hover b{color:var(--yel)}.lgO{margin-top:18px}.lgO summary{color:var(--mute);border-top:1px solid var(--edge)}

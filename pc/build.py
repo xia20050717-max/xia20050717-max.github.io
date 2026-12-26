@@ -97,7 +97,7 @@ sub("dg.el.dataset.y=Math.max(-H,", "dg.el.dataset.y=Math.max(LS?-14:-H,")
 sub("const tuUp=L=>{", "const tuUp=L=>{if(LS)return;")
 sub("function tuMeet(id){", "function tuMeet(id){if(LS){S.tu[id]=2;save();return LSP.meet(TU[id])}")
 sub("if(S.ph=='res'||S.hit||z==1){", "if(LS||S.ph=='res'||S.hit||z==1){")
-sub("/*ADMIN*/", '' if PLAY else (D / 'panel.js').read_text(encoding='utf8'))
+sub("/*ADMIN*/", '' if PLAY else (D / 'panel.js').read_text(encoding='utf8').replace('/*LOG*/', (D / 'log.js').read_text(encoding='utf8')))
 i = s.rindex('hot?.ready?hot.ready')
 s = s[:i] + ''.join((D / f).read_text(encoding='utf8') + '\n' for f in ('land.js', 'talk.js', 'set.js', 'pad.js')).replace('%DAY%', day) + s[i:]
 sub("if(navigator.vibrate)navigator.vibrate(70);", "if(LS)PCS.pad.rumble(1,110);else if(navigator.vibrate)navigator.vibrate(70);")
