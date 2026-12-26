@@ -49,6 +49,30 @@ save(cells(key(load('皮夾_直式照片').crop((47, 170, 1489, 855))), 240, 114
 save(cells(key(load('筆記本').crop((48, 22, 1486, 998))), 360, 244), 'notebk', 24)
 save(cells(key(load('電話簿').crop((64, 45, 1472, 985))), 352, 235), 'telbk', 24)
 save(cells(load('合照').convert('L').convert('RGB'), 256, 384), 'us', 8)
+# 電話的撥盤：150×150，中心 (75, 75)、半徑 66。洞由遊戲自己挖（會轉），所以先把十個洞補滿，光才不會跟著轉
+def plate(im):
+    a = np.asarray(im.crop((-2, -2, 1026, 1026)).resize((1028, 1028))).astype(int); cx = cy = 513.5; k = 480 / 66
+    y, x = np.mgrid[0:150, 0:150]; u, v = x + .5 - 75, y + .5 - 75; r = np.hypot(u, v)
+    q = a[np.clip(cy + v * k, 0, 1027).astype(int), np.clip(cx + u * k, 0, 1027).astype(int)]
+    hole = np.zeros((150, 150), bool)
+    for i in range(10):
+        t = np.radians(-60 - 27 * i); hole |= np.hypot(u - np.cos(t) * 48.8, v - np.sin(t) * 48.8) < 12.4
+    good = (r < 59) & (r > 27) & ~hole; s = u + v  # 光從左上來，同一條斜線上的亮度一樣
+    B4 = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]])[y % 4, x % 4] / 16
+    for Y, X in zip(*np.where(hole)):
+        n = q[good & (abs(s - s[Y, X]) < 5)]
+        if len(n) < 6: n = q[good][np.argsort(abs(s[good] - s[Y, X]))[:12]]
+        n = n[np.argsort(n.sum(1))]; q[Y, X] = n[int(B4[Y, X] * len(n))]
+    q[(r > 64.8) & (r <= 66)] = (42, 20, 24)  # 邊緣一圈深色，不留綠邊
+    return Image.fromarray(np.dstack([q, np.where(r <= 66, 255, 0)]).astype(np.uint8), 'RGBA')
+save(plate(load('撥盤')), 'dial', 24)
+# 電話底圖：480×270。擋片要壓在撥盤上面，另外切一張，底圖上那裡補成紙色
+t = cells(load('電話底圖'), 480, 270); a = np.asarray(t).astype(int).copy(); y0, y1, x0, x1 = 133, 160, 384, 421
+c = a[y0:y1, x0:x1]; grey = (c.max(2) - c.min(2) < 30) & (c.max(2) > 90); g2 = grey.copy()
+for dy, dx in ((0, 1), (1, 0), (0, -1), (-1, 0), (1, 1), (-1, -1), (1, -1), (-1, 1)): g2 |= np.roll(grey, (dy, dx), (0, 1))
+save(Image.fromarray(np.dstack([np.where(grey[..., None], c, (24, 14, 18)), np.where(g2, 255, 0)]).astype(np.uint8), 'RGBA'), 'dstop', 12)
+yy, xx = np.mgrid[y0:y1, x0:x1]; c[np.hypot(xx + .5 - 351.7, yy + .5 - 114.8) < 64] = (252, 232, 190); a[y0:y1, x0:x1] = c
+save(Image.fromarray(a.astype(np.uint8)), 'phone', 32)
 # 小按鈕：半開、全開。每格 36×44，底部對齊，照原本縮圖的大小
 s = key(load('三個小按鈕')); W = Image.new('RGBA', (36 * 6, 44))
 for j in range(3):
