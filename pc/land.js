@@ -56,7 +56,7 @@ function turn_(n){if(!T)return;const dt=Math.min(.04,Math.max(0,(n-T.t)/1e3));T.
  else{const D=T.soft?Math.max(180,560*Math.abs(T.goal-T.a)):600,k=Math.min(1,(n-T.t0)/D),e=T.soft?1-(1-k)**2:k*k*(3-2*k);T.q=T.a+(T.goal-T.a)*e;if(k>=1){T.q=T.goal;return end_()}}
  aim(T.q);requestAnimationFrame(turn_)}
 // 手上拿著印章、拖著紙、正在核對，或滑鼠停在點得到的東西上，都不轉
-const calm=()=>!T&&!P0()&&!document.querySelector('.hold,.drag,dialog[open]')&&!CK.on;
+const calm=()=>AR.hidden&&!T&&!P0()&&!document.querySelector('.hold,.drag,dialog[open]')&&!CK.on;
 const over_=()=>{const e=document.elementFromPoint(mX,mY);return!!e&&!e.closest('#lk,#dk2,#wx,#bk2')&&!!e.closest('button,a,input,[role=button],[data-k],.sp,.fm,#cardbox,#ad,#adT')};
 function go_(z,src){if($('win')){if(z>0)win_()}else if($('bk2')){if(z<0&&!pzb)$('bk2').click()}else if(!turned){HOLD=src;z<0?win_():door_();HOLD=''}}
 const edge=()=>{const z=zone();if(!z){armed=1;window.clearTimeout(dwell);dwell=0;return}if(dwell||!armed||still||!PCS?.O.e)return;dwell=window.setTimeout(()=>{dwell=0;if(zone()==z&&armed&&calm()&&!over_()){armed=0;go_(z,'mouse')}},150)};
@@ -124,8 +124,8 @@ function ev(c){clearTimeout(evT);$('evo')?.remove();G.classList.remove('evw');if
  if(/^(mic|nine)$/.test(c.id)){G.classList.add('evw');evT=window.setTimeout(()=>ear(c,S.ph=='res'),600);return}// 晚一點才開口：敲門、停電要先發生
  if(S.ph!='card'||S.evo==c.id+S.n)return;G.classList.add('evw');const[t,l]=EV[c.id],b=document.createElement('button');b.id='evo';b.className='e-'+c.id;b.setAttribute('aria-label',l);const q=document.createElement('canvas');q.width=64;q.height=46;const g=q.getContext('2d');EVA[c.id](g,(x,y,w,h,v)=>{g.fillStyle=v;g.fillRect(x,y,w,h)});b.append(q);$('desk').append(b);tip(t,2);
  b.onclick=()=>{if(busy)return;S.evo=c.id+S.n;save();b.remove();G.classList.remove('evw');paper();const m=mind(c);if(still||m.includes('<'))$('tip').innerHTML=m;else say($('tip'),m,'me');if(!still)$('form').animate([{transform:'scale(.24)'},{transform:'none'}],{duration:240,easing:'steps(6)'})}}
-function ear(c,done){const id=c.id,B=$('call');if(nowc().id!=id||S.ph!=(done?'res':'card'))return;
- if(!B.hidden||busy||turned||!$('bell').hidden||!$('over').hidden||!$('fax').hidden||$('tup')||rg){evT=window.setTimeout(()=>ear(c,done),500);return}
+function ear(c,done){const id=c.id,B=$('call');if(nowc()?.id!=id||S.ph!=(done?'res':'card'))return;
+ if(!AR.hidden||!B.hidden||busy||turned||!$('bell').hidden||!$('over').hidden||!$('fax').hidden||$('tup')||rg){evT=window.setTimeout(()=>ear(c,done),500);return}
  const ov=view,x=X[id],nm=id=='nine'&&S.f.report=='p'?'新主播':'陳陌',hd=`<h2>耳機裡　${nm}</h2>`;busy=true;$('tip').textContent='';hiss(.12,.4,2600);tone(880,.03,.06,'square');B.hidden=false;B.innerHTML='<canvas id="cv" width="240" height="135" role="img" aria-label="'+nm+'坐在主播台"></canvas><div id="cb"></div>';view={cv:$('cv'),sc:x.sc,pal:x.pal};nmSet('#cb h2',0);
  const res=()=>{$('cb').innerHTML=`${hd}<p id="ct"></p><button id="cx" hidden>拿下耳機</button>`;play($('ct'),S.res.replace(/<br>/g,'\n'),'chen',()=>$('cx').hidden=false);$('cx').onclick=e=>{e.stopPropagation();hiss(.1,.5,900);B.hidden=true;B.innerHTML='';view=ov;busy=false;G.classList.remove('evw');next2()}};
  if(done)return res();

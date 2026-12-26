@@ -33,14 +33,15 @@ function wal(f=0){flip_=f;const m=Math.max(0,Math.round(S.m*100)),K=Math.min(6,m
 // 年輕一點的媽媽：同一張像，壓成四色的老照片
 function photo(c){const x=c.getContext('2d'),i=GR.mom;x.fillStyle='#b8b8b8';x.fillRect(0,0,84,96);if(!i.naturalWidth)return void i.addEventListener('load',()=>photo(c),{once:true});x.drawImage(i,60,0,220,252,0,0,84,96);const D=x.getImageData(0,0,84,96),d=D.data,P=[[42,26,24],[112,74,48],[190,146,96],[238,218,176]],Y=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];for(let k=0;k<84*96;k++){const a=k%84,b=k/84|0,v=d[k*4]/255*3.3-.2+(Y[(b&3)*4+(a&3)]-7.5)/16,p=P[Math.max(0,Math.min(3,Math.round(v)))];d[k*4]=p[0];d[k*4+1]=p[1];d[k*4+2]=p[2]}x.putImageData(D,0,0)}
 // ── 筆記本：今天要記得、見過的人、對不上的事 ──
-const who_=()=>{const f=S.f,v=S.v,P=[];const a=(n,...l)=>{const t=l.flat().filter(Boolean);t.length&&P.push([n,t])};
+const who_=()=>{const f=S.f,v=S.v,P=[];const a=(n,...l)=>{const t=l.flat().filter(Boolean);t.length&&P.push([n,t])},c=n=>(S.dn||[]).filter(x=>x[0]==n).map(x=>x[1]);
  a(nmB(),v[0]&&'茶葉蛋，給了一顆。',S.kb>1&&'說他姓陸。',v[2]&&'來過第二次。',v[4]&&'今天沒帶茶葉蛋。');
- a('小許','我之前坐這個位子。',f.note&&'留了一張紙條。',S.u.d1&&'「自行離職」。');a('秋霞','每張表的「打字」都是她。還沒見過。');
- a('余太太',v[1]&&'手上有麵粉。',f.bus&&'藍色便當盒，蓋子有凹痕。',f.wife&&'說送回來的不是原來那個。');a('江遠',f.jy&&'下雨，他有兩把傘。',f.nobk&&'本子給我了。');a('陳太太',f.mei&&'化妝間。領子擦得很白。');return P},
+ a('小許','我之前坐這個位子。',f.note&&'留了一張紙條。',S.u.d1&&'「自行離職」。');a('秋霞','每張表的「打字」都是她。還沒見過。',c('打字房'));
+ a('余太太',v[1]&&'手上有麵粉。',f.bus&&'藍色便當盒，蓋子有凹痕。',f.wife&&'說送回來的不是原來那個。');a('江遠',f.jy&&'下雨，他有兩把傘。',f.nobk&&'本子給我了。');a('阿寧',c('阿寧'));a('警衛',c('警衛室'));a('陳太太',f.mei&&'化妝間。領子擦得很白。');return P},
 todo=()=>{const v=S.inv||{},t=S.st||{};return[[S.owe?'房租，連昨天的，六百':'房租三百',0],['媽媽的藥：血壓、噴的',v.bp>0&&v.inh>0],['水',v.water>0],['電話費，不然阿寧打不進來',0],...yes(S.own.cat,['巷口那隻',!!((S.fed||{})[S.n])])]};
 function note(k){const M=(S.mm||[]).slice(-9),T=['今天要記得','見過的人','對不上的事'],H=[()=>`<ul class="td">${todo().map(x=>`<li class="${x[1]?'ok':''}">${x[0]}</li>`).join('')}</ul>`,()=>who_().map(p=>`<h3>${p[0]}</h3><p>${p[1].join('<br>')}</p>`).join(''),()=>M.length?M.map(m=>`<div class="mm"><small>第${NS[m.n]}夜　${val(ALL[m.i].h)}</small><p><u>${m.v[0]}</u><i>？</i><u>${m.v[1]}</u></p></div>`).join(''):'<p>還沒有。</p>'];
  put('nbk',`<nav>${T.map((t,i)=>`<button data-t="${i}" aria-pressed="${i==k}">${t}</button>`).join('')}</nav><div class="pg p${k} arp">${H[k]()}</div>`);AR.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>note(+b.dataset.t))}
 // ── 電話簿 ──
 const TB=()=>[['媽','家裡','2-0417'],['阿寧','急診護理站','2-7119'],['督導室','四樓','分機 401'],['打字房','地下一樓','分機 102'],['警衛室','一樓','分機 100'],...yes(S.f.wife||S.v[1],['余太太','早餐店','2-3308'])];
-function tel(){put('tbk',`<h2>電話簿</h2><ul>${TB().map(t=>`<li><b>${t[0]}</b><span>${t[1]}</span><i>${t[2]}</i></li>`).join('')}</ul><p class="old">小許　<s>2-0733</s></p>`)}
-return{open,bag,wal,note,tel,busy:busy_}})();
+const rows=()=>`<ul>${TB().map(t=>`<li><b>${t[0]}</b><span>${t[1]}</span><i>${t[2]}</i></li>`).join('')}</ul><p class="old">小許　<s>2-0733</s></p>`;
+function tel(){put('tbk',`<h2>電話簿</h2>${rows()}`)}
+return{rows,open,bag,wal,note,tel,busy:busy_}})();

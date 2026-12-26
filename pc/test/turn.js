@@ -1,5 +1,5 @@
 // 轉頭：滑鼠靠邊、偷瞄一半、鍵盤、誤轉。用法：BB="$B" node turn.js
-const{chromium}=require('playwright');require('./inj.js')('/tmp/w/pc_game.html','/tmp/w/turn.html');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:960,height:540}});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file:///tmp/w/turn.html');await p.waitForTimeout(900);
+const{chromium}=require('playwright');require('/home/claude/m/t/inj.js')('/tmp/w/pc_game.html','/tmp/w/turn.html');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:960,height:540}});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file:///tmp/w/turn.html');await p.waitForTimeout(900);
 const E=s=>p.evaluate(s=>{const v=window.__e(s);return typeof v=='string'?v:0},s),w=n=>p.waitForTimeout(n),S=n=>p.screenshot({path:`/tmp/w/l_${n}.png`}),st=async n=>console.log(n,await E("[turned,!!$('win'),document.body.className,view.sc,$('game').inert,$('game').style.transform].join(' | ')")),at=(x,y)=>p.mouse.move(x,y,{steps:4});
 await E(process.env.BB);await E("S=__b(0);S.d[0][1]='bus';S.i=1;S.ph='card';setRun();card()");await w(2600);
 await at(480,30);await at(4,60);await w(5000);await st('左緣停著 → 窗');await S('q1');
