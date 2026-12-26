@@ -173,16 +173,16 @@ for X, Y in ((30, 246), (44, 254), (150, 200)):
 im.save(A / 'set.png')
 rig.crop((0, 0, 150, 185)).save(A / 'rig.png')      # 電視的外殼和台子自己一層：審完的稿子從它底下送走
 
-# ── 滾輪：電視台子前面的輸送滾輪，96×92，左右可以接起來。一根滾輪 12px ──
-im = Image.new('RGBA', (96, 92)); px = im.load()
+# ── 滾輪：電視台子前面的輸送滾輪，只在左下角露一小截，96×68，左右可以接起來。一根滾輪 12px ──
+im = Image.new('RGBA', (96, 68)); px = im.load()
 P = [(0x14, 0x0a, 0x12), (0x3c, 0x2c, 0x40), (0x6b, 0x55, 0x6e), (0x93, 0x7c, 0x8c), (0xe0, 0xcf, 0xb4)]
-for y in range(92):
+for y in range(68):
     for x in range(96):
         u = x % 12
-        if y < 8 or y >= 80:                          # 上下兩條鐵軌，下面那條看得到正面
-            k = y if y < 8 else y - 80
+        if y < 8 or y >= 56:                          # 上下兩條鐵軌，下面那條看得到正面
+            k = y if y < 8 else y - 56
             v = 3.2 if k == 0 else 1.5 if k < 6 else .2
-            if y >= 87: v = .7
+            if y >= 63: v = .7
             if u in (5, 6) and k in (2, 3): v = 4 if (u, k) == (5, 2) else 0
         else:                                         # 圓的滾輪：左上亮、右邊暗，中間留縫
             v = [0, 1.4, 2.6, 3.3, 3.0, 2.3, 1.8, 1.3, .9, .4, 0, 0][u] - (.9 if y < 11 else 0)

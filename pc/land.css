@@ -249,7 +249,7 @@
 /* 電視外殼和台子：蓋在桌面的紙上面 */
 .ls #rig{position:absolute;left:0;top:0;width:300px;height:370px;z-index:2;background:url(%rig%) 0 0/300px 370px;image-rendering:pixelated;pointer-events:none!important}
 /* 電視下面的滾輪：審完的稿子從這裡往左送，從台子底下出去 */
-.ls #tbl>#rlr{display:block;left:0;top:346px;width:318px;height:184px;background:url(%conv%) 0 0/192px 184px;box-shadow:3px 0 0 #140a12,8px 4px 0 #0a050c88;pointer-events:none}.ls #rlr.run{animation:rlrL .8s steps(16) infinite}@keyframes rlrL{to{background-position:-192px 0}}
+.ls #tbl>#rlr{display:block;left:0;top:394px;width:72px;height:136px;background:url(%conv%) 0 0/192px 136px;box-shadow:3px 0 0 #140a12,8px 4px 0 #0a050c88;pointer-events:none}.ls #rlr.run{animation:rlrL .8s steps(16) infinite}@keyframes rlrL{to{background-position:-192px 0}}
 .ls #done{display:none}
 /* 右邊那一疊：還沒審的稿子。攤開稿子的時候往旁邊讓，還是看得到 */
 .ls #tbl>#pile{top:104px;height:240px;font-size:12px!important;pointer-events:none}.ls #pile i{left:868px}.ls #pile.in{translate:44px 0}.ls #pile.in b{visibility:visible}
@@ -259,3 +259,5 @@
 /* 看結果的時候，滾輪和還沒審的那疊留在桌上 */
 .ls #tbl[hidden]{display:block!important}.ls #tbl[hidden]>:not(#rlr,#pile){display:none!important}
 .ls #game #shelf{height:108px!important;max-height:none}
+/* 那行字讓開左下角的滾輪 */
+.ls #tip{left:84px;max-width:238px}
