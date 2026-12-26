@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """畫 pc/art/set.png：牆、長層板和上面的雜物、電線、桌面、電視的頂面、墊高的台子、兩個抽屜和影子。480×270，一格 = 畫面 2px。
 整張桌子用同一個角度：從前上方斜著看，沒有消失點。所以平放的紙照原樣，立著的東西看得到頂面和正面，影子都往下、往右。
-電視和台子一起往右轉一點，螢幕朝著坐在中間的人：先照正的畫，最後每一直排往上推，跟 CSS 的 skewY 同一個角度。"""
+台子是方正的木箱，跟桌子平行。只有電視在台子上往右轉一點，螢幕朝著坐在中間的人：先照正的畫，再每一直排往上推，跟 CSS 的 skewY 同一個角度。"""
 import math
 import warnings
 from pathlib import Path
@@ -21,20 +21,25 @@ def shade(x, y, k):  # 影子：k 越大越濃，只鋪網點
     if 0 <= x < 480 and 0 <= y < 270 and not px[x, y][3] and BY[(y & 3) * 4 + (x & 3)] < k * 16:
         px[x, y] = (0x0a, 0x05, 0x0c, 255)
 
-L, R, T, F, B = 0, 123, 92, 116, 150  # 台子：左、右、後緣、前緣、落地
+L, R, T, F, B = 1, 124, 76, 111, 152  # 台子：方正的木箱，左、右、後緣、前緣、落地。跟桌子平行，不斜
+base = lambda x: 106 - x * .1051      # 電視底邊在台子上的位置
 for y in range(T, F):
-    n = (y - T) // 13
+    n = (y - T) // 12
     for x in range(L, R):
-        g = (rn(y * 3 + (x + n * 37) // 23) - .5) * .5
-        v = 2.35 + g + .35 * (y - T) / (F - T)
-        if (y - T) % 13 == 0: v = .8
-        if x == R - 1: v = 3.4
-        if y > 106: v -= max(0, 1.7 - (y - 107) * .3)        # 電視在台子上的影子
-        elif x > 118: v -= max(0, 1.5 - (x - 119) * .4)
+        v = 2.35 + (rn(y * 3 + (x + n * 37) // 23) - .5) * .5 + .35 * (y - T) / (F - T)
+        if (y - T) % 12 == 0: v = .9
+        if x in (L, R - 1): v = 3.4
+        d = y - base(x) if x < 119 else (x - 118) * 1.4      # 電視在台子上的影子
+        if d > 0: v -= max(0, 1.8 - d * .3)
         tone(x, y, v)
-for x in range(L, R):  # 前緣亮邊、正面
+for x in range(L, R):  # 前緣亮邊、正面；兩側和底下留一圈框，看得出是一個箱子
     tone(x, F, 4); tone(x, F + 1, 3)
-    for y in range(F + 2, B): tone(x, y, .75 + (rn(y * 5 + x // 19) - .5) * .4)
+    for y in range(F + 2, B):
+        v = .8 + (rn(y * 5 + x // 19) - .5) * .4
+        if x == L: v = 2.4
+        elif x < L + 4 or x >= R - 4 or y >= B - 4: v = 1.7 + (rn(y // 7 + x) - .5) * .3
+        if x == R - 1 or y == B - 1: v = .1
+        tone(x, y, v)
 
 def drawer(x0, x1, y0, y1, out=0):  # 一個抽屜的面板；out 是拉出來多少
     if out:
@@ -51,8 +56,8 @@ def drawer(x0, x1, y0, y1, out=0):  # 一個抽屜的面板；out 是拉出來�
     for x in range(c - 12, c + 12):  # 把手和它的影子
         for y in range(m - 2, m + 1): px[x, y] = (P[4] if y == m - 2 else P[3]) + (255,)
         px[x, m + 1] = P[0] + (255,)
-drawer(6, 117, F + 4, F + 18, 3)
-drawer(6, 117, F + 19, B - 2)
+drawer(6, 119, F + 4, F + 20, 3)
+drawer(6, 119, F + 21, B - 5)
 for x, h in ((16, 3), (32, 4), (48, 2), (52, 2)):  # 上面那個沒關好，夾著一疊紙
     for u in range(x, x + 24 if x < 50 else x + 8):
         for y in range(F + 7 - h, F + 7):
@@ -60,6 +65,11 @@ for x, h in ((16, 3), (32, 4), (48, 2), (52, 2)):  # 上面那個沒關好，夾
 for x in range(103, 108):  # 鎖孔
     for y in range(F + 23, F + 28):
         if (x - 105) ** 2 + (y - F - 25) ** 2 < 7: px[x, y] = (P[4] if (x, y) != (105, F + 25) and (x, y) != (105, F + 26) else P[0]) + (255,)
+for y in range(T + 14, B + 9):  # 台子落在桌上的影子
+    for x in range(L + 5, R + 9):
+        if x >= R or y >= B: shade(x, y, .95 - (max(x - R, 0) + max(y - B, 0)) * .09)
+stand = im
+im = Image.new('RGBA', (480, 270)); px = im.load()
 # 電視的頂面和左側面：機身往左後方退。正面由遊戲畫，左上角在 (13, 40)，寬 106、高 66
 X0, Y0, W, H, DX, DY = 13, 40, 106, 66, 9, 15
 for k in range(DY + 1):  # 頂面：一排一排往後退
@@ -81,13 +91,10 @@ for o in range(1, DX + 1):  # 左側面：背光，留三道散熱縫
         if o == DX: v = 1.9
         if 3 <= o <= 7 and 26 <= y - Y0 + d <= 44 and (y + d) % 6 < 2: v = 0
         tone(x, y, v)
-for y in range(T, B + 9):  # 整組落在桌上的影子
-    for x in range(L, R + 9):
-        d = max(x - R, 0) + max(y - B, 0)
-        if (x >= R or y >= B) and x > L + 4 and y > T + 6: shade(x, y, .95 - d * .09)
-rig = Image.new('RGBA', im.size)
-for x in range(480):  # 斜 6 度
-    rig.paste(im.crop((x, 0, x + 1, 270)), (x, -round(x * .1051)))
+tv = Image.new('RGBA', im.size)
+for x in range(480):  # 只有電視斜 6 度，轉向坐著的人；台子是正的
+    tv.paste(im.crop((x, 0, x + 1, 270)), (x, -round(x * .1051)))
+rig = Image.alpha_composite(stand, tv)
 
 # ── 牆、層板、桌面 ──
 im = Image.new('RGBA', (480, 270)); px = im.load()

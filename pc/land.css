@@ -48,7 +48,7 @@
 .ls #tray.act{left:300px;top:452px;width:360px;display:grid;grid-template-columns:1fr 1fr;gap:12px}/* 三個選項：排成一列，從左下角那行字的右邊開始 */.ls #tray.act:not(.two){left:280px;top:auto;bottom:16px;width:560px;grid-template-columns:repeat(3,1fr)}.ls #tray.act .sp{position:static;width:auto;height:56px}.ls #tray.act .sp b{position:static!important;height:56px!important;width:100%;display:grid!important;padding:0 8px!important;background:var(--bone)!important;font-size:17px!important}.ls #tray.act .sti{display:none!important}
 .ls #form.solo{left:260px!important;width:440px!important;top:90px}
 .ls #slip{left:262px;right:auto;width:436px;top:42px}
-.ls #idl{left:auto;right:0;bottom:0!important;width:472px;max-width:none;z-index:6}.ls #idl.zz{left:30px;right:auto;width:900px}
+.ls #idl{left:auto;right:0;bottom:0!important;width:472px;max-width:none;z-index:45}.ls #idl.zz{left:30px;right:auto;width:900px}
 .ls .zm{display:none!important}
 .ls #slot{position:absolute;left:150px;top:0;width:212px;height:60px;z-index:60;background:url(%up%) -264px -434px/960px 540px;image-rendering:pixelated;box-shadow:0 5px 0 #0a0509aa;pointer-events:none;animation:slot .16s steps(4)}.ls #slot[hidden]{display:none}.ls #slot.on{translate:0 7px;outline:3px solid #e6c566}@keyframes slot{from{translate:0 -60px}}
 .ls #dside{position:absolute;left:560px;top:0;width:401px!important;height:607px!important;max-width:none;margin:-51px 0 0!important;image-rendering:pixelated;object-fit:fill!important}.ls #turn.pk #dside{display:none}
@@ -232,8 +232,8 @@
 .ls #game #shelf button:not(#dwb)[aria-label="鑰匙"]{left:314px!important;top:74px!important;bottom:auto!important;width:28px!important;height:34px!important}
 .ls #game #shelf button:not(#dwb)[aria-label="收音機"]{left:382px!important;top:20px!important;bottom:auto!important;width:90px!important;height:72px!important}
 .ls #game #shelf button:not(#dwb)[aria-label="時鐘"]{left:490px!important;top:14px!important;bottom:auto!important;width:60px!important;height:52px!important}
-.ls #game #shelf #dwb{left:-314px;top:217px;width:222px;height:58px;transform:skewY(-6deg);transform-origin:-12px 0}
-.ls #slot{left:12px;top:238px;width:222px;height:32px;transform:skewY(-6deg);transform-origin:-12px 0}
+.ls #game #shelf #dwb{left:-314px;top:207px;width:226px;height:64px}
+.ls #slot{left:12px;top:230px;width:226px;height:32px}
 .ls #top{top:2px}
 .ls #fo,.ls #fo.op{top:128px!important;height:404px}.ls #fo .p{height:404px!important}.ls #fo .fm{height:412px!important}
 .ls #cardbox{top:6px!important}
