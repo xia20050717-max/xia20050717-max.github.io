@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>今晚沒有壞消息（後台）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cactus+Classical+Serif&family=LXGW+WenKai+TC:wght@700&family=Noto+Serif+TC:wght@900&display=swap">
+<style>html,body{margin:0;height:100%;background:#0b060b;overflow:hidden;color-scheme:dark}iframe{position:absolute;border:0;transform-origin:0 0;background:#0b060b}#sa{position:fixed;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}</style></head><body><i id="sa"></i>
+<script type="text/plain" id="g">%GAME%</script>
+<script>
+// 永遠是橫版：遊戲畫在 960×540 裡，再整個放大。橫的視窗在右邊多留一條放測試選單；直的視窗縮到同寬，測試選單放在下面
+const T=document.getElementById('g').textContent.replace(/<\\\/script/g,'</script').replace(/<\\!--/g,'<!--'),tall=()=>innerHeight>innerWidth;let side=300;const PANEL=side;
+const F=document.createElement('iframe');F.title='今晚沒有壞消息';F.allow='autoplay; gamepad; fullscreen';F.srcdoc=T.replace('<html lang="zh-Hant">','<html lang="zh-Hant" class="ls">');
+function fit(){const c=getComputedStyle(document.getElementById('sa')),[t,r,b,l]=['Top','Right','Bottom','Left'].map(k=>parseFloat(c['padding'+k])||0),W=innerWidth-l-r,H=innerHeight-t-b,v=tall(),w=960+(v?0:side),k=v?Math.min(W/960,H/540):Math.min(W/w,H/540),h=v&&PANEL?H/k:540;
+ F.style.cssText=`width:${w}px;height:${h}px;left:${l+(W-w*k)/2}px;top:${t+(H-h*k)/2}px;transform:scale(${k})`}
+fit();document.body.append(F);
+addEventListener('resize',fit);addEventListener('message',e=>{if(e.source==F.contentWindow&&e.data&&typeof e.data.side=='number'){side=Math.max(0,Math.min(400,e.data.side));fit()}});
+// 滑在畫面外的黑邊也算
+</script></body></html>

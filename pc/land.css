@@ -1,0 +1,404 @@
+/* ══ 橫版（960×540，外框再放大）。只有 <html class="ls"> 時有作用 ══ */
+.ls,.ls body{width:960px!important;height:540px!important}
+.ls{overflow:hidden;background:#0b060b!important;--vh:5.4px;--p:2px}
+.ls body{position:absolute;inset:0 auto auto 0;top:0;bottom:auto;overflow:hidden;transform:translate(0)}
+.ls #game{--gw:960px;--p:2px;--st:0px;--fc:0px;width:960px;max-width:none;height:540px;margin:0;overflow:hidden;background:#160c16;display:block}
+.ls #wld{position:absolute;left:0;top:0;width:960px;height:540px}
+.ls #up,.ls #dn{position:absolute;left:0;width:960px;height:540px}.ls #dn{top:0;pointer-events:none}.ls #dn>*{pointer-events:auto}
+.ls #wb{left:42px!important;top:44px!important;width:152px!important;height:300px!important;border:0;box-shadow:none;background:#0e0b1c}.ls #wb::after{display:none}.ls #wb.nw{animation:none;outline:3px solid #c8923a}
+.ls #game #tv{position:absolute;left:240px;top:88px;width:480px;height:308px!important;margin:0!important;padding:34px 88px 60px 26px!important}
+.ls #tv .fd{top:12px;min-height:0;padding:3px 9px;font-size:14px;box-shadow:0 0 0 1px #6f9c92;background:#0b1a18e0}.ls #tv .fd span{display:inline!important;margin-right:6px}.ls #game #tv #tc{left:10px;top:-13px;bottom:auto}.ls #game #tv #tg{left:auto!important;right:10px!important;top:-13px;bottom:auto}
+.ls #shelf{position:absolute;left:240px;top:340px;width:480px;height:160px!important;background:none;z-index:3}.ls #lit{display:none}
+.ls #game #shelf button:not(#dwb){top:26px;bottom:auto;height:58px}.ls #game #shelf [aria-label="鑰匙"]{left:49.4%!important;width:7.4%!important;top:62px!important;height:24px!important;z-index:3}.ls #game #shelf #dwb{left:26px;top:106px;bottom:auto;width:206px;height:52px}
+.ls #top{position:absolute;left:240px;top:12px;width:560px;background:none;padding:0;font-size:14px;z-index:6;grid-template-columns:repeat(4,1fr) auto 40px!important;gap:14px!important}.ls #top::after{display:none}
+.ls #pz{right:6px;top:6px}
+.ls #ost{position:absolute!important;z-index:20;left:0;top:7px;width:960px;display:flex;justify-content:center;background:none!important;padding:0!important;pointer-events:none}.ls #ost #cap{position:static;min-height:0!important;background:#0d0509e6;padding:2px 12px!important;font-size:15px;line-height:1.45!important;max-width:560px}
+/* 桌面 */
+.ls #desk{position:absolute;inset:0;overflow:visible;background:url(%desk%) 0 0/960px 540px;image-rendering:pixelated}.ls #dk{display:none}
+.ls #glow{position:absolute;left:0;top:30px;width:960px;height:510px;pointer-events:none;image-rendering:pixelated;opacity:.85}
+.ls #tbl{inset:0!important;background:none!important;overflow:visible}
+.ls #tip{inset:auto auto 11px 12px;max-width:250px;text-align:left;font-size:15px;padding:4px 12px;z-index:40;background:#0d0509e6;text-wrap:balance}.ls #tip:empty{display:none}.ls #tip.bad{background:var(--red)}
+.ls #fo,.ls #fo.op{left:190px!important;top:44px!important;margin:0!important;width:580px;height:450px;font-size:20px!important;translate:var(--fx) var(--fy)}
+.ls #fo:not(.op){scale:.95;translate:calc(-25% + var(--fx)) var(--fy)}
+.ls #fo .ftb{display:none}
+.ls #fo .fm{left:83px!important;top:-5px!important;width:342px!important;height:484px!important;font-size:13.5px;padding:0!important}
+.ls .fm .gp,.ls .fm .ear,.ls .cl1{display:none!important}
+.ls .fm .sc.a4{position:relative;z-index:1;flex:1;font-size:13.5px;padding:14px 15px 9px;display:flex;flex-direction:column;overflow:hidden;touch-action:none;margin:0;border:0}
+.ls .fm .a4 .fr>b{font-size:1em;width:2.1em}.ls .fm .a4 .fr h3{font-size:1.3em!important}.ls .fm .a4 .fr.x>div{align-self:stretch}.ls .fm .a4 p{font-size:1em}
+.ls .fm .g2{display:grid;grid-template-columns:1.22fr 1fr}.ls .g2 .rw:nth-child(odd):not(:last-child){border-right:1px solid #1f1216}.ls .g2 .rw:last-child:nth-child(odd){grid-column:1/-1}
+.ls .fm .rw:hover,.ls #cardbox .cb [data-k]:hover,.ls #mm .rw:hover{background:#1f121622}
+
+.ls #cardbox{left:466px!important;top:18px!important;font-size:14px}
+.ls #tbl #item{font-size:9.6px}
+.ls #nb{right:auto;bottom:auto;left:662px;top:326px;width:284px;height:auto;max-height:112px;padding:5px 20px 8px;font-size:13px;line-height:1.5}.ls #nb b{font-size:14px}.ls #nb span{white-space:normal!important}
+
+.ls #pile{font-size:18px;top:60px;height:440px}.ls #pile.in{translate:58px 0}
+.ls #done{position:absolute;left:-250px;top:84px;width:290px;height:352px;pointer-events:none!important;z-index:0}.ls #done i{position:absolute;inset:0;font-size:20px;background-size:580px 450px;background-size:290px 450px;image-rendering:pixelated;box-shadow:4px 5px 0 #1208128c}.ls #done::after{content:var(--n);position:absolute;left:252px;top:-34px;background:#0d0509e6;color:var(--yel);font-size:13px;line-height:1.5;padding:1px 7px;white-space:nowrap}
+.ls #dn>#done{order:-1}.ls #tbl{z-index:1}
+
+/* 印章：跟稿子同一個角度，從正上方看 */
+.ls #tray{position:absolute;left:630px;top:446px;width:320px;height:86px;display:block;background:none!important;padding:0;z-index:4}
+.ls #tray .sp{position:absolute;top:0;width:108px;height:80px;min-height:0!important;max-width:none;margin:0;display:block;filter:none}
+.ls #bk{left:0}.ls #be{left:106px}.ls #bp{left:212px}.ls #tray.two #bk{left:60px}.ls #tray.two :is(#bp,#be){left:180px}
+.ls #tray .sp b{position:absolute!important;left:0;top:14px;width:108px;height:63px!important;padding:36px 6px 0 0!important;display:block;color:#1f1216;font-size:13px!important;line-height:1.2;letter-spacing:0!important;text-align:center;text-shadow:none!important;background-size:108px 63px!important;overflow:visible}
+.ls #bk b{background-image:url(%bk_pad%)!important}.ls #be b{background-image:url(%be_pad%)!important}.ls #bp b{background-image:url(%bp_pad%)!important}
+.ls #tray .sp .sti{position:absolute;left:21px;top:0;width:60px!important;height:40px!important;margin:0!important;z-index:2}.ls #tray #be .sti{left:12px;width:78px!important}.ls #tray .sp.up .sti{translate:0 -12px}
+.ls #stghost{width:auto;height:72px;translate:-50% 0}
+.ls #next{position:absolute;right:16px;top:14px;width:220px;min-height:52px;font-size:18px}
+.ls #tray.act{left:300px;top:452px;width:360px;display:grid;grid-template-columns:1fr 1fr;gap:12px}/* 三個選項：排成一列，從左下角那行字的右邊開始 */.ls #tray.act:not(.two){left:280px;top:auto;bottom:16px;width:560px;grid-template-columns:repeat(3,1fr)}.ls #tray.act .sp{position:static;width:auto;height:56px}.ls #tray.act .sp b{position:static!important;height:56px!important;width:100%;display:grid!important;padding:0 8px!important;background:var(--bone)!important;font-size:17px!important}.ls #tray.act .sti{display:none!important}
+.ls #form.solo{left:260px!important;width:440px!important;top:90px}
+.ls #slip{left:262px;right:auto;width:436px;top:42px}
+.ls #idl{left:auto;right:0;bottom:0!important;width:472px;max-width:none;z-index:45}.ls #idl.zz{left:30px;right:auto;width:900px}
+.ls .zm{display:none!important}
+.ls #slot{position:absolute;left:150px;top:0;width:212px;height:60px;z-index:60;background:url(%up%) -264px -434px/960px 540px;image-rendering:pixelated;box-shadow:0 5px 0 #0a0509aa;pointer-events:none;animation:slot .16s steps(4)}.ls #slot[hidden]{display:none}.ls #slot.on{translate:0 7px;outline:3px solid #e6c566}@keyframes slot{from{translate:0 -60px}}
+
+.ls #wom{position:absolute;left:796px;top:182px;width:158px;z-index:3;padding:7px 9px 8px;background:#ece7da;color:#30364f;rotate:-1.8deg;font:700 13.5px/1.4 "LXGW WenKai TC",serif;white-space:pre-line;-webkit-text-stroke:0;box-shadow:3px 4px 0 #1208128c;clip-path:polygon(0 3%,8% 0,20% 3%,33% 1%,47% 3%,62% 0,78% 3%,90% 1%,100% 3%,100% 100%,0 100%);cursor:pointer;animation:wom .5s steps(7)}.ls #wom b{font-size:17px;margin-right:6px}.ls #wom small{display:block;font-size:12px;line-height:1.25;color:#5b6078}.ls #wom p{margin:3px 0 0}@keyframes wom{from{clip-path:polygon(0 0,100% 0,100% 0,0 0)}}
+.ls #wor{position:absolute;z-index:5;pointer-events:none}.ls #wor svg{width:100%;height:100%;overflow:visible}.ls #wor path{fill:none;stroke:#30364f;stroke-width:2.4;vector-effect:non-scaling-stroke;stroke-dasharray:1;animation:wor .55s linear}@keyframes wor{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.ls #up,.ls #desk,.ls #tbl{touch-action:none}
+.ls #tray.act #next{right:auto;left:70px;top:8px}.ls #game #tray.act{background:none!important;border:0;box-shadow:none}
+.ls #game #tv{width:480px!important;flex:none}
+.ls #pft{right:0}
+.ls #shelf{background:none!important}.ls #shelf::before,.ls #shelf::after{display:none!important}
+.ls #game #ost #cap{width:auto!important;flex:none;max-width:540px;gap:8px}
+.ls #done i{background:none}.ls #done i>s{position:absolute;inset:0;background-size:100% 128%;image-rendering:pixelated}
+.ls #glow{opacity:.65}
+.ls #game #shelf #lg{top:0!important;width:480px!important;height:124px!important}
+/* ══ 其他場景：左邊是畫面，右邊是字 ══ */
+.ls #over>div{max-width:none;width:960px;height:540px;flex-direction:row}
+.ls #over #page>canvas,.ls #over #page.dp>canvas{position:relative!important;flex:none!important;width:540px!important;height:540px!important;object-fit:cover;object-position:46% 0}
+.ls #over #page>section,.ls #over #page.dp>section,.ls #over #page:has(#bt)>section{position:relative!important;inset:auto!important;flex:1 1 0!important;width:420px;height:540px!important;max-height:none!important;min-height:0!important;padding:26px 26px 18px 30px!important;justify-content:center;box-shadow:-6px 0 0 #0a0509}
+.ls #over .bd{flex:0 1 auto;margin:0 -12px!important;padding:0 12px!important}.ls #over .ft{padding-bottom:0}
+.ls #over #page .vt>h1,.ls #over #page .ch>h1{left:-74px;bottom:auto;top:28px;font-size:30px;padding:13px 9px 10px}
+.ls #over .go{margin-right:-26px}
+.ls #over .bd,.ls #slip,.ls #talk{scrollbar-width:thin;scrollbar-color:var(--edge) #0000}
+.ls #page:has(#start)>section>.bd>h1{right:auto!important;left:404px;top:34px!important;font-size:58px!important}
+.ls #over #page:has(#start) .ad{margin-right:0!important}.ls #over #page:has(#start) .bd{flex:0 0 auto}
+.ls #film{width:960px;position:relative;padding:0;gap:0;display:block}.ls #film canvas{width:960px;height:540px;object-fit:cover}.ls #film #fh{position:absolute;z-index:2;left:24px;top:18px;margin:0;background:#0d0509e6;padding:5px 14px}.ls #film #fc{position:absolute;z-index:2;left:130px;right:130px;bottom:50px;margin:0;min-height:0;background:#0d0509e6;padding:12px 22px;font-size:22px;text-align:center;text-wrap:balance}.ls #film #fd{position:absolute;z-index:2;left:24px;right:24px;bottom:20px;margin:0}.ls #film button{position:absolute;z-index:3;right:24px;top:16px;margin:0;background:#0d0509e6}
+/* 轉頭看門口、窗邊 */
+.ls #turn{align-items:flex-start}.ls #turn canvas,.ls #turn.pk canvas{width:560px;max-width:none;height:607px;margin:-51px 0 0!important;object-fit:fill}.ls #turn.pk canvas{width:554px;height:600px;margin:-30px 0 0 13px!important;object-fit:contain}
+.ls #talk{z-index:2;left:auto;right:24px;bottom:24px;width:396px;max-width:none;box-shadow:5px 6px 0 #0a0509;transform:translateX(120%)}.ls .up #talk{transform:none}
+.ls #call{flex-direction:row;align-items:flex-end;justify-content:center;gap:0}.ls #call canvas{width:480px;height:auto;border:0;box-shadow:0 0 0 3px var(--edge)}.ls #cb{width:420px;box-shadow:5px 6px 0 #0a0509;margin:0 0 0 -2px}
+.ls #fax{justify-content:flex-end}.ls #fx{width:480px}.ls #ppr{width:350px;margin-left:0}.ls #fb{width:480px;background:none;padding-bottom:12px;min-height:66px}.ls #fx{margin-top:-41px}
+.ls #dw{top:0!important;height:540px!important}.ls #dbx{width:600px;top:24px}
+.ls #sht{align-items:center}.ls #sht .shp.n{width:520px;flex:0 1 auto;margin:auto 0 0}.ls #sht .shp.n+button{margin-bottom:auto}
+.ls #read{top:0!important;bottom:0!important;align-items:center}.ls #rp{width:620px}.ls #rx{width:620px}
+.ls #arc{padding:20px 170px}
+.ls #eard{width:400px}
+.ls #film button{right:60px}
+.ls #over #page>section{padding-top:54px!important}.ls #over #page:has(#start)>section{padding-top:20px!important}
+.ls #turn{background-image:linear-gradient(90deg,#0000 540px,#0a0509aa),repeating-linear-gradient(90deg,#0000 0 45px,#120910 45px 47px),linear-gradient(#2a1826 0 345px,#4a2c3c 345px 349px,#1c1019 349px 480px,#120a12 480px)!important;background-size:auto!important;background-position:0 0!important}
+.ls #game #ost{height:auto;background:none;display:flex;justify-content:center}.ls #game #ost #cap{height:auto;line-height:1.45;flex:0 1 auto;width:fit-content!important}
+.ls #win{background:repeating-linear-gradient(90deg,#0000 0 45px,#120910 45px 47px),#24141f}.ls #win::after{inset:0 192px}
+.ls #game #tv{background:none!important}
+
+/* ══ 試玩紀錄（12/25）══ */
+/* 教學：左邊固定一欄，不擋稿子、印章和電視 */
+.ls #lub{inset:62px auto auto 12px;width:228px;border:0;border-left:4px solid #e6c566;padding:10px 14px 12px;box-shadow:4px 5px 0 #0a0509aa}.ls #lub p{font-size:17px;line-height:1.5}.ls #lub small{font-size:15px;margin-top:8px}.ls #lub div{flex-direction:column;gap:4px;margin-top:10px}.ls #lub #lun{min-height:34px;flex:none}.ls #lub #luy{flex:none}
+.ls #game:has(#lub:not([hidden])) #tip.me{display:none}
+/* 能核對的欄位：平常淡淡的點線框，滑過去變實線，選了反白加金框 */
+.ls #game :is(.fm .rw,.fm .qt,#cardbox .cb,#mm,#tv) :is([data-k]),.ls #game :is(.fm,#cardbox .cb,#mm,#tv) [data-k]{cursor:pointer;outline:1px dotted #1f121677;outline-offset:-1px}
+.ls #game #tv .fd[data-k]{outline-color:#ecdfc299}
+.ls #game :is(.fm,#cardbox .cb,#mm,#tv) [data-k]:hover{outline:2px solid #a5190c;outline-offset:0}.ls #game #tv .fd[data-k]:hover{outline-color:#e6c566}
+.ls #game :is(.fm,#cardbox .cb,#mm,#tv) [data-k].on{background:#1f1216!important;color:#ecdfc2!important;outline:3px solid #e6c566!important;outline-offset:0;z-index:2}.ls #game #tv .fd.on *{color:inherit!important}
+.ls .fm .qt{border-radius:0;padding:1px 2px;margin:0 -2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}.fm .qt{cursor:pointer}.fm .qt.on{background:#1f1216;color:#ecdfc2}.fm .qt.no{display:inline;margin:0 -2px;padding:1px 2px;border:0;background:#d8351f;color:#fff}.fm .qt.eq{background:#2f726b;color:#fff}
+.ls #pick{position:absolute;z-index:41;left:112px;top:8px;max-width:220px;min-height:30px;padding:3px 12px;font:700 14px/1.5 "Noto Serif TC",serif;background:#1f1216;color:#ecdfc2;outline:2px solid #e6c566;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ls #pick[hidden]{display:none}
+/* 貓眼推近 */
+.ls #turn #pkz{margin:0!important;max-width:none;object-fit:fill;position:absolute;z-index:1;left:0;top:0;width:960px;height:540px;image-rendering:pixelated;transform-origin:291px 186px;pointer-events:none}
+.ls #turn.pk{background:var(--pit)!important}
+/* 「繼續」固定在右下角 */
+.ls #over #page>section:has(>.ft .go){padding-bottom:104px!important}.ls #over #page>section>.ft:has(.go){position:absolute;right:26px;left:30px;bottom:26px}
+::view-transition{pointer-events:none}::view-transition-old(root),::view-transition-new(root){animation-duration:.24s}
+/* 對話框 */
+.pz .net{display:block;font:900 17px/1.5 "Noto Serif TC",serif;margin-top:2px}
+/* 信拿起來讀：紙還是同一張，字放大 */
+.ls #sht .shp.lt{width:640px!important;font-size:18px!important;flex:0 1 auto;margin:auto 0 0}.ls #sht .lt .sc{font-size:18px;overflow-y:auto;touch-action:pan-y;padding:1.6em 1.6em 1.4em!important}.ls #sht .shp.lt{background-position:0 1.5em,0 0}.ls #sht .shp.lt+button{margin-bottom:auto}
+
+/* 右上角留給暫停鍵：每一頁的字都從它下面開始 */
+.ls #over #page>section.ch{padding-top:62px!important}
+/* 打字中的提示 */
+.ls .typ::after{content:"點一下，看整段";position:absolute;right:18px;bottom:10px;font:700 13px/1.4 "Noto Serif TC",serif;color:#8d7a5c;pointer-events:none}.ls #page section.typ::after{right:28px;bottom:26px;color:var(--mute)}
+/* 商店：圖收窄，東西排兩欄，一眼看完 */
+.ls #over #page:has(#bskt)>canvas{width:320px!important;object-position:58% 0}.ls #over #page:has(#bskt)>section{padding:20px 26px 100px 30px!important;justify-content:flex-start}
+.ls #page:has(#bskt) .bd p{margin:0 0 4px;padding-right:50px;font-size:15px;line-height:1.45}.ls #page:has(#bskt) .gr{display:grid;grid-template-columns:1fr 1fr;background:#e9dfc6;margin:0 0 2px}.ls #page:has(#bskt) .gr[hidden]{display:none}.ls #page:has(#bskt) .tab{margin-top:8px}
+.ls #page:has(#bskt) #gift{display:grid;grid-template-columns:1fr 1fr;padding:6px 14px;margin:4px 0;background-image:none}.ls #page:has(#bskt) #gift p{grid-column:1/-1}
+.ls #over #page:has(#bskt)>section>.ft{display:flex;flex-wrap:wrap;gap:6px 14px;bottom:14px}.ls #shb{display:block;flex:1 0 100%;text-align:right;font:700 15px/1.5 "Noto Serif TC",serif;background:#0d0509;color:var(--yel);padding:3px 14px}
+.ls #talk.typ:has(button)::after{display:none}
+/* 對話：直直一欄往上推，舊的變淡，你說的靠右 */
+.ls #talk.tl{height:auto!important;max-height:452px;padding-bottom:14px}.ls .tl #ct.tlog,.ls .tl #tk.tlog{flex:0 1 auto!important;min-height:3.2em!important;height:auto!important;max-height:none;overflow-y:auto!important;overflow-x:hidden;margin:0 -10px 6px 0!important;padding-right:10px;scrollbar-width:thin;scrollbar-color:#a08c68 #0000;white-space:normal}
+.ls #cb.tl{display:flex;flex-direction:column;max-height:470px;box-sizing:border-box}.ls #page>section.ch.tl{display:flex!important;flex-direction:column;justify-content:flex-end!important}.ls #page>section.ch .tlog{scrollbar-color:#6b5563 #0000}
+.ls .tl .ln{white-space:pre-line;margin:0 0 9px;transition:opacity .4s}.ls .tl .ln.old{opacity:.6}.ls .tl .ln.me{margin-left:auto;width:fit-content;max-width:82%;font-family:"LXGW WenKai TC",serif;font-weight:700;color:#8e2415;border-right:3px solid #b3200f;padding-right:9px;text-align:right}.ls #page .tl .ln.me{color:var(--yel);border-color:var(--yel)}.ls .tl .ln.em{font-family:"LXGW WenKai TC",serif;font-weight:700;color:#7a3f5e}
+.ls .tl .tps{flex:none}.ls .tl .tps[hidden],.ls .tl .askq[hidden]{display:none!important}.ls .tl .ops{flex:none}.ls .tl .ops.off{display:none!important}.ls .tl .tps .qu{opacity:.75}.ls .tl.typ::after{display:none!important}
+.ls #cb.tl .ops.off{display:none!important}.ls .tl.typ>em{visibility:hidden}.ls .tl .tlog{padding-top:8px;-webkit-mask:linear-gradient(#0000,#000 14px);mask:linear-gradient(#0000,#000 14px)}
+.ls #over .buy{padding-right:8px;gap:0 5px}.ls #over .buy b s{display:block;font-size:12px;text-align:right}.ls #over .buy .ctl,.ls #over .buy .left{margin-left:5px}
+.ls #page:has(#bskt) .bd p.why{display:inline;margin-right:8px;padding:0}
+.ls .logs{background:#efe6d0;color:var(--dark);padding:12px 16px 10px;rotate:-.5deg;box-shadow:0 6px 0 #0005;font-family:"Noto Serif TC",serif}
+.ls .logs header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px double #b3200f;padding-bottom:5px;margin-bottom:3px;font-size:13px}.ls .logs header b{font-size:18px;color:#b3200f}
+.ls .logs ol{list-style:none;margin:0;padding:0}.ls .logs li{display:flex;align-items:center;gap:10px;height:31px;border-bottom:1px solid #1f121626;font-size:15px;font-weight:500;animation:lgin .3s both;animation-delay:calc(var(--i)*.12s)}
+.ls .logs li>span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ls .logs li time{font:700 12px/1 ui-monospace,Menlo,monospace;opacity:.6}
+.ls .logs li b{flex:none;font-size:13px;line-height:1;letter-spacing:2px;padding:3px 3px 3px 5px;border:2px solid;color:#17685f;rotate:calc((var(--i)*37 - 60)*.03deg)}.ls .logs li.k b{color:#b3200f}.ls .logs li.e b{color:#8a5a12}.ls .logs li.k>span{text-decoration:line-through;text-decoration-color:#b3200fb0;text-decoration-thickness:2px}
+.ls .logs footer{padding-top:7px;font-size:13px;text-align:right}
+.ls .day p{animation:lgin .5s both}.ls .day p:nth-of-type(2){animation-delay:.5s}.ls .day p:nth-of-type(3){animation-delay:1s}.ls .day p:nth-of-type(4){animation-delay:1.5s}.ls .day p:nth-of-type(n+5){animation-delay:2s}
+@keyframes lgin{from{opacity:0;translate:0 5px}}
+@media (prefers-reduced-motion:reduce){.ls .logs li,.ls .day p{animation:none}}
+
+/* 貓咪結局：畫面縮到上面，字幕放下面，不蓋住動畫 */
+.ls #film.cat canvas{width:782px;height:440px;margin:0 auto;animation:none}
+.ls #film.cat #fh{left:28px;top:20px;padding:0;background:none;writing-mode:vertical-rl;font-size:20px}
+.ls #film.cat #fc{left:89px;right:89px;top:444px;bottom:auto;padding:0;background:none;font-size:18px;line-height:25px}
+.ls #film.cat #fd{bottom:9px}.ls #film.cat button{right:10px;top:16px}
+
+/* ══ 一頁式桌面：電視在左，稿子在中，證件和印章在右。全部是同一個角度（從前上方斜看，沒有消失點） ══ */
+.ls #up{z-index:auto;pointer-events:none}.ls #up>*{pointer-events:auto}
+.ls #dn{z-index:auto}
+.ls #desk::before{content:"";position:absolute;inset:0;background:url(%set%) 0 0/960px 540px;image-rendering:pixelated;pointer-events:none}
+.ls #glow{left:0;top:0;width:960px;height:540px}
+/* 電視和木台一起往右轉 6 度，螢幕朝著人；頂面、側面和台子在 set.png */
+.ls #game #tv{left:36px;top:80px;width:212px!important;height:132px!important;padding:8px 26px 34px 7px!important;z-index:2;transform:skewY(-6deg);transform-origin:-36px 0}
+.ls #tv .fd{top:auto!important;bottom:4px!important;padding:1px 7px 2px;font-size:13.5px;line-height:1.25;text-align:left;white-space:nowrap;max-width:158px}.ls #tv .fd span{display:block!important;margin:0;font-size:11px}
+.ls #game #tv #tc{left:10px;bottom:4px}.ls #game #tv #tg{left:auto!important;right:38px!important;bottom:4px}
+.ls #shelf{left:4px;top:314px;height:124px!important;z-index:3;transform:skewY(-6deg) scale(.68);transform-origin:-4px 0}
+.ls #game #shelf #dwb{left:35px;top:84px;width:300px;height:64px}
+.ls #top{left:344px;top:7px;width:530px;grid-template-columns:repeat(4,1fr) auto 36px!important}
+/* 轉頭：畫面左右邊緣的三角形。平常不出來，滑鼠靠近才浮出；手機沒有滑鼠，淡淡地一直在 */
+.ls :is(#lk,#dk2,#wx,#bk2){position:fixed!important;z-index:30;left:auto!important;right:auto!important;top:252px!important;bottom:auto!important;width:40px!important;height:72px!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;clip-path:none!important;font-size:0!important;transform:none!important;translate:none;cursor:pointer}
+.ls :is(#lk,#bk2){left:0!important}.ls :is(#dk2,#wx){right:0!important}
+.ls :is(#lk,#dk2,#wx,#bk2)::after{content:"";position:absolute;top:12px;width:24px;height:48px;background:#ffe2ad;filter:none;clip-path:polygon(75% 0,100% 0,100% 100%,75% 100%,75% 91.67%,50% 91.67%,50% 75%,25% 75%,25% 58.33%,0 58.33%,0 41.67%,25% 41.67%,25% 25%,50% 25%,50% 8.33%,75% 8.33%)}
+.ls :is(#lk,#bk2)::after{left:6px}.ls :is(#dk2,#wx)::after{right:6px;scale:-1 1}
+.ls :is(#lk,#dk2){opacity:0;transition:opacity .12s steps(3);filter:drop-shadow(0 0 0 #0a0509) drop-shadow(2px 2px 0 #0a0509)}.ls :is(#lk,#dk2)[hidden]{display:none}
+.ls .eL #lk,.ls .eR #dk2,.ls .all :is(#lk,#dk2),.ls :is(#lk,#dk2):is(.hov,:focus-visible){opacity:.85}
+.ls :is(#lk,#dk2,#wx,#bk2):hover{opacity:1}.ls :is(#lk,#dk2,#wx,#bk2):hover::after{background:#fff3d6;animation:nudge .5s steps(2) infinite alternate}@keyframes nudge{to{translate:var(--n,-4px) 0}}.ls :is(#dk2,#wx){--n:4px}
+.ls #lk.nw{opacity:1;animation:lknw .6s steps(2) infinite}@keyframes lknw{50%{opacity:.35}}
+@media(hover:none){.ls :is(#lk,#dk2){opacity:.45}}
+.ls #wb{left:10px!important;top:8px!important;width:96px!important;height:32px!important;opacity:0;pointer-events:none}
+.ls #pick{left:10px;top:8px;max-width:312px}
+.ls #ost,.ls #game #ost{left:8px;top:421px;width:318px;justify-content:flex-start}.ls #game #ost #cap{font-size:14px;max-width:318px}
+.ls #tip{left:8px;bottom:9px;max-width:312px}
+.ls #fo,.ls #fo.op{left:251px!important}
+.ls #cardbox{left:437px!important}
+
+.ls #nb{left:690px;top:322px;width:262px;padding:5px 14px 8px;font-size:12.5px}
+.ls #tray{left:680px;width:276px}.ls #tray .sp{width:92px}.ls #tray .sp b{width:92px;background-size:92px 63px!important;padding-right:5px!important}.ls #tray .sp .sti{left:15px}.ls #tray #be .sti{left:6px}
+.ls #be{left:92px}.ls #bp{left:184px}.ls #tray.two #bk{left:36px}.ls #tray.two :is(#bp,#be){left:146px}
+.ls #next{right:10px;width:220px}
+.ls #tray.act{left:344px}.ls #tray.act:not(.two){left:344px;width:600px}
+.ls #slip{left:344px;width:360px}
+.ls #form.solo{left:344px!important;width:420px!important}
+.ls #slot{left:28px;top:371px;width:206px;height:44px;background:none;outline:3px dashed #e6c566;box-shadow:none;animation:none}.ls #slot.on{translate:none;outline:3px solid #e6c566;background:#e6c56633}
+.ls #done{left:26px;top:512px;width:230px;height:280px}.ls #done::after{left:236px;top:4px}
+.ls #lub{inset:auto auto 8px 8px;width:318px;z-index:45}
+.ls #wom{left:836px;top:52px;width:118px}
+.ls #tv::before,.ls #tv::after{display:none}
+/* 夾子的左頁塞在電視後面，只露出一條邊 */
+.ls #fo.op .L::before{clip-path:inset(0 0 0 76px)}
+.ls #cardbox{margin-top:8px}
+/* 門口：貓眼和門把直接點。滑過去會亮，平常隔幾秒閃一下 */
+.ls #talk>:is(#pk,#op,#ub){position:fixed;margin:0;padding:0;border:0;background:none;box-shadow:none;clip-path:none;font-size:0;min-height:0;opacity:1!important;translate:none}
+.ls #talk>#pk{left:258px;top:153px;width:66px;height:66px;cursor:zoom-in}
+.ls #talk>#op{left:361px;top:231px;width:68px;height:82px;cursor:pointer}
+.ls #talk>#ub{left:0;top:0;width:900px;height:540px;cursor:zoom-out}
+.ls #talk>:is(#pk,#op)::after{content:"";position:absolute;box-sizing:border-box;border:3px solid #ffd9a0;opacity:0;animation:dgl 4.2s steps(1) infinite}
+.ls #talk>#pk::after{left:19px;top:19px;width:28px;height:28px;border-radius:50%}
+.ls #talk>#op::after{left:24px;top:32px;width:21px;height:21px;border-radius:50%;background:#ffd9a0;border:0;animation-delay:.5s}
+.ls #talk>:is(#pk,#op):is(:hover,:focus-visible)::after{animation:none;opacity:1;box-shadow:0 0 0 5px #ffd9a044,0 0 0 11px #ffd9a01f}.ls #talk>:is(#pk,#op,#ub){outline:0!important}
+.ls #talk>:is(#pk,#op):disabled::after{animation:none;opacity:0}
+@keyframes dgl{0%,100%{opacity:0}4%{opacity:.5}7%{opacity:1}11%{opacity:.5}14%{opacity:0}}
+.ls #turn #mzk{position:absolute;left:0;top:0;z-index:1;width:554px;height:600px;margin:-30px 0 0 13px!important;pointer-events:none}.ls #mzk[hidden]{display:none}
+
+/* ══ 滑過去的反應：能點的東西描一圈細邊、拿起來一點；不能點的不動。設定裡可以關 ══ */
+@media(hover:hover){
+.ls #game:not(.nohl) #cardbox:is(:hover,.hov):not(:has([data-k]:hover,.pk:hover)){filter:drop-shadow(1.5px 0 0 #f3b03c) drop-shadow(-1.5px 0 0 #f3b03c) drop-shadow(0 1.5px 0 #f3b03c) drop-shadow(0 -1.5px 0 #f3b03c) drop-shadow(3px 7px 0 #12081266);margin-top:5px}
+.ls #game:not(.nohl) #nb:is(:hover,.hov){filter:drop-shadow(1.5px 0 0 #f3b03c) drop-shadow(-1.5px 0 0 #f3b03c) drop-shadow(0 1.5px 0 #f3b03c) drop-shadow(0 -1.5px 0 #f3b03c) drop-shadow(3px 7px 0 #12081266);margin-top:-3px;}
+.ls #game:not(.nohl) #fo:not(.op) .C:is(:hover,.hov),.ls #game:not(.nohl) #next:is(:hover,.hov),.ls #game:not(.nohl) #snd:is(:hover,.hov){filter:drop-shadow(1.5px 0 0 #ffe2ad) drop-shadow(-1.5px 0 0 #ffe2ad) drop-shadow(0 1.5px 0 #ffe2ad) drop-shadow(0 -1.5px 0 #ffe2ad)}
+.ls #game:not(.nohl) #tray .sp:not(:disabled):is(:hover,.hov){filter:drop-shadow(1.5px 0 0 #ffe2ad) drop-shadow(-1.5px 0 0 #ffe2ad) drop-shadow(0 1.5px 0 #ffe2ad) drop-shadow(0 -1.5px 0 #ffe2ad);z-index:2}.ls #game:not(.nohl) #tray .sp:not(:disabled):is(:hover,.hov) .sti{top:-4px}
+}
+/* 按住 Q：全部標出來 */
+.ls #game.all:not(.nohl) #cardbox{filter:drop-shadow(1.5px 0 0 #f3b03c) drop-shadow(-1.5px 0 0 #f3b03c) drop-shadow(0 1.5px 0 #f3b03c) drop-shadow(0 -1.5px 0 #f3b03c);}
+.ls #game.all:not(.nohl) #nb{filter:drop-shadow(1.5px 0 0 #f3b03c) drop-shadow(-1.5px 0 0 #f3b03c) drop-shadow(0 1.5px 0 #f3b03c) drop-shadow(0 -1.5px 0 #f3b03c);}
+.ls #game.all:not(.nohl) #fo:not(.op) .C,.ls #game.all:not(.nohl) #next,.ls #game.all:not(.nohl) #snd{filter:drop-shadow(1.5px 0 0 #ffe2ad) drop-shadow(-1.5px 0 0 #ffe2ad) drop-shadow(0 1.5px 0 #ffe2ad) drop-shadow(0 -1.5px 0 #ffe2ad)}
+.ls #game.all:not(.nohl) #tray .sp:not(:disabled){filter:drop-shadow(1.5px 0 0 #ffe2ad) drop-shadow(-1.5px 0 0 #ffe2ad) drop-shadow(0 1.5px 0 #ffe2ad) drop-shadow(0 -1.5px 0 #ffe2ad);}
+.ls #talk button:not(#pk,#op,#ub):is(:hover,.hov){filter:brightness(1.35)}
+/* 教學欄在左下角的時候，那行字移到電視上緣 */
+.ls #game:has(#lub:not([hidden])) #tip{bottom:auto;top:40px}
+.ls #talk:empty{visibility:hidden}
+
+/* ══ 長層板：從電視右邊一路到底。稿子、證件、通知和印章都放在層板前面的桌面上 ══ */
+.ls #shelf{left:326px;top:24px;width:634px;height:108px!important;transform:none;pointer-events:none}.ls #shelf>button{pointer-events:auto}
+.ls #game #shelf #lg{left:-326px!important;top:-24px!important;width:960px!important;height:132px!important}
+.ls #game #shelf button:not(#dwb)[aria-label="鑰匙"]{left:468px!important;top:64px!important;bottom:auto!important;width:28px!important;height:22px!important}
+.ls #game #shelf #dwb{left:-294px;top:188px;width:114px;height:62px;--hx:-32px;--hy:-212px;transform:none}
+.ls #slot{left:36px;top:232px;width:106px;height:44px;transform:skewY(-6deg);transform-origin:-36px 0}
+.ls #top{top:2px}
+.ls #fo,.ls #fo.op{top:128px!important;height:404px}.ls #fo .p{height:404px!important}.ls #fo .fm{height:412px!important}
+.ls #cardbox{top:6px!important}
+.ls #nb{top:345px}.ls #tray{top:453px}.ls #slip{top:136px}.ls #form.solo{top:136px}.ls #wom{top:140px}
+/* 電視下緣的兩塊牌子：小字在上、數字在下，才不會疊到 */
+.ls #game #tv .fd{flex-direction:column;align-items:flex-start;gap:0;height:33px;padding:2px 7px 0;font-size:14px;line-height:16px;bottom:2px!important}.ls #game #tv .fd span{font-size:11px;line-height:13px;margin:0}.ls #game #tv #tc{left:6px}.ls #game #tv #tg{right:6px!important}.ls #ost,.ls #game #ost{top:292px}
+/* 窗外有動靜：左邊的三角形自己會閃，不用再掛牌子 */
+.ls #wka{display:none!important}
+/* 桌面這一層是透明的，空的地方不擋滑鼠；不然層板上的東西只有上半部有反應 */
+.ls #tbl{pointer-events:none}.ls #tbl>*{pointer-events:auto}
+/* 拿著夾帶的東西時，只有紙浮到電視和抽屜前面 */
+.ls #desk:has(#tbl.up){z-index:auto!important}.ls #dn:has(#slot:not([hidden])) #tbl{z-index:7}
+/* 電視外殼和台子：蓋在桌面的紙上面 */
+.ls #rig{position:absolute;left:0;top:0;width:300px;height:370px;z-index:2;background:url(%rig%) 0 0/300px 370px;image-rendering:pixelated;pointer-events:none!important}
+/* 電視下面的滾輪：審完的稿子從這裡往左送，從台子底下出去 */
+.ls #tbl>#rlr{display:block;left:0;top:394px;width:72px;height:136px;background:url(%conv%) 0 0/192px 136px;box-shadow:3px 0 0 #140a12,8px 4px 0 #0a050c88;pointer-events:none}.ls #rlr.run{animation:rlrL .8s steps(16) infinite}@keyframes rlrL{to{background-position:-192px 0}}
+.ls #done{display:none}
+/* 右邊那一疊：還沒審的稿子。攤開稿子的時候往旁邊讓，還是看得到 */
+.ls #tbl>#pile{top:104px;height:240px;font-size:12px!important;pointer-events:none}.ls #pile i{left:868px}.ls #pile.in{translate:44px 0}.ls #pile.in b{visibility:visible}
+.ls #pile b{left:918px;padding:5px 2px;font-size:13px;line-height:1.15;writing-mode:vertical-rl;z-index:9}.ls #pile b br{display:none}.ls #pile.in b{translate:-22px 0}
+
+.ls #desk{pointer-events:none}.ls #desk>:not(#tbl,canvas){pointer-events:auto}
+/* 看結果的時候，滾輪和還沒審的那疊留在桌上 */
+.ls #tbl[hidden]{display:block!important}.ls #tbl[hidden]>:not(#rlr,#pile){display:none!important}
+.ls #game #shelf{height:108px!important;max-height:none}
+/* 那行字讓開左下角的滾輪 */
+.ls #tip{left:84px;max-width:238px}
+/* 抽出夾帶的東西時紙會浮起來，印章也要跟著在最上面，不能被信和通知蓋住 */
+.ls #dn:has(#slot:not([hidden])) #tray,.ls #tray{z-index:8}
+/* ══ 附在稿子上的信：迴紋針夾著，左邊露一截 ══ */
+.ls .fm .l2{transform-origin:14% 0;rotate:4.5deg;padding:52px 20px 0 24px;font-size:20px!important;line-height:25px;background:repeating-linear-gradient(#0000 0 24px,#26304f33 24px 25px) 0 50px,#f0e9d6;cursor:pointer;overflow:hidden}
+.ls .fm.t2 .l2{rotate:-1deg}
+.ls .fm .ear{display:block!important}.ls .fm.t2 .l2 .zm{display:block!important;right:16px!important;top:16px!important;font-size:14px;padding:3px 10px;background:#1f1216;color:#ecdfc2;border:0;cursor:pointer}.ls .fm .pcl{left:26px;right:auto;top:-26px;bottom:auto;width:26px;height:56px;z-index:9;cursor:pointer;rotate:-5deg}.ls .fm .pcl svg{width:26px;height:56px;display:block}
+.ls .fm .ear:not(.pcl){left:-34px;right:auto;bottom:0;width:34px;height:330px;cursor:pointer}.ls .fm.t2 .ear:not(.pcl){display:none!important}.ls .fm .cl1{display:none}
+@media(hover:hover){.ls #game:not(.nohl) .fm:has(.ear:hover,.l2:hover) .l2{filter:drop-shadow(1.5px 0 0 #f3b03c) drop-shadow(-1.5px 0 0 #f3b03c) drop-shadow(0 1.5px 0 #f3b03c) drop-shadow(0 -1.5px 0 #f3b03c)}.ls #game:not(.nohl) .fm:not(.t2):has(.ear:hover,.l2:hover) .l2{rotate:6deg}.ls #game:not(.nohl) .fm:has(.ear:hover,.l2:hover) .pcl{filter:drop-shadow(1px 0 0 #f3b03c) drop-shadow(-1px 0 0 #f3b03c) drop-shadow(0 1px 0 #f3b03c) drop-shadow(0 -1px 0 #f3b03c)}
+.ls #game:not(.nohl) #evo:hover canvas{translate:0 -4px;filter:drop-shadow(1.5px 0 0 #f3b03c) drop-shadow(-1.5px 0 0 #f3b03c) drop-shadow(0 1.5px 0 #f3b03c) drop-shadow(0 -1.5px 0 #f3b03c) drop-shadow(4px 9px 0 #12081266)}}
+.ls #game.all:not(.nohl) .fm :is(.l2,.pcl),.ls #game.all:not(.nohl) #evo canvas{filter:drop-shadow(1.5px 0 0 #f3b03c) drop-shadow(-1.5px 0 0 #f3b03c) drop-shadow(0 1.5px 0 #f3b03c) drop-shadow(0 -1.5px 0 #f3b03c)}
+/* ══ 不是新聞的事：先躺在桌上 ══ */
+.ls #game.evw :is(#form,#tray,#slip){visibility:hidden!important;pointer-events:none!important}
+.ls #evo{position:absolute;z-index:9;left:440px;top:236px;width:128px;height:92px;padding:0;margin:0;border:0;background:none;box-shadow:none;min-height:0;cursor:pointer;pointer-events:auto;rotate:-4deg;clip-path:none}.ls #evo canvas{width:128px;height:92px;image-rendering:pixelated;filter:drop-shadow(4px 5px 0 #12081299);display:block}
+.ls #evo.e-report{left:520px;top:210px;rotate:3deg}.ls #evo.e-tape{left:400px;top:270px;rotate:7deg}
+.ls #evo.e-tomorrow{left:34px;top:78px;width:200px;height:112px;rotate:none;transform:skewY(-6deg);border-radius:26px/20px;outline:3px solid #8fe08a;animation:evb 1s steps(2) infinite}@keyframes evb{50%{outline-color:#0000}}
+/* 轉頭：轉的時候三角形收起來；窗邊和門口也能從邊緣滑回來 */
+.ls .spin :is(#lk,#dk2,#wx,#bk2){visibility:hidden}.ls #wall{display:none}html.ls,.ls :is(body,#game,#wld,#win,#turn){touch-action:none}.ls .spin :is(#game,#win,#turn){will-change:transform;backface-visibility:hidden}
+
+/* ══ 隨身物品：公事包、錢包、筆記本、電話簿 ══ */
+#bagb{position:fixed;left:78px;bottom:0;width:266px;height:88px;z-index:930;overflow:hidden;pointer-events:none}#bagb[hidden]{display:none}
+#bagb button{position:absolute;bottom:0;height:88px;min-height:0;width:48px;padding:0;border:0;background:url(%bag%) 0 0/540px 88px no-repeat;image-rendering:pixelated;translate:0 28px;transition:translate .16s steps(4);pointer-events:auto;cursor:pointer}
+#bagb [data-b=case]{left:0;width:132px}#bagb [data-b=wal]{left:130px;background-position:-396px 0}#bagb [data-b=note]{left:174px;background-position:-444px 0}#bagb [data-b=tel]{left:218px;background-position:-492px 0}
+#bagb:not(.no) button:is(:hover,.hov,:focus-visible){translate:0 4px;outline:0;filter:drop-shadow(1.5px 0 0 #ffe2ad) drop-shadow(-1.5px 0 0 #ffe2ad) drop-shadow(0 -1.5px 0 #ffe2ad)}
+#bagb:not(.no) [data-b=case]:is(:hover,.hov,:focus-visible){animation:bgo .2s steps(1) forwards}@keyframes bgo{0%{background-position:-132px 0}100%{background-position:-264px 0}}
+#game.all:not(.nohl) #bagb:not(.no) button{filter:drop-shadow(1.5px 0 0 #ffe2ad) drop-shadow(-1.5px 0 0 #ffe2ad) drop-shadow(0 -1.5px 0 #ffe2ad)}#bagb.no button{pointer-events:none}.ls #tip{bottom:70px}
+/* 錢包、筆記本、電話簿：滑過去先開一半，再全開 */
+#bagb:not(.no) button:not([data-b=case]):is(:hover,.hov,:focus-visible){width:72px;margin-left:-13px;z-index:2;background-image:url(%open3%);background-size:432px 88px;animation:var(--o) .22s steps(1) forwards}#bagb [data-b=wal]{--o:owal}#bagb [data-b=note]{--o:onote}#bagb [data-b=tel]{--o:otel}
+@keyframes owal{0%{background-position:0 0}50%,100%{background-position:-72px 0}}@keyframes onote{0%{background-position:-144px 0}50%,100%{background-position:-216px 0}}@keyframes otel{0%{background-position:-288px 0}50%,100%{background-position:-360px 0}}
+/* 打開以後 */
+.ls #arc:has(.bgv){padding:26px 170px 18px}.bgv{flex:1;min-height:0;position:relative;color:#efe0c4;font:700 16px/1.6 "LXGW WenKai TC",serif}.bgv button{min-height:0}.bsay{position:absolute;left:0;right:0;bottom:10px;margin:0;text-align:center;color:#efe0c4;min-height:1.6em;pointer-events:none}
+.bgv.bag{background:radial-gradient(#0003 1px,#0000 1.5px) 0 0/4px 4px,#31463e;border:16px solid #724028;box-shadow:0 0 0 4px #12090f,inset 0 0 0 4px #12090f,inset 8px 10px 0 #0005;padding:20px;display:grid;grid-template-columns:1.15fr 1fr;gap:20px}
+.bag .slots{position:relative;margin-bottom:34px;background:#22362f;box-shadow:inset 6px 8px 0 #0006,inset -3px -3px 0 #4c685a;overflow:hidden;touch-action:none}.bag .slots>*{position:absolute;translate:-50% -50%;padding:0;border:0;background:none;cursor:grab}.bag .slots>:active{cursor:grabbing}.bag .slots button svg{display:block;width:96px;height:96px;filter:drop-shadow(4px 5px 0 #0008)}.bag .slots .po{fill:#2a1420}.bag .slots .pl{fill:#fff3c9}.bag .slots .pm{fill:#d29a3c}.bag .slots .pd{fill:#86501f}.bag .slots button:is(:hover,:focus-visible){outline:none}.bag .slots button:is(:hover,:focus-visible) svg{filter:drop-shadow(3px 0 0 #ffe2ad) drop-shadow(-3px 0 0 #ffe2ad) drop-shadow(0 3px 0 #ffe2ad) drop-shadow(0 -3px 0 #ffe2ad)}
+.jk{filter:drop-shadow(3px 4px 0 #0007)}.jk.pen{width:118px;height:9px;background:linear-gradient(90deg,#2a1420 0 4px,#e8cf9c 4px 16px,#c0562c 16px 102px,#b9b09a 102px 109px,#d98a86 109px)}.jk.rcp{width:62px;height:84px;background:repeating-linear-gradient(#0000 0 9px,#6b5a4a 9px 11px) 8px 8px/40px 60px no-repeat,#d9ccaa;clip-path:polygon(4% 0,38% 5%,60% 0,100% 6%,94% 40%,100% 72%,92% 100%,54% 94%,20% 100%,0 90%,7% 52%,0 22%)}.jk.coin{width:24px;height:24px;border-radius:50%;background:radial-gradient(#8a6a34 0 5px,#0000 6px),#c79a4c;box-shadow:inset 0 0 0 3px #6e4a20}.jk.clip{width:12px;height:32px;border:3px solid #a9b0a6;border-radius:7px;box-sizing:border-box}
+.wal .cash i:nth-child(3n){rotate:-2deg}.wal .cash i:nth-child(3n+1){rotate:2.5deg;margin-bottom:-24px}.wal .cash i:nth-child(4n){rotate:-4deg}.wal .rc p:nth-child(odd){rotate:-.8deg;margin-left:3px}.wal .rc p:nth-child(even){rotate:.9deg;margin-right:9px;margin-left:-3px}.wal .rc{padding:3px 6px;margin-left:-4px;overflow-x:hidden}
+.bag .lin{position:relative;margin-bottom:34px}.bag .seam{position:absolute;inset:0;width:100%;padding:0;border:0;background:linear-gradient(#0000 0 3px,#0004 3px 6px,#0000 6px) 0 22px/100% 100% no-repeat,radial-gradient(#0003 1px,#0000 1.5px) 0 0/4px 4px,#3d5a4e;box-shadow:inset 3px 3px 0 #5f8070,5px 5px 0 #0005;transition:none}
+.bag .seam::before,.bag .seam::after{content:"";position:absolute;left:10px;top:14px;height:3px;background:repeating-linear-gradient(90deg,#c9b58a 0 9px,#0000 9px 16px);width:46%}.bag .seam::after{left:auto;right:10px;top:15px;width:40%;rotate:4deg;transform-origin:0 0;background:repeating-linear-gradient(90deg,#c9b58a 0 6px,#0000 6px 19px)}
+.bag .seam:is(:hover,:focus-visible){outline:3px solid #ffe2ad;outline-offset:0}.bag .op .seam{inset:auto 0 0;height:46px;background-color:#2b4037;z-index:9}.bag .op{background:#0f1a16;box-shadow:inset 4px 5px 0 #0009}.bag .op .seam::before,.bag .op .seam::after{top:8px}
+.pps{position:absolute;inset:8px 8px 30px;overflow:hidden}.pps button{position:absolute;left:calc(6px + var(--i)*5px);right:calc(24px - var(--i)*4px);top:calc(var(--i)*36px);height:120px;rotate:var(--r);display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;text-align:left;padding:5px 12px;border:0;color:#231a14;background:#e6dcc4;box-shadow:3px 3px 0 #0008;font:inherit;line-height:1.35}.pps b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}.pps small{font-size:12px;opacity:.75}.pps .cp{background:#cfcdc8}.pps .nt{background:#e9d7a4}.pps .nw{background:#f3f1ea}.pps .jb{background:#46695b;color:#f0e6cc}.pps button:is(:hover,:focus-visible){translate:0 -5px;outline:3px solid #ffe2ad}
+.arp.slv{white-space:pre-line;background-color:#e6d7ab;filter:none;font:700 20px/1.9 "LXGW WenKai TC",serif;flex:none;margin:auto 0;padding:20px 26px}.arp.slv .fin{text-align:left;font-size:15px;opacity:.8;border-top:1px dashed #1f121688;padding-top:8px}
+.ls #arc:has(.gp_){padding:26px 60px 18px;align-items:center}.gp_{flex:none!important;image-rendering:pixelated}.gp_+.arb{width:300px}
+.bgv.wal{width:840px;height:399px;background:url(%wallet%) 0 0/840px 399px no-repeat}.wal>*,.wl>*{position:absolute}.wal>.wl{inset:0}
+.cash{left:27px;top:20px;width:372px;height:110px;overflow:hidden;display:flex;align-items:flex-end;padding-left:6px}.cash i{flex:0 0 118px;height:88px;margin:0 -92px -18px 0;border:2px solid #12090f;background:radial-gradient(circle at 50% 46%,#0003 0 16px,#0000 17px),#8fae86;box-shadow:inset 0 0 0 4px #b9cda2}.cash .k{background-color:#7f9cb8;box-shadow:inset 0 0 0 4px #b3c8d8;height:96px}
+.wal .sum{left:32px;top:146px;margin:0;font-size:24px;color:#f6e3ae;text-shadow:2px 2px 0 #12090f}.wal .sum small{font-size:14px;margin-left:12px}
+.rc{left:32px;top:188px;width:362px;max-height:178px;overflow-y:auto}.rc p{margin:0 0 6px;background:#e9e0c8;color:#231a14;padding:4px 10px;display:flex;justify-content:space-between;gap:8px;font-size:14px;line-height:1.5;box-shadow:3px 3px 0 #0006}.rc .due{background:#e2b2a0}.rc .due span{color:#8a1a18}
+.wal .pwn{left:556px;top:39px;width:135px;height:184px;padding:0;border:0;overflow:hidden;background:url(%us%) 50% 30%/135px 202px}.wal .pwn::after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,#0000 38%,#fff3 38% 46%,#0000 46% 56%,#fff2 56% 60%,#0000 60%),#b98a5a22}.wal .bsay{left:440px;right:20px;bottom:14px;text-shadow:2px 2px 0 #12090f}
+.wal .sis{left:500px;top:290px;height:33px;padding:0 24px;clip-path:inset(0 0 4px 0);background:#e9d7a4;color:#231a14;border:0;font:inherit}.wal :is(.pwn,.sis):is(:hover,:focus-visible){outline:3px solid #ffe2ad}
+/* 抽出來看的照片 */
+.wal .mph{left:50%;top:-8px;translate:-50% 0;z-index:5;width:276px;height:416px;padding:10px 10px 0;background:#efe6d0;border:0;box-shadow:0 0 0 2000px #0a0509b0,6px 8px 0 #0008;rotate:-1.5deg;color:#3a2a22;font:700 20px/1.7 "LXGW WenKai TC",serif;text-align:left;white-space:pre-line;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}.mph canvas,.mph i{width:256px;height:384px;image-rendering:pixelated;display:block}.mph i{background:url(%us%) 0 0/256px 384px}.mph canvas{height:293px}.mph.mo{height:326px;top:36px}.mph.bk{background:#d9c9a6;padding:22px 24px}.mph.mo+.bsay,.mph+.bsay{z-index:6}
+.mph u{position:absolute;left:64px;top:150px;width:138px;height:72px;background:#cf8a5a;color:#2a1512;text-decoration:none;rotate:7deg;padding:6px 12px;box-shadow:3px 3px 0 #0006;font-size:14px;line-height:1.35;clip-path:polygon(0 0,100% 0,100% 100%,6% 100%,3% 80%,7% 60%,3% 40%,6% 20%)}.mph u b{display:block;font-size:20px}.mph u small{display:block;font-size:11px;opacity:.7}
+.ls #arc:has(.sd_)>.arb{position:absolute;right:12px;bottom:26px;width:100px}
+.bgv.nbk{width:720px;height:488px;background:url(%notebk%) 0 0/720px 488px no-repeat}.nbk nav button{position:absolute;top:0;height:25px;width:90px;padding:0;border:0;background:none;color:#231a14;font:inherit;font-size:14px;line-height:22px;left:151px;opacity:.72}.nbk nav button:nth-child(2){left:321px;width:88px}.nbk nav button:nth-child(3){left:486px;width:91px}.nbk nav :is([aria-pressed=true],:hover){opacity:1;text-decoration:underline 2px;text-underline-offset:3px}
+.nbk .pg{position:absolute;left:80px;top:85px;width:606px;height:376px;overflow:hidden auto;font:700 17px/31.3px "LXGW WenKai TC",serif;color:#2b3350;background:none;padding:0;filter:none;box-shadow:none}.nbk .pg>*{margin:0;line-height:31.3px}.nbk h3{font:inherit;color:#8a1a18;break-after:avoid}.nbk p{margin:0;break-inside:avoid}.nbk :is(.p1,.p2){columns:2;column-gap:22px}.nbk .td{list-style:none;padding:0}.nbk .td li{padding-left:28px;position:relative}.nbk .td li::before{content:"";position:absolute;left:2px;top:10px;width:11px;height:11px;border:2px solid #2b3350}.nbk .td .ok{text-decoration:line-through;opacity:.6}.nbk .mm{break-inside:avoid}.nbk .mm small{display:block;font-size:14px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nbk .mm u{text-decoration:none;border:2px solid #b3200f;border-radius:50%/60%;padding:1px 9px}.nbk .mm i{margin:0 6px;color:#b3200f;font-style:normal}
+.bgv.tbk{width:704px;height:470px;background:url(%telbk%) 0 0/704px 470px no-repeat;color:#231a14}.tbk section{position:absolute;left:66px;top:50px;width:259px}.tbk section+section{left:380px;width:257px}.tbk :is(h2,p,li){margin:0;height:30.15px;font:700 17px/30.15px "LXGW WenKai TC",serif}.tbk h2{font:900 18px/30.15px "Noto Serif TC",serif;color:#7c2220}.tbk ul{list-style:none;margin:0;padding:0}.tbk li{display:flex;align-items:baseline;gap:8px}.tbk li span{font-size:13px;opacity:.75;flex:1}.tbk li i{font:700 17px/1 ui-monospace,Menlo,monospace}.tbk .old{opacity:.45}
+/* 轉盤電話 */
+.ls #arc:has(.dl){padding:0}.bgv.dl{position:absolute;inset:0;background:url(%phone%) 0 0/960px 540px;image-rendering:pixelated}.ls #arc:has(.dl)>.arb{position:absolute;left:22px;bottom:18px;width:172px}.ls #arc:has(.dl)>.arb button{min-height:44px}
+.dbk{position:absolute;left:80px;top:48px;width:400px;color:#231a14;rotate:-1.75deg;transform-origin:0 0}.dbk h2,.dbk li,.dbk .old{height:33px;line-height:33px;margin:0;padding:0 6px;box-sizing:border-box;border:0}.dbk h2{font-size:19px;font-weight:900;font-family:"Noto Serif TC",serif}.dbk ul{list-style:none;margin:0;padding:0}.dbk li{display:grid;grid-template-columns:4.4em 1fr auto;align-items:baseline;font-size:17px}.dbk li span{font-size:13px;opacity:.8}.dbk li i{font:700 19px/33px ui-monospace,Menlo,monospace}.dbk .old{font-size:16px;opacity:.6}
+
+.dph{position:absolute;left:553px;top:80px;width:300px;height:300px}.dph canvas{position:absolute;inset:0;width:300px;height:300px;image-rendering:pixelated;pointer-events:none}.dpl{position:absolute;inset:10px;border-radius:50%;background:#e9dcb8}.dpl b{position:absolute;margin:-10px;translate:-50% -50%;font:900 23px/1 "Noto Serif TC",serif;color:#231a14}
+.dph button{position:absolute;width:44px;height:44px;min-height:0;padding:0;border:0;background:none;translate:-50% -50%;border-radius:50%;cursor:grab;touch-action:none}.dph button:is(:hover,:focus-visible){outline:3px solid #ffe2ad;outline-offset:-2px}.dph button:active{cursor:grabbing}
+.dstop{position:absolute;left:215px;top:186px;width:74px;height:54px;background:url(%dstop%) 0 0/100% 100%;image-rendering:pixelated;pointer-events:none}.hset{position:absolute;left:214px;top:436px;width:490px;height:98px;background:none;border:0;padding:0;cursor:pointer}
+.dno{position:absolute;left:84px;top:311px;width:396px;margin:0;font:700 25px/34px "LXGW WenKai TC",cursive;color:#7c2220;letter-spacing:5px;rotate:-1.75deg;transform-origin:0 0;text-align:right}.dtx{position:absolute;left:24px;top:366px;max-width:470px;padding:6px 12px;background:#12090fe0;color:#efe0c4;font-size:17px;line-height:1.5;white-space:pre-line;z-index:1;pointer-events:none}.dtx:empty{display:none}
+/* 桌上其他點得到的東西 */
+.ls .xo{position:absolute;z-index:19;min-height:0;padding:0;border:0;background:none;cursor:pointer}.ls .xo[hidden]{display:none}.ls .xo:focus-visible,.ls #dwb:focus-visible{outline:0}
+/* 描邊照東西的外形，圖在 mkset.py 畫 */
+.ls #game:not(.nohl) :is(.xo:not(#xo-off),#dwb):is(:hover,:focus-visible,.hov),.ls #game.all:not(.nohl) :is(.xo:not(#xo-off),#dwb){background:url(%hl%) var(--hx) var(--hy)/960px 540px no-repeat!important;image-rendering:pixelated}
+.ls #game:not(.nohl) #xo-off:is(:hover,:focus-visible,.hov),.ls #game.all:not(.nohl) #xo-off{outline:2px solid #ffe2ad;outline-offset:0}
+.ls #xo-off{transform:skewY(-6deg)}.ls #xo-off{background:radial-gradient(circle at 30% 25%,#2a2433,#0c0910 60%);border-radius:26px/20px;box-shadow:inset 0 0 0 4px #0a0509}.ls #game.tvo #lfr,.ls #game.tvo #glow,.ls #game.tvo #rigGlow{opacity:0!important}
+.dtx.mur{color:#e6c566}.ls #game.tvo #ost{visibility:hidden}
+/* 紙放在層板上：縮成小張 */
+.ls :is(.fm,#cardbox,#nb).mini,.ls :is(.fm,#cardbox,#nb).mini *{visibility:hidden!important;pointer-events:none!important}
+.ls #shelf>button:not(#dwb){touch-action:none;cursor:grab}.ls #shelf>button:not(#dwb):active{cursor:grabbing}.ls #nb.bk0{transition:translate .18s steps(4)}
+/* 牆上的接線盒、紙條、插座在層板上的東西後面 */
+.ls :is(#xo-box,#xo-nts,#xo-out){z-index:2}
+
+/* 門口那面牆 */
+.ls #turn #dr{margin-top:-29px!important}.ls #turn.pk #dr{margin-top:-30px!important}
+.ls #turn #drn{position:absolute;left:0;top:0;width:960px;height:540px;margin:0!important;image-rendering:pixelated;pointer-events:none}.ls #turn.pk #drn{display:none}
+.ls :is(#ctb,#ctm){translate:28px 40px}
+/* 層板的東西拖離層板、收進公事包 */
+#flt{position:fixed;z-index:940;width:144px;height:144px;image-rendering:pixelated;pointer-events:none;filter:drop-shadow(5px 7px 0 #0007)}#flt[hidden]{display:none}.shf{width:144px;height:144px;margin:-36px -32px -28px;image-rendering:pixelated;display:block;filter:drop-shadow(4px 5px 0 #0008);pointer-events:none}.bag .slots button:has(.shf){width:80px;height:80px}.bag .slots button:is(:hover,:focus-visible) .shf{filter:drop-shadow(2px 0 0 #ffe2ad) drop-shadow(-2px 0 0 #ffe2ad) drop-shadow(0 2px 0 #ffe2ad) drop-shadow(0 -2px 0 #ffe2ad)}
+.bk_{margin-left:14px;min-height:0;height:28px;padding:0 12px;border:0;background:#e9d7a4;color:#231a14;font:inherit;font-size:15px;clip-path:polygon(0 0,100% 0,100% 85%,97% 100%,0 100%)}.bk_:is(:hover,:focus-visible){background:#fff0c4}
+.bag .bsay:has(.bk_){pointer-events:auto;z-index:3}
+/* 拿著印章的時候，層板和電視上面的東西還是拿得到 */
+.ls #stpad{clip-path:inset(117px 0 0 0)}
+/* 點電視畫面看仔細 */
+.ls #glass{cursor:zoom-in}#ring{position:absolute;inset:0;pointer-events:none;z-index:3}#ring[hidden]{display:none}
+.ls #over #page h1>.en{right:-50px;font-size:16.5px}
+/* 打卡：整頁 */
+.ls #over #page.pun>canvas{position:absolute!important;inset:0;width:960px!important;height:540px!important;object-fit:fill;image-rendering:pixelated}.ls #over #page.pun{position:relative}
+.ls #over #page.pun>section{position:absolute!important;left:448px!important;top:0!important;width:512px;background:none;box-shadow:none;padding:48px 34px 96px 18px!important}.ls #over #page.pun h1{display:none}.pun #pl{text-shadow:2px 2px 0 #160a16}
+.pun .pcd{cursor:pointer;padding:12px 16px 12px;box-shadow:5px 6px 0 #0a0509aa}.pun .pcd:hover{outline:3px solid #ffe2ad}.pun .pcd header{font-size:14px}.pun .pcd th,.pun .pcd td{height:30px;font-size:15px}.pun .pcd b{font-size:20px}.pun .pcd .pn{font-size:13px}.pun:has(#pun[disabled]) :is(.pcd,.slo){pointer-events:none;outline:0}
+.pun .sal{text-shadow:1px 1px 0 #160a16}.ls .slo{position:absolute;left:208px;top:288px;width:184px;height:116px;min-height:0;padding:0;border:0;background:none;cursor:pointer}.slo:is(:hover,:focus-visible){outline:3px solid #ffe2ad}
+.ls #over #page.fly :is(section,.bd){overflow:visible!important}.ls #over #page.fly{overflow:hidden}
+.ls #over #page.pun.out>section{padding-top:34px!important}.pun.out .pcd{padding:9px 16px}.pun.out .pcd :is(th,td){height:26px}
+/* 公事包：使用正俯視素材，上蓋是夾層，下方才是隨身物品槽。 */
+.ls #arc:has(.bgv.bag){padding:0;align-items:center;justify-content:center}
+.ls #arc:has(.bgv.bag)>.arb{position:absolute;right:12px;bottom:16px;width:92px;z-index:4}
+.ls #arc:has(.bgv.bag)>.arb button{min-height:42px;padding:0 4px;font-size:15px}
+.ls .bgv.bag{flex:none;width:840px;height:500px;display:block;padding:0;border:0;box-shadow:none;background:url(%casein%) 0 0/100% 100% no-repeat;image-rendering:pixelated}
+.ls .bag .slots{position:absolute;left:124px;top:268px;width:590px;height:171px;margin:0;background:none;box-shadow:none}
+.ls .bag .slots button svg{width:74px;height:74px}
+.ls .bag .lin{position:absolute;left:124px;top:42px;width:590px;height:193px;margin:0;background:none;box-shadow:none}
+.ls .bag .seam{inset:0;height:auto;background:none;box-shadow:none}
+.ls .bag .seam::before,.ls .bag .seam::after{display:none}
+.ls .bag .lin.op{background:#101c18e8;box-shadow:inset 4px 5px 0 #0009}
+.ls .bag .op .seam{inset:auto 0 0;height:28px;background:#31463e;border-top:2px dashed #b69b63;z-index:9}
+.ls .bag .op .seam::after{content:"";display:block;position:absolute;left:calc(50% - 16px);top:9px;width:32px;height:3px;background:#c9b58a;rotate:0}
+.ls .bag .pps{inset:8px 10px 32px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px;overflow:auto;padding:4px}
+.ls .bag .pps button{position:relative;inset:auto;flex:0 0 calc((100% - 12px)/3);height:64px;min-width:0;padding:5px 8px;rotate:0;text-align:left;overflow:hidden}
+.ls .bag .pps button:is(:hover,:focus-visible){translate:0 -2px}
+.ls .bag .bsay{left:100px;right:100px;bottom:1px;text-shadow:1px 2px #12090f;background:#12090fb0;z-index:3}
+.ls .bag .bsay:empty{display:none}
+/* 回家：先以整頁玄關呈現，再進入原本媽媽的對話。 */
+.ls #over #page:has(#homeenter){position:relative;width:960px!important;height:540px!important;max-width:none!important;overflow:hidden;background:#160c16}
+.ls #over #page:has(#homeenter)>canvas{position:absolute!important;inset:0!important;width:960px!important;height:540px!important;min-height:0!important;object-fit:fill!important;object-position:0 0!important;image-rendering:pixelated;cursor:pointer;margin:0!important;transform:none!important}
+.ls #over #page:has(#homeenter)>section{position:absolute!important;left:auto!important;right:22px!important;top:auto!important;bottom:20px!important;inset:auto 22px 20px auto!important;width:140px!important;height:auto!important;max-height:none!important;min-height:0!important;padding:0!important;background:none!important;box-shadow:none!important;display:block!important;pointer-events:none}
+.ls #over #page:has(#homeenter)>section>.bd{display:none!important}
+.ls #over #page:has(#homeenter)>section>.ft{position:static!important;margin:0;padding:0;display:block!important}
+.ls #over #page #homeenter{width:140px;min-height:44px;margin:0;padding:10px 12px;pointer-events:auto;background:#efe1c3;color:#281825;clip-path:none;border:2px solid #25141b;box-shadow:3px 4px #100810;font-size:19px}
+.ls #over #page #homeenter:is(:hover,:focus-visible){background:#fff0d0;outline:2px solid #c78f47}
+/* 打卡機重繪：獨立出勤卡素材，保留所有動態文字及印卡流程 */
+.ls #over #page.pun .pcd{box-sizing:border-box;width:236px;min-height:294px;max-width:100%;margin:4px auto 12px;padding:18px 17px 18px;background:transparent url(%pcard%) center/100% 100% no-repeat;color:#35201b;rotate:0deg;box-shadow:4px 6px 0 #09050988;image-rendering:pixelated}
+.ls #over #page.pun .pcd header{display:grid;gap:4px;text-align:center;padding:0 0 7px;border-bottom:2px solid #963a29;color:#592e22}
+.ls #over #page.pun .pcd header span:first-child{font:900 16px/1.25 "Noto Serif TC",serif;letter-spacing:.5px}
+.ls #over #page.pun .pcd header span:last-child{font:700 12px/1.2 "Noto Serif TC",serif;letter-spacing:.1px}
+.ls #over #page.pun .pcd table{margin:6px 0 0;border:1px solid #96533b;width:100%;table-layout:fixed}
+.ls #over #page.pun .pcd th,.ls #over #page.pun .pcd td{height:24px;font-size:12px;color:#563224;border:1px solid #96533b99}
+.ls #over #page.pun .pcd tr:first-child th{color:#84372b;background:#b95b3714;font-weight:900}
+.ls #over #page.pun .pcd th:first-child{width:32%}
+.ls #over #page.pun .pcd b{font-size:16px;color:#493e5d;letter-spacing:0}
+.ls #over #page.pun .pcd .on{background:#aa4a2320}
+.ls #over #page.pun .pcd .pn{font:700 10.5px/1.32 "Noto Serif TC",serif;margin:8px 1px 0;color:#6a3e2b;text-shadow:none;letter-spacing:0}
+.ls #over #page.pun.out .pcd{min-height:270px}
+/* 打卡排版修正：獨立點擊區、窄紙卡與機械色帶印字 */
+.ls #over #page.pun{width:960px!important;height:540px!important;max-width:none!important}
+.ls #over #page.pun>canvas{margin:0!important;left:0!important;top:0!important;right:auto!important;bottom:auto!important;object-position:0 0!important;transform:none!important}
+.ls #over #page.pun>.slo{position:absolute!important;left:263px!important;top:296px!important;width:154px!important;max-width:154px!important;min-width:0!important;height:36px!important;min-height:0!important;max-height:36px!important;box-sizing:border-box!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;z-index:2}
+.ls #over #page.pun>.slo:is(:hover,:focus-visible){outline:2px solid #e7c98a;outline-offset:0}
+.ls #over #page.pun:has(#pun[disabled])>.slo{outline:none;pointer-events:none}
+.ls #over #page.pun .pcd,.ls #over #page.pun.out .pcd{width:201px;min-height:265px;padding:18px 13px 20px;margin:6px auto 7px}
+.ls #over #page.pun .pcd header span:first-child{font-size:14px;letter-spacing:0}
+.ls #over #page.pun .pcd header span:last-child{font-size:11px}
+.ls #over #page.pun .pcd b{font:700 16px/1 "Courier New",Courier,monospace;letter-spacing:-.65px;color:#382e35;text-shadow:.35px .25px 0 #382e3544;font-variant-numeric:tabular-nums}
+.ls #over #page.pun .punch-rule{font:600 13px/1.45 "Noto Serif TC",serif;color:#c0a98e;text-shadow:1px 1px 0 #160a16;margin:6px auto 4px;max-width:360px;text-align:left}
+/* 字離打卡鐘遠一點；卡片抬頭兩行置中 */
+.ls #over #page.pun>section{left:462px!important;width:498px}.ls #over #page.pun .pcd header{justify-content:stretch}
+/* 下班多了結算那幾行：卡片矮一點，最長的一夜也放得下 */
+.ls #over #page.pun.out .pcd{min-height:0;padding:14px 13px 13px;margin:2px auto 4px}.ls #over #page.pun.out .pcd :is(th,td){height:22px}.ls #over #page.pun.out .pcd table{margin-top:4px}
