@@ -3317,7 +3317,7 @@ function wav(a){const b=new DataView(new ArrayBuffer(44+a.length*2)),w=(o,t)=>[.
  for(let i=0;i<a.length;i++)b.setInt16(44+i*2,Math.round(a[i]*32767),true);let t='';const u=new Uint8Array(b.buffer);for(let i=0;i<u.length;i++)t+=String.fromCharCode(u[i]);return'data:audio/wav;base64,'+btoa(t)}
 const snd=new Audio(),SRC={};snd.preload='auto';snd.setAttribute('playsinline','');let unlocked=0;
 const load=k=>{const v=k=='p'?'bp':'bk';SRC[v]=SRC[v]||wav(makeThunk(44100,v,'重',.9));if(snd.dataset.v!=v){snd.dataset.v=v;snd.src=SRC[v]}};
-function unlock(){if(unlocked)return;unlocked=1;load('k');snd.muted=true;const q=snd.play();if(q)q.then(()=>{if(!snd.want){snd.pause();snd.currentTime=0}snd.muted=false},()=>{snd.muted=false;unlocked=0})}
+function unlock(){if(unlocked)return;unlocked=1;/* 第一次只放一段空白來開聲音，不能拿蓋章聲去放：有些瀏覽器靜音擋不住，拿起章就聽得到 */snd.src=wav(new Float32Array(2205));snd.dataset.v='';snd.muted=true;const q=snd.play();if(q)q.then(()=>{if(!snd.want){snd.pause();snd.currentTime=0}snd.muted=false},()=>{snd.muted=false;unlocked=0})}
 function boom(k){if(!on||asleep())return;load(k);snd.want=1;snd.muted=false;snd.volume=VOL.a*VOL.s;snd.preservesPitch=snd.webkitPreservesPitch=false;snd.playbackRate=(k=='e'?1.05:1)*(.97+Math.random()*.06);try{snd.currentTime=0}catch(_){}const q=snd.play();if(q)q.catch(()=>{});setTimeout(()=>snd.want=0,500);
  if(bus){const t=ac.currentTime;bus.gain.setTargetAtTime(.25,t,.01);bus.gain.setTargetAtTime(on?.9:0,t+.5,.08)}}
 // 印子：兩格一塊的粗像素，寬度和章底一樣
