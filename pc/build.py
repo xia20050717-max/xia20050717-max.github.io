@@ -59,13 +59,9 @@ sub("await an(q('.C'),ry(-90,0),150,4);$('pile').className='';await wait(190);",
 sub("if(a**5+b**5>=.97)return false;", "if(LS&&(y<8&&(x<16-1.33*y||x>=224+1.33*y)||y>=H-4&&!(x>=14&&x<40||x>=200&&x<226)))return false;if(a**5+b**5>=.97)return false;")
 # 鑰匙放平在台子上，不掛在正中間
 sub(" r(120,Y+3,2,3,200);if(S.f.key!='gone'){c(121", " if(LS){if(S.f.key!='gone'){p(8,120,Y-1,135,Y-1,135,Y+2,121,Y+2);for(const[o,v]of[[1,8],[0,235]]){c(123.5,Y-2+o,3.6,2.4,v);r(126,Y-3+o,9,2,v);r(130,Y-1+o,1.6,2,v);r(133,Y-1+o,1.6,2,v)}c(123.5,Y-2,1.5,1,30)}}else{r(120,Y+3,2,3,200)}if(!LS&&S.f.key!='gone'){c(121")
-# 轉頭：平平地轉過去，不晃、不過頭
-sub("T=still?1:1350;wallArt();", "T=still?1:LS?450:1350,w0=0;wallArt();")
-sub("*Math.PI)*9;for(const[i,l]of E3)", "*Math.PI)*(LS?0:9);for(const[i,l]of E3)")
-sub("if(k>.8)e+=Math.sin((k-.8)/.2*Math.PI)*.007;", "if(LS)e=1-(1-k)**3;else if(k>.8)e+=Math.sin((k-.8)/.2*Math.PI)*.007;")
-# 桌面往左、門口從右邊滑進來；門口那層走得快一點，看起來比較近
-sub("E3=[['game',0],['wall',100],['turn',172]]", "E3=LS?[['game',0,94],['turn',100,100]]:[['game',0,172],['wall',100,172],['turn',172,172]]")
-sub("for(const[i,l]of E3)$(i).style.transform=`translate3d(${((l-172*q)*W)", "for(const[i,l,m]of E3)$(i).style.transform=`translate3d(${((l-m*q)*W)")
+# 轉頭：窗戶、桌子、門口接成一圈，見 land.js 的 spin
+sub("function pan(to,done){const B", "function pan(to,done){if(LS){const B=document.body,U=$('turn');U.classList.remove('up','ta','pk');B.classList.add('pan');return LSP.spin(1,to,U,()=>{B.classList.remove('pan');B.classList.toggle('turn',!!to);if(to)U.classList.add('up');done()})}const B")
+sub(" lastF=-1e4;set(to?0:1);const go=n=>", " lastF=-1e4;if(LS){set(1);WL.style.transform='';return LSP.spin(-1,to,D,()=>{B.classList.remove('panl');PB.style.opacity='';done()})}set(to?0:1);const go=n=>")
 # 貓眼：從門板推進去，看完退回門前
 sub("$('pk').onclick=()=>cut(()=>{", "$('pk').onclick=()=>(LS?LSP.peek:cut)(()=>{")
 sub("'<h2>貓眼</h2><p id=\"tk\"></p><button id=\"op\">開門</button>'", "'<h2>貓眼</h2><p id=\"tk\"></p>'+(LS?'<button id=\"ub\">退後一步</button>':'<button id=\"op\">開門</button>')")
@@ -84,7 +80,6 @@ sub("/*CUT*/", "if(LS&&LSP.fade(()=>{cs=2;try{while(cq.length)cq.shift()()}final
 # 教學放在左邊固定的一欄
 sub("B.hidden=true;$('desk').append(B);", "B.hidden=true;(LS?$('game'):$('desk')).append(B);")
 sub("const tuNb=(h,k)=>{", "const tuNb=(h,k)=>{if(LS)h=0;")
-sub(" to?run():setTimeout(run,still?1:280)}", " to&&!w0?run():setTimeout(run,still?1:to?w0:280)}")
 # 傳真：紙一有聲音就看得到，聲音晚多少（藍牙耳機）畫面就跟著晚多少
 sub("let h=0,n=0;\n const fin=", "const lag=LS&&ac?Math.min(400,1e3*(ac.outputLatency||ac.baseLatency||0)):0;let h=LS?38:0,n=0;if(LS)for(const a of[0,.17,.34,.5,.67,.84,1.05,1.45,1.75])setTimeout(()=>F.hidden||faxArt(a*100|0),a*1e3+lag);\n const fin=")
 sub("h+=n%9==0?0:H>240?17:10;faxArt(n);if(n%9)hiss(.07,.2,n%2?2300:1700,0,'bandpass');else tone(70,.09,.2,'sine',50);P.style.height=Math.min(h,mx)+'px';P.firstElementChild.style.translate=`${n%2?.8:-.8}px 0`;", "h+=n%9==0?0:H>240?17:10;if(n%9)hiss(.07,.2,n%2?2300:1700,0,'bandpass');else tone(70,.09,.2,'sine',50);{const N=n,Z=h,f=()=>{faxArt(N);P.style.height=Math.min(Z,mx)+'px';P.firstElementChild.style.translate=`${N%2?.8:-.8}px 0`};lag>12?setTimeout(f,lag):f()}")

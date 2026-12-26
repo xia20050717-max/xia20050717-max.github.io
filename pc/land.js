@@ -38,6 +38,36 @@ async function unpeek(f){if(pzb)return;if(!pz||still)return f();pzb=1;lock();awa
 const FINE=[48,32,20,12,7,4],mz=document.createElement('canvas'),mt=document.createElement('canvas');mz.id='mzk';mz.width=554;mz.height=600;mz.hidden=true;$('turn').append(mz);
 function grain(L,ms,keep){return new Promise(ok=>{const d=$('dr'),x=mz.getContext('2d'),q=mt.getContext('2d'),s0=performance.now();mz.hidden=false;const go=()=>{const i=(performance.now()-s0)/ms|0;if(i>=L.length||!$('turn').classList.contains('pk')){if(!keep)mz.hidden=true;return ok()}
  const b=L[i],w=Math.ceil(554/b),h=Math.ceil(600/b);mt.width=w;mt.height=h;q.imageSmoothingQuality='high';q.drawImage(d,0,0,w,h);x.imageSmoothingEnabled=false;x.clearRect(0,0,554,600);x.drawImage(mt,0,0,w*b,h*b);requestAnimationFrame(go)};go()})}
+// ── 轉頭：窗戶、桌子、門口是三面牆，人坐在中間，每一面差 60 度，邊緣剛好接在一起。
+// 滑鼠靠到邊緣就一直轉，離開邊緣時轉不到一半會回桌前，過了一半就轉到底。鍵盤和三角形一次轉到底；手指從邊緣往內滑，畫面跟著手指走；手把推右搖桿 ──
+const DST=480/Math.tan(Math.PI/6),RD=Math.PI/180,EDGE=30;let T=null,Q=0,HOLD='',mX=480,mY=270,armed=1,dwell=0,ST=0,sArm=1,fin_=null;
+const face=(e,o,a,s)=>{e.style.transformOrigin=o;e.style.transform=Math.abs(a)>59.5?'translate(-4000px,0)':`scale(${s.toFixed(4)}) perspective(${DST.toFixed(1)}px) translateZ(${DST.toFixed(1)}px) rotateY(${a.toFixed(3)}deg) translateZ(${-DST.toFixed(1)}px)`};
+// 轉到牆角時牆比較遠，上下會露出黑邊，所以中途往前靠一點
+const aim=q=>{const y=T.dir*60*q,s=Math.cos((30-Math.abs(y))*RD)/Math.cos(30*RD);face(G,'480px 270px',y,s);face(T.el,T.dir<0?'500px 290px':'480px 270px',y-T.dir*60,s)};
+const zone=(m=0)=>mX<EDGE+m?-1:mX>960-EDGE-m&&mX<=960?1:0;
+function spin(dir,to,el,fin){T={dir,to,el,fin,src:to?HOLD:'',q:to?0:Q,v:0,goal:to?1:0,t:performance.now()};HOLD='';T.a=T.q;T.t0=T.t;document.body.classList.add('spin');if(dir<0)el.style.clipPath='inset(0 20px)';
+ if(still||T.q==T.goal)return end_();aim(T.q);requestAnimationFrame(turn_)}
+function end_(){const t=T;Q=t.goal;T=null;document.body.classList.remove('spin');for(const e of[G,t.el])e.style.transform=e.style.transformOrigin='';t.el.style.clipPath='';t.fin();if(t.to&&!Q)(t.dir<0?$('wx'):$('bk2'))?.click()}
+const settle=(g,n=performance.now())=>{T.src='';T.goal=g;T.a=T.q;T.t0=n;T.soft=1};
+function turn_(n){if(!T)return;const dt=Math.min(.04,Math.max(0,(n-T.t)/1e3));T.t=n;
+ if(T.src=='drag')T.q=Math.max(0,Math.min(1,fin_?fin_.d/420:0));
+ else if(T.src){const p=T.src=='pad'?(Math.sign(ST)==T.dir?Math.abs(ST):0):zone(26)==T.dir?.55+.45*Math.min(1,(T.dir<0?EDGE-mX:mX-960+EDGE)/EDGE):0;
+  if(p<.2)settle(T.q<.5?0:1,n);else{T.v+=(p*1.75-T.v)*Math.min(1,dt*8);T.q=Math.min(1,T.q+T.v*dt);if(T.q==1){T.goal=1;return end_()}}}
+ else{const D=T.soft?Math.max(180,560*Math.abs(T.goal-T.a)):600,k=Math.min(1,(n-T.t0)/D),e=T.soft?1-(1-k)**2:k*k*(3-2*k);T.q=T.a+(T.goal-T.a)*e;if(k>=1){T.q=T.goal;return end_()}}
+ aim(T.q);requestAnimationFrame(turn_)}
+// 手上拿著印章、拖著紙、正在核對，或滑鼠停在點得到的東西上，都不轉
+const calm=()=>!T&&!P0()&&!document.querySelector('.hold,.drag,dialog[open]')&&!CK.on;
+const over_=()=>{const e=document.elementFromPoint(mX,mY);return!!e&&!e.closest('#lk,#dk2,#wx,#bk2')&&!!e.closest('button,a,input,[role=button],[data-k],.sp,.fm,#cardbox,#ad,#adT')};
+function go_(z,src){if($('win')){if(z>0)win_()}else if($('bk2')){if(z<0&&!pzb)$('bk2').click()}else if(!turned){HOLD=src;z<0?win_():door_();HOLD=''}}
+const edge=()=>{const z=zone();if(!z){armed=1;window.clearTimeout(dwell);dwell=0;return}if(dwell||!armed||still||!PCS?.O.e)return;dwell=window.setTimeout(()=>{dwell=0;if(zone()==z&&armed&&calm()&&!over_()){armed=0;go_(z,'mouse')}},150)};
+addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||!e.isTrusted)return;mX=e.clientX;mY=e.clientY;if(e.buttons){window.clearTimeout(dwell);dwell=0;return}edge()},{passive:true,capture:true});
+document.documentElement.addEventListener('pointerleave',()=>{window.clearTimeout(dwell);dwell=0});
+// 視窗比較寬時，左右會有黑邊；滑鼠停在黑邊上也算靠邊
+try{const f=window.frameElement,d=f&&window.parent.document;if(d)d.addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||e.buttons||e.target==f)return;const r=f.getBoundingClientRect();if(e.clientX<=r.left+1)mX=0;else if(e.clientX>=r.right-1&&innerWidth<=962)mX=959;else return;mY=270;edge()},{passive:true})}catch(e){}
+addEventListener('pointerdown',e=>{if(T&&T.src=='mouse')settle(1);else if(e.pointerType=='touch'&&e.isTrusted&&e.isPrimary){mX=e.clientX;mY=e.clientY;const z=zone(18);fin_=z&&calm()&&!over_()?{z,x:mX,d:0,id:e.pointerId,on:0}:null}},{passive:true,capture:true});
+addEventListener('pointermove',e=>{if(!fin_||e.pointerId!=fin_.id)return;const f=fin_,d=(f.x-e.clientX)*f.z;f.up=d>f.d+.5||d>=f.d&&f.up;f.d=d;if(!f.on&&d>14){f.on=1;go_(f.z,'drag')}},{passive:true,capture:true});
+for(const k of['pointerup','pointercancel'])addEventListener(k,e=>{if(!fin_||e.pointerId!=fin_.id)return;if(T&&T.src=='drag')settle(T.q>.5||T.q>.12&&fin_.up?1:0);fin_=null},{passive:true,capture:true});
+const stick=v=>{ST=v;if(Math.abs(v)<.2)sArm=1;else if(sArm&&Math.abs(v)>.3&&calm()){sArm=0;go_(Math.sign(v),still?'':'pad')}};
 // ── 沒有人按鈴也可以走到門口，從貓眼看走廊 ──
 const dk=document.createElement('button');dk.id='dk2';dk.type='button';dk.setAttribute('aria-label','轉頭看門口');dk.onclick=()=>door_();G.append(dk);
 // 滑鼠靠近左右邊緣才浮出三角形；手上拿著東西的時候不出來
@@ -132,7 +162,7 @@ function lift(cv,m){if(G.classList.contains('nohl'))return;const L=[...document.
 // 按住 Q：這一頁能點的全部描邊。藏著的線索不算
 const all_=v=>{all=v;G.classList.toggle('all',v)};
 addEventListener('keydown',e=>{if(e.key.toLowerCase()=='q'&&!e.repeat&&!e.target.closest?.('input,textarea'))all_(true)});addEventListener('keyup',e=>{if(e.key.toLowerCase()=='q')all_(false)});addEventListener('blur',()=>all_(false));
-VO.chen=[132,56];return{ledge,peek,unpeek,lens,fade,pile,letter,ev,slot,meet,win:win_}})();
+VO.chen=[132,56];return{ledge,spin,stick,peek,unpeek,lens,fade,pile,letter,ev,slot,meet,win:win_}})();
 // ── 前情提要：昨晚的播出紀錄，今天發生的事，阿寧的電話。每夜一張圖（GPT 畫的灰階圖，這裡上四色網點） ──
 {const o=intro,WD={p:'播出',k:'駁回',e:'改寫'},INK=['','pur','mus','tea','red'],D=270;let seen=-1,ph=0;
  const IM={},SRC=%DAY%;for(const k in SRC){IM[k]=new Image();IM[k].src=SRC[k]}

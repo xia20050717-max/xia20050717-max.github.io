@@ -29,12 +29,13 @@ function rumble(p,ms){if(!on||!PCS.O.r)return;const g=pick_();g?.vibrationActuat
 let cur=-1;const pick_=()=>{let L=[];try{L=[...navigator.getGamepads()].filter(g=>g&&g.connected&&g.mapping=='standard')}catch(e){}const act=L.find(g=>g.index!=cur&&g.buttons.some(b=>b.pressed));if(act)cur=act.index;return L.find(g=>g.index==cur)||L[0]};
 const dz=(a,b)=>{const m=Math.hypot(a,b);if(m<.18)return[0,0];const k=Math.min(1,(m-.18)/.78)**1.7/m;return[a*k,b*k]};
 function tick(t){W.requestAnimationFrame(tick);const dt=Math.min(50,t-last);last=t;const G=pick_();if(!G||document.hidden){if(was.length){was=[];up_(1)}return}
- ps=/054c|sony|dualsense|dualshock|playstation/i.test(G.id);const B=G.buttons.map(b=>b.pressed),[ax,ay]=dz(G.axes[0]||0,G.axes[1]||0),[,ry]=dz(0,G.axes[3]||0);
- if(ax||ay||ry||B.some((b,i)=>b&&!was[i])){if(!on){show();put()}}
+ ps=/054c|sony|dualsense|dualshock|playstation/i.test(G.id);const B=G.buttons.map(b=>b.pressed),[ax,ay]=dz(G.axes[0]||0,G.axes[1]||0),[,ry]=dz(0,G.axes[3]||0),rx=G.axes[2]||0;
+ if(ax||ay||ry||Math.abs(rx)>.3||B.some((b,i)=>b&&!was[i])){if(!on){show();put()}}
  if(!on){was=B;return}raise();
  if(ax||ay){const v=(!dn&&hot_(at())?.3:.62)*dt;x+=ax*v;y+=ay*v;move()}
  B.forEach((b,i)=>{if(b&&!was[i]){press(i);if(i>11)rep=t+380}else if(!b&&was[i]&&i==0)up_()});
  for(let i=12;i<16;i++)if(B[i]&&was[i]&&t>rep){rep=t+140;dpad(i)}
+ if(!dn)LSP.stick(rx);
  if(ry){const s=scr();if(s)s.scrollTop+=ry*dt*.7}
  was=B;const k=$('lk')?.firstChild;if(k&&k.textContent!=name('Y'))k.textContent=name('Y')}
 W.requestAnimationFrame(tick);

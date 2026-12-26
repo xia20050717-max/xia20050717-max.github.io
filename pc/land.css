@@ -276,3 +276,5 @@
 .ls #evo{position:absolute;z-index:9;left:440px;top:236px;width:128px;height:92px;padding:0;margin:0;border:0;background:none;box-shadow:none;min-height:0;cursor:pointer;pointer-events:auto;rotate:-4deg;clip-path:none}.ls #evo canvas{width:128px;height:92px;image-rendering:pixelated;filter:drop-shadow(4px 5px 0 #12081299);display:block}
 .ls #evo.e-report{left:520px;top:210px;rotate:3deg}.ls #evo.e-tape{left:400px;top:270px;rotate:7deg}
 .ls #evo.e-tomorrow{left:34px;top:78px;width:200px;height:112px;rotate:none;transform:skewY(-6deg);outline:3px solid #8fe08a;animation:evb 1s steps(2) infinite}@keyframes evb{50%{outline-color:#0000}}
+/* 轉頭：轉的時候三角形收起來；窗邊和門口也能從邊緣滑回來 */
+.ls .spin :is(#lk,#dk2,#wx,#bk2){visibility:hidden}.ls #wall{display:none}html.ls,.ls :is(body,#game,#wld,#win,#turn){touch-action:none}.ls .spin :is(#game,#win,#turn){will-change:transform;backface-visibility:hidden}
