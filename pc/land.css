@@ -156,3 +156,6 @@
 .ls #film.cat #fh{left:28px;top:20px;padding:0;background:none;writing-mode:vertical-rl;font-size:20px}
 .ls #film.cat #fc{left:89px;right:89px;top:444px;bottom:auto;padding:0;background:none;font-size:18px;line-height:25px}
 .ls #film.cat #fd{bottom:9px}.ls #film.cat button{right:10px;top:16px}
+/* 蓋完章低著頭也看得到四條狀態；其他時候還是要抬頭才看得到 */
+.ls #game:not(.isup):has(#next:not([hidden])) #top{top:938px;left:262px;width:436px;padding:8px 14px 12px;background:#160c16e8;grid-template-columns:repeat(4,1fr)!important}
+.ls #game:not(.isup):has(#next:not([hidden])) #top>:is(#cash,button){display:none}
