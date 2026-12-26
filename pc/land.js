@@ -21,8 +21,8 @@ addEventListener('keydown',e=>{if(e.target.closest?.('input,textarea')||e.metaKe
 const sm=document.createElement('canvas');sm.width=20;sm.height=10;const sx=sm.getContext('2d',{willReadFrequently:true}),BY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
 function glow(){if(document.hidden||!$('over').hidden||turned)return;sx.drawImage($('scr'),0,0,20,10);const d=sx.getImageData(0,0,20,10).data,x=g2.getContext('2d'),im=x.createImageData(320,180),D=im.data;let mx=60,ar=0,ag=0,ab=0,aw=1;
  for(let i=0;i<800;i+=4){const w=Math.max(d[i],d[i+1],d[i+2]);mx=Math.max(mx,w);ar+=d[i]*w;ag+=d[i+1]*w;ab+=d[i+2]*w;aw+=w}const A=[ar/aw,ag/aw,ab/aw],gn=1.15*Math.min(2,235/mx);
- for(let y=18;y<180;y++)for(let i=0;i<320;i++){const dx=Math.max(0,i-93,2-i),dy=Math.max(0,y-114,28-y),e=1-Math.hypot(dx*.8,dy*1.1)/150;if(e<=0||!dx&&!dy)continue;// 正前方看得出畫面的顏色分布，旁邊只剩整片的光
-  const a=Math.max(0,Math.min(19,(i-4)/89*19|0)),o=(Math.max(0,9-(dy/5|0))*20+a)*4,k=dy>0&&i<102?.6:0,r_=Math.max(A[0]*.6,d[o]*k+A[0]*(1-k)),g_=Math.max(A[1]*.6,d[o+1]*k+A[1]*(1-k)),b_=Math.max(A[2]*.6,d[o+2]*k+A[2]*(1-k)),m=Math.max(r_,g_,b_),v=(m/255)**1.1*e**1.5*gn*15,z=BY[(y&3)*4+(i&3)];if(v<=z+.5)continue;const n=(y*320+i)*4,q=Math.min(1.5,215/(m+20));D[n]=r_*q;D[n+1]=g_*q;D[n+2]=b_*q;D[n+3]=v>z+7?180:110}
+ for(let y=18;y<180;y++)for(let i=0;i<320;i++){const dx=Math.max(0,i-82,2-i),dy=Math.max(0,y-100,25-y),e=1-Math.hypot(dx*.8,dy*1.1)/150;if(e<=0||!dx&&!dy)continue;// 正前方看得出畫面的顏色分布，旁邊只剩整片的光
+  const a=Math.max(0,Math.min(19,(i-4)/79*19|0)),o=(Math.max(0,9-(dy/5|0))*20+a)*4,k=dy>0&&i<90?.6:0,r_=Math.max(A[0]*.6,d[o]*k+A[0]*(1-k)),g_=Math.max(A[1]*.6,d[o+1]*k+A[1]*(1-k)),b_=Math.max(A[2]*.6,d[o+2]*k+A[2]*(1-k)),m=Math.max(r_,g_,b_),v=(m/255)**1.1*e**1.5*gn*15,z=BY[(y&3)*4+(i&3)];if(v<=z+.5)continue;const n=(y*320+i)*4,q=Math.min(1.5,215/(m+20));D[n]=r_*q;D[n+1]=g_*q;D[n+2]=b_*q;D[n+3]=v>z+7?180:110}
  x.putImageData(im,0,0)}
 setInterval(glow,120);
 // ── 貓眼：鏡頭從門板推進去，推到洞口跟鏡片一樣大，再換成外面的畫面 ──

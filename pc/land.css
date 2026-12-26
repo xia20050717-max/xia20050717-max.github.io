@@ -153,7 +153,7 @@
 .ls #desk::before{content:"";position:absolute;inset:0;background:url(%set%) 0 0/960px 540px;image-rendering:pixelated;pointer-events:none}
 .ls #glow{left:0;top:0;width:960px;height:540px}
 /* 電視和木台一起往右轉 6 度，螢幕朝著人；頂面、側面和台子在 set.png */
-.ls #game #tv{left:30px;top:90px;width:240px!important;height:150px!important;padding:9px 30px 36px 8px!important;z-index:2;transform:skewY(-6deg);transform-origin:-30px 0}
+.ls #game #tv{left:26px;top:80px;width:212px!important;height:132px!important;padding:8px 26px 34px 7px!important;z-index:2;transform:skewY(-6deg);transform-origin:-26px 0}
 .ls #tv .fd{top:auto!important;bottom:4px!important;padding:1px 7px 2px;font-size:13.5px;line-height:1.25;text-align:left;white-space:nowrap;max-width:158px}.ls #tv .fd span{display:block!important;margin:0;font-size:11px}
 .ls #game #tv #tc{left:10px;bottom:4px}.ls #game #tv #tg{left:auto!important;right:38px!important;bottom:4px}
 .ls #shelf{left:4px;top:314px;height:124px!important;z-index:3;transform:skewY(-6deg) scale(.68);transform-origin:-4px 0}
@@ -232,14 +232,14 @@
 .ls #game #shelf button:not(#dwb)[aria-label="鑰匙"]{left:314px!important;top:74px!important;bottom:auto!important;width:28px!important;height:34px!important}
 .ls #game #shelf button:not(#dwb)[aria-label="收音機"]{left:382px!important;top:20px!important;bottom:auto!important;width:90px!important;height:72px!important}
 .ls #game #shelf button:not(#dwb)[aria-label="時鐘"]{left:490px!important;top:14px!important;bottom:auto!important;width:60px!important;height:52px!important}
-.ls #game #shelf #dwb{left:-312px;top:249px;width:250px;height:66px;transform:skewY(-6deg);transform-origin:-14px 0}
-.ls #slot{left:14px;top:270px;width:250px;height:34px;transform:skewY(-6deg);transform-origin:-14px 0}
+.ls #game #shelf #dwb{left:-314px;top:217px;width:222px;height:58px;transform:skewY(-6deg);transform-origin:-12px 0}
+.ls #slot{left:12px;top:238px;width:222px;height:32px;transform:skewY(-6deg);transform-origin:-12px 0}
 .ls #top{top:2px}
 .ls #fo,.ls #fo.op{top:128px!important;height:404px}.ls #fo .p{height:404px!important}.ls #fo .fm{height:412px!important}
 .ls #cardbox{top:6px!important}
 .ls #nb{top:345px}.ls #tray{top:453px}.ls #slip{top:136px}.ls #form.solo{top:136px}.ls #wom{top:140px}
 /* 電視下緣的兩塊牌子：小字在上、數字在下，才不會疊到 */
-.ls #game #tv .fd{flex-direction:column;align-items:flex-start;gap:0;height:33px;padding:2px 7px 0;font-size:14px;line-height:16px;bottom:2px!important}.ls #game #tv .fd span{font-size:11px;line-height:13px;margin:0}.ls #game #tv #tc{left:6px}.ls #game #tv #tg{right:6px!important}.ls #ost,.ls #game #ost{top:360px}
+.ls #game #tv .fd{flex-direction:column;align-items:flex-start;gap:0;height:33px;padding:2px 7px 0;font-size:14px;line-height:16px;bottom:2px!important}.ls #game #tv .fd span{font-size:11px;line-height:13px;margin:0}.ls #game #tv #tc{left:6px}.ls #game #tv #tg{right:6px!important}.ls #ost,.ls #game #ost{top:316px}
 /* 窗外有動靜：左邊的三角形自己會閃，不用再掛牌子 */
 .ls #wka{display:none!important}
 /* 桌面這一層是透明的，空的地方不擋滑鼠；不然層板上的東西只有上半部有反應 */

@@ -21,7 +21,7 @@ def shade(x, y, k):  # 影子：k 越大越濃，只鋪網點
     if 0 <= x < 480 and 0 <= y < 270 and not px[x, y][3] and BY[(y & 3) * 4 + (x & 3)] < k * 16:
         px[x, y] = (0x0a, 0x05, 0x0c, 255)
 
-L, R, T, F, B = 0, 139, 104, 132, 171  # 台子：左、右、後緣、前緣、落地
+L, R, T, F, B = 0, 123, 92, 116, 150  # 台子：左、右、後緣、前緣、落地
 for y in range(T, F):
     n = (y - T) // 13
     for x in range(L, R):
@@ -29,8 +29,8 @@ for y in range(T, F):
         v = 2.35 + g + .35 * (y - T) / (F - T)
         if (y - T) % 13 == 0: v = .8
         if x == R - 1: v = 3.4
-        if y > 119: v -= max(0, 1.7 - (y - 120) * .3)        # 電視在台子上的影子
-        elif x > 134: v -= max(0, 1.5 - (x - 135) * .4)
+        if y > 106: v -= max(0, 1.7 - (y - 107) * .3)        # 電視在台子上的影子
+        elif x > 118: v -= max(0, 1.5 - (x - 119) * .4)
         tone(x, y, v)
 for x in range(L, R):  # 前緣亮邊、正面
     tone(x, F, 4); tone(x, F + 1, 3)
@@ -51,17 +51,17 @@ def drawer(x0, x1, y0, y1, out=0):  # 一個抽屜的面板；out 是拉出來�
     for x in range(c - 12, c + 12):  # 把手和它的影子
         for y in range(m - 2, m + 1): px[x, y] = (P[4] if y == m - 2 else P[3]) + (255,)
         px[x, m + 1] = P[0] + (255,)
-drawer(7, 132, F + 4, F + 20, 3)
-drawer(7, 132, F + 22, B - 2)
+drawer(6, 117, F + 4, F + 18, 3)
+drawer(6, 117, F + 19, B - 2)
 for x, h in ((16, 3), (32, 4), (48, 2), (52, 2)):  # 上面那個沒關好，夾著一疊紙
     for u in range(x, x + 24 if x < 50 else x + 8):
         for y in range(F + 7 - h, F + 7):
             if u % 11 or y > F + 4: px[u, y] = ((0xec, 0xdf, 0xc2) if y > F + 7 - h else (0xc9, 0xb4, 0x8c)) + (255,)
-for x in range(118, 123):  # 鎖孔
-    for y in range(F + 27, F + 32):
-        if (x - 120) ** 2 + (y - F - 29) ** 2 < 7: px[x, y] = (P[4] if (x, y) != (120, F + 29) and (x, y) != (120, F + 30) else P[0]) + (255,)
-# 電視的頂面和左側面：機身往左後方退。正面由遊戲畫，左上角在 (15, 45)，寬 120、高 75
-X0, Y0, W, H, DX, DY = 15, 45, 120, 75, 10, 17
+for x in range(103, 108):  # 鎖孔
+    for y in range(F + 23, F + 28):
+        if (x - 105) ** 2 + (y - F - 25) ** 2 < 7: px[x, y] = (P[4] if (x, y) != (105, F + 25) and (x, y) != (105, F + 26) else P[0]) + (255,)
+# 電視的頂面和左側面：機身往左後方退。正面由遊戲畫，左上角在 (13, 40)，寬 106、高 66
+X0, Y0, W, H, DX, DY = 13, 40, 106, 66, 9, 15
 for k in range(DY + 1):  # 頂面：一排一排往後退
     y, o = Y0 - k, round(DX * k / DY)
     for x in range(X0 - o, X0 + W - o):
@@ -70,16 +70,16 @@ for k in range(DY + 1):  # 頂面：一排一排往後退
         if k == DY or u == 0: v = 3.2
         if u == W - 1: v = .8
         if k < 2: v = 4 - k
-        if 8 <= k <= 12 and 36 <= u <= 74 and u % 4 < 2: v = .2
+        if 7 <= k <= 11 and 30 <= u <= 62 and u % 4 < 2: v = .2
         tone(x, y, v)
-        if 82 <= u < 104 and 4 <= k <= 14:  # 節目表折起來壓在電視上
-            px[x, y] = P[0] + (255,) if k == 4 else ((0xec, 0xdf, 0xc2) if k % 4 or u < 85 or u > 100 else (0x8d, 0x7a, 0x5c)) + (255,)
+        if 72 <= u < 92 and 4 <= k <= 13:  # 節目表折起來壓在電視上
+            px[x, y] = P[0] + (255,) if k == 4 else ((0xec, 0xdf, 0xc2) if k % 4 or u < 75 or u > 88 else (0x8d, 0x7a, 0x5c)) + (255,)
 for o in range(1, DX + 1):  # 左側面：背光，留三道散熱縫
     x, d = X0 - o, round(DY * o / DX)
     for y in range(Y0 - d + 1, Y0 + H - d):
         v = 1.0 - o * .03 + (rn(y // 9 + 5) - .5) * .3
         if o == DX: v = 1.9
-        if 3 <= o <= 8 and 30 <= y - Y0 + d <= 50 and (y + d) % 6 < 2: v = 0
+        if 3 <= o <= 7 and 26 <= y - Y0 + d <= 44 and (y + d) % 6 < 2: v = 0
         tone(x, y, v)
 for y in range(T, B + 9):  # 整組落在桌上的影子
     for x in range(L, R + 9):
@@ -107,7 +107,7 @@ for y in range(WALL, 270):
         if y == EDGE + 1: v = 3
         if y > EDGE + 1: v = .5
         tone(x, y, v)
-S0 = 142
+S0 = 127
 for y in range(SB, SF + 1):
     for x in range(S0 + max(0, 8 - (y - SB)) if y < ST else S0, 480):
         if y < ST: v = 2.0 + (rn(y * 5 + x // 34) - .5) * .7 + (.3 if y > ST - 3 else 0) - (.9 if y < SB + 2 else 0)
@@ -157,7 +157,7 @@ for a in range(-3, 4):  # 揉掉的紙團
     for b in range(-3, 3):
         if a * a + b * b < 11: dot(300 + a, 52 + b, PAPER[2] if a + b < 0 else PAPER[1] if a + b < 3 else PAPER[0])
 # 電線：電話接到牆上的接線盒；收音機和電視的插頭都插在插座上，電視那條垂得比較低
-cord([(134, 40), (160, 50), (215, 41), (262, 44), (300, 41), (322, 40), (331, 31)], (0x7a, 0x55, 0x48))
+cord([(118, 37), (150, 49), (215, 41), (262, 44), (300, 41), (322, 40), (331, 31)], (0x7a, 0x55, 0x48))
 cord([(216, 52), (226, 54), (233, 50), (226, 46), (223, 40), (229, 34), (229, 27)], (0xd0, 0x98, 0x5c))
 cord([(392, 49), (380, 53), (366, 50), (352, 53), (344, 45), (339, 31)], (0x8a, 0x5e, 0x45))
 for a, b in ((329, 28), (337, 28)):  # 插頭
