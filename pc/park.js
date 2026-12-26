@@ -40,7 +40,7 @@ function unstow(k){const f=[DEF[k],...SL.keys()].find(s=>who(s)==null);putAt(k,f
 // 離開層板以後，東西跟著滑鼠走（層板的畫布只有上面一條）
 const fl=document.createElement('canvas');fl.id='flt';fl.width=fl.height=72;fl.hidden=true;document.body.append(fl);
 // 跟層板同一套顏色
-const tint=(x,k)=>{const im=x.getImageData(0,0,72,72),d=im.data,P=PAL[S.dim?'nit':'mus'];for(let i=0;i<d.length;i+=4){if(d[i+3]<128){d[i+3]=0;continue}const n=i/4,v=d[i]*(S.dim?.7:1)+(d[i]<8?0:(B4[(n/72&3)*4+(n%72&3)]-7.5)*5.2),q=P[v<62?0:v<125?1:v<192?2:3];d[i]=q[0];d[i+1]=q[1];d[i+2]=q[2];d[i+3]=255}x.putImageData(im,0,0);if(k=='pic')LSP.frameIn(x,36,62)};
+const tint=(x,k)=>{const im=x.getImageData(0,0,72,72),d=im.data,P=PAL.mus;for(let i=0;i<d.length;i+=4){if(d[i+3]<128){d[i+3]=0;continue}const n=i/4,v=d[i]*(S.dim?.7:1)+(d[i]<8?0:(B4[(n/72&3)*4+(n%72&3)]-7.5)*5.2),q=P[v<62?0:v<125?1:v<192?2:3];d[i]=q[0];d[i+1]=q[1];d[i+2]=q[2];d[i+3]=255}x.putImageData(im,0,0);if(k=='pic')LSP.frameIn(x,36,62)};
 const PIC={pic:'photo',cup:'mug',rad:'radio',clk:'clock'};
 function art(x,k){x.clearRect(0,0,72,72);if(PIC[k]){const i=DK[PIC[k]];if(i)x.drawImage(i,36-(i.width>>1),62-i.height);tint(x,k)}else if(k=='tel'){x.save();x.translate(-36,62-LGY);phoneArt(x,DK);x.restore();tint(x,k)}else{const h=held;held={k,x:36,y:60};paper(x,k,new Uint8Array(72*72),72);held=h}}
 function float(e){if(fl.hidden=!e||e.clientY<118||!held)return;art(fl.getContext('2d'),held.k);fl.style.left=held.x*2-72+'px';fl.style.top=held.y*2-124+'px'}

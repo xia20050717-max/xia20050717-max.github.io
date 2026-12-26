@@ -413,3 +413,4 @@
 .ls.stamping,.ls.stamping *{cursor:var(--stc)!important}
 /* 紙拖過層板的邊緣：原本那張先藏起來，改看小張的 */
 .ls .peek_{opacity:0!important}
+.ls .fm p .sb,.ls #sht p .sb{display:inline-block;margin-right:.4em;padding:0 .3em;border:1px solid currentColor;font-size:.8em;line-height:1.5;white-space:nowrap}

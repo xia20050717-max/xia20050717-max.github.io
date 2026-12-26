@@ -188,7 +188,7 @@ function ledge(cv){if(typeof PARK=='undefined')return;PARK.place();const t=perfo
  clk(){put('clock',kx-13,ky,.05);const m=(S.i+.2)/9*6.28,H=S.i/9*3,x=kx,y=ky-13.5,hand=(a,l,b)=>{for(let i=0;i<=l;i+=.5)r(Math.round(x+Math.cos(a)*i-b/2),Math.round(y+sn(a)*i-b/2),b,b,10)};hand(H-2.1,4,2);hand(m-1.57,7,1)}},hk=PARK.held&&PARK.held.k;
  for(const k of Object.keys(D).sort((a,b)=>(a==hk)-(b==hk)||PARK.spot(a)[1]-PARK.spot(b)[1]))D[k]();
  const O=g.getImageData(0,0,w,h).data,m=new Uint8Array(w*h);for(let i=0;i<m.length;i++)m[i]=+(O[i*4]!=Z[i*4]||O[i*4+3]!=Z[i*4+3]);
- inkA(cv,w,h,S.dim?'nit':'mus',S.dim?.7:1,Z);const x=cv.getContext('2d');if(!dn)frameIn(x,px,py);PARK.cords(x);PARK.papers(x,m,w);lift(cv,m);PARK.marks(x)}
+ inkA(cv,w,h,'mus',S.dim?.7:1,Z);const x=cv.getContext('2d');if(!dn)frameIn(x,px,py);PARK.cords(x);PARK.papers(x,m,w);lift(cv,m);PARK.marks(x)}
 // ── 滑鼠移過去的東西：台子上的畫在同一張畫布裡，描邊要自己算 ──
 let all=false;const HL=[255,226,173];
 // m：這一格有沒有東西（跟只畫影子的底圖不一樣的地方），所以暗的底座、下緣也算在輪廓裡
