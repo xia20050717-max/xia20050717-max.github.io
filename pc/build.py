@@ -69,6 +69,8 @@ sub("$('op').onclick=()=>cut(open,170)}", "if(LS)$('ub').onclick=()=>LSP.unpeek(
 # 門上的貓眼和門把直接點，沒有按鈕；沒有人來的時候也可以走過去看
 sub("function peek(t){const w=VIS[S.n].who,", "function peek(t){const w=LS&&S.ph!='visit'?'idle':VIS[S.n].who,")
 sub(" if(w=='none'){const a=t%7;", " if(w=='idle');else if(w=='none'){const a=t%7;")
+# 門口那面牆換成 GPT 畫的圖，見 land.js 的 room
+sub("burst>n?260:22)}\nlet burst=0", "burst>n?260:22);if(LS)LSP.room(still?3:(n-t0)/1000+1)}\nlet burst=0")
 # 層板的畫布跟整個畫面一樣寬
 sub("oc.width=360;oc.height=720;", "oc.width=480;oc.height=720;")
 # 長層板上的東西自己排：擺得亂一點，不照儀表台那一排
@@ -86,8 +88,10 @@ sub("const tuNb=(h,k)=>{", "const tuNb=(h,k)=>{if(LS)h=0;")
 sub("let h=0,n=0;\n const fin=", "const lag=LS&&ac?Math.min(400,1e3*(ac.outputLatency||ac.baseLatency||0)):0;let h=LS?38:0,n=0;if(LS)for(const a of[0,.17,.34,.5,.67,.84,1.05,1.45,1.75])setTimeout(()=>F.hidden||faxArt(a*100|0),a*1e3+lag);\n const fin=")
 sub("h+=n%9==0?0:H>240?17:10;faxArt(n);if(n%9)hiss(.07,.2,n%2?2300:1700,0,'bandpass');else tone(70,.09,.2,'sine',50);P.style.height=Math.min(h,mx)+'px';P.firstElementChild.style.translate=`${n%2?.8:-.8}px 0`;", "h+=n%9==0?0:H>240?17:10;if(n%9)hiss(.07,.2,n%2?2300:1700,0,'bandpass');else tone(70,.09,.2,'sine',50);{const N=n,Z=h,f=()=>{faxArt(N);P.style.height=Math.min(Z,mx)+'px';P.firstElementChild.style.translate=`${N%2?.8:-.8}px 0`};lag>12?setTimeout(f,lag):f()}")
 # 證件有套子：印泥沾在套子外面，套子的邊也會沾到
-sub("if(C)L.push([$('cardbox'),surf(C,C,'card')]);", "if(C){const v=LS&&$('cardbox').querySelector('.sv');L.push([$('cardbox'),v?surf(v,v,'card'):surf(C,C,'card')])}")
-sub("if(o.ink)B.querySelector('.cd').append(...o.ink[back?1:0])}", "if(o.ink)(LS&&B.querySelector('.sv')||B.querySelector('.cd')).append(...o.ink[back?1:0])}")
+sub("if(C)L.push([$('cardbox'),surf(C,C,'card')]);", "if(C){const v=LS&&$('cardbox').querySelector('.cd:not(.nu) .sv');L.push([$('cardbox'),v?surf(v,v,'card'):surf(C,C,'card')])}")
+sub("if(o.ink)B.querySelector('.cd').append(...o.ink[back?1:0])}", "if(o.ink)(LS&&B.querySelector('.cd:not(.nu) .sv')||B.querySelector('.cd')).append(...o.ink[back?1:0])}")
+# 放在層板上的紙不在桌上，墨不會落在它原本的位置
+sub("const top_=(X,Y)=>{for(const s of P.S){", "const top_=(X,Y)=>{for(const s of P.S){if(LS&&s.host.closest('.mini'))continue;")
 # 拖東西去抽屜：放到電視下面那個抽屜上
 sub("const onDr=e=>{", "const onDr=e=>{if(LS)return LSP.slot(e);")
 # 點欄位時手稍微晃一下，不要變成拖走整張稿子
@@ -118,7 +122,7 @@ sub("function tuMeet(id){", "function tuMeet(id){if(LS){S.tu[id]=2;save();return
 sub("if(S.ph=='res'||S.hit||z==1){", "if(LS||S.ph=='res'||S.hit||z==1){")
 sub("/*ADMIN*/", '' if PLAY else (D / 'panel.js').read_text(encoding='utf8').replace('/*LOG*/', (D / 'log.js').read_text(encoding='utf8')))
 i = s.rindex('hot?.ready?hot.ready')
-s = s[:i] + ''.join((D / f).read_text(encoding='utf8') + '\n' for f in ('land.js', 'talk.js', 'set.js', 'bag.js', 'dial.js', 'plug.js', 'park.js', 'pad.js')).replace('%DAY%', day) + s[i:]
+s = s[:i] + ''.join((D / f).read_text(encoding='utf8') + '\n' for f in ('land.js', 'talk.js', 'set.js', 'bag.js', 'dial.js', 'plug.js', 'park.js', 'pad.js')).replace('%DAY%', day).replace('%ROOM%', art['room']).replace('%LEAF%', art['leaf']) + s[i:]
 sub("if(navigator.vibrate)navigator.vibrate(70);", "if(LS)PCS.pad.rumble(1,110);else if(navigator.vibrate)navigator.vibrate(70);")
 for a, b in __import__('json').loads((D / 'hooks.json').read_text(encoding='utf8')):
     sub(a, b)

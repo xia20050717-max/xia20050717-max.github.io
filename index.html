@@ -2234,7 +2234,7 @@ const NT={1:{lu:1,t:'「電話不要講真話，那支有人在聽。」\n「要
  3:{get lu(){return rl('boss')>=0?1:0},get t(){return this.lu?'「明天會有人叫你寫名字。你寫誰，誰就沒有明天。」\n「我會走慢一點。這張也要燒。」':'「明日請據實檢舉陸員，上級已同意從寬。陸」'},get a(){return this.lu?'便當盒的紙蓋，背面有油。滷汁的印子，跟上次那張很像。':'紙很新，沒有味道。他們連摺痕都對得很齊。'},get b(){return this.lu?'字比上次更歪。最後一個字寫到一半，筆沒水了，用刻的。':'他們學他寫字，學得很像。可是他從來不簽名。'}}};
 const ntOn=()=>!!(S.nt&&NT[S.n]&&!S.rv&&!S.nt[S.n]&&S.i==S.d[S.n].filter(i=>ALL[i]&&!(ALL[i].c&&!ALL[i].c(S.f))).length-1);
 const kept=()=>S.nt?[1,2,3].filter(i=>S.nt[i]=='k'):[];
-SC.slit=function(t){SC.door(t);const k=sn(t*.9)*.6;g.save();p(20,96,203,142,201,146,212,100,214);p(238,97,201+k,141,199+k,144,209,101,211);ln(120,1,106,204,134,203);ln(120,1,107,207,128,206);g.restore()};
+SC.slit=function(t){SC.door(t);SC.slip(t)};SC.slip=function(t){const k=sn(t*.9)*.6;g.save();p(20,96,203,142,201,146,212,100,214);p(238,97,201+k,141,199+k,144,209,101,211);ln(120,1,106,204,134,203);ln(120,1,107,207,128,206);g.restore()};
 function knock(){card(1);busy=true;$('tip').hidden=false;tip('有人敲了三下，然後跑掉了。',1);opened=0;for(let i=0;i<3;i++){hiss(.05,.7,260,i*.17);tone(95,.09,.35,'sine',60,i*.17)}for(let i=0;i<9;i++)hiss(.04,.3-i*.03,420,.75+i*.15);$('bell').hidden=false;
  $('bell').onclick=()=>{$('bell').hidden=true;turned=true;inn=0;opened=0;$('game').inert=true;view={cv:$('dr'),sc:'slit',pal:'_d'};t0=performance.now()-1000;hiss(1.3,.3,420);
   $('talk').innerHTML='<h2>門口</h2><p>走廊上一個人都沒有，只剩樓梯間的門還在晃。\n門縫底下，塞著一張紙條。</p><button id="np">撿起來看</button>';$('np').onclick=()=>{hiss(.2,.3,2600);const N=NT[S.n],go=k=>()=>{S.nt[S.n]=k;const lu=N.lu;let r;

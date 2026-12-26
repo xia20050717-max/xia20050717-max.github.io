@@ -27,13 +27,13 @@ function glow(){if(document.hidden||!$('over').hidden||turned)return;sx.drawImag
 setInterval(glow,120);
 // ── 貓眼：鏡頭從門板推進去，推到洞口跟鏡片一樣大，再換成外面的畫面 ──
 let pz=null,pzb=0;// 倍率照等比放大，看起來才是用同樣的速度湊過去，不會一開頭就衝到底
-const Z=Array.from({length:25},(_,i)=>{const t=i/24;return{transform:`translate(${9*t}px,${107*t}px) scale(${21**t})`}}),wait=ms=>new Promise(r=>window.setTimeout(r,ms));
+const Z=Array.from({length:25},(_,i)=>{const t=i/24;return{transform:`translate(${-t}px,${84*t}px) scale(${21**t})`}}),wait=ms=>new Promise(r=>window.setTimeout(r,ms));
 // 推近、退回的時候按鈕先不能按，不然會同時開門又看貓眼
 const lock=()=>{for(const b of $('talk').querySelectorAll('button'))b.disabled=true};
-async function peek(f){if(pzb)return;if(still)return f();pzb=1;lock();const d=$('dr');pz?.remove();pz=document.createElement('canvas');pz.id='pkz';pz.width=Math.round(d.width*961/560);pz.height=d.height;{const x=pz.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(sd,d.width,0,pz.width-d.width,pz.height);x.drawImage(d,0,0)}$('turn').append(pz);
+async function peek(f){if(pzb)return;if(still)return f();pzb=1;lock();pz?.remove();pz=document.createElement('canvas');pz.id='pkz';pz.width=960;pz.height=540;pz.getContext('2d').drawImage(rn,0,0);$('turn').append(pz);
  await pz.animate(Z,{duration:1300,easing:'cubic-bezier(.45,.05,.55,.95)',fill:'forwards'}).finished;f();const u=$('ub');u.disabled=true;await wait(90);const M=grain(FINE,130);await pz.animate([{opacity:1},{opacity:0}],{duration:200,easing:'steps(4)'}).finished;pz.style.visibility='hidden';await M;u.disabled=false;pzb=0}
-async function unpeek(f){if(pzb)return;if(!pz||still)return f();pzb=1;lock();await grain([...FINE].reverse(),70,1);pz.style.visibility='';await pz.animate([{opacity:0},{opacity:1}],{duration:160,easing:'steps(4)'}).finished;mz.hidden=true;$('turn').classList.remove('pk');sd.style.visibility='hidden';
- await pz.animate([...Z].reverse(),{duration:1000,easing:'cubic-bezier(.35,.1,.3,1)',fill:'forwards'}).finished;f();await wait(130);sd.style.visibility='';pz.remove();pz=null;pzb=0}
+async function unpeek(f){if(pzb)return;if(!pz||still)return f();pzb=1;lock();await grain([...FINE].reverse(),70,1);pz.style.visibility='';await pz.animate([{opacity:0},{opacity:1}],{duration:160,easing:'steps(4)'}).finished;mz.hidden=true;$('turn').classList.remove('pk');
+ await pz.animate([...Z].reverse(),{duration:1000,easing:'cubic-bezier(.35,.1,.3,1)',fill:'forwards'}).finished;f();await wait(130);pz.remove();pz=null;pzb=0}
 // 門板推到最近的時候一格有 48px，鏡片就從一樣粗的格子開始，一段一段變細；退回來時倒過來
 const FINE=[48,32,20,12,7,4],mz=document.createElement('canvas'),mt=document.createElement('canvas');mz.id='mzk';mz.width=554;mz.height=600;mz.hidden=true;$('turn').append(mz);
 function grain(L,ms,keep){return new Promise(ok=>{const d=$('dr'),x=mz.getContext('2d'),q=mt.getContext('2d'),s0=performance.now();mz.hidden=false;const go=()=>{const i=(performance.now()-s0)/ms|0;if(i>=L.length||!$('turn').classList.contains('pk')){if(!keep)mz.hidden=true;return ok()}
@@ -97,10 +97,14 @@ const pkB=document.createElement('button');pkB.id='pick';pkB.hidden=true;G.appen
 function picked(){let h='';if(sel&&S.ph=='card'&&$('over').hidden&&!turned){if(!sel.isConnected){const{k,v}=sel.dataset,m=[...document.querySelectorAll('#fo .fm [data-k],#cardbox .cb [data-k],#tv .fd')].find(e=>e.dataset.k==k&&e.dataset.v==v);if(m){sel=m;m.classList.add('on')}}
   const n=sel.querySelector('span');h=(n?n.textContent+'　':'')+sel.dataset.v}if(pkB.dataset.h!==h){pkB.dataset.h=h;pkB.textContent=h?`已選　${h}`:'';pkB.hidden=!h}}
 CK.si(picked,100);
-// 門的右邊接著同一面牆：拿門那張圖最右邊一條壁紙往右鋪，越遠越暗
-const sd=document.createElement('canvas');sd.id='dside';sd.width=172;sd.height=260;$('turn').append(sd);
-function side(){if(!turned)return;const d=$('dr');if(!d||!d.width)return;const w=d.width,h=d.height,k=7*w/240|0,x=sd.getContext('2d');if(sd.height!=h)sd.height=h;x.imageSmoothingEnabled=false;for(let i=0;i<sd.width;i+=k)x.drawImage(d,w-k,0,k,h,i,0,k,h);for(let y=0;y<h;y++)for(let i=40;i<sd.width;i++)if(BY[(y&3)*4+(i&3)]<(i-40)/9){x.fillStyle='#160c16';x.fillRect(i,y,1,1)}}
-setInterval(side,160);
+// ── 門口那面牆：牆和門框一張圖，門板另外一張，開門時往左邊的鉸鏈收。走廊和站在外面的人照原本的畫，從門洞看出去；
+// 走進來的人、貓、門縫底下的紙條畫在最前面 ──
+const rn=document.createElement('canvas'),rt=document.createElement('canvas'),pic_=u=>{const i=new Image();i.src=u;return i},ROOM=pic_('%ROOM%'),LEAF=pic_('%LEAF%');rn.id='drn';rn.width=960;rn.height=540;$('dr').after(rn);
+function room(t){if(!turned||!/^(door|slit)$/.test(view.sc)||!ROOM.naturalWidth||!LEAF.naturalWidth)return;const x=rn.getContext('2d'),o=opened?Math.max(0,Math.min(1,(performance.now()-opened)/1100))**1.6:0,W=Math.round(122*(1-o*.82));x.imageSmoothingEnabled=false;x.clearRect(0,0,960,540);
+ for(let i=0;i<W;i++){const u=i/W,a=Math.round(o*14*u)*2,b=Math.round(o*8*u)*2;x.drawImage(LEAF,Math.floor(u*122),0,1,202,168+i*2,60+a,2,404-a-b)}
+ if(o>.02){x.fillStyle='#12060e';x.fillRect(168+W*2,60+Math.round(o*14)*2,4,404-Math.round(o*22)*2)}x.drawImage(ROOM,0,0,960,540);
+ const cat=own('cat'),fr=VIS[S.n].who!='none'&&walkin()>=.34,sl=view.sc=='slit';if(!cat&&!fr&&!sl)return;
+ g.save();blank(360,390);g.scale(1.5,1.5);if(cat){g.save();g.translate(12,17);doorCat(t);g.restore()}if(sl)SC.slip(t);if(fr)caller(t);g.restore();inkA(rt,360,390,view.pal,1);x.drawImage(rt,0,-29,560,607)}
 // ── 抽屜：拖照片或錢的時候，電視下面那個抽屜會亮框 ──
 const sl=mk('slot',N);sl.hidden=true;addEventListener('pointerdown',e=>{if(e.target.closest('.pk,#item'))sl.hidden=false},true);for(const k of['pointerup','pointercancel'])addEventListener(k,()=>window.setTimeout(()=>{sl.hidden=true;sl.className=''},260));
 function slot(e){const r=sl.getBoundingClientRect(),i=!sl.hidden&&e.clientY<r.bottom+6&&e.clientX>r.left-12&&e.clientX<r.right+12;sl.className=i?'on':'';return i?1:0}
@@ -140,6 +144,8 @@ setInterval(()=>{if(!S||!S.d)return;const n=S.n+'.'+(S.rv|0);if(n!=nt){nt=n;done
 const PHC={a:'#4a3316',b:'#17110a',c:'#8a6326',d:'#6b4a1c',e:'#33220f',A:'#d9c08a',B:'#ab8a50',C:'#f1dfae',D:'#fff6dc',E:'#c9ad74',F:'#8d6f3c'},PH=['aaaaaaaaaaaaaaAAAAAAAAAAAAA','aaaaabbbbaaaaaAAAADDDDDAAAA','aaaabbbbbbaaaaAAAADDEDDAAAA','aaabbbbbbbbaaaAAABBBBBBBAAA','aaabbccccbbaaaAABBCCCCCBBAA','aaabcccdddbaaaAABCCCCCCCBAA','aaabccdddebaaaAABCFCCCFCBAA','aaaaccdddeaaaaAABCCCCCCCBAA','aaaaccdddeaaaaAABBCCFCCBBAA','aaaaacddeaaaaaAABBBCCCBBBAA','aaaaaacdaaaaaaAAABACCCABAAA','aaaeeecdeeeaaaAAAADDCDDAAAA','aaeeeeeceeeeaaAAADDDDDDDAAA','aeeeeeeeeeeeeaADDDDDDDDDDAA','aeeeeeeeeeeeeeEDDDDEDDDDDDA','eeeeeeeeeeeeeeEDDDDEDDDDDDA'];
 const MUG=[[-13,0],[0,-2],[-22,2],[12,0],[-6,3]];
 // 東西擺在哪一格由 PARK 決定。畫布 480×66，跟整個畫面同一套座標，電視上方也畫得到
+// 相框裡的人
+function frameIn(x,a,b){x.globalAlpha=S.dim?.55:1;PH.forEach((r_,j)=>[...r_].forEach((q,i)=>{x.fillStyle=PHC[q];x.fillRect(a-12+i,b-20+j,1,1)}));x.globalAlpha=1}
 function ledge(cv){if(typeof PARK=='undefined')return;PARK.place();const t=performance.now()/1000,dn=S.f.ning=='k',w=480,h=66,at=k=>PARK.spot(k).map(Math.round),[px,py]=at('pic'),[tx,ty]=at('tel'),[ux,uy]=at('cup'),[rx,ry]=at('rad'),[kx,ky]=at('clk'),put=(k,a,y,q=0)=>{const i=DK[k];g.save();g.translate(Math.round(a+i.width/2),y);if(q)g.rotate(q);g.drawImage(i,-Math.round(i.width/2),-i.height);g.restore()},s=(x,y,l,b=2)=>p(0,x+2,y-3,x+l,y-3,x+l+6,y-1,x+l+3,y+b-1,x+4,y+b-1),M=MUG.slice(0,S.n+1).map((m,i)=>[ux+m[0],uy+m[1],i]).sort((a,b)=>a[1]-b[1]);
  blank(w,h);s(tx-18,ty,34);s(px-14,py,30);for(const m of M)s(m[0],m[1],10,1);s(rx-19,ry,38);s(kx-14,ky,22);const Z=g.getImageData(0,0,w,h).data;blank(w,h);
  // 鑰匙：一直壓在第七格那疊舊稿底下，只露出一截
@@ -153,7 +159,7 @@ function ledge(cv){if(typeof PARK=='undefined')return;PARK.place();const t=perfo
  clk(){put('clock',kx-13,ky,.05);const m=(S.i+.2)/9*6.28,H=S.i/9*3,x=kx,y=ky-13.5,hand=(a,l,b)=>{for(let i=0;i<=l;i+=.5)r(Math.round(x+Math.cos(a)*i-b/2),Math.round(y+sn(a)*i-b/2),b,b,10)};hand(H-2.1,4,2);hand(m-1.57,7,1)}},hk=PARK.held&&PARK.held.k;
  for(const k of Object.keys(D).sort((a,b)=>(a==hk)-(b==hk)||PARK.spot(a)[1]-PARK.spot(b)[1]))D[k]();
  const O=g.getImageData(0,0,w,h).data,m=new Uint8Array(w*h);for(let i=0;i<m.length;i++)m[i]=+(O[i*4]!=Z[i*4]||O[i*4+3]!=Z[i*4+3]);
- inkA(cv,w,h,S.dim?'nit':'mus',S.dim?.7:1,Z);const x=cv.getContext('2d');if(!dn)PH.forEach((r_,j)=>[...r_].forEach((q,i)=>{x.fillStyle=PHC[q];x.globalAlpha=S.dim?.55:1;x.fillRect(px-12+i,py-20+j,1,1);x.globalAlpha=1}));PARK.cords(x);PARK.papers(x,m,w);lift(cv,m);PARK.marks(x)}
+ inkA(cv,w,h,S.dim?'nit':'mus',S.dim?.7:1,Z);const x=cv.getContext('2d');if(!dn)frameIn(x,px,py);PARK.cords(x);PARK.papers(x,m,w);lift(cv,m);PARK.marks(x)}
 // ── 滑鼠移過去的東西：台子上的畫在同一張畫布裡，描邊要自己算 ──
 let all=false;const HL=[255,226,173];
 // m：這一格有沒有東西（跟只畫影子的底圖不一樣的地方），所以暗的底座、下緣也算在輪廓裡
@@ -164,7 +170,7 @@ function lift(cv,m){if(G.classList.contains('nohl'))return;const L=[...document.
 // 按住 Q：這一頁能點的全部描邊。藏著的線索不算
 const all_=v=>{all=v;G.classList.toggle('all',v)};
 addEventListener('keydown',e=>{if(e.key.toLowerCase()=='q'&&!e.repeat&&!e.target.closest?.('input,textarea'))all_(true)});addEventListener('keyup',e=>{if(e.key.toLowerCase()=='q')all_(false)});addEventListener('blur',()=>all_(false));
-VO.chen=[132,56];return{ledge,spin,stick,peek,unpeek,lens,fade,pile,letter,ev,slot,meet,win:win_}})();
+VO.chen=[132,56];return{room,ledge,frameIn,spin,stick,peek,unpeek,lens,fade,pile,letter,ev,slot,meet,win:win_}})();
 // ── 前情提要：昨晚的播出紀錄，今天發生的事，阿寧的電話。每夜一張圖（GPT 畫的灰階圖，這裡上四色網點） ──
 {const o=intro,WD={p:'播出',k:'駁回',e:'改寫'},INK=['','pur','mus','tea','red'],D=270;let seen=-1,ph=0;
  const IM={},SRC=%DAY%;for(const k in SRC){IM[k]=new Image();IM[k].src=SRC[k]}

@@ -1,7 +1,7 @@
 // 層板：拖去空格、交換、放電視上、電話不能放電視上、點一下還是點一下；紙放上去才縮小，點一下和拖下來都回得來；重開還在
 const{chromium}=require('playwright');require('/home/claude/m/t/inj.js')('/tmp/w/pc_game.html','/tmp/w/sf.html');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:960,height:540}});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file:///tmp/w/sf.html');await p.waitForTimeout(700);const E=s=>p.evaluate(s=>window.__e(s),s),w=t=>p.waitForTimeout(t),sh=n=>p.screenshot({path:`/tmp/w/l_s${n}.png`});await E(process.env.BB);
 await E("S=__b(2);S.d[2][1]='bus';S.i=1;S.v[2]=1;S.cl[2]=1;S.ph='card';setRun();card()");await w(2800);
-const C=async s=>{const r=await p.evaluate(s=>{const r=document.querySelector(s).getBoundingClientRect();return[r.x+r.width/2,r.y+r.height/2,r.width]},s);return r},P=()=>E("JSON.stringify(S.sl||0)"),B=n=>`#shelf [aria-label="${n}"]`;
+const C=async s=>{const r=await p.evaluate(s=>{const r=document.querySelector(s).getBoundingClientRect();return[r.x+r.width/2,r.y+r.height/2,r.width]},s);return r},P=()=>E("JSON.stringify(S.shl||0)"),B=n=>`#shelf [aria-label="${n}"]`;
 const drag=async(a,x,y,shot)=>{const[cx,cy]=Array.isArray(a)?a:await C(a);await p.mouse.move(cx,cy);await p.mouse.down();await p.mouse.move((cx+x)/2,(cy+y)/2,{steps:3});await p.mouse.move(x,y,{steps:3});await w(120);if(shot)await sh(shot);await p.mouse.up();await w(350)};
 await p.click(B('茶杯'));await w(200);console.log('點杯子',await E("$('tip').innerText"),await P());
 await drag(B('電話'),682,90);console.log('電話到第五格',await P());
