@@ -199,7 +199,22 @@ function lift(cv,m){if(G.classList.contains('nohl'))return;const L=[...document.
 // 按住 Q：這一頁能點的全部描邊。藏著的線索不算
 const all_=v=>{all=v;G.classList.toggle('all',v)};
 addEventListener('keydown',e=>{if(e.key.toLowerCase()=='q'&&!e.repeat&&!e.target.closest?.('input,textarea'))all_(true)});addEventListener('keyup',e=>{if(e.key.toLowerCase()=='q')all_(false)});addEventListener('blur',()=>all_(false));
-VO.chen=[132,56];return{room,ledge,frameIn,spin,stick,peek,unpeek,lens,fade,pile,letter,ev,slot,meet,win:win_}})();
+// ── 電視跟木台擋著的地方蓋不到章 ──
+let tvm=null;const rimg=pic_(getComputedStyle($('rig')).backgroundImage.slice(5,-2));
+function onTV(x,y){if(!tvm){if(!rimg.complete||!rimg.naturalWidth)return false;const c=document.createElement('canvas');c.width=300;c.height=370;const q=c.getContext('2d',{willReadFrequently:true});q.imageSmoothingEnabled=false;q.drawImage(rimg,0,0,300,370);const d=q.getImageData(0,0,300,370).data;tvm=new Uint8Array(300*370);
+  // 螢幕那一塊在圖裡是空的：同一直行最上面到最下面之間都算
+  for(let X=0;X<300;X++){let a=-1,b=-1;for(let Y=0;Y<370;Y++)if(d[(Y*300+X)*4+3]>128){if(a<0)a=Y;b=Y}for(let Y=a;a>=0&&Y<=b;Y++)tvm[Y*300+X]=1}}
+ x=Math.floor(x);y=Math.floor(y);return x>=0&&y>=0&&x<300&&y<370&&!!tvm[y*300+x]}
+// ── 手上拿著印章：滑鼠換成一顆小印章 ──
+const INK={bk:'#a5190c',be:'#96580a',bp:'#1d5f58'},CUR={};
+const cur_=id=>{if(!CUR[id]){const c=document.createElement('canvas');c.width=c.height=32;const q=c.getContext('2d'),r=(x,y,w,h,v)=>{q.fillStyle=v;q.fillRect(x,y,w,h)};r(10,1,12,10,'#12090f');r(12,3,8,6,'#8a5a34');r(13,3,3,2,'#c99a62');r(12,10,8,10,'#12090f');r(14,10,4,9,'#6a4128');r(5,18,22,10,'#12090f');r(7,20,18,4,'#8a5a34');r(7,20,18,1,'#c99a62');r(7,24,18,3,INK[id]);CUR[id]=`url(${c.toDataURL()}) 16 28, crosshair`}return CUR[id]};
+new MutationObserver(()=>{const b=document.querySelector('#tray .sp.up'),H=document.documentElement;if(b)H.style.setProperty('--stc',cur_(b.id));H.classList.toggle('stamping',!!b)}).observe($('tray'),{subtree:true,attributes:true,attributeFilter:['class']});
+// ── 退件的次數用完了還去按 ──
+const SPENT=['退稿單撕完了。','抽屜裡也沒有多的。','再退，他大概會自己上來。','今天只能播，或不播。'];let spn=0;
+function spent(){const b=$('be');if(!S||S.ph!='card'||S.r>0||S.rv||b.hidden||!b.disabled||busy||turned||nowc().l||!$('over').hidden)return;hiss(.04,.12,900);tip(SPENT[spn++%SPENT.length],2)}
+addEventListener('pointerdown',e=>{const r=$('be').getBoundingClientRect();if(r.width&&e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom&&!document.querySelector('#arc:not([hidden]),dialog[open]'))spent()},true);
+addEventListener('keydown',e=>{if(e.key=='2'&&!e.repeat)spent()});
+VO.chen=[132,56];return{onTV,spent,room,ledge,frameIn,spin,stick,peek,unpeek,lens,fade,pile,letter,ev,slot,meet,win:win_}})();
 // ── 前情提要：昨晚的播出紀錄，今天發生的事，阿寧的電話。每夜一張圖（GPT 畫的灰階圖，這裡上四色網點） ──
 {const o=intro,WD={p:'播出',k:'駁回',e:'改寫'},INK=['','pur','mus','tea','red'],D=270;let seen=-1,ph=0;
  const IM={},SRC=%DAY%;for(const k in SRC){IM[k]=new Image();IM[k].src=SRC[k]}

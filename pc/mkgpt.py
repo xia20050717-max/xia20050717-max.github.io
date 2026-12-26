@@ -46,7 +46,8 @@ for n, (y, a, b) in enumerate([(66, 8, 28), (67, 8, 28), (73, 4, 32), (77, 4, 30
 r = d.convert('RGBA'); r.paste((0, 0, 0, 0), (L, T, R, B)); save(r, 'room')
 # 打開以後的大圖
 save(cells(key(load('皮夾_直式照片').crop((47, 170, 1489, 855))), 240, 114), 'wallet')
-save(cells(key(load('筆記本').crop((48, 22, 1486, 998))), 360, 244), 'notebk', 24)
+n = cells(key(load('筆記本').crop((48, 22, 1486, 998))), 360, 244); n.paste((0, 0, 0, 0), (0, 0, 360, 10))  # 上面的分頁籤不要
+save(n, 'notebk', 24)
 save(cells(key(load('電話簿').crop((64, 45, 1472, 985))), 352, 235), 'telbk', 24)
 save(cells(load('合照').convert('L').convert('RGB'), 256, 384), 'us', 8)
 # 電話的撥盤：150×150，中心 (75, 75)、半徑 66。洞由遊戲自己挖（會轉），所以先把十個洞補滿，光才不會跟著轉

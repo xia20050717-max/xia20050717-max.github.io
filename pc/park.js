@@ -47,16 +47,19 @@ function float(e){if(fl.hidden=!e||e.clientY<118||!held)return;art(fl.getContext
 // ── 紙 ──
 const ease=(e,x,y)=>{e.classList.add('bk0');set(e,x,y);window.setTimeout(()=>e.classList.remove('bk0'),260)};
 const bgOf=(e,x)=>{const c=e&&(getComputedStyle(e,x).backgroundColor.match(/[\d.]+/g)||[]).map(Number);return c&&c.length>2&&c[3]!==0?c.slice(0,3):null};
-function park(k,s){const e=elOf(k),f=e.querySelector('.cf');col[k]=(k=='fm'?bgOf(e,'::before'):k=='id'?bgOf(f):0)||bgOf(e)||[226,212,178];if(k=='id')hd=f&&bgOf(f.querySelector('header'))||col.id.map(v=>v*.5);pk[k]=s;e.classList.add('mini');if(k=='nb'){S.nbp=[S.n,s];save()}hiss(.05,.2,2200);tone(200,.04,.1);redraw()}
+function tone_(k){const e=elOf(k),f=e.querySelector('.cf');col[k]=(k=='fm'?bgOf(e,'::before'):k=='id'?bgOf(f):0)||bgOf(e)||[226,212,178];if(k=='id')hd=f&&bgOf(f.querySelector('header'))||col.id.map(v=>v*.5);return e}
+function park(k,s){const e=tone_(k);pk[k]=s;e.classList.add('mini');if(k=='nb'){S.nbp=[S.n,s];save()}hiss(.05,.2,2200);tone(200,.04,.1);redraw()}
 function free(k){if(k=='nb'&&S.nbp){delete S.nbp;save()}delete pk[k];const e=elOf(k);if(e)e.classList.remove('mini');return e}
 function back(k){const e=free(k),p=ret[k]||[0,0];if(e)ease(e,p[0],p[1]);hiss(.05,.2,1500);redraw()}
 // 拖下來放在滑鼠那裡，不超出桌面
 function down(k,X,Y){const e=free(k);if(!e)return;const r=e.getBoundingClientRect(),p=ret[k]||[0,0],x=Math.max(272,Math.min(956-r.width,X-r.width/2)),y=Math.max(124,Math.min(Math.max(124,536-r.height),Y-r.height/2));set(e,p[0]+x-r.x,p[1]+y-r.y);hiss(.05,.2,1500)}
 function grab(m,p){m.p0=p;m.k=kOfEl(m.el);if(m.k)ret[m.k]=p}
 function move(m,e,x,y,X,Y){m.hx=m.ox+X;m.hy=m.oy+Y;const a=m.hx+rub(x-X),b=m.hy+rub(y-Y);if(!m.k){m.el.style.setProperty('--fx',a+'px');m.el.style.setProperty('--fy',b+'px');return}
- hot(e);set(m.el,a,b);const s=e.clientY<116?near(m.k,e.clientX,e.clientY,1):-1;if(s!=aim||s>=0&&!held){aim=s;held=s>=0?{k:'',x:0,y:0,ghost:1}:null;redraw()}}
+ hot(e);set(m.el,a,b);const s=e.clientY<124?near(m.k,e.clientX,e.clientY,1):-1;peek(m,s,e);if(s!=aim||s>=0&&!held){aim=s;held=s>=0?{k:'',x:0,y:0,ghost:1}:null;redraw()}}
+// 滑鼠一過層板的邊緣，手上那張就變成小的跟著走，放開才擺上去
+function peek(m,s,e){const on=s>=0;m.el.classList.toggle('peek_',on);if(!on){if(m.pk_){fl.hidden=true;m.pk_=0}return}if(!m.pk_){tone_(m.k);art(fl.getContext('2d'),m.k);m.pk_=1;hiss(.04,.12,2200)}fl.hidden=false;fl.style.left=e.clientX-72+'px';fl.style.top=e.clientY-94+'px'}
 // 放手。回傳 1：已經放好了，後面的規則不用再跑
-function land(m,e){const s=aim;hot();if(m.k&&s<0&&e.type=='pointerup'&&over(e)){set(m.el,m.hx,m.hy);stow(m.k);ease(m.el,ret[m.k][0],ret[m.k][1]);return 1}if(held&&held.ghost){held=null;aim=-1;redraw()}if(!m.k){m.el.style.setProperty('--fx',m.hx+'px');m.el.style.setProperty('--fy',m.hy+'px');return 0}
+function land(m,e){const s=aim;hot();if(m.pk_){fl.hidden=true;m.pk_=0}m.el.classList.remove('peek_');if(m.k&&s<0&&e.type=='pointerup'&&over(e)){set(m.el,m.hx,m.hy);stow(m.k);ease(m.el,ret[m.k][0],ret[m.k][1]);return 1}if(held&&held.ghost){held=null;aim=-1;redraw()}if(!m.k){m.el.style.setProperty('--fx',m.hx+'px');m.el.style.setProperty('--fy',m.hy+'px');return 0}
  if(s>=0&&e.type=='pointerup'){set(m.el,ret[m.k][0],ret[m.k][1]);park(m.k,s);return 1}
  ease(m.el,m.hx,m.hy);return 0}
 // 送出的時候，稿子和證件一起收走。通知單放上去就一直留著，換下一件也是；隔天晚上會有新的一張

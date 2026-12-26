@@ -132,6 +132,16 @@ sub("if(navigator.vibrate)navigator.vibrate(70);", "if(LS)PCS.pad.rumble(1,110);
 for a, b in __import__('json').loads((D / 'hooks.json').read_text(encoding='utf8')):
     sub(a, b)
 
+# 印章：附的信也是一張紙；資料夾左半邊剪掉以後露出來的是桌面
+sub("surf(q('.L'),q('.L'),'dir'),", "...(LS?[...fo.querySelectorAll('.L .l2')].filter(e=>e.offsetWidth).map(e=>surf(e,e,'letter')):[surf(q('.L'),q('.L'),'dir')]),")
+# 電視跟木台上不蓋章，墨也不會沾上去
+sub("if(!held||P)return;if(!$('sht').hidden||!$('dw').hidden)return drop(1);", "if(!held||P)return;if(!$('sht').hidden||!$('dw').hidden)return drop(1);if(LS&&LSP.onTV(x,y))return;")
+sub("const put=(x,y,a)=>{const t=top_(...world(x,y));if(!t)return;", "const put=(x,y,a)=>{const W_=world(x,y);if(LS&&LSP.onTV(...W_))return;const t=top_(...W_);if(!t)return;")
+# 桌上的印子屬於桌面：不跟著震，出批示條、收稿子的時候也還在
+sub("s.name=='desk'?s.host.prepend(c):s.host.append(c)", "s.name=='desk'?LS?T.before(c):s.host.prepend(c):s.host.append(c)")
+sub("const b=T.querySelector('.stink.k-desk.base')", "const b=(LS?T.parentNode:T).querySelector('.stink.k-desk.base')")
+sub("for(const e of T.querySelectorAll('.stink'))e.remove()", "for(const e of(LS?T.parentNode:T).querySelectorAll('.stink'))e.remove()")
+
 if '--game' in sys.argv:            # 只要遊戲那一頁（測試用）
     s = s.replace('<html lang="zh-Hant">', '<html lang="zh-Hant" class="ls">')
     Path(sys.argv[1]).write_text(s, encoding='utf8'); sys.exit()

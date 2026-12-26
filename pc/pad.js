@@ -21,7 +21,7 @@ function spots(){const R=[];for(const e of document.querySelectorAll(Q)){if(e.di
 function jump(dx,dy){let best=null,bs=1e9;for(const[a,b]of spots()){const u=a-x,v=b-y,f=u*dx+v*dy,s=Math.abs(u*dy)+Math.abs(v*dx);if(f<6||s>f*2.2+30)continue;const c=f+s*2;if(c<bs){bs=c;best=[a,b]}}if(best){[x,y]=best;move()}}
 // ── 右搖桿：捲動 ──
 const scr=()=>{const ok=e=>e&&e.scrollHeight>e.clientHeight+3&&/auto|scroll/.test(getComputedStyle(e).overflowY);for(let e=at();e;e=e.parentElement)if(ok(e))return e;return[...document.querySelectorAll('#over .bd,#rp,#rx,#talk,#slip,#set section,.arp')].find(e=>PCS.see(e)&&ok(e))};
-function stamp_(id){const b=$(id);if(dn||$('over').hidden===false||document.querySelector('dialog[open]')||turned||!b||b.hidden||b.disabled||!PCS.see(b))return;const f=document.querySelector('#fo .fm');PCS.tap(b);
+function stamp_(id){const b=$(id);if(id=='be')LSP.spent();if(dn||$('over').hidden===false||document.querySelector('dialog[open]')||turned||!b||b.hidden||b.disabled||!PCS.see(b))return;const f=document.querySelector('#fo .fm');PCS.tap(b);
  window.setTimeout(()=>{if(b.classList.contains('up')&&f){const r=f.getBoundingClientRect();x=r.x+r.width*.55;y=Math.min(r.y+r.height*.62,430);move()}},60)}
 function press(i){if(i==0)down_();else if(i==1){if(dn)up_(1);else PCS.back()}else if(i==2)stamp_('be');else if(i==4)stamp_('bk');else if(i==5)stamp_('bp');else if(i==3){if(!dn&&!document.querySelector('dialog[open]'))LSP.win()}else if(i==9){up_(1);if(PCS.D.open)PCS.D.close();else if(CK.on)unpause();else if(!PB.hidden)pause();else PCS.open()}else if(i>11&&i<16)dpad(i)}
 const dpad=i=>jump(i==14?-1:i==15?1:0,i==12?-1:i==13?1:0);

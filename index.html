@@ -2202,8 +2202,8 @@ CALL[2][7]=(o=>f=>hn(f)?'督導打來，說阿寧的名字本來排在外島那�
 pre(VIS[3],t=>hn()?t.replace('沒有人。地上放著一個塑膠袋，裡面是阿寧上禮拜跟你借走的便當盒。','沒有人。地上放著一個塑膠袋，貼著市立醫院的標籤：「病患私人物品」。\n裡面是阿寧上禮拜跟你借走的便當盒。'):t);
 PEEK[3]=(o=>f=>hn(f)?'門口有一個袋子。有個穿醫院背心的人正往樓梯走，走得很快。\n他放下東西就走了，沒有按第二次。':o)(PEEK[3]);
 {const c=ALL.ning2,o={s:c.s,h:c.h,b:c.b},F=FULL.ning2,R0=RV.ning2,x=X.ning2,v=x.v,sc=x.sc,th=TH.ning2,ec=ECHO.ning2;
- c.s=f=>hn(f)?'醫院內部傳真':val(o.s);c.h=f=>hn(f)?'急診室第四十二人':val(o.h);c.b=f=>hn(f)?'第四十二人，為本院員工。院方用紅筆註明：不要寫出姓名。':val(o.b);
- FULL.ning2=f=>!hn(f)?val(F):f.ning=='p'?'【內部傳真】市立急診室昨夜新增收治 1 人，累計 {42 人}，症狀與前四十一人相同。|第四十二人，女性，三十一歲，{自稱本院員工}。倒在護理站時，身上還穿著制服。|院方鄭重澄清：{本院從未雇用此人}。院方以紅筆註記：{不要寫出姓名}。':'【內部傳真】市立急診室昨夜新增收治 1 人，累計 {42 人}，症狀與前四十一人相同。|{第四十二人，為本院員工}。女性，三十一歲，連續值班{三十小時}後，倒在護理站。|院方以紅筆註記：本件僅供內部參考，{不要寫出姓名}。';
+ c.s=f=>hn(f)?'醫藥組':val(o.s);c.h=f=>hn(f)?'急診室第四十二人':val(o.h);c.b=f=>hn(f)?'第四十二人，為本院員工。院方用紅筆註明：不要寫出姓名。':val(o.b);
+ FULL.ning2=f=>!hn(f)?val(F):f.ning=='p'?'市立急診室昨夜新增收治 1 人，累計 {42 人}，症狀與前四十一人相同。|第四十二人，女性，三十一歲，{自稱本院員工}。倒在護理站時，身上還穿著制服。|院方鄭重澄清：{本院從未雇用此人}。院方以紅筆註記：{不要寫出姓名}。':'市立急診室昨夜新增收治 1 人，累計 {42 人}，症狀與前四十一人相同。|{第四十二人，為本院員工}。女性，三十一歲，連續值班{三十小時}後，倒在護理站。|院方以紅筆註記：本件僅供內部參考，{不要寫出姓名}。';
  const g1=(O,k,get)=>Object.defineProperty(O,k,{get,configurable:true,enumerable:true});
  g1(RV,'ning2',()=>!hn()?R0:S.f.ning=='p'?['41 人','走錯地方','她很快就能回家','祝她早日康復']:['41 人','一名民眾身體不適','八小時','祝她早日康復']);
  g1(x,'v',()=>hn()?['走廊盡頭，最後一張床。','名牌的地方，貼了一條白膠帶。','「她剛剛還在幫別人量血壓。」']:v);g1(x,'sc',()=>hn()?'ward':sc);
@@ -3053,7 +3053,7 @@ const SPC={
 bus:{no:'H-3308',exp:'62年4月1日',sv:'old-s',bk:[['配偶','余金成'],['住址','南區海堤路 12 號'],['同戶','2 人']],it:photo('p_lao','金成　夜 12 路<br>證號 H-3306','金成<br>夜 12 路<br>H-3306'),pk:'left:1.4em;top:-2.7em;width:8em;rotate:-4deg',in:'老余的照片',me:'她先生站在那台公車前面，笑得很僵。',old:['陳照','吳文'],mind:'站得很直，像在等人喊口令。'},
 wife:{no:'H-3308',exp:'62年4月1日',sv:'old-s',bk:[['配偶','余金成'],['住址','南區海堤路 12 號'],['同戶','2 人']],it:{f:`<div class="it cash fdm">${im('m_fold')}</div>`,o:`<div class="it cash trio">${im('m_100')}${im('m_100')}${im('m_100')}</div>`},pk:'left:3.4em;top:-1.7em;width:4.4em;rotate:5deg',in:'折得很小的 300 元',me:'三張一百塊，折到剩指甲那麼大。',m:3,old:['吳文','余金成']},
 ning:{exp:'62年6月30日',void:'62年4月2日',sv:'lan',it:photo('p_kid','你十歲，我八歲<br>燈塔，很冷','你十歲<br>我八歲'),pk:'left:.5em;top:-2.5em;width:7.4em;rotate:-5deg',in:'小時候的合照',me:'這張我也有。她怎麼還帶著。',old:['林素']},
-ning2:{no:'G-0001',exp:'62年12月31日',old:[],g:1,mind:'醫院的函，怎麼裝在市政廳的夾子裡？'},
+ning2:{no:'G-0001',exp:'62年12月31日',old:[],g:1,mind:'醫院的事，怎麼裝在市政廳的夾子裡？'},
 grid:{exp:'62年3月31日',sv:'nu',cl:1,it:{f:'<div class="it note">對外請說：<b>是煙火。</b>不要多說。<i>✕</i></div>'},pk:'left:.6em;top:-2.7em;width:7em;rotate:3deg',in:'公司發的紙條',me:'紙有煙味。不是煙火那種。',old:['林素','陳照']},
 dove:{exp:'62年12月31日',it:{f:`<div class="it cash">${im('m_1000')}</div>`},pk:'left:.8em;top:-2.3em;width:9.4em;rotate:-1.5deg',in:'全新的 1,000 元',me:'這張好新，邊邊還會割手。',m:10,old:['陳照']},
 er:{name:'',no:'M-0906',exp:'62年6月30日',old:['吳文']},
@@ -3078,7 +3078,7 @@ er:{s:'醫藥組',h:'市立醫院添購棉被，稱因應換季',t:'一、市立
 for(const id in T8){const t=T8[id],c=ALL[id],x=X[id];Object.assign(c,{s:t.s,h:t.h,a:t.a});for(const k of'kpe')if(t[k])c[k][3]=t[k];FULL[id]=t.t;x.v=t.v;if(t.x)x.x=t.x;if(t.fx)x.fx=t.fx;if(t.mind)TH[id]=t.mind;RV[id]=t.rv;delete x.id}
 Object.assign(AFT.er,{e:['ward','bon','beep','急診室門口的棉被越堆越高。沒有人來拿，也沒有人收。']});
 // 阿寧在醫院裡的那條線照舊；其他時候是一張「更正」
-const c=ALL.ning2,n=(k,v)=>{const o=c[k];c[k]=f=>hn(f)?val(o):v},F0=FULL.ning2;n('s','醫院更正函');n('h','員工合照更正');FULL.ning2=f=>hn(f)?val(F0)||val(c.b):'一、本院急診室{無林寧此人}。|二、先前提供之員工合照有誤，請以本次附件為準。|三、更正前的照片，請{寄回}。';
+const c=ALL.ning2,n=(k,v)=>{const o=c[k];c[k]=f=>hn(f)?val(o):v},F0=FULL.ning2;n('s','醫藥組');n('h','急診室員工合照更正');FULL.ning2=f=>hn(f)?val(F0)||val(c.b):'一、市立醫院表示，急診室{無林寧此人}。|二、院方稱，日前提供本台的員工合照有誤，請以本次附件為準。|三、院方請本台將更正前的照片{寄回}。';
 delete X.ning2.id;X.ning2.v=['合照，共十二個位置。','第二排左邊，是一盆植物。','盆子是新的。'];const V0=RV.ning2;Object.defineProperty(RV,'ning2',{get:()=>hn()?V0:['查無相關紀錄','自行銷毀'],enumerable:true,configurable:true});delete X.street.id}
 // ── 隔天：夾帶的東西去了哪裡 ──
 const JN=()=>S.n>1?'江遠':'督導室一個拿冊子的人';
