@@ -69,6 +69,8 @@ sub("$('op').onclick=()=>cut(open,170)}", "if(LS)$('ub').onclick=()=>LSP.unpeek(
 # 門上的貓眼和門把直接點，沒有按鈕；沒有人來的時候也可以走過去看
 sub("function peek(t){const w=VIS[S.n].who,", "function peek(t){const w=LS&&S.ph!='visit'?'idle':VIS[S.n].who,")
 sub(" if(w=='none'){const a=t%7;", " if(w=='idle');else if(w=='none'){const a=t%7;")
+# 層板的畫布跟整個畫面一樣寬
+sub("oc.width=360;oc.height=720;", "oc.width=480;oc.height=720;")
 # 長層板上的東西自己排：擺得亂一點，不照儀表台那一排
 sub("function ledge(){const cv=$('lg');if(!DK.ok)return;", "function ledge(){const cv=$('lg');if(!DK.ok)return;if(LS)return LSP.ledge(cv);")
 # 電視斜著放：機殼照沒斜的尺寸畫，斜的部分交給 CSS

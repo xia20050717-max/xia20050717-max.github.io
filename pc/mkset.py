@@ -168,10 +168,8 @@ for k in range(20):  # 斜放的鉛筆
 for a in range(-3, 4):  # 揉掉的紙團
     for b in range(-3, 3):
         if a * a + b * b < 11: dot(300 + a, 52 + b, PAPER[2] if a + b < 0 else PAPER[1] if a + b < 3 else PAPER[0])
-# 電線：電話接到牆上的接線盒；收音機和電視的插頭都插在插座上，電視那條垂得比較低
+# 電線：電視的插頭插在插座上。電話和收音機會被搬來搬去，它們的線在 park.js 畫
 cord([(123, 37), (150, 49), (215, 41), (262, 44), (300, 41), (322, 40), (331, 31)], (0x7a, 0x55, 0x48))
-cord([(216, 52), (226, 54), (233, 50), (226, 46), (223, 40), (229, 34), (229, 27)], (0xd0, 0x98, 0x5c))
-cord([(392, 49), (380, 53), (366, 50), (352, 53), (344, 45), (339, 31)], (0x8a, 0x5e, 0x45))
 for a, b in ((329, 28), (337, 28)):  # 插頭
     for u in range(5):
         for w in range(4): dot(a + u, b + w, (0x3a, 0x20, 0x22) if w else (0x8a, 0x5e, 0x45))
@@ -184,6 +182,22 @@ for X, Y in ((30, 246), (44, 254), (150, 200)):
     for a, b in ((0, 0), (1, 0), (2, 0), (3, 0), (4, 1), (3, 2), (2, 2), (1, 2), (0, 1), (5, 2), (4, 3), (3, 3)): dot(X + a, Y + b, (0xb8, 0xa0, 0x78))
 im.save(A / 'set.png')
 rig.crop((0, 0, 150, 185)).save(A / 'rig.png')      # 電視的外殼和台子自己一層：審完的稿子從它底下送走
+
+# ── 描邊：不是自己一張圖的東西（畫在牆上、電視和台子上的），照它的外形描一圈，滑過去才出現 ──
+hl = Image.new('RGBA', (480, 270))
+def ring(pts, tilt=0):
+    m = {(x, y - round(x * .1051) * tilt) for x, y in pts}
+    for x, y in m:
+        for a, b in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
+            if (a, b) not in m and 0 <= a < 480 and 0 <= b < 270: hl.putpixel((a, b), (0xff, 0xe2, 0xad, 255))
+area = lambda x, y, w, h: {(a, b) for a in range(x, x + w) for b in range(y, y + h)}
+flat = lambda x, y, w, h, sk: {(x + round((h - r_) * sk) + c_, y + r_) for r_ in range(h) for c_ in range(w)}
+ring(area(225, 21, 9, 8)); ring(area(327, 26, 15, 10))                      # 接線盒、插座
+ring(flat(284, 23, 11, 12, .1) | flat(293, 26, 13, 11, -.12))               # 牆上的便條
+ring({(X0 - round(DX * k / DY) + u, Y0 - k) for k in range(4, 14) for u in range(72, 92)}, 1)  # 電視上的紙條
+ring(area(18, F + 4, 53, B - F - 8), 1); ring(area(73, F + 4, 53, B - F - 8), 1)              # 左右兩個抽屜
+ring(area(0, 197, 36, 68))                                                  # 滾輪
+hl.save(A / 'hl.png')
 
 # ── 滾輪：電視台子前面的輸送滾輪，只在左下角露一小截，96×68，左右可以接起來。一根滾輪 12px ──
 im = Image.new('RGBA', (96, 68)); px = im.load()

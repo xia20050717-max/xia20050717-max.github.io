@@ -7,4 +7,5 @@ const r=await (await p.$('[data-dg="1"]')).boundingBox(),R=await (await p.$('.dp
 await p.click('[data-dg="10"]');await w(2000);await p.click('[data-dg="2"]');await w(5800);await sh(3);console.log('打字房',await tx());
 await w(1500);await key('20417');await w(6500);console.log('媽',await tx());await w(1500);await p.keyboard.press('Escape');await w(200);console.log('掛',await E("$('arc').hidden"));
 await E("S.st={tel:0}");await p.click('#shelf [aria-label="電話"]');await w(300);await key('20417');await w(4500);console.log('欠費外線',await tx());await w(1500);await key('100');await w(6500);console.log('內線',await tx());await sh(4);
+for(const n of['119','911','53019','53019','53019','27777']){await E("S.st={tel:1}");await w(900);await key(n);await w(5200);console.log(n,await tx())}
 await b.close()})()

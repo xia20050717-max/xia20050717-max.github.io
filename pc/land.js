@@ -138,26 +138,27 @@ setInterval(()=>{if(!S||!S.d)return;const n=S.n+'.'+(S.rv|0);if(n!=nt){nt=n;done
 // ── 長層板：電話、相框、杯子、收音機、時鐘。位置和前後都不一樣，跟 set.png 裡的紙、書和電線對齊 ──
 // 相框裡：左邊是你，背光，臉看不清楚；右邊是阿寧，戴護士帽，她那一半顏色比較淡
 const PHC={a:'#4a3316',b:'#17110a',c:'#8a6326',d:'#6b4a1c',e:'#33220f',A:'#d9c08a',B:'#ab8a50',C:'#f1dfae',D:'#fff6dc',E:'#c9ad74',F:'#8d6f3c'},PH=['aaaaaaaaaaaaaaAAAAAAAAAAAAA','aaaaabbbbaaaaaAAAADDDDDAAAA','aaaabbbbbbaaaaAAAADDEDDAAAA','aaabbbbbbbbaaaAAABBBBBBBAAA','aaabbccccbbaaaAABBCCCCCBBAA','aaabcccdddbaaaAABCCCCCCCBAA','aaabccdddebaaaAABCFCCCFCBAA','aaaaccdddeaaaaAABCCCCCCCBAA','aaaaccdddeaaaaAABBCCFCCBBAA','aaaaacddeaaaaaAABBBCCCBBBAA','aaaaaacdaaaaaaAAABACCCABAAA','aaaeeecdeeeaaaAAAADDCDDAAAA','aaeeeeeceeeeaaAAADDDDDDDAAA','aeeeeeeeeeeeeaADDDDDDDDDDAA','aeeeeeeeeeeeeeEDDDDEDDDDDDA','eeeeeeeeeeeeeeEDDDDEDDDDDDA'];
-const MUG=[[117,43],[130,41],[108,45],[142,43],[124,46]];
-function ledge(cv){const t=performance.now()/1000,dn=S.f.ning=='k',w=317,h=54,put=(k,a,y,q=0)=>{const i=DK[k];g.save();g.translate(Math.round(a+i.width/2),y);if(q)g.rotate(q);g.drawImage(i,-Math.round(i.width/2),-i.height);g.restore()},s=(x,y,l,b=2)=>p(0,x+2,y-3,x+l,y-3,x+l+6,y-1,x+l+3,y+b-1,x+4,y+b-1),M=MUG.slice(0,S.n+1).map((m,i)=>[...m,i]).sort((a,b)=>a[1]-b[1]);
- blank(w,h);s(20,43,34);s(75,41,30);for(const m of M)s(m[0],m[1],10,1);s(192,45,38);s(245,33,22);const Z=g.getImageData(0,0,w,h).data;blank(w,h);
- if(dn){g.save();g.translate(-17,41-LGY);const Y=LGY;p(8,96,Y-8,122,Y-8,127,Y,91,Y);p(92,97,Y-7,121,Y-7,125,Y-2,93,Y-2);r(92,Y-2,34,1.5,210);p(20,107,Y-6,111,Y-6,113,Y-3,105,Y-3);g.restore()}else put('photo',74,41);
- g.save();g.translate(20-53,43-LGY);phoneArt(g,DK);g.restore();
+const MUG=[[-13,0],[0,-2],[-22,2],[12,0],[-6,3]];
+// 東西擺在哪一格由 PARK 決定。畫布 480×66，跟整個畫面同一套座標，電視上方也畫得到
+function ledge(cv){if(typeof PARK=='undefined')return;PARK.place();const t=performance.now()/1000,dn=S.f.ning=='k',w=480,h=66,at=k=>PARK.spot(k).map(Math.round),[px,py]=at('pic'),[tx,ty]=at('tel'),[ux,uy]=at('cup'),[rx,ry]=at('rad'),[kx,ky]=at('clk'),put=(k,a,y,q=0)=>{const i=DK[k];g.save();g.translate(Math.round(a+i.width/2),y);if(q)g.rotate(q);g.drawImage(i,-Math.round(i.width/2),-i.height);g.restore()},s=(x,y,l,b=2)=>p(0,x+2,y-3,x+l,y-3,x+l+6,y-1,x+l+3,y+b-1,x+4,y+b-1),M=MUG.slice(0,S.n+1).map((m,i)=>[ux+m[0],uy+m[1],i]).sort((a,b)=>a[1]-b[1]);
+ blank(w,h);s(tx-18,ty,34);s(px-14,py,30);for(const m of M)s(m[0],m[1],10,1);s(rx-19,ry,38);s(kx-14,ky,22);const Z=g.getImageData(0,0,w,h).data;blank(w,h);
+ // 鑰匙：一直壓在第七格那疊舊稿底下，只露出一截
+ if(S.f.key!='gone'){c(401.5,51,3.8,2.8,8);r(404,49.5,7,3.5,8);c(401.5,50.5,2.8,1.9,200);c(401.5,50.5,1.2,.8,8);r(404,50,7,1.6,200)}
+ if(S.pl==1){r(328,28,7,8,205);r(330,30,1,3,8);r(332,30,1,3,8);p(8,321,50,331,48,333,52,323,54);p(150,322,50.5,330,49,331.500,51,323.500,53)}
+ const D={pic(){if(dn){g.save();g.translate(px-109,py-LGY);const Y=LGY;p(8,96,Y-8,122,Y-8,127,Y,91,Y);p(92,97,Y-7,121,Y-7,125,Y-2,93,Y-2);r(92,Y-2,34,1.5,210);p(20,107,Y-6,111,Y-6,113,Y-3,105,Y-3);g.restore()}else put('photo',px-15,py)},
+ tel(){g.save();g.translate(tx-72,ty-LGY);phoneArt(g,DK);g.restore()},
  // 茶杯：每晚多一杯，隨手放；最新那杯在冒煙
- for(const[x,y,i]of M){put('mug',x,y);if(i==S.n)for(let k=0;k<2;k++){const u=(t*.3+k*.5)%1;c(x+5+sn(u*6)*2,y-15-u*11,.8+u*1.4,.8+u*1.4,190-u*90)}}
- put('radio',192,45);r(209,28,13,5,mus?235:44);r(210+Math.round((sn(t*.2)*.5+.5)*10),28,1,5,mus?20:110);
- // 鑰匙：壓在時鐘下面那疊舊稿底下，只露出一截
- if(S.f.key!='gone'){c(238.5,39,3.8,2.8,8);r(241,37.5,7,3.5,8);c(238.5,38.5,2.8,1.9,200);c(238.5,38.5,1.2,.8,8);r(241,38,7,1.6,200)}
- if(S.pl==1){r(165,16,7,8,205);r(167,18,1,3,8);r(169,18,1,3,8);p(8,158,38,168,36,170,40,160,42);p(150,159,38.5,167,37,168.500,39,160.500,41)}
- // 時鐘壓在那疊舊稿上
- put('clock',246,33,.05);{const m=(S.i+.2)/9*6.28,H=S.i/9*3,x=259,y=19.5,hand=(a,l,b)=>{for(let i=0;i<=l;i+=.5)r(Math.round(x+Math.cos(a)*i-b/2),Math.round(y+sn(a)*i-b/2),b,b,10)};hand(H-2.1,4,2);hand(m-1.57,7,1)}
+ cup(){for(const[x,y,i]of M){put('mug',x,y);if(i==S.n)for(let k=0;k<2;k++){const u=(t*.3+k*.5)%1;c(x+5+sn(u*6)*2,y-15-u*11,.8+u*1.4,.8+u*1.4,190-u*90)}}},
+ rad(){put('radio',rx-19,ry);r(rx-2,ry-17,13,5,mus?235:44);r(rx-1+Math.round((sn(t*.2)*.5+.5)*10),ry-17,1,5,mus?20:110)},
+ clk(){put('clock',kx-13,ky,.05);const m=(S.i+.2)/9*6.28,H=S.i/9*3,x=kx,y=ky-13.5,hand=(a,l,b)=>{for(let i=0;i<=l;i+=.5)r(Math.round(x+Math.cos(a)*i-b/2),Math.round(y+sn(a)*i-b/2),b,b,10)};hand(H-2.1,4,2);hand(m-1.57,7,1)}},hk=PARK.held&&PARK.held.k;
+ for(const k of Object.keys(D).sort((a,b)=>(a==hk)-(b==hk)||PARK.spot(a)[1]-PARK.spot(b)[1]))D[k]();
  const O=g.getImageData(0,0,w,h).data,m=new Uint8Array(w*h);for(let i=0;i<m.length;i++)m[i]=+(O[i*4]!=Z[i*4]||O[i*4+3]!=Z[i*4+3]);
- inkA(cv,w,h,S.dim?'nit':'mus',S.dim?.7:1,Z);if(!dn)PH.forEach((r_,j)=>[...r_].forEach((q,i)=>{const x=cv.getContext('2d');x.fillStyle=PHC[q];x.globalAlpha=S.dim?.55:1;x.fillRect(77+i,21+j,1,1);x.globalAlpha=1}));lift(cv,m)}
+ inkA(cv,w,h,S.dim?'nit':'mus',S.dim?.7:1,Z);const x=cv.getContext('2d');if(!dn)PH.forEach((r_,j)=>[...r_].forEach((q,i)=>{x.fillStyle=PHC[q];x.globalAlpha=S.dim?.55:1;x.fillRect(px-12+i,py-20+j,1,1);x.globalAlpha=1}));PARK.cords(x);PARK.papers(x,m,w);lift(cv,m);PARK.marks(x)}
 // ── 滑鼠移過去的東西：台子上的畫在同一張畫布裡，描邊要自己算 ──
 let all=false;const HL=[255,226,173];
 // m：這一格有沒有東西（跟只畫影子的底圖不一樣的地方），所以暗的底座、下緣也算在輪廓裡
 function lift(cv,m){if(G.classList.contains('nohl'))return;const L=[...document.querySelectorAll('#shelf button:not(#dwb)')].filter(b=>all||b.matches('.hov,:focus-visible')||matchMedia('(hover:hover)').matches&&b.matches(':hover'));if(!L.length)return;const x=cv.getContext('2d'),w=cv.width,h=cv.height,k=w/cv.offsetWidth,im=x.getImageData(0,0,w,h),d=im.data;
- for(const b of L){const a=Math.max(1,Math.round(b.offsetLeft*k)),e=Math.min(w-1,Math.round((b.offsetLeft+b.offsetWidth)*k)),u=Math.max(1,Math.round(b.offsetTop*k)),v=Math.min(h-1,Math.round((b.offsetTop+b.offsetHeight)*k)),on=(X,Y)=>X>=a&&X<e&&Y>=u&&Y<v&&m[Y*w+X];
+ for(const b of L){const a=Math.max(1,Math.round((b.offsetLeft+326)*k)),e=Math.min(w-1,Math.round((b.offsetLeft+326+b.offsetWidth)*k)),u=Math.max(1,Math.round((b.offsetTop+24)*k)),v=Math.min(h-1,Math.round((b.offsetTop+24+b.offsetHeight)*k)),on=(X,Y)=>X>=a&&X<e&&Y>=u&&Y<v&&m[Y*w+X];
   for(let Y=u-1;Y<=v;Y++)for(let X=a-1;X<=e;X++){const i=(Y*w+X)*4;if(on(X,Y)){for(let n=0;n<3;n++)d[i+n]=Math.min(255,d[i+n]*1.18+10)}else if(on(X-1,Y)||on(X+1,Y)||on(X,Y-1)||on(X,Y+1)){d[i]=HL[0];d[i+1]=HL[1];d[i+2]=HL[2];d[i+3]=255}}}
  x.putImageData(im,0,0)}
 // 按住 Q：這一頁能點的全部描邊。藏著的線索不算
