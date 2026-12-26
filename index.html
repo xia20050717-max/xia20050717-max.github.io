@@ -2328,9 +2328,9 @@ E.failed=['不予錄用','測驗不合格。你走下五層樓，下一個來應
 E.evict=['退租','房東把鎖換了。你和媽媽的東西裝在兩個紙箱裡，放在樓梯口。\n藥袋壓在最上面。媽媽問今晚睡哪裡，你說先坐一下。\n副控室打電話來，問你怎麼還沒到。你看著它響到停。'];HOW.evict='房租欠了一次，隔天要繳六百，還是繳不出來。';
 // ══ 彩蛋結局：貓咪拯救世界。餵過貓、同一輪摸滿十次，走到第五夜最後一則。走到以前，數量裡不會算它 ══
 E.cat=['感謝貓咪的努力','黑衣人再也沒有回來。督導室的燈全部熄了，因為貓把插頭拔了。\n水也變清了。牠不喝有味道的水，市政廳連夜修好。\n市長頒了一張獎狀給牠，牠坐在上面。陸督導問可不可以摸一下，他抽到兩百一十七號。\n媽媽說，早就叫你多餵牠一點。\n典禮最後，牠把獎盃推下桌子。全國轉播，沒有人敢剪。'];
-HOW.cat='第二輪以後才會發生。前四夜每晚都買貓罐頭和貓條，兩樣都要。同一輪摸貓超過二十五次，可是牠一晚只給摸七次，所以從第二夜到第五夜都要摸。最後走到第五夜最後一則，蓋哪顆章都可以。';
+HOW.cat='第三輪以後才會發生。前四夜每晚都買貓罐頭和貓條，兩樣都要。同一輪摸貓超過二十五次，可是牠一晚只給摸七次，所以從第二夜到第五夜都要摸。最後走到第五夜最後一則，蓋哪顆章都可以。';
 // fed 每晚一格：1 罐頭、2 貓條，兩樣都買是 3；一晚最多算 CATD 下
-const CATN=26,CATD=7,catOK=()=>LP.n>0&&(S.pet||0)>=CATN&&[0,1,2,3].every(n=>S.fed&&S.fed[n]==3);
+const CATN=26,CATD=7,catOK=()=>LP.n>1&&(S.pet||0)>=CATN&&[0,1,2,3].every(n=>S.fed&&S.fed[n]==3);
 let catT=0;const catU=()=>still?2.6:(performance.now()-catT)/1000;
 // i 是貓的姿勢（同 CTP），x、y 是腳底中間，h 是高
 const catPic=(i,x,y,h,a=0)=>{const im=CTI[i];if(!im.complete||!im.naturalWidth)return;const w=h*im.naturalWidth/im.naturalHeight;g.save();g.translate(x,y);g.rotate(a);g.imageSmoothingQuality='high';g.drawImage(im,-w/2,-h,w,h);g.restore()},
