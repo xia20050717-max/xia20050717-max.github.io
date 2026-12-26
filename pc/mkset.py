@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """畫 pc/art/set.png：牆、長層板和上面的雜物、電線、桌面、電視的頂面、墊高的台子、兩個抽屜和影子。480×270，一格 = 畫面 2px。
 整張桌子用同一個角度：從前上方斜著看，沒有消失點。所以平放的紙照原樣，立著的東西看得到頂面和正面，影子都往下、往右。
-台子是方正的木箱，跟桌子平行。只有電視在台子上往右轉一點，螢幕朝著坐在中間的人：先照正的畫，再每一直排往上推，跟 CSS 的 skewY 同一個角度。"""
+台子是完整的長方體，跟電視平行。兩個一起往右轉一點，螢幕朝著坐在中間的人：先照正的畫，再每一直排往上推，跟 CSS 的 skewY 同一個角度。"""
 import math
 import warnings
 from pathlib import Path
@@ -21,23 +21,31 @@ def shade(x, y, k):  # 影子：k 越大越濃，只鋪網點
     if 0 <= x < 480 and 0 <= y < 270 and not px[x, y][3] and BY[(y & 3) * 4 + (x & 3)] < k * 16:
         px[x, y] = (0x0a, 0x05, 0x0c, 255)
 
-L, R, T, F, B = 1, 124, 76, 111, 152  # 台子：方正的木箱，左、右、後緣、前緣、落地。跟桌子平行，不斜
-base = lambda x: 106 - x * .1051      # 電視底邊在台子上的位置
-for y in range(T, F):
-    n = (y - T) // 12
-    for x in range(L, R):
-        v = 2.35 + (rn(y * 3 + (x + n * 37) // 23) - .5) * .5 + .35 * (y - T) / (F - T)
-        if (y - T) % 12 == 0: v = .9
-        if x in (L, R - 1): v = 3.4
-        d = y - base(x) if x < 119 else (x - 118) * 1.4      # 電視在台子上的影子
-        if d > 0: v -= max(0, 1.8 - d * .3)
+# 台子和電視用同一個方向：正面、左側面、頂面三個面，都是完整的長方形。(SX, F) 是正面的左上角，往後退 (SD, SH)
+SX, SW, F, B, SD, SH = 14, 116, 112, 152, 13, 22
+R = SX + SW
+for k in range(SH, 0, -1):  # 頂面：一排一排往後退
+    y, o = F - k, round(SD * k / SH)
+    for u in range(SW):
+        v = 2.5 + (rn(k // 7 * 5 + u // 27) - .5) * .5 - k * .02
+        if k % 7 == 0: v = 1.1
+        if u == 0 or u == SW - 1 or k == SH: v = 3.3
+        if k < 7: v -= max(0, 1.6 - (6 - k) * .35)          # 電視底下的影子
+        tone(SX - o + u, y, v)
+for o in range(1, SD + 1):  # 左側面：背光
+    x, d = SX - o, round(SH * o / SD)
+    for y in range(F - d, B - d):
+        v = .85 - o * .02 + (rn((y + d) // 11 + 3) - .5) * .3
+        if y == F - d: v = 3.2
+        elif o == SD: v = 1.8
+        elif y >= B - d - 2: v = .1
         tone(x, y, v)
-for x in range(L, R):  # 前緣亮邊、正面；兩側和底下留一圈框，看得出是一個箱子
+for x in range(SX, R):  # 正面：上緣和左邊的稜線最亮，四邊有框
     tone(x, F, 4); tone(x, F + 1, 3)
     for y in range(F + 2, B):
         v = .8 + (rn(y * 5 + x // 19) - .5) * .4
-        if x == L: v = 2.4
-        elif x < L + 4 or x >= R - 4 or y >= B - 4: v = 1.7 + (rn(y // 7 + x) - .5) * .3
+        if x == SX: v = 3.4
+        elif x < SX + 4 or x >= R - 4 or y >= B - 4: v = 1.8 + (rn(y // 7 + x) - .5) * .3
         if x == R - 1 or y == B - 1: v = .1
         tone(x, y, v)
 
@@ -56,22 +64,20 @@ def drawer(x0, x1, y0, y1, out=0):  # 一個抽屜的面板；out 是拉出來�
     for x in range(c - 12, c + 12):  # 把手和它的影子
         for y in range(m - 2, m + 1): px[x, y] = (P[4] if y == m - 2 else P[3]) + (255,)
         px[x, m + 1] = P[0] + (255,)
-drawer(6, 119, F + 4, F + 20, 3)
-drawer(6, 119, F + 21, B - 5)
-for x, h in ((16, 3), (32, 4), (48, 2), (52, 2)):  # 上面那個沒關好，夾著一疊紙
-    for u in range(x, x + 24 if x < 50 else x + 8):
+drawer(18, 126, F + 4, F + 20, 3)
+drawer(18, 126, F + 21, B - 5)
+for x, h in ((28, 3), (44, 4), (60, 2), (64, 2)):  # 上面那個沒關好，夾著一疊紙
+    for u in range(x, x + 24 if x < 62 else x + 8):
         for y in range(F + 7 - h, F + 7):
             if u % 11 or y > F + 4: px[u, y] = ((0xec, 0xdf, 0xc2) if y > F + 7 - h else (0xc9, 0xb4, 0x8c)) + (255,)
-for x in range(103, 108):  # 鎖孔
+for x in range(112, 117):  # 鎖孔
     for y in range(F + 23, F + 28):
-        if (x - 105) ** 2 + (y - F - 25) ** 2 < 7: px[x, y] = (P[4] if (x, y) != (105, F + 25) and (x, y) != (105, F + 26) else P[0]) + (255,)
-for y in range(T + 14, B + 9):  # 台子落在桌上的影子
-    for x in range(L + 5, R + 9):
+        if (x - 114) ** 2 + (y - F - 25) ** 2 < 7: px[x, y] = (P[4] if (x, y) != (114, F + 25) and (x, y) != (114, F + 26) else P[0]) + (255,)
+for y in range(F - 8, B + 9):  # 台子落在桌上的影子
+    for x in range(SX - 6, R + 9):
         if x >= R or y >= B: shade(x, y, .95 - (max(x - R, 0) + max(y - B, 0)) * .09)
-stand = im
-im = Image.new('RGBA', (480, 270)); px = im.load()
-# 電視的頂面和左側面：機身往左後方退。正面由遊戲畫，左上角在 (13, 40)，寬 106、高 66
-X0, Y0, W, H, DX, DY = 13, 40, 106, 66, 9, 15
+# 電視的頂面和左側面：機身往左後方退。正面由遊戲畫，左上角在 (18, 40)，寬 106、高 66
+X0, Y0, W, H, DX, DY = 18, 40, 106, 66, 9, 15
 for k in range(DY + 1):  # 頂面：一排一排往後退
     y, o = Y0 - k, round(DX * k / DY)
     for x in range(X0 - o, X0 + W - o):
@@ -91,10 +97,9 @@ for o in range(1, DX + 1):  # 左側面：背光，留三道散熱縫
         if o == DX: v = 1.9
         if 3 <= o <= 7 and 26 <= y - Y0 + d <= 44 and (y + d) % 6 < 2: v = 0
         tone(x, y, v)
-tv = Image.new('RGBA', im.size)
-for x in range(480):  # 只有電視斜 6 度，轉向坐著的人；台子是正的
-    tv.paste(im.crop((x, 0, x + 1, 270)), (x, -round(x * .1051)))
-rig = Image.alpha_composite(stand, tv)
+rig = Image.new('RGBA', im.size)
+for x in range(480):  # 電視和台子一起斜 6 度，轉向坐著的人
+    rig.paste(im.crop((x, 0, x + 1, 270)), (x, -round(x * .1051)))
 
 # ── 牆、層板、桌面 ──
 im = Image.new('RGBA', (480, 270)); px = im.load()
@@ -164,7 +169,7 @@ for a in range(-3, 4):  # 揉掉的紙團
     for b in range(-3, 3):
         if a * a + b * b < 11: dot(300 + a, 52 + b, PAPER[2] if a + b < 0 else PAPER[1] if a + b < 3 else PAPER[0])
 # 電線：電話接到牆上的接線盒；收音機和電視的插頭都插在插座上，電視那條垂得比較低
-cord([(118, 37), (150, 49), (215, 41), (262, 44), (300, 41), (322, 40), (331, 31)], (0x7a, 0x55, 0x48))
+cord([(123, 37), (150, 49), (215, 41), (262, 44), (300, 41), (322, 40), (331, 31)], (0x7a, 0x55, 0x48))
 cord([(216, 52), (226, 54), (233, 50), (226, 46), (223, 40), (229, 34), (229, 27)], (0xd0, 0x98, 0x5c))
 cord([(392, 49), (380, 53), (366, 50), (352, 53), (344, 45), (339, 31)], (0x8a, 0x5e, 0x45))
 for a, b in ((329, 28), (337, 28)):  # 插頭
@@ -196,3 +201,85 @@ for y in range(68):
             if rn(x // 12 * 7 + y // 9) > .86 and u in (3, 4): v = 4
         tone(x, y, v)
 im.save(A / 'conv.png')
+
+# ── 畫面最下面的隨身物品：公事包（關著、打開一點、打開）、錢包、筆記本、電話簿。都立在桌子前緣，看得到頂面和正面 ──
+K0 = (0x12, 0x09, 0x10)
+LEA = [(0x24, 0x12, 0x14), (0x4a, 0x26, 0x1c), (0x72, 0x40, 0x28), (0xa0, 0x62, 0x38), (0xd8, 0x9c, 0x5e)]
+GRN = [(0x12, 0x1e, 0x1a), (0x22, 0x36, 0x2f), (0x31, 0x46, 0x3e), (0x4c, 0x68, 0x5a), (0x86, 0xa4, 0x8c)]
+RED_ = [(0x26, 0x0c, 0x10), (0x4e, 0x16, 0x18), (0x7c, 0x22, 0x20), (0xa8, 0x3a, 0x2c), (0xde, 0x74, 0x50)]
+GOLD = [(0x5c, 0x3a, 0x14), (0xc8, 0x92, 0x3a), (0xf6, 0xe3, 0xae)]
+im = Image.new('RGBA', (66 * 3 + 24 * 3, 44)); px = im.load()
+def put(x, y, c):
+    if 0 <= x < im.width and 0 <= y < 44: px[x, y] = c + (255,)
+def fill(x0, y0, x1, y1, pal, v, edge=1):  # 一塊面：網點、左上亮、右下暗
+    for y in range(y0, y1):
+        for x in range(x0, x1):
+            u = v + (rn(y * 5 + x // 9) - .5) * .4
+            if edge and (y == y0 or x == x0): u = v + 1.2
+            if edge and (x == x1 - 1 or y == y1 - 1): u = v - 1
+            u += (BY[(y & 3) * 4 + (x & 3)] - 7.5) / 16
+            put(x, y, pal[max(0, min(4, round(u)))])
+def outline(x0, x1):  # 外面描一圈暗邊，離開背景看得清楚
+    on = {(x, y) for x in range(x0, x1) for y in range(44) if px[x, y][3]}
+    for x, y in on:
+        for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            if (x + a, y + b) not in on and x0 <= x + a < x1: put(x + a, y + b, K0)
+for f in range(3):
+    o = f * 66 + 4; up = (0, 7, 13)[f]
+    if f:  # 蓋子往後掀，看得到裡面的襯布
+        fill(o + 2, 18 - up, o + 56, 19, LEA, 1.6)
+        fill(o + 5, 20 - up, o + 53, 19, GRN, 1.4, 0)
+        for y in range(18, 24):
+            for x in range(o + 1, o + 57): put(x, y, K0)
+        for a, b, w, pal in ((7, 5 if f == 1 else 8, 13, PAPER), (23, 3 if f == 1 else 6, 9, None), (36, 4 if f == 1 else 7, 14, PAPER)):  # 露出一點裡面的東西
+            for y in range(23 - b, 24):
+                for x in range(o + a, o + a + w):
+                    c = GRN[2] if pal is None else PAPER[2] if (y + a) % 3 else PAPER[1]
+                    if x == o + a or y == 23 - b: c = GRN[4] if pal is None else PAPER[2]
+                    put(x, y, c)
+    else:
+        fill(o + 1, 14, o + 57, 20, LEA, 2.9)               # 頂面
+        for y in range(4, 15):  # 提把
+            for x in range(20, 39):
+                d = ((x - 29) / 9.5) ** 2 + ((y - 14) / 10) ** 2
+                if .55 < d < 1.05: put(o + x, y, LEA[3] if d > .85 and x + y < 36 else LEA[1])
+    top = 24 if f else 20
+    fill(o, top, o + 58, 44, LEA, 1.5)                      # 正面
+    if not f:
+        fill(o + 2, 19, o + 56, 31, LEA, 2.2)               # 蓋下來的前片
+        for x in range(o + 4, o + 54, 2): put(x, 29, LEA[4])
+    else:  # 提把倒在前面
+        for x in range(19, 40):
+            for y in (31, 32, 33):
+                if x in (19, 20, 38, 39) or y > 31: put(o + x, y + 1, LEA[3] if y == 32 else LEA[0])
+    for a in (10, 43):  # 兩個釦子
+        y0 = 28 if not f else 34
+        for y in range(y0, y0 + (7 if not f else 5)):
+            for x in range(a, a + 6): put(o + x, y, GOLD[2] if y == y0 or x == a else GOLD[0] if x == a + 5 else GOLD[1])
+        put(o + a + 2, y0 + 3, K0); put(o + a + 3, y0 + 3, K0)
+    for x in (2, 55):  # 邊角磨白
+        put(o + x, 42, LEA[4]); put(o + x, 41, LEA[4])
+    outline(f * 66, f * 66 + 66)
+b = 66 * 3
+fill(b + 2, 24, b + 21, 27, LEA, 3); fill(b + 2, 27, b + 21, 44, LEA, 2.2)          # 錢包：露出兩張鈔票
+for x in range(b + 5, b + 18):
+    for y in range(20, 25): put(x, y, (0x9a, 0xb0, 0x88) if y > 20 else (0xcf, 0xdc, 0xb4))
+for x in range(b + 9, b + 15):
+    for y in range(31, 36): put(x, y, GOLD[2] if y == 31 else GOLD[1])
+for x in range(b + 4, b + 20, 2): put(x, 29, LEA[4])
+outline(b, b + 24); b += 24
+fill(b + 2, 19, b + 21, 23, [PAPER[0]] * 2 + [PAPER[1]] * 2 + [PAPER[2]], 3); fill(b + 2, 22, b + 21, 44, GRN, 2.1)       # 筆記本：線圈、插一支鉛筆
+for x in range(b + 4, b + 20, 3):
+    for y in range(17, 24): put(x, y, (0xc9, 0xc4, 0xcc) if y < 21 else (0x6b, 0x60, 0x74))
+fill(b + 6, 28, b + 17, 35, [PAPER[1]] * 3 + [PAPER[2]] * 2, 3)
+for k in range(17): put(b + 19 + k // 9, 14 + k, GOLD[1] if k > 3 else PAPER[2] if k else K0)
+outline(b, b + 24); b += 24
+fill(b + 2, 20, b + 22, 25, [PAPER[0]] * 2 + [PAPER[1]] * 2 + [PAPER[2]], 3); fill(b + 2, 24, b + 22, 44, RED_, 2.1)      # 電話簿：右邊有索引
+for k in range(4):
+    for y in range(26 + k * 4, 29 + k * 4):
+        for x in range(b + 19, b + 23): put(x, y, PAPER[2] if k % 2 else GOLD[1])
+for x in range(b + 7, b + 15):  # 封面的聽筒
+    put(x, 31, PAPER[2])
+    if x < b + 9 or x > b + 12: put(x, 32, PAPER[2]); put(x, 33, PAPER[2])
+outline(b, b + 24)
+im.save(A / 'bag.png')
