@@ -6,15 +6,17 @@ Object.assign(LU[0],{t:'「先整張讀完。小許第一天也是只看標題�
 const G=$('game'),mk=(i,p)=>{const e=document.createElement('div');e.id=i;p.append(e);return e},W=mk('wld',G),U=mk('up',W),N=mk('dn',W);
 G.prepend(W);U.append($('tv'),$('shelf'));mk('rig',U);U.prepend($('rig'));const fr=mk('lfr',U);U.append($('top'));N.append($('desk'),$('tray'));
 const g2=document.createElement('canvas');g2.id='glow';g2.width=320;g2.height=180;$('desk').insertBefore(g2,$('dk').nextSibling);
-G.append($('ost'),$('tip'));const done=mk('done',N),key=document.createElement('button');key.id='lk';key.type='button';key.setAttribute('aria-label','轉頭看窗戶');key.onclick=()=>win_();G.append(key);
+G.append($('ost'),$('tip'));const done=mk('done',N),key=document.createElement('button');key.id='lk';key.type='button';key.setAttribute('aria-label','轉頭看窗戶');key.onclick=()=>key_(-1);G.append(key);
 // ── 轉頭看窗戶，再按一次回到桌前 ──
-const win_=()=>{const x=$('wx');if(x){if(!x.disabled&&getComputedStyle(x).visibility!='hidden')x.click()}else if(!turned&&!key.hidden)wOpen()};
+const win_=()=>{const x=$('wx');if(x){if(!x.disabled&&getComputedStyle(x).visibility!='hidden')x.click()}else if(!noTurn())wOpen()};
+// 現在能不能轉頭。按的當下就重算，剛轉回來馬上再按也不會漏掉
+const noTurn=()=>turned||!$('over').hidden||!/^(card|res)$/.test(S.ph)||!!P0()||!$('fax').hidden||!$('call').hidden||!$('sht').hidden||!$('dw').hidden||!!$('tup')||!!$('lub');
 const P0=()=>document.querySelector('#tray .sp.up,#tray .sp.away');
 // 對話打到一半：空白鍵、Enter 或點畫面任何地方，整段一次出來；已經整段了就翻下一頁。選項不會被按到
 const skip=()=>{const b=[...document.querySelectorAll('#talk,#page section,#cb')].find(b=>b.getClientRects().length&&(b.classList.contains('typ')||b.querySelector('.nx')));if(b)b.dispatchEvent(new MouseEvent('click',{bubbles:true}));return!!b};
 addEventListener('click',e=>{if(e.isTrusted&&!e.target.closest('button,a,input,dialog,[role=button],#talk,#page section,#cb'))skip()});
 addEventListener('keydown',e=>{if(e.target.closest?.('input,textarea')||e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase();
- if($('bk2')&&/^(a|arrowleft)$/.test(k))$('bk2').click();else if(k=='a'||k=='arrowleft'||$('wx')&&(k=='d'||k=='arrowright'))win_();else if(k=='d'||k=='arrowright')door_();else if(k=='m')$('snd').click();
+ if(/^(a|d|arrowleft|arrowright)$/.test(k)){if(!e.repeat)key_(/^a(rrowleft)?$/.test(k)?-1:1)}else if(k=='m')$('snd').click();
  else if(/^[123]$/.test(k)&&$('over').hidden){const b=$(['bk','be','bp'][k-1]);if(!b.hidden&&!b.disabled)b.click()}
  else if((k==' '||k=='enter')&&!e.repeat&&skip())e.preventDefault();else if((k==' '||k=='enter')&&document.activeElement==document.body){const b=[$('next'),$('ok')].find(b=>b&&b.getClientRects().length);if(b){e.preventDefault();b.click()}}});
 // ── 電視的散射光：從螢幕的位置照到木台與桌面，顏色跟著當下的畫面，用網點鋪 ──
@@ -65,41 +67,84 @@ async function unpeek(f){if(pzb)return;if(!pz||still)return f();pzb=1;lock();awa
 const FINE=[48,32,20,12,7,4],mz=document.createElement('canvas'),mt=document.createElement('canvas');mz.id='mzk';mz.width=554;mz.height=600;mz.hidden=true;$('turn').append(mz);
 function grain(L,ms,keep){return new Promise(ok=>{const d=$('dr'),x=mz.getContext('2d'),q=mt.getContext('2d'),s0=performance.now();mz.hidden=false;const go=()=>{const i=(performance.now()-s0)/ms|0;if(i>=L.length||!$('turn').classList.contains('pk')){if(!keep)mz.hidden=true;return ok()}
  const b=L[i],w=Math.ceil(554/b),h=Math.ceil(600/b);mt.width=w;mt.height=h;q.imageSmoothingQuality='high';q.drawImage(d,0,0,w,h);x.imageSmoothingEnabled=false;x.clearRect(0,0,554,600);x.drawImage(mt,0,0,w*b,h*b);requestAnimationFrame(go)};go()})}
-// ── 轉頭：窗戶、桌子、門口是三面牆，人坐在中間，每一面差 60 度，邊緣剛好接在一起。
-// 滑鼠靠到邊緣就一直轉，離開邊緣時轉不到一半會回桌前，過了一半就轉到底。鍵盤和三角形一次轉到底；手指從邊緣往內滑，畫面跟著手指走；手把推右搖桿 ──
-const DST=480/Math.tan(Math.PI/6),RD=Math.PI/180,EDGE=30;let T=null,Q=0,HOLD='',mX=480,mY=270,armed=1,dwell=0,ST=0,sArm=1,fin_=null;
-const face=(e,o,a,s)=>{e.style.transformOrigin=o;e.style.transform=Math.abs(a)>59.5?'translate(-4000px,0)':`scale(${s.toFixed(4)}) perspective(${DST.toFixed(1)}px) translateZ(${DST.toFixed(1)}px) rotateY(${a.toFixed(3)}deg) translateZ(${-DST.toFixed(1)}px)`};
+// ── 轉頭：窗戶、桌子、門口是三面牆，人坐在中間。速度怎麼算在 cam.js，這裡管開始、停住、轉到哪一面。
+// 滑鼠靠邊就轉，越靠邊越快；離開邊緣就停在那個角度，不會自己轉回來。停在半路時點哪面牆，就轉正到哪面牆。
+// 鍵盤、三角形一次轉到底；手指從邊緣往內滑，畫面跟著手指走；手把推右搖桿，放開就停 ──
+const RD=Math.PI/180,SNAP=.045;let T=null,Q=0,HOLD='',FREE=0,mX=480,mY=270,armed=1,dwell=0,wheel_=-1e4,ST=0,sArm=1,fin_=null,MUTE=0;
+{const h=hiss;hiss=function(...a){if(!MUTE)return h(...a)}}
+const md=()=>CAM.MODE[PCS?.O.cm??1],cv_=()=>[,'lin','seg','quad','mix'][PCS?.O.cc||0],gain=()=>PCS?.O.g??5;
+// 透視：每面牆差幾度。0 是平移，沒有透視
+const WALL_=()=>[0,36,60][PCS?.O.cp??1];
+const face=(e,o,a,s,h)=>{const d=480/Math.tan(h*RD);e.style.transformOrigin=o;e.style.transform=Math.abs(a)>2*h-.3?'translate(-4000px,0)':`scale(${s.toFixed(4)}) perspective(${d.toFixed(1)}px) translateZ(${d.toFixed(1)}px) rotateY(${a.toFixed(3)}deg) translateZ(${-d.toFixed(1)}px)`};
+// 分層：近的東西（印章、公事包）轉的時候多移一點，遠的（層板、電視）少移一點。正對桌子時都是 0，點的位置不會跑掉
+const LAY=[['tray',16],['bagb',22],['shelf',-7],['lfr',-7],['rig',-7],['tv',-7],['top',-7]];
+const lay=v=>{for(const[i,k]of LAY){const e=$(i);if(e)e.style.translate=v?`${(v*k).toFixed(2)}px 0`:''}};
 // 轉到牆角時牆比較遠，上下會露出黑邊，所以中途往前靠一點
-const aim=q=>{const y=T.dir*60*q,s=Math.cos((30-Math.abs(y))*RD)/Math.cos(30*RD);face(G,'480px 270px',y,s);face(T.el,T.dir<0?'500px 290px':'480px 270px',y-T.dir*60,s)};
-const zone=(m=0)=>mX<EDGE+m?-1:mX>960-EDGE-m&&mX<=960?1:0;
-function spin(dir,to,el,fin){T={dir,to,el,fin,src:to?HOLD:'',q:to?0:Q,v:0,goal:to?1:0,t:performance.now()};HOLD='';T.a=T.q;T.t0=T.t;document.body.classList.add('spin');if(dir<0)el.style.clipPath='inset(0 20px)';
- if(still||T.q==T.goal)return end_();aim(T.q);requestAnimationFrame(turn_)}
-function end_(){const t=T;Q=t.goal;T=null;document.body.classList.remove('spin');for(const e of[G,t.el])e.style.transform=e.style.transformOrigin='';t.el.style.clipPath='';t.fin();if(t.to&&!Q)(t.dir<0?$('wx'):$('bk2'))?.click()}
-const settle=(g,n=performance.now())=>{T.src='';T.goal=g;T.a=T.q;T.t0=n;T.soft=1};
-function turn_(n){if(!T)return;const dt=Math.min(.04,Math.max(0,(n-T.t)/1e3));T.t=n;
- if(T.src=='drag')T.q=Math.max(0,Math.min(1,fin_?fin_.d/420:0));
- else if(T.src){const p=T.src=='pad'?(Math.sign(ST)==T.dir?Math.abs(ST):0):zone(26)==T.dir?.55+.45*Math.min(1,(T.dir<0?EDGE-mX:mX-960+EDGE)/EDGE):0;
-  if(p<.2)settle(T.q<.5?0:1,n);else{T.v+=(p*1.75-T.v)*Math.min(1,dt*8);T.q=Math.min(1,T.q+T.v*dt);if(T.q==1){T.goal=1;return end_()}}}
- else{const D=T.soft?Math.max(180,560*Math.abs(T.goal-T.a)):600,k=Math.min(1,(n-T.t0)/D),e=T.soft?1-(1-k)**2:k*k*(3-2*k);T.q=T.a+(T.goal-T.a)*e;if(k>=1){T.q=T.goal;return end_()}}
- aim(T.q);requestAnimationFrame(turn_)}
+const aim=q=>{const P=WALL_(),o=T.dir<0?'500px 290px':'480px 270px';lay(PCS?.O.cl?-T.dir*Math.sin(q*Math.PI/2):0);
+ if(!P){G.style.transform=`translate3d(${(-T.dir*960*q).toFixed(2)}px,0,0)`;T.el.style.transform=`translate3d(${(T.dir*960*(1-q)).toFixed(2)}px,0,0)`;return}
+ const h=P/2,y=T.dir*P*q,s=Math.cos((h-Math.abs(y))*RD)/Math.cos(h*RD);face(G,'480px 270px',y,s,h);face(T.el,o,y-T.dir*P,s,h)};
+// 兩面牆的接縫現在在畫面的哪裡
+const seam=()=>{const P=WALL_(),h=P/2,q=T.q;if(!P)return 480+T.dir*(480-960*q);return 480+T.dir*480*Math.tan((h-P*q)*RD)/Math.tan(h*RD)};
+const zone=w=>mX>960||mX<0?0:mX<w?-1:mX>960-w?1:0,dist=()=>Math.min(mX,960-mX);
+function spin(dir,to,el,fin){T={dir,to,el,fin,free:FREE,src:to?HOLD:'',q:to?0:Q,v:0,goal:to?1:0,t:performance.now()};run_()}
+function run_(){const t=T;HOLD='';t.a=t.q;t.t0=t.t;t.D=md().key;document.body.classList.add('spin');if(t.dir<0)t.el.style.clipPath='inset(0 20px)';
+ if(still||t.q==t.goal&&!t.src)return end_();aim(t.q);requestAnimationFrame(n=>T==t&&turn_(n))}
+// 畫面被別的地方收走（回首頁、測試選單跳關），鏡頭直接歸零
+function halt(){if(!T)return;const t=T;T=null;Q=0;tidy(t)}
+function tidy(t){document.body.classList.remove('spin');for(const e of[G,t.el])e.style.transform=e.style.transformOrigin='';t.el.style.clipPath='';lay(0)}
+function end_(){const t=T;Q=t.goal;T=null;armed=0;sArm=0;tidy(t);t.fin();if(t.to&&!Q){MUTE=t.back;try{(t.dir<0?$('wx'):$('bk2'))?.click()}finally{MUTE=0}}}
+const settle=(g,D)=>{T.src='';T.goal=g;T.a=T.q;T.v=0;T.t0=performance.now();T.D=Math.max(110,(D||md().key)*Math.abs(g-T.q))};
+// 手上有東西、暫停、開著設定的時候，鏡頭不動
+const quiet=()=>!!P0()||CK.on||!!document.querySelector('.hold,.drag,dialog[open]');
+function turn_(n){const t=T,m=md(),dt=Math.min(.1,Math.max(0,(n-t.t)/1e3));t.t=n;
+ if(!turned||!t.el.isConnected)return halt();
+ if(t.src=='drag'){t.q=CAM.clamp(fin_?fin_.w?1-fin_.d/420:fin_.d/420:0,0,1);aim(t.q)}
+ else if(t.src){let d=0,z=0;if(!quiet()){if(t.src=='pad'){z=Math.sign(ST);d=CAM.clamp((Math.abs(ST)-.2)/.75,0,1)}else if(z=zone(m.zone))d=CAM.depth(dist(),m)}
+  const w=z*t.dir*CAM.speed(d,m,gain(),cv_()),[v,x]=CAM.step(t.v,w,dt,m,gain());t.v=v;live.d=d;
+  if(x){t.q=CAM.clamp(t.q+x,0,1);if(t.q==1||t.q==0){t.goal=t.q;return end_()}aim(t.q)}
+  // 停下來時離正面只差一點點，就順手轉正，不然桌面會歪一兩度
+  if(!v&&!w&&(t.q<SNAP||t.q>1-SNAP))settle(t.q<.5?0:1)}
+ else{const k=Math.min(1,Math.max(0,(n-t.t0)/t.D));t.q=t.a+(t.goal-t.a)*(1-(1-k)**2);if(k>=1){t.q=t.goal;return end_()}aim(t.q)}
+ live.q=t.dir*t.q;live.v=t.src?t.dir*t.v:0;requestAnimationFrame(n=>T==t&&turn_(n))}
+// 給測試面板看的即時數字
+const live={d:0,v:0,q:0},cam=()=>{if(!T){live.q=Q&&$('win')?-1:Q&&$('bk2')?1:0;live.v=0;live.d=zone(md().zone)?CAM.depth(dist(),md()):0}return{...live,zone:md().zone,on:!!T}};
 // 手上拿著印章、拖著紙、正在核對，或滑鼠停在點得到的東西上，都不轉
-const calm=()=>AR.hidden&&!T&&!P0()&&!document.querySelector('.hold,.drag,dialog[open]')&&!CK.on;
+const calm=()=>AR.hidden&&!T&&!quiet();
 const over_=()=>{const e=document.elementFromPoint(mX,mY);return!!e&&!e.closest('#lk,#dk2,#wx,#bk2')&&!!e.closest('button,a,input,[role=button],[data-k],.sp,.fm,#cardbox,#ad,#adT')};
-function go_(z,src){if($('win')){if(z>0)win_()}else if($('bk2')){if(z<0&&!pzb)$('bk2').click()}else if(!turned){HOLD=src;z<0?win_():door_();HOLD=''}}
-const edge=()=>{const z=zone();if(!z){armed=1;window.clearTimeout(dwell);dwell=0;return}if(dwell||!armed||still||!PCS?.O.e)return;dwell=window.setTimeout(()=>{dwell=0;if(zone()==z&&armed&&calm()&&!over_()){armed=0;go_(z,'mouse')}},150)};
-addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||!e.isTrusted)return;mX=e.clientX;mY=e.clientY;if(e.buttons){window.clearTimeout(dwell);dwell=0;return}edge()},{passive:true,capture:true});
-document.documentElement.addEventListener('pointerleave',()=>{window.clearTimeout(dwell);dwell=0});
+// 從窗邊或門口轉回來：窗戶先不收，轉到底正對桌子才收，所以半路可以再轉回去看
+const can_=x=>x&&!x.disabled&&getComputedStyle(x).visibility!='hidden';
+function back_(src){const w=$('win'),x=w?$('wx'):$('bk2');if(!turned||T||pzb||!can_(x))return;const B=document.body,U=$('turn');hiss(.35,.4,320);
+ if(w){B.classList.add('panl');PB.style.opacity=0}else{U.classList.remove('up');B.classList.add('pan')}
+ T={dir:w?-1:1,to:1,el:w||U,free:1,back:1,src,q:1,v:0,goal:src&&!still?1:0,t:performance.now(),fin(){if(w){B.classList.remove('panl');PB.style.opacity=''}else{B.classList.remove('pan');if(Q)U.classList.add('up')}}};run_()}
+function go_(z,src){if($('win')){if(z>0)back_(src)}else if($('bk2')){if(z<0)back_(src)}else if(!turned){HOLD=src;FREE=1;try{z<0?win_():door_()}finally{HOLD='';FREE=0}}}
+// 鍵盤：轉到一半再按反方向，馬上往回轉
+function key_(z){if(T){const g=z==T.dir?1:0;if(T.free&&T.src!='drag'&&(T.src||T.goal!=g))settle(g)}else if(!pzb)go_($('win')?1:z,'')}
+const off_=()=>{window.clearTimeout(dwell);dwell=0},near=()=>zone(md().near);let since=0;
+const try_=()=>{off_();const z=near(),n=performance.now();if(!z||!armed||still||!PCS?.O.e)return;
+ if(calm()&&!over_()&&n-wheel_>300)go_(z,'mouse');
+ // 桌上正在忙（稿子剛滑進來、剛捲過），滑鼠還停在邊上，就再等一下下
+ if(T)armed=0;else if(n-since<1200)dwell=window.setTimeout(try_,60)};
+const edge=()=>{if(T)return off_();if(!near()){armed=1;return off_()}if(dwell||!armed||still||!PCS?.O.e)return;since=performance.now();dwell=window.setTimeout(try_,md().wait)};
+addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||!e.isTrusted)return;mX=e.clientX;mY=e.clientY;if(T&&T.src=='pad'&&Math.abs(ST)<.2)T.src='mouse';
+ // 拖著紙、拿著章靠到邊，放手以後也不會馬上轉，要先離開邊緣一次
+ if(e.buttons||P0()){off_();if(near())armed=0;return}edge()},{passive:true,capture:true});
+addEventListener('wheel',()=>{wheel_=performance.now();off_()},{passive:true,capture:true});
+// 滑鼠離開視窗、切到別的程式，就停住
+const gone=()=>{off_();mX=480;armed=1};document.documentElement.addEventListener('pointerleave',e=>{if(e.pointerType=='mouse')gone()});addEventListener('blur',gone);
 // 視窗比較寬時，左右會有黑邊；滑鼠停在黑邊上也算靠邊
-try{const f=window.frameElement,d=f&&window.parent.document;if(d)d.addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||e.buttons||e.target==f)return;const r=f.getBoundingClientRect();if(e.clientX<=r.left+1)mX=0;else if(e.clientX>=r.right-1&&innerWidth<=962)mX=959;else return;mY=270;edge()},{passive:true})}catch(e){}
-addEventListener('pointerdown',e=>{if(T&&T.src=='mouse')settle(1);else if(e.pointerType=='touch'&&e.isTrusted&&e.isPrimary){mX=e.clientX;mY=e.clientY;const z=zone(18);fin_=z&&calm()&&!over_()?{z,x:mX,d:0,id:e.pointerId,on:0}:null}},{passive:true,capture:true});
-addEventListener('pointermove',e=>{if(!fin_||e.pointerId!=fin_.id)return;const f=fin_,d=(f.x-e.clientX)*f.z;f.up=d>f.d+.5||d>=f.d&&f.up;f.d=d;if(!f.on&&d>14){f.on=1;go_(f.z,'drag')}},{passive:true,capture:true});
-for(const k of['pointerup','pointercancel'])addEventListener(k,e=>{if(!fin_||e.pointerId!=fin_.id)return;if(T&&T.src=='drag')settle(T.q>.5||T.q>.12&&fin_.up?1:0);fin_=null},{passive:true,capture:true});
-const stick=v=>{ST=v;if(Math.abs(v)<.2)sArm=1;else if(sArm&&Math.abs(v)>.3&&calm()){sArm=0;go_(Math.sign(v),still?'':'pad')}};
+try{const f=window.frameElement,d=f&&window.parent.document;if(d){d.addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||e.buttons||e.target==f)return;const r=f.getBoundingClientRect();if(e.clientX<=r.left+1)mX=0;else if(e.clientX>=r.right-1&&innerWidth<=962)mX=959;else return;mY=270;edge()},{passive:true});d.documentElement.addEventListener('pointerleave',gone)}}catch(e){}
+// 停在半路的時候點一下：轉正到點的那面牆。這一下只管轉頭，不會順便按到東西
+let eat=0;addEventListener('pointerdown',e=>{eat=0;if(T&&T.src&&T.src!='drag'&&!e.target.closest?.('#ad,#adT,#adV,dialog')){settle((e.clientX-seam())*T.dir>0?1:0);eat=1;e.stopImmediatePropagation();return}
+ if(e.pointerType=='touch'&&e.isTrusted&&e.isPrimary){mX=e.clientX;mY=e.clientY;const z=zone(48);fin_=z&&calm()&&!over_()?{z,x:mX,d:0,id:e.pointerId,on:0}:null}},{capture:true});
+addEventListener('click',e=>{if(!eat)return;eat=0;e.stopImmediatePropagation();e.preventDefault()},{capture:true});
+addEventListener('pointermove',e=>{if(!fin_||e.pointerId!=fin_.id)return;const f=fin_,d=(f.x-e.clientX)*f.z;f.up=d>f.d+.5||d>=f.d&&f.up;f.d=d;if(!f.on&&d>14){f.on=1;f.w=$('win')||$('bk2')?1:0;go_(f.z,'drag')}},{passive:true,capture:true});
+for(const k of['pointerup','pointercancel'])addEventListener(k,e=>{if(!fin_||e.pointerId!=fin_.id)return;if(T&&T.src=='drag'){const f=fin_,q=f.w?1-T.q:T.q,g=q>.5||q>.12&&f.up;settle(f.w?+!g:+g)}fin_=null},{passive:true,capture:true});
+const stick=v=>{ST=v;if(Math.abs(v)<.2)sArm=1;else if(T){if(T.src=='mouse')T.src='pad'}else if(sArm&&Math.abs(v)>.3&&calm()){sArm=0;go_(Math.sign(v),still?'':'pad')}};
 // ── 沒有人按鈴也可以走到門口，從貓眼看走廊 ──
-const dk=document.createElement('button');dk.id='dk2';dk.type='button';dk.setAttribute('aria-label','轉頭看門口');dk.onclick=()=>door_();G.append(dk);
+const dk=document.createElement('button');dk.id='dk2';dk.type='button';dk.setAttribute('aria-label','轉頭看門口');dk.onclick=()=>key_(1);G.append(dk);
 // 滑鼠靠近左右邊緣才浮出三角形；手上拿著東西的時候不出來
 addEventListener('pointermove',e=>{if(e.pointerType=='touch')return;const f=!e.buttons&&!P0()&&!document.querySelector('.hold,.drag');G.classList.toggle('eL',f&&e.clientX<64);G.classList.toggle('eR',f&&e.clientX>896)},{passive:true});document.documentElement.addEventListener('pointerleave',()=>G.classList.remove('eL','eR'));
-function door_(){if(turned||busy||key.hidden||sel||P0())return;init();const v=view,a=cur;turned=true;opened=0;$('game').inert=true;hiss(1.3,.3,420);t0=performance.now()-1000;
+function door_(){if(busy||sel||noTurn())return;init();const v=view,a=cur;turned=true;opened=0;$('game').inert=true;hiss(1.3,.3,420);t0=performance.now()-1000;
  const at=()=>{view={cv:$('dr'),sc:'door',pal:'_d'};$('talk').innerHTML='<h2>門</h2><p>走廊沒有聲音。</p><button id="pk">看貓眼</button><button id="op" class="shut">門鎖著</button><button id="bk2">回到桌前</button>';$('op').onclick=()=>{for(const i of[0,.13])tone(150,.05,.3,'square',90,i);$('op').animate([{translate:'0 0'},{translate:'0 3px'},{translate:'0 0'}],{duration:180,iterations:2,easing:'steps(2)'})};
   $('pk').onclick=()=>peek(()=>{hiss(.12,.3,900);view={cv:$('dr'),sc:'peek',pal:HUE.none};t0=performance.now()-1000;$('turn').classList.add('pk');$('turn').style.setProperty('--pit',`rgb(${PAL[HUE.none][0]})`);$('talk').innerHTML='<h2>貓眼</h2><p>沒有人。日光燈閃了一下。</p><button id="ub">退後一步</button>';$('ub').onclick=()=>unpeek(at)});
   $('bk2').onclick=()=>{if(pzb)return;lock();hiss(.35,.4,320);amb(a);pan(0,()=>{turned=false;view=v;$('talk').innerHTML='';$('game').inert=false;tuLoop()})}};
@@ -167,7 +212,7 @@ function ear(c,done){const id=c.id,B=$('call');if(nowc()?.id!=id||S.ph!=(done?'r
 function pile(fo){const i=document.createElement('i');i.className=fo.className.includes('gd')?'gd':'kr';i.style.rotate=(Math.random()*7-3.5).toFixed(1)+'deg';i.style.translate=(Math.random()*12|0)+'px '+(Math.random()*10|0)+'px';i.innerHTML='<s class="C"></s>';if(done.children.length>7)done.firstChild.remove();done.append(i);done.dataset.n=(+done.dataset.n||0)+1;lbl()}
 const lbl=()=>done.style.setProperty('--n',`"已審 ${done.dataset.n||0} 件"`);let nt=null;
 setInterval(()=>{if(!S||!S.d)return;const n=S.n+'.'+(S.rv|0);if(n!=nt){nt=n;done.innerHTML='';done.dataset.n=0}done.hidden=!+done.dataset.n||S.ph!='card'&&S.ph!='res';{const w=$('wom');if(w&&(w.dataset.k!=kOf()||S.ph!='card')){w.remove();$('wor')?.remove()}}
- const b=!turned&&$('over').hidden&&S.ph!='end';key.hidden=!b||!/^(card|res)$/.test(S.ph)||!!P0()||!$('fax').hidden||!$('call').hidden||!$('sht').hidden||!$('dw').hidden||!!$('tup')||!!$('lub');dk.hidden=key.hidden;if(wB)key.classList.toggle('nw',wB.classList.contains('nw')||!$('wka').hidden);G.classList.toggle('solo',!$('form').hidden)},200);
+ const b=!turned&&$('over').hidden&&S.ph!='end';key.hidden=noTurn();dk.hidden=key.hidden;if(wB)key.classList.toggle('nw',wB.classList.contains('nw')||!$('wka').hidden);G.classList.toggle('solo',!$('form').hidden)},200);
 // ── 長層板：電話、相框、杯子、收音機、時鐘。位置和前後都不一樣，跟 set.png 裡的紙、書和電線對齊 ──
 // 相框裡：左邊是你，背光，臉看不清楚；右邊是阿寧，戴護士帽，她那一半顏色比較淡
 const PHC={a:'#4a3316',b:'#17110a',c:'#8a6326',d:'#6b4a1c',e:'#33220f',A:'#d9c08a',B:'#ab8a50',C:'#f1dfae',D:'#fff6dc',E:'#c9ad74',F:'#8d6f3c'},PH=['aaaaaaaaaaaaaaAAAAAAAAAAAAA','aaaaabbbbaaaaaAAAADDDDDAAAA','aaaabbbbbbaaaaAAAADDEDDAAAA','aaabbbbbbbbaaaAAABBBBBBBAAA','aaabbccccbbaaaAABBCCCCCBBAA','aaabcccdddbaaaAABCCCCCCCBAA','aaabccdddebaaaAABCFCCCFCBAA','aaaaccdddeaaaaAABCCCCCCCBAA','aaaaccdddeaaaaAABBCCFCCBBAA','aaaaacddeaaaaaAABBBCCCBBBAA','aaaaaacdaaaaaaAAABACCCABAAA','aaaeeecdeeeaaaAAAADDCDDAAAA','aaeeeeeceeeeaaAAADDDDDDDAAA','aeeeeeeeeeeeeaADDDDDDDDDDAA','aeeeeeeeeeeeeeEDDDDEDDDDDDA','eeeeeeeeeeeeeeEDDDDEDDDDDDA'];
@@ -214,7 +259,7 @@ const SPENT=['退稿單撕完了。','抽屜裡也沒有多的。','再退，他
 function spent(){const b=$('be');if(!S||S.ph!='card'||S.r>0||S.rv||b.hidden||!b.disabled||busy||turned||nowc().l||!$('over').hidden)return;hiss(.04,.12,900);tip(SPENT[spn++%SPENT.length],2)}
 addEventListener('pointerdown',e=>{const r=$('be').getBoundingClientRect();if(r.width&&e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom&&!document.querySelector('#arc:not([hidden]),dialog[open]'))spent()},true);
 addEventListener('keydown',e=>{if(e.key=='2'&&!e.repeat)spent()});
-VO.chen=[132,56];return{onTV,spent,room,ledge,frameIn,spin,stick,peek,unpeek,lens,fade,pile,letter,ev,slot,meet,win:win_}})();
+VO.chen=[132,56];return{onTV,spent,room,ledge,frameIn,spin,halt,cam,stick,peek,unpeek,lens,fade,pile,letter,ev,slot,meet,win:()=>key_(T?T.src?T.q>.5?-T.dir:T.dir:T.goal?-T.dir:T.dir:-1)}})();
 // ── 前情提要：昨晚的播出紀錄，今天發生的事，阿寧的電話。每夜一張圖（GPT 畫的灰階圖，這裡上四色網點） ──
 {const o=intro,WD={p:'播出',k:'駁回',e:'改寫'},INK=['','pur','mus','tea','red'],D=270;let seen=-1,ph=0;
  const IM={},SRC=%DAY%;for(const k in SRC){IM[k]=new Image();IM[k].src=SRC[k]}

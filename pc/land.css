@@ -415,3 +415,4 @@
 .ls .peek_{opacity:0!important}
 .ls .fm p .sb,.ls #sht p .sb{display:inline-block;margin-right:.4em;padding:0 .3em;border:1px solid currentColor;font-size:.8em;line-height:1.5;white-space:nowrap}
 .ls #page section.pro.typ::after,.ls #page section.day.typ::after{content:none}
+/* 說明框滑進來的時候三角形會跟著跑、點不到，所以空走廊的門口不滑 */.ls #talk:has(#bk2){transition:none!important}

@@ -1,0 +1,2 @@
+// 測試用：另存一份看得到遊戲內部變數的版本；__b(n) 做一份走到第 n 夜的存檔
+const fs=require('fs'),path=require('path');module.exports=(src,out)=>{let s=fs.readFileSync(src,'utf8');const i=s.lastIndexOf('hot?.ready?'),b=fs.readFileSync(path.join(__dirname,'../panel.js'),'utf8').match(/function base\(n\)\{.*return s\}/)[0];s=s.slice(0,i)+`window.__e=c=>eval(c);window.__b=${b.replace('function base','function')};`+s.slice(i);fs.writeFileSync(out,s)}
