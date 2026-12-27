@@ -24,7 +24,7 @@
 .ls #fo .fm{left:83px!important;top:-5px!important;width:342px!important;height:484px!important;font-size:13.5px;padding:0!important}
 .ls .fm .gp,.ls .fm .ear,.ls .cl1{display:none!important}
 .ls .fm .sc.a4{position:relative;z-index:1;flex:1;font-size:13.5px;padding:14px 15px 9px;display:flex;flex-direction:column;overflow:hidden;touch-action:none;margin:0;border:0}
-.ls .fm .a4 .fr>b{font-size:1em;width:2.1em}.ls .fm .a4 .fr h3{font-size:1.3em!important}.ls .fm .a4 .fr.x>div{align-self:stretch}.ls .fm .a4 p{font-size:1em}
+.ls .fm .a4 .fr>b{font-size:1em;width:2.1em}.ls .fm .a4 .fr h3{font-size:1.3em!important}.ls .fm .a4 .fr.x>div{align-self:stretch}.ls .fm .a4 p{font-size:1em}.ls .a4 .fr.x>.tight p{line-height:1.36!important;margin:0!important}.ls .a4 .fr h3:has(del){font-size:1.02em!important;line-height:1.3!important}.ls .a4{position:relative}.ls .a4 .fr.x{position:static}.ls .a4 .fr.x .lck{right:.5em;bottom:.15em;font-size:.86em;line-height:1.2;padding:.12em .45em;rotate:-1.5deg;white-space:nowrap}.ls .a4 .fr.x .lck br{display:none}
 .ls .fm .g2{display:grid;grid-template-columns:1.22fr 1fr}.ls .g2 .rw:nth-child(odd):not(:last-child){border-right:1px solid #1f1216}.ls .g2 .rw:last-child:nth-child(odd){grid-column:1/-1}
 .ls .fm .rw:hover,.ls #cardbox .cb [data-k]:hover,.ls #mm .rw:hover{background:#1f121622}
 
