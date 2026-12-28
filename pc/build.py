@@ -17,12 +17,13 @@ def sub(a, b, n=1):
 
 art = {p.stem: 'data:image/png;base64,' + base64.b64encode(p.read_bytes()).decode() for p in (D / 'art').glob('*.png')}
 art |= {p.stem: 'data:image/webp;base64,' + base64.b64encode(p.read_bytes()).decode() for p in (D / 'art').glob('*.webp') if not p.stem.startswith('day')}
+art['mem'] = 'data:font/woff2;base64,' + base64.b64encode((D / 'art/mem.woff2').read_bytes()).decode()
 day = '{' + ','.join(f'{p.stem[3:]}:"data:image/webp;base64,' + base64.b64encode(p.read_bytes()).decode() + '"' for p in sorted((D / 'art').glob('day*.webp'))) + '}'
-css = re.sub(r'%(\w+)%', lambda m: art[m[1]], (D / 'land.css').read_text(encoding='utf8') + (D / 'shop.css').read_text(encoding='utf8')) + (D / 'set.css').read_text(encoding='utf8')
+css = re.sub(r'%(\w+)%', lambda m: art[m[1]], (D / 'land.css').read_text(encoding='utf8') + (D / 'shop.css').read_text(encoding='utf8') + (D / 'mem.css').read_text(encoding='utf8')) + (D / 'set.css').read_text(encoding='utf8')
 
 # ── 後台版自己的存檔，不和正式版混在一起 ──
 if not PLAY:
-    for k in ('run', 'pf', 'loop'):
+    for k in ('run', 'pf', 'loop', 'mem'):
         s = s.replace(f"'fog-{k}'", f"'fogb-{k}'")
 
 # ── 頁首：不當成手機程式安裝 ──
@@ -138,7 +139,7 @@ sub("function tuMeet(id){", "function tuMeet(id){if(LS){S.tu[id]=2;save();return
 sub("if(S.ph=='res'||S.hit||z==1){", "if(LS||S.ph=='res'||S.hit||z==1){")
 sub("/*ADMIN*/", '' if PLAY else (D / 'panel.js').read_text(encoding='utf8').replace('/*LOG*/', (D / 'log.js').read_text(encoding='utf8')))
 i = s.rindex('hot?.ready?hot.ready')
-s = s[:i] + ''.join((D / f).read_text(encoding='utf8') + '\n' for f in ('cam.js', 'dots.js', 'land.js', 'talk.js', 'call.js', 'set.js', 'bag.js', 'dial.js', 'plug.js', 'park.js', 'fake.js', 'news.js', 'story.js', 'punch.js', 'entry.js', 'shop.js', 'pad.js')).replace('%DAY%', day).replace('%ROOM%', art['room']).replace('%LEAF%', art['leaf']).replace('%DIAL%', art['dial']).replace('%CLOCK%', art['clock']).replace('%ENTRY%', art['entry']) + s[i:]
+s = s[:i] + ''.join((D / f).read_text(encoding='utf8') + '\n' for f in ('cam.js', 'dots.js', 'land.js', 'talk.js', 'call.js', 'set.js', 'bag.js', 'dial.js', 'plug.js', 'park.js', 'fake.js', 'news.js', 'story.js', 'punch.js', 'entry.js', 'shop.js', 'pad.js', 'mem.js')).replace('%DAY%', day).replace('%ROOM%', art['room']).replace('%LEAF%', art['leaf']).replace('%DIAL%', art['dial']).replace('%CLOCK%', art['clock']).replace('%ENTRY%', art['entry']) + s[i:]
 sub("if(navigator.vibrate)navigator.vibrate(70);", "if(LS)PCS.pad.rumble(1,110);else if(navigator.vibrate)navigator.vibrate(70);")
 # 樓下的店：按鈕搬到貨架和桌面上，見 shop.js
 sub("if(add)fly(i)};up();", "if(add)fly(i)};if(LS)SHOPV.mount({L,cost,count,can,max,inv,old,h});up();")
