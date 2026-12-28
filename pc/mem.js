@@ -101,4 +101,4 @@ CK.si(()=>{if(!S||!S.d)return void(B.hidden=true);late_();const v=ready()&&!S.tu
 const s0=show;show=(a,b,h,...z)=>{s0(a,b,h,...z);if(S?.ph!='end'||!h.includes('id="again"')||!DEAD.test(S.e)||!ready())return;const g=$('again'),x=el('button','mend','<canvas width="88" height="64"></canvas><span>回憶錄</span>');x.type='button';shut(x.firstChild);x.onclick=()=>{init();open()};g.before(x)}}
 // 開著書就離開，書會記得
 if(M.open){M.left=1;M.open=0;put()}
-return{open,snap,get M(){return M},set(o){Object.assign(M,o);put();dr=-1}}})();
+return{open,snap,word:i=>NAME[i],get M(){return M},set(o){Object.assign(M,o);put();dr=-1}}})();
