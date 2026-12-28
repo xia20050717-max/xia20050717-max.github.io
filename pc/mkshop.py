@@ -27,7 +27,18 @@ def shade(im, w, h, x, y, sx, sy, a=95):  # 放進 w×h 的格子，後面加一
     m = np.zeros((h, w), bool); A_ = np.asarray(im)[..., 3] > 0; o = Image.new('RGBA', (w, h))
     s = Image.fromarray(np.dstack([np.full(A_.shape + (3,), (12, 4, 10)), A_ * a]).astype(np.uint8), 'RGBA')
     o.paste(s, (x + sx, y + sy)); o.alpha_composite(im, (x, y)); return o
-def save(im, n, c):
+# 遊戲共用的那層色調和網點：先把顏色拉向紫棕到暖黃，再用 4×4 的點在兩個色之間過渡。描邊和最亮的地方不鋪點
+RAMP = np.array([(18, 7, 18), (36, 17, 30), (62, 32, 40), (104, 60, 48), (158, 96, 62), (212, 152, 96), (240, 212, 160), (246, 234, 200)], float)
+PALS = np.array([*RAMP, (120, 32, 26), (178, 52, 34), (200, 112, 44), (84, 46, 34), (134, 112, 96), (190, 172, 146)], float)
+def film(im, k=.5, amp=46, hue=.5):
+    a = np.asarray(im.convert('RGBA')).astype(float); c = a[..., :3]; l = c @ (.299, .587, .114)
+    p = np.array((0, 26, 46, 76, 116, 164, 214, 240.)); t = np.dstack([np.interp(l, p, RAMP[:, n]) for n in range(3)])
+    red = ((c[..., 0] - np.maximum(c[..., 1], c[..., 2])) / 90).clip(0, 1)[..., None]; c = c + (t - c) * hue * (1 - .7 * red)   # 紅色包裝留著
+    h, w = l.shape; y, x = np.mgrid[:h, :w]; d = (BAY[y % 4, x % 4] - .5) * amp * ((l - 14) / 26).clip(0, 1) * ((236 - l) / 40).clip(0, 1)
+    v = c + d[..., None] * np.array((1, .82, .66)); q = PALS[((v[:, :, None] - PALS) ** 2).sum(3).argmin(2)]
+    o = np.dstack([c + (q - c) * k, a[..., 3]]).clip(0, 255).astype(np.uint8); o = Image.fromarray(o, 'RGBA'); return o if im.mode == 'RGBA' else o.convert('RGB')
+def save(im, n, c, plain=0):  # plain：有字的紙，不鋪點
+    if not plain: im, c = film(im), max(c, 64)
     q = im.quantize(c, method=Image.Quantize.FASTOCTREE, dither=0) if im.mode == 'RGBA' else im.quantize(c, dither=0)
     q.save(A / f'sp_{n}.png', optimize=True); print(n, im.size, (A / f'sp_{n}.png').stat().st_size)
 
@@ -36,7 +47,7 @@ b = np.asarray(Image.open(S / '商店空景.png').convert('RGB')).copy()
 for y in (246, 412, 582): b[y:y + 38, 470:596] = b[y:y + 38, 400:401]
 b = np.asarray(Image.fromarray(b).resize((480, 270), Image.BOX)).astype(float)
 yy, xx = np.mgrid[:270, :480]; dx = np.maximum(np.abs(xx - 240) - 80, 0); d = np.hypot(dx * .8, (yy - 10) * 1.05)
-f = 1.16 - .5 * (d / 260).clip(0, 1) ** .9
+f = 1.12 - .68 * (d / 260).clip(0, 1) ** .85
 # 下面整片是桌面，從斜上方看：木板由遠到近越來越寬，木紋順著桌子橫著走，日光燈在遠處留一塊反光
 T = yy >= 206; u = ((yy - 205) / 64).clip(0, 1); q = u ** .8 * 4   # q：第幾塊木板
 px = (xx - 240) / (1 + .22 * u) + 240                               # 近的地方橫向也放大一點
@@ -102,7 +113,7 @@ bl = paper(43, 46); bl[14, 3:-3] = (190, 120, 96)                               
 for y in (25, 32, 39): bl[y, 3:-3] = (205, 188, 154)                                     # 表格的橫線
 bl[14:40, 30] = np.where(np.arange(26)[:, None] % 2, bl[14:40, 30], (205, 188, 154)); bl[42, 1::3] = (150, 124, 100)   # 直欄、撕線
 bl[:, 21] = (bl[:, 21] * .95).astype(np.uint8); bl[:, 22] = np.minimum(bl[:, 22] * 1.03, 255).astype(np.uint8)       # 對摺過的痕跡
-save(Image.fromarray(bl), 'bill', 16); save(Image.fromarray(paper(108, 54)), 'pp', 12)
+save(Image.fromarray(bl), 'bill', 16, 1); save(Image.fromarray(paper(108, 54)), 'pp', 12, 1)
 
 # ── 別的客人：一個黑影，走到東西旁邊才伸手；三層貨架各一隻手臂。畫布 150×167，跟身體同一個原點 ──
 DK, RM, SL, SD = (22, 12, 20), (66, 40, 50), (46, 26, 36), (32, 17, 26)

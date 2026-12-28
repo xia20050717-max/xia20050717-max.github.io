@@ -10,7 +10,7 @@
 .ls #shp .sl{position:absolute;width:92px;height:106px;cursor:pointer}.ls #shp .sl[hidden]{display:none}.ls #shp .sl.wl{height:150px}
 .ls #over #shp .bi{all:unset;position:absolute;left:0;top:0;width:92px;height:80px;cursor:pointer}.ls #over #shp .wl .bi{height:120px}.ls #over #shp .bi:disabled{pointer-events:none!important}.ls #shp .bi>:not(.ic){display:none!important}
 .ls #over #shp .bi .ic{position:absolute;inset:0;width:92px;height:auto;margin:0}
-.ls #shp .sl:hover .spi:last-child,.ls #shp .bi:focus-visible .spi:last-child{translate:0 -4px;filter:drop-shadow(2px 0 #f3e2bc) drop-shadow(-2px 0 #f3e2bc) drop-shadow(0 -2px #f3e2bc)}.ls #shp .wl:hover .spi:last-child{translate:0 2px}
+.ls #shp .sl:hover .spi:last-child,.ls #shp .bi:focus-visible .spi:last-child{translate:0 -4px;filter:brightness(1.18)}.ls #shp .wl:hover .spi:last-child{translate:0 2px}
 .ls #shp .pt{position:absolute;left:46px;top:87px;translate:-50% 0;background:#f0e2bf;color:#271b21;font:700 13px/16px "Noto Serif TC",serif;padding:0 6px;white-space:nowrap;box-shadow:0 2px 0 #3a1f12}.ls #shp .wl .pt{top:122px}.ls #shp .wl[data-i=tape] .pt{top:88px}.ls #shp .no .pt{color:#a5190c}.ls #shp .x .pt{background:#a08c6c;color:#3a2a28}
 .ls #sgl{position:absolute;left:36px;top:66px;width:546px;height:68px;background:linear-gradient(135deg,#0000 0 24px,#ffe9c01a 24px 52px,#0000 52px 60px,#ffe9c01a 60px 68px,#0000 68px) 0 0/274px 68px}
 /* 店員：站在桌子後面 */
