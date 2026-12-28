@@ -5,6 +5,15 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 S, A = Path(sys.argv[1]), Path(__file__).parent / 'art'
+def soft(im, k=.5, s=34, flat=(), r=2):  # 點調淡：跟磨平的那一份各取一半，邊線不動。flat 裡面（寫字的地方）完全不要點
+    al = np.asarray(im.convert('RGBA'))[..., 3:]; a = np.asarray(im.convert('RGB')).astype(float); c = np.where(al > 0, a, 0)
+    S = np.zeros_like(a); W = np.zeros(a.shape[:2] + (1,))
+    for dy in range(-r, r + 1):
+        for dx in range(-r, r + 1):
+            g = np.roll(c, (dy, dx), (0, 1)); w = np.exp(-((g - a) ** 2).sum(2, keepdims=True) / (2 * s * s)) * (np.roll(al, (dy, dx), (0, 1)) > 0) * (.5 if abs(dy) == r else 1) * (.5 if abs(dx) == r else 1); S += g * w; W += w
+    c = S / np.maximum(W, 1e-6); m = np.full(a.shape[:2] + (1,), k)
+    for x0, y0, x1, y1 in flat: m[y0:y1, x0:x1] = 0
+    o = np.dstack([(c + (a - c) * m).round(), al]).clip(0, 255).astype(np.uint8); return Image.fromarray(o, 'RGBA') if im.mode == 'RGBA' else Image.fromarray(o[..., :3])
 def load(n): return Image.open(S / (n + '.png')).convert('RGB')
 def key(im):  # 綠底變透明，邊緣沾到的綠色一起去掉
     a = np.asarray(im).astype(int); g = a[..., 1] - np.maximum(a[..., 0], a[..., 2])
@@ -20,7 +29,7 @@ def save(im, n, c=32):
 # 門：480×270，跟桌面同一種大小的格子。門板 (84, 30) 到 (206, 232)
 d = load('門').resize((480, 270), Image.BOX)
 L, T, R, B = 84, 30, 206, 232
-save(d.crop((L, T, R, B)), 'leaf')
+save(soft(d.crop((L, T, R, B))), 'leaf', 64)
 # 牆原本是一整片死紫。照桌面那邊的紫棕色重上：直條木板、門燈往下照的暖光、左邊桌面透過來的光
 def wall(d):
     a = np.asarray(d).astype(int); H, W = a.shape[:2]; y, x = np.mgrid[0:H, 0:W]
@@ -43,13 +52,8 @@ d = wall(d)
 for n, (y, a, b) in enumerate([(66, 8, 28), (67, 8, 28), (73, 4, 32), (77, 4, 30), (81, 4, 33), (85, 4, 26), (92, 4, 31), (96, 4, 20)]):  # 公告上潦草的字
     for x in range(230 + a, 230 + b):
         if (x * 7 + n * 5) % 11 > 1: d.putpixel((x, y), (92, 48, 40) if n > 1 else (52, 24, 32))
-r = d.convert('RGBA'); r.paste((0, 0, 0, 0), (L, T, R, B)); save(r, 'room')
-# 打開以後的大圖
-save(cells(key(load('皮夾_直式照片').crop((47, 170, 1489, 855))), 240, 114), 'wallet')
-n = cells(key(load('筆記本').crop((48, 22, 1486, 998))), 360, 244); n.paste((0, 0, 0, 0), (0, 0, 360, 10))  # 上面的分頁籤不要
-save(n, 'notebk', 24)
-save(cells(key(load('電話簿').crop((64, 45, 1472, 985))), 352, 235), 'telbk', 24)
-save(cells(load('合照').convert('L').convert('RGB'), 256, 384), 'us', 8)
+r = d.convert('RGBA'); r.paste((0, 0, 0, 0), (L, T, R, B)); save(soft(r), 'room', 64)
+# 打開以後的大圖（錢包、筆記本、電話簿、合照、公事包）在 mkprops.py
 # 電話的撥盤：150×150，中心 (75, 75)、半徑 66。洞由遊戲自己挖（會轉），所以先把十個洞補滿，光才不會跟著轉
 def plate(im):
     a = np.asarray(im.crop((-2, -2, 1026, 1026)).resize((1028, 1028))).astype(int); cx = cy = 513.5; k = 480 / 66
@@ -66,14 +70,16 @@ def plate(im):
         n = n[np.argsort(n.sum(1))]; q[Y, X] = n[int(B4[Y, X] * len(n))]
     q[(r > 64.8) & (r <= 66)] = (42, 20, 24)  # 邊緣一圈深色，不留綠邊
     return Image.fromarray(np.dstack([q, np.where(r <= 66, 255, 0)]).astype(np.uint8), 'RGBA')
-save(plate(load('撥盤')), 'dial', 24)
+save(soft(plate(load('撥盤')), .12, 40, r=7), 'dial', 32)
+# 抬頭看電視的那面牆
+save(soft(load('抬頭看電視_原圖'), .4, 46), 'up', 32)
 # 電話底圖：480×270。擋片要壓在撥盤上面，另外切一張，底圖上那裡補成紙色
 t = cells(load('電話底圖'), 480, 270); a = np.asarray(t).astype(int).copy(); y0, y1, x0, x1 = 133, 160, 384, 421
 c = a[y0:y1, x0:x1]; grey = (c.max(2) - c.min(2) < 30) & (c.max(2) > 90); g2 = grey.copy()
 for dy, dx in ((0, 1), (1, 0), (0, -1), (-1, 0), (1, 1), (-1, -1), (1, -1), (-1, 1)): g2 |= np.roll(grey, (dy, dx), (0, 1))
 save(Image.fromarray(np.dstack([np.where(grey[..., None], c, (24, 14, 18)), np.where(g2, 255, 0)]).astype(np.uint8), 'RGBA'), 'dstop', 12)
 yy, xx = np.mgrid[y0:y1, x0:x1]; c[np.hypot(xx + .5 - 351.7, yy + .5 - 114.8) < 64] = (252, 232, 190); a[y0:y1, x0:x1] = c
-save(Image.fromarray(a.astype(np.uint8)), 'phone', 32)
+save(soft(Image.fromarray(a.astype(np.uint8)), flat=[(36, 14, 246, 178)]), 'phone', 64)
 # 小按鈕：半開、全開。每格 36×44，底部對齊，照原本縮圖的大小
 s = key(load('三個小按鈕')); W = Image.new('RGBA', (36 * 6, 44))
 for j in range(3):

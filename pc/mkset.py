@@ -13,9 +13,12 @@ BY = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
 P = [(0x16, 0x0c, 0x16), (0x3a, 0x20, 0x22), (0x5e, 0x36, 0x2c), (0x93, 0x60, 0x3f), (0xd9, 0xac, 0x72)]
 rn = lambda i: (__import__('math').sin(i * 127.1 + 3.7) * 43758.5) % 1
 
-def tone(x, y, v):  # v 0 到 4，中間用網點
-    v += (BY[(y & 3) * 4 + (x & 3)] - 7.5) / 16
-    px[x, y] = P[max(0, min(4, round(v)))] + (255,)
+SOFT = .5  # 點有多濃：1 是整格換色，0 是沒有點。大色塊的點太濃，畫面縮放以後會糊成雜訊
+
+def tone(x, y, v, k=None):  # v 0 到 4，中間用網點
+    n = len(P) - 1; u = max(0, min(n, round(v * 4) / 4)); i = min(int(u), n - 1); u -= i
+    h = max(0, min(n, round(v + (BY[(y & 3) * 4 + (x & 3)] - 7.5) / 16))); k = SOFT if k is None else k
+    px[x, y] = tuple(round((a + (b - a) * u) * (1 - k) + c * k) for a, b, c in zip(P[i], P[i + 1], P[h])) + (255,)
 
 def shade(x, y, k):  # 影子：k 越大越濃，只鋪網點
     if 0 <= x < 480 and 0 <= y < 270 and not px[x, y][3] and BY[(y & 3) * 4 + (x & 3)] < k * 16:
@@ -108,7 +111,8 @@ P2 = [(0x16, 0x0b, 0x12), (0x30, 0x18, 0x1c), (0x4a, 0x26, 0x22), (0x6e, 0x3c, 0
 SB, ST, SE, SF = 46, 56, 58, 64      # 層板：後緣、前緣、前緣亮邊下、正面下
 WALL, EDGE = 64, 266                 # 桌面從哪裡開始、桌子前緣
 for y in range(WALL + 1):
-    for x in range(480): tone(x, y, .75 + (rn(y // 3 + x // 40) - .5) * .25 - max(0, (x - 380) / 260))
+    for x in range(480):  # 上面那一條有字（上級、城市、知情、家人），不鋪點
+        tone(x, y, .75 + (rn(y // 3 + x // 40) - .5) * .25 * (y > 20) - max(0, (x - 380) / 260), SOFT * max(0, min(1, (y - 18) / 12)))
 P = P2
 for y in range(WALL, 270):
     for x in range(480):

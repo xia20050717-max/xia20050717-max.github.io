@@ -123,6 +123,10 @@ sub("function home(){let m=0;", "function home(){let m=0;if(LS)PARK.all();")
 sub("X=Math.max(t.left-r.left-r.width*.5,", "X=Math.max((LS?r.top+y<272?278:4:t.left-r.width*.5)-r.left,")
 sub("const u=z.far&&e.type=='pointerup'?onDr(e):0;", "const u=z.far&&e.type=='pointerup'?onDr(e):0;if(LS&&!u&&I.offsetLeft<278&&I.offsetTop<272)put(278,I.offsetTop);")
 sub("dg.el.dataset.x=Math.max(-W,", "dg.el.dataset.x=Math.max(LS?-60:-W,")
+# 點調淡、字底下不鋪點，見 dots.js
+sub("c=P[v<62?0:v<125?1:v<192?2:3];d[i]=c[0];d[i+1]=c[1];d[i+2]=c[2];d[i+3]=255}q.putImageData(D,0,0);", "c=LS?0:P[v<62?0:v<125?1:v<192?2:3];if(LS){V[j]+=(mv?(Math.random()-.5)*gr:0);continue}d[i]=c[0];d[i+1]=c[1];d[i+2]=c[2];d[i+3]=255}if(LS)DOTS.lay(d,PXW,PXH,P,(i,x,y)=>V[y*PXW+x]);q.putImageData(D,0,0);")
+sub("r(56,46,64,3,60);r(56,51,40,3,60);g.restore();", "r(56,46,64,3,60);r(56,51,40,3,60);g.restore();if(LS)DOTS.O.flat=[[58,26,118,39]];")
+sub("(x<14-(y-16)*.24||x>226+(y-16)*.24)))}", "(x<14-(y-16)*.24||x>226+(y-16)*.24)));if(LS)DOTS.O.flat=[]}")
 # 摸魚的手在印章上面
 sub("cv.setAttribute('aria-hidden','true');$('desk').append(cv);if(ID.kind", "cv.setAttribute('aria-hidden','true');(LS?$('game'):$('desk')).append(cv);if(ID.kind")
 # 紙最多往上拖到長層板前緣，不會蓋到電話、收音機那一排
@@ -134,7 +138,7 @@ sub("function tuMeet(id){", "function tuMeet(id){if(LS){S.tu[id]=2;save();return
 sub("if(S.ph=='res'||S.hit||z==1){", "if(LS||S.ph=='res'||S.hit||z==1){")
 sub("/*ADMIN*/", '' if PLAY else (D / 'panel.js').read_text(encoding='utf8').replace('/*LOG*/', (D / 'log.js').read_text(encoding='utf8')))
 i = s.rindex('hot?.ready?hot.ready')
-s = s[:i] + ''.join((D / f).read_text(encoding='utf8') + '\n' for f in ('cam.js', 'land.js', 'talk.js', 'set.js', 'bag.js', 'dial.js', 'plug.js', 'park.js', 'fake.js', 'news.js', 'story.js', 'punch.js', 'entry.js', 'pad.js')).replace('%DAY%', day).replace('%ROOM%', art['room']).replace('%LEAF%', art['leaf']).replace('%DIAL%', art['dial']).replace('%CLOCK%', art['clock']).replace('%ENTRY%', art['entry']) + s[i:]
+s = s[:i] + ''.join((D / f).read_text(encoding='utf8') + '\n' for f in ('cam.js', 'dots.js', 'land.js', 'talk.js', 'set.js', 'bag.js', 'dial.js', 'plug.js', 'park.js', 'fake.js', 'news.js', 'story.js', 'punch.js', 'entry.js', 'pad.js')).replace('%DAY%', day).replace('%ROOM%', art['room']).replace('%LEAF%', art['leaf']).replace('%DIAL%', art['dial']).replace('%CLOCK%', art['clock']).replace('%ENTRY%', art['entry']) + s[i:]
 sub("if(navigator.vibrate)navigator.vibrate(70);", "if(LS)PCS.pad.rumble(1,110);else if(navigator.vibrate)navigator.vibrate(70);")
 for a, b in __import__('json').loads((D / 'hooks.json').read_text(encoding='utf8')):
     sub(a, b)

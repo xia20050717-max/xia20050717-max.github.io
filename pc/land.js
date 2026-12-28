@@ -5,7 +5,7 @@ if(LS)LSP=(()=>{
 Object.assign(LU[0],{t:'「先整張讀完。小許第一天也是只看標題。」',g:()=>[],c:'',b:'讀完了'});LU[1].c='點稿子的「離開人數」，再點左邊電視上的「門口人數」';
 const G=$('game'),mk=(i,p)=>{const e=document.createElement('div');e.id=i;p.append(e);return e},W=mk('wld',G),U=mk('up',W),N=mk('dn',W);
 G.prepend(W);U.append($('tv'),$('shelf'));mk('rig',U);U.prepend($('rig'));const fr=mk('lfr',U);U.append($('top'));N.append($('desk'),$('tray'));
-const g2=document.createElement('canvas');g2.id='glow';g2.width=320;g2.height=180;$('desk').insertBefore(g2,$('dk').nextSibling);
+const g2=document.createElement('canvas');g2.id='glow';g2.width=480;g2.height=270;$('desk').insertBefore(g2,$('dk').nextSibling);
 G.append($('ost'),$('tip'));const done=mk('done',N),key=document.createElement('button');key.id='lk';key.type='button';key.setAttribute('aria-label','轉頭看窗戶');key.onclick=()=>key_(-1);G.append(key);
 // ── 轉頭看窗戶，再按一次回到桌前 ──
 const win_=()=>{const x=$('wx');if(x){if(!x.disabled&&getComputedStyle(x).visibility!='hidden')x.click()}else if(!noTurn())wOpen()};
@@ -21,13 +21,13 @@ addEventListener('keydown',e=>{if(e.target.closest?.('input,textarea')||e.metaKe
  else if((k==' '||k=='enter')&&!e.repeat&&skip())e.preventDefault();else if((k==' '||k=='enter')&&document.activeElement==document.body){const b=[$('next'),$('ok')].find(b=>b&&b.getClientRects().length);if(b){e.preventDefault();b.click()}}});
 // ── 電視的散射光：從螢幕的位置照到木台與桌面，顏色跟著當下的畫面，用網點鋪 ──
 const sm=document.createElement('canvas');sm.width=20;sm.height=10;const sx=sm.getContext('2d',{willReadFrequently:true}),BY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
-const rig=$('rig'),rgL=document.createElement('canvas');rgL.id='rigGlow';rgL.width=100;rgL.height=124;rig.append(rgL);
+const rig=$('rig'),rgL=document.createElement('canvas');rgL.id='rigGlow';rgL.width=150;rgL.height=185;rig.append(rgL);
 Object.assign(rgL.style,{position:'absolute',inset:'0',width:'100%',height:'100%',pointerEvents:'none',imageRendering:'pixelated',opacity:'.46',maskImage:getComputedStyle(rig).backgroundImage,maskSize:'100% 100%',maskRepeat:'no-repeat'});
-const gx=g2.getContext('2d'),rx=rgL.getContext('2d'),light=gx.createImageData(320,180),D=light.data;
+const gx=g2.getContext('2d'),rx=rgL.getContext('2d'),light=gx.createImageData(480,270),D=light.data;
 const clampL=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));let lastLight=null;
 function glow(){
  const off=document.hidden||!$('over').hidden||turned||G.classList.contains('tvo')||(typeof S!=='undefined'&&S?.pl===1);
- if(off){if(lastLight){gx.clearRect(0,0,320,180);rx.clearRect(0,0,100,124);lastLight=null}return}
+ if(off){if(lastLight){gx.clearRect(0,0,480,270);rx.clearRect(0,0,150,185);lastLight=null}return}
  const sr=$('glass').getBoundingClientRect(),gr=G.getBoundingClientRect();
  if(!sr.width||!sr.height||!gr.width||!gr.height)return;
  const x0=(sr.left-gr.left)/gr.width*320,x1=(sr.right-gr.left)/gr.width*320,y1=(sr.bottom-gr.top)/gr.height*180,cx=(x0+x1)*.5;
@@ -37,21 +37,22 @@ function glow(){
  for(let n=0;n<200;n++){const i=n*4,r=d[i],g=d[i+1],b=d[i+2],v=Math.max(r,g,b),w=v/255;lum+=w;ar+=r*w;ag+=g*w;ab+=b*w;aw+=w;const c=cols[n%20];c[0]+=r*w;c[1]+=g*w;c[2]+=b*w;c[3]+=w}
  const L=lum/200,A=aw?[ar/aw,ag/aw,ab/aw]:[0,0,0],target=[...A,L];lastLight=lastLight?lastLight.map((v,i)=>v*.5+target[i]*.5):target;
  D.fill(0);const [R,GG,B,energy]=lastLight,sourceW=Math.max(1,x1-x0),start=y1-3;
- for(let y=0;y<180;y++)for(let x=0;x<320;x++){
+ // 一格 2px，跟桌面的點同樣大。算光還是用 320×180 的座標（x、y）
+ for(let Y=0;Y<270;Y++){const y=(Y+.5)/1.5,dy=y-start,forward=dy>=0?Math.exp(-Math.pow(dy/83,1.5)):Math.exp(dy/10)*.16;if(energy*forward*1.9<.02)continue;for(let X=0;X<480;X++){
   // 螢幕朝向前方略偏右，越遠越寬；層板以上只保留弱漏光。
-  const dy=y-start,spread=sourceW*.57+Math.max(0,dy)*.85,axis=cx+Math.max(0,dy)*.65;
-  const lateral=(x-axis)/spread,forward=dy>=0?Math.exp(-Math.pow(dy/83,1.5)):Math.exp(dy/10)*.16;
+  const x=(X+.5)/1.5,spread=sourceW*.57+Math.max(0,dy)*.85,axis=cx+Math.max(0,dy)*.65;
+  const lateral=(x-axis)/spread;
   const side=Math.exp(-lateral*lateral*1.65),floor=clampL((y-38)/12),fall=forward*side*(.08+.92*floor);
   // 木台遮光，桌面在台腳之外才逐漸受光。
   const shadow=1-.52*Math.exp(-Math.pow((x-cx+4)/28,2))*clampL(1-Math.abs(y-96)/35);
-  const a=clampL(energy*fall*shadow*1.9),v=a*16,z=BY[(y&3)*4+(x&3)];
-  if(v<=z+.35)continue;
+  const a=clampL(energy*fall*shadow*1.9),v=a*16,z=BY[(Y&3)*4+(X&3)],on=v>z+.35;
+  if(v<.35)continue;
   const ci=clampL(Math.round((x-axis)/spread*9+9.5),0,19),c=cols[ci],k=c[3]&&dy>=0?.24*Math.exp(-dy/50):0;
-  const i=(y*320+x)*4;D[i]=clampL((R*(1-k)+(c[3]?c[0]/c[3]:R)*k)*1.12,0,255);D[i+1]=clampL((GG*(1-k)+(c[3]?c[1]/c[3]:GG)*k)*1.12,0,255);D[i+2]=clampL((B*(1-k)+(c[3]?c[2]/c[3]:B)*k)*1.12,0,255);D[i+3]=Math.min(160,70+v*5);
- }
+  const i=(Y*480+X)*4;D[i]=clampL((R*(1-k)+(c[3]?c[0]/c[3]:R)*k)*1.12,0,255);D[i+1]=clampL((GG*(1-k)+(c[3]?c[1]/c[3]:GG)*k)*1.12,0,255);D[i+2]=clampL((B*(1-k)+(c[3]?c[2]/c[3]:B)*k)*1.12,0,255);{const q=Math.min(160,70+v*5),m=q*Math.min(1,v/16);D[i+3]=m+((on?q:0)-m)*.45}  // 點只留四成五，其餘是均勻的光
+ }}
  gx.putImageData(light,0,0);
  // 同一光場弱反射在木台表面，原始素材的透明處不會顯示光。
- rx.clearRect(0,0,100,124);rx.imageSmoothingEnabled=false;rx.drawImage(g2,0,0,100,370/3,0,0,100,124);
+ rx.clearRect(0,0,150,185);rx.drawImage(g2,0,0,150,185,0,0,150,185);
 }
 setInterval(glow,120);
 // ── 貓眼：鏡頭從門板推進去，推到洞口跟鏡片一樣大，再換成外面的畫面 ──
