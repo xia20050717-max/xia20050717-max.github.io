@@ -47,11 +47,14 @@ function up(){if(!V||!V.isConnected)return;for(const s of V.querySelectorAll('.s
   t.textContent=g?'賣完':yuan(b[2]);s.classList.toggle('x',g);s.classList.toggle('no',!g&&!C.h(i)&&!C.can(i))}
  const bl=Math.round(BILL.reduce((a,i)=>a+(C.h(i)?C.L.find(b=>b[0]==i)[2]:0),0)*10)/10;q('#stt').innerHTML=`<p><span>盤子</span>${yuan(C.cost()-bl)}</p><p><span>帳單</span>${yuan(bl)}</p><p><span>口袋剩</span>${yuan(S.m-C.cost())}</p>`;$('home').textContent='回家';if(!mt)note(cur)}
 // 有人伸手把東西拿走：手到了東西才不見
-function grab(i){if(!V||!V.isConnected||S.shut||still)return;if(isW(i)&&last())i='water';const s=V.querySelector(`.sl[data-i="${i}"]`);if(!s)return;const v=V,[x,y]=POS[i],n=y<180?0:y<290?1:2,a=document.createElement('div'),GX=[230,258,246];hold[i]=1;a.className='arm';
- // 一個客人走進來、站在東西旁邊伸手（s＝手臂，a0/a1/a2＝上中下層），拿到後收到身前走掉
- a.innerHTML='<div><b></b><u hidden></u><s></s></div>';V.append(a);const [w]=a.children,[,u,s_]=w.children,to=x-GX[n],arm=k=>s_.className='a'+k,put=(k,b)=>{u.style.left=GX[k]-46+'px';u.style.top=b-140+'px'};
- pose(3);clearTimeout(say_);a.animate([{translate:'-320px 0'},{translate:to+'px 0',offset:.32},{translate:to+'px 0',offset:.58},{translate:'-320px 0'}],{duration:2400,fill:'forwards'});
- w.animate([{translate:'0 0'},{translate:'0 2px'}],{duration:260,iterations:Infinity,easing:'steps(2,jump-none)'});const still_=on=>w.getAnimations().forEach(m=>on?m.pause():m.play());
- wait(770,()=>{still_(1);arm(2)});wait(880,()=>arm(n));
- wait(1050,()=>{hold[i]=0;up();u.innerHTML=pic(last()&&isW(i)?'wmom':i);put(n,y);u.hidden=false;hiss(.05,.25,2600)});wait(1260,()=>{arm(2);put(2,336)});wait(1400,()=>still_(0));wait(2450,()=>{a.remove();if(q('#ssy')?.hidden)pose(0)})}
+function grab(i){if(!V||!V.isConnected||S.shut||still)return;if(isW(i)&&last())i='water';const s=V.querySelector(`.sl[data-i="${i}"]`);if(!s)return;const v=V,[x,y]=POS[i],n=y<180?0:y<290?1:2,a=document.createElement('div');hold[i]=1;a.className='arm';
+ // 一個客人走進來，伸手拿了就走。圖是 pc/mkshop.py 的 cust：0、1 走路，2、3、4 拿上中下層，5 拿著走；GR 是每個姿勢手抓東西的位置
+ a.innerHTML='<div><b></b><u hidden></u><s></s></div>';V.append(a);const w=a.firstChild,[b,u]=w.children,HD=112,W=312,GR=[[260,20],[288,94],[262,218],[156,158]],m=x<200,[gx,gy]=GR[n],h=2*({bp:30,inh:29,slp:22,balm:21,wmom:25,food:30,cat:22,meat:11,smoke:17,ink:26}[i]||33);
+ // 最左邊的東西：他走過頭再轉身拿，人才不會被切在畫面外；手對到東西的上半部，差太多就彎一點腰
+ const L=x-(m?W-gx:gx),top=Math.max(82,Math.min(120,Math.round((y-h*.62-gy)/2)*2)),flip=2*HD-W,L0=m?L-flip:L,L1=m?L:L+flip,out=-W-20,pose_=k=>b.style.backgroundPositionX=-W*k+'px',put=([X,Y],B)=>{u.style.left=X-46+'px';u.style.top=B+'px'};
+ let k=0,go=1;pose(3);clearTimeout(say_);const T=1000,st=setInterval(()=>{if(!live(v)||!a.isConnected)return clearInterval(st);if(!go)return;k^=1;w.style.marginTop=k*2+'px';if(go==1)pose_(k)},230);
+ w.animate([{translate:out+'px 90px'},{translate:L0+'px 90px'}],{duration:T,fill:'forwards'});
+ wait(T,()=>{go=0;w.style.marginTop=0;if(m)w.className='m';w.animate([{translate:L+'px '+top+'px'}],{duration:1,fill:'forwards'});pose_(n+2)});
+ wait(T+260,()=>{hold[i]=0;up();u.innerHTML=pic(last()&&isW(i)?'wmom':i);put(GR[n],y-80-top);u.hidden=false;hiss(.05,.25,2600)});
+ wait(T+520,()=>{w.className='m c';pose_(5);put(GR[3],GR[3][1]-80+h*.62);go=2;w.animate([{translate:L1+'px 90px'},{translate:out+'px 90px'}],{duration:500+(L1-out)*1.5,fill:'forwards'}).onfinish=()=>{if(!live(v))return;a.remove();if(q('#ssy')?.hidden)pose(0)}})}
 return{mount,up,grab,pic,bill,talk}})();

@@ -158,17 +158,15 @@ bl[14:40, 30] = np.where(np.arange(26)[:, None] % 2, bl[14:40, 30], (205, 188, 1
 bl[:, 21] = (bl[:, 21] * .95).astype(np.uint8); bl[:, 22] = np.minimum(bl[:, 22] * 1.03, 255).astype(np.uint8)       # 對摺過的痕跡
 save(Image.fromarray(bl), 'bill', 16, 1); save(Image.fromarray(paper(108, 54)), 'pp', 12, 1)
 
-# ── 別的客人：一個黑影，走到東西旁邊才伸手；三層貨架各一隻手臂。畫布 150×167，跟身體同一個原點 ──
-DK, RM, SL, SD = (22, 12, 20), (66, 40, 50), (46, 26, 36), (32, 17, 26)
-b0 = np.asarray(tint(fit(Image.fromarray(np.asarray(full[3])[:, ::-1]), 178)))[4:135]; B = np.zeros((167, 150), bool); hh, ww = b0.shape[:2]; B[36:36 + hh, :ww] = b0[..., 3] > 0
-def lit(m, base, rim): o = np.zeros(m.shape + (4,), np.uint8); o[m] = (*base, 255); up = m & ~np.roll(m, 1, 0); up |= m & ~np.roll(m, -1, 1); o[up] = (*rim, 255); return o
-save(Image.fromarray(lit(B, DK, RM), 'RGBA'), 'guy', 8)
-hd = np.asarray(fit(t[2], 22)); cx0 = next(x for x in range(hd.shape[1]) if (hd[:, x, :3].min(1)[hd[:, x, 3] > 0] > 150).sum() > 3) - 1; hd = hd[:, cx0:]   # 從袖口的白邊開始
-ch = np.where(hd[:, 1, 3] > 0)[0]; cm = int(ch.mean()); Y, X_ = np.mgrid[:167, :150]
-def seg(p, q, r0, r1):
-    d = np.array(q, float) - p; u = (((X_ - p[0]) * d[0] + (Y - p[1]) * d[1]) / (d @ d)).clip(0, 1); return np.hypot(X_ - p[0] - u * d[0], Y - p[1] - u * d[1]) <= r0 + (r1 - r0) * u
-for n, (wx, wy, ex, ey) in enumerate(((94, 20, 92, 62), (108, 72, 95, 97), (102, 121, 92, 128))):   # 肩膀在 (75,105)
-    m = seg((75, 105), (ex, ey), 10, 8) | seg((ex, ey), (wx - 1, wy + 1), 8, 6); m &= X_ < wx + 1
-    o = lit(m, SL, (78, 48, 56)); o[m & ~np.roll(m, -4, 0) | m & ~np.roll(m, -2, 0)] = (*SD, 255); e = nd.binary_dilation(m) & ~m; o[e] = (14, 6, 12, 255)
-    H_ = Image.new('RGBA', (150, 167)); H_.paste(Image.fromarray(hd), (wx, wy - cm)); H_ = np.asarray(H_); k = H_[..., 3] > 0; e = nd.binary_dilation(k) & ~k & ~m & (X_ > wx); o[e] = (24, 10, 16, 255); o[k] = H_[k]
-    save(Image.fromarray(o, 'RGBA'), f'arm{n}', 24); print('手抓東西的位置 x =', wx + 21)
+# ── 別的客人：走路兩格、伸手上中下、拿著走，排成一條；最後一格只有拿東西的那隻手，蓋在東西前面 ──
+# 每格 156×172，用頭對齊。印出來的 grip 是手抓東西的位置（格），抄到 pc/shop.js 的 GR
+Z, FW, FH = .36, 156, 172; cs_ = sorted(cut('商店客人', 1), key=lambda i: (i.pos[1] > 500, i.pos[0])); C = Image.new('RGBA', (FW * 7, FH)); hx = []
+GP = ((0, 0), (0, 0), (1432, 50), (458, 667), (930, 842), (1306, 755))
+for k, im in enumerate(cs_):
+    a = np.asarray(im); hd = np.where(a[:60, :, 3].any(0) & (np.arange(a.shape[1]) < 200))[0].min(); X = 106 - hd   # 頭的左邊放在第 106 點
+    o = Image.new('RGBA', (round(FW / Z), round(FH / Z))); o.paste(im, (X, 2)); q = grime(tint(fit(o, FH)), .13, 9 + k); q = q.crop((0, 0, FW, FH)); C.paste(q, (k * FW, 0))
+    gx, gy = (GP[k][0] - im.pos[0] + X) * Z, (GP[k][1] - im.pos[1] + 2) * Z; print('grip', k, round(gx), round(gy), im.pos)
+    if k == 5:
+        h_ = np.asarray(q).copy(); x0 = round((1264 - im.pos[0] + X) * Z); y0, y1 = round((722 - im.pos[1]) * Z), round((782 - im.pos[1]) * Z); m = np.zeros(h_.shape[:2], bool); m[y0:y1, x0:round((1330 - im.pos[0] + X) * Z)] = 1; h_[~m] = 0
+        C.paste(Image.fromarray(h_, 'RGBA'), (6 * FW, 0))
+save(C, 'cust', 64)
