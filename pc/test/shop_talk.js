@@ -51,7 +51,9 @@ require('./inj.js')(H, O);
     await go(n, 'S.clk={}');
     const c = await p.$$('.crt');
     ok('蓋著的水 ' + n, c.length == (n == 1 ? 1 : 2), c.length);
-    for (const e of c) { await e.click(); await p.waitForTimeout(1250); ok('蓋好了 ' + n, (await e.getAttribute('class')).includes('ok')); ok('裝傻 ' + n, (await say()).includes('報紙'), await say()); if (n == 2) await p.screenshot({ path: '/tmp/w/shop_cover.png' }); await p.waitForTimeout(300); }
+    ok('只有一疊露出一箱 ' + n, (await p.$$('.crt:not(.ok)')).length == 1);
+    if (n == 2) await p.screenshot({ path: '/tmp/w/shop_open.png' });
+    for (const e of c.slice(0, 1)) { await e.click(); await p.waitForTimeout(1250); ok('蓋好了 ' + n, (await e.getAttribute('class')).includes('ok')); ok('裝傻 ' + n, (await say()).includes('報紙'), await say()); if (n == 2) await p.screenshot({ path: '/tmp/w/shop_cover.png' }); await p.waitForTimeout(300); }
     await c[0].click(); ok('再點 ' + n, (await say()).includes('不要摸'), await say());
     await p.click('#smn'); ok('之後還能跟他說話 ' + n, (await say()) != '');
   }

@@ -81,7 +81,7 @@ for y0 in (76, 123, 172):                                                       
 gl = (yy > 33) & (yy < 66) & (xx > 18) & (xx < 290); W_ += gl * (.1 * (nz(4, 7) - .5).clip(0, 1.5) + .1 * (yy > 58))   # 玻璃上的油和灰
 for x in (30, 36, 41, 262, 268): W_ += .16 * (((xx - x) / 2.4) ** 2 + ((yy - 55 - x % 5) / 3.2) ** 2 < 1)                  # 指印
 for x in (150, 324): v *= 1 - .5 * np.exp(-((xx - x) / 14.) ** 2 - ((yy - 14) / 11.) ** 2)                                  # 燈管兩頭燻黑
-v = np.where((yy > 8) & (yy < 18) & (xx > 166) & (xx < 314), v.clip(.94, 1), v); tb = yy >= 206   # 燈管還是亮的
+tb = yy >= 206
 for X, Y, r, k in ((128, 232, 11, .42), (236, 262, 12, .3), (352, 218, 10, .42), (440, 252, 12, .4), (446, 216, 9, .3)):   # 杯底的圈
     h_ = np.hypot(xx - X, (yy - Y) / .55); a_ = np.arctan2(yy - Y, xx - X); v *= 1 - k * (np.abs(h_ - r) < 1.1) * (np.sin(a_ * 1.5 + X) > -.7) * tb
 v *= 1 - .3 * (nz(3, 11) - .5).clip(0, 1.4) * tb; v *= 1 - .35 * ((np.abs(xx - 240) - 170) / 70).clip(0, 1) * tb
@@ -94,7 +94,27 @@ for _ in range(26): x = R2.integers(4, 470); W_[198 + R2.integers(0, 2), x:x + R
 for _ in range(150): v[R2.integers(22, 269), R2.integers(2, 478)] *= .45                                                    # 黑點
 o = b * f[..., None] * v.clip(.25, 1)[..., None] * (1 - np.array((0, .06, .12)) * (1 - v.clip(.25, 1))[..., None]); o += (np.array((196, 150, 104)) - o) * W_.clip(0, .5)[..., None]
 o += (np.array((120, 52, 26)) - o) * (RU * .5)[..., None]
+# ── 日光燈：原圖的燈蓋掉重畫。鐵皮燈罩、兩根吊桿、兩頭燒黑的燈管；光往下打，上面被燈罩擋住 ──
+o[0:24, 148:332] = np.concatenate([o[0:24, 56:148][:, ::-1], o[0:24, 332:424][:, ::-1]], 1)   # 往兩邊鏡射，接縫才看不出來
+def lamp_d(x0, x1, yc): return np.hypot(np.maximum(np.maximum(x0 - xx, xx - x1), 0), yy - yc)                              # 到燈管的距離
+D = lamp_d(172, 308, 15); dn = np.where(yy > 15, 1, .3); glow = (np.exp(-D / 7) * .8 + np.exp(-D / 26) * .5) * dn + np.exp(-D / 75) * .16 * (yy > 15)
+hot = o.mean(2) / 90; o += np.array((255, 186, 104)) * (glow * (.45 + .55 * hot.clip(0, 1.4)))[..., None]                       # 亮的地方多吃一點光
+for y0, k in ((29, .3), (71, .26), (119, .16), (168, .1), (198, .34)):                                                       # 朝上的木頭邊緣反光，離燈越遠越弱
+    o[y0:y0 + 2] += np.array((255, 206, 140)) * (k * np.exp(-((xx[0] - 240) / 120.) ** 2))[None, :, None]
+rf = np.exp(-((xx - 240) / 74.) ** 4) * np.exp(-((yy - 211) / 4.5) ** 2) * (yy > 205); o += np.array((250, 190, 116)) * (rf * .42 * (1 + .5 * np.sin(yy * 2.1 + xx * .05)))[..., None]   # 桌面上的倒影
+def box(x0, y0, x1, y1, c): o[y0:y1, x0:x1] = c
+for x in (186, 292): box(x, 0, x + 3, 6, (44, 28, 32)); box(x, 0, x + 1, 6, (120, 84, 62))                                  # 吊桿
+for y in range(5, 12):                                                                                                       # 燈罩：往下張開
+    a = 164 - (y - 5) * 1; e = 316 + (y - 5) * 1; c = ((150, 112, 82), (92, 62, 54), (70, 46, 46), (60, 38, 40), (84, 56, 46), (150, 104, 66), (238, 190, 120))[y - 5]; box(a, y, e, y + 1, c); box(a - 1, y, a, y + 1, (24, 12, 20)); box(e, y, e + 1, y + 1, (24, 12, 20))
+box(164, 4, 316, 5, (24, 12, 20))
+for x0 in (160, 311): box(x0, 11, x0 + 9, 20, (24, 12, 20)); box(x0 + 1, 12, x0 + 8, 19, (112, 76, 58)); box(x0 + 1, 12, x0 + 8, 13, (196, 146, 96)); box(x0 + 3, 14, x0 + 4, 18, (58, 36, 38))   # 燈座
+tx = np.arange(169, 311); ed_ = np.minimum(tx - 169, 310 - tx) / 13.                                                         # 兩頭發黑、發橘，中間白熱
+for y, c in zip(range(12, 19), ((255, 214, 142), (255, 238, 196), (255, 250, 230), (255, 253, 240), (255, 250, 230), (255, 236, 190), (250, 204, 128))):
+    t_ = ed_.clip(0, 1)[:, None]; o[y, 169:311] = np.array(c) * t_ ** .6 + np.array((132, 58, 30)) * (1 - t_ ** .6); o[y, 169:172] = o[y, 308:311] = (62, 30, 28)
 save(Image.fromarray(o.clip(0, 255).astype(np.uint8)), 'bg', 96)
+# 蓋在人和東西前面的光：用點鋪的暖光，燈閃的時候跟著暗
+gl_ = (np.exp(-D / 11) * .34 + np.exp(-D / 60) * .3) * (yy > 19) * (yy < 197); lv = np.floor(gl_ / .055 + BAY[yy % 4, xx % 4]).clip(0, 6) * .055
+gw = np.zeros((270, 480, 4), np.uint8); gw[..., :3] = (255, 190, 112); gw[..., 3] = lv * 255; save(Image.fromarray(gw, 'RGBA').crop((0, 0, 480, 197)), 'glow', 16, 1)
 def grime(im, k=.22, seed=1):  # 東西和人身上的髒：小塊汙漬、幾個黑點，底下比較重；最亮的標籤也會沾到
     a = np.asarray(im).astype(float).copy(); h, w = a.shape[:2]; r = np.random.default_rng(seed + w * h); n = nd.gaussian_filter(r.normal(size=(h, w)), 1.7); n /= n.std()
     m = 1 - k * (n - .35).clip(0, 1.6) - k * .8 * ((np.arange(h) / h - .7) / .3).clip(0, 1)[:, None]; m *= 1 - .4 * (r.random((h, w)) < .012)
@@ -143,8 +163,8 @@ for lv in (1, 2):
     rash = skin & (n > (1.0, .55)[lv - 1]) & (yy_ > (30, 18)[lv - 1]); a[rash, :3] = a[rash, :3] * .3 + np.array((188, 54, 40)) * .7
     o = np.zeros_like(a); d = (0, 7)[lv - 1]; o[d:] = a[:hh - d] if d else a; save(Image.fromarray(o.astype(np.uint8), 'RGBA'), f'man{lv}', 48)
 # 播了，他就把水收起來，上半部蓋一塊帆布，下面露出紙箱。左半格的帆布角翹起來（看得到瓶子），右半格拉好了；1 到 3 是疊幾箱
-def pile(k):
-    CW, CH = 48, 24 * k + 16; out = Image.new('RGBA', (CW * 2, CH)); y_, x_ = np.mgrid[:CH, :CW]; HM = (25, 33, 37)[k - 1]   # HM：帆布蓋到哪裡
+def pile(k, full=0):  # full：整疊蓋到底，一箱都不露
+    CW, CH = 48, 24 * k + 16; out = Image.new('RGBA', (CW * 2, CH)); y_, x_ = np.mgrid[:CH, :CW]; HM = CH - 3 if full else (25, 33)[k - 1]   # HM：帆布蓋到哪裡
     for st in (0, 1):
         o = np.zeros((CH, CW, 4), np.uint8)
         for n in range(k):   # 紙箱，一箱一箱往上疊，稍微沒對齊
@@ -169,8 +189,9 @@ def pile(k):
             f_ = (x_ >= 1) & (x_ < 15) & (y_ <= hem + .5) & (y_ >= hem - 5.5 * ((15 - x_) / 14.) - 1); o[f_] = (176, 172, 134, 255); o[f_ & (y_ < hem - 5.5 * ((15 - x_) / 14.) )] = (70, 66, 54, 255); o[f_ & (y_ > hem - .6)] = (26, 17, 20, 255)
         sh = (o[..., 3] > 0) & (y_ > hem) & (y_ < hem + 4) & ~m; o[sh, :3] = (o[sh, :3] * .55).astype(np.uint8)                        # 帆布落在紙箱上的影子
         out.paste(grime(Image.fromarray(o, 'RGBA'), .2, 5), (st * CW, 0))
-    return film(out, .5, 50, .25)
-for k in (1, 2, 3): save(pile(k), f'pile{k}', 64, 1)
+    return film(out.crop((CW, 0, CW * 2, CH)) if full else out, .5, 50, .25)
+for k in (1, 2): save(pile(k), f'pile{k}', 64, 1)
+for k in (1, 3): save(pile(k, 1), f'pile{k}f', 64, 1)
 # 他沒來的那一夜，貼在牆上的字條（字直接畫進圖裡）
 from PIL import ImageDraw, ImageFont
 F_ = next((S.parent / 'id-design/src/fonts').glob('*ansui*'), None)
