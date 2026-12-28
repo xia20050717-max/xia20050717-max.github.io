@@ -1,7 +1,7 @@
 // ══ 桌上的轉盤電話：自己撥號。號碼看電話簿，真的要把洞轉到擋片再放開 ══
 // 一個人一晚只講一次。電話費沒繳，外線打不出去，內線照樣通
 const DIAL=(()=>{const el=t=>AR.querySelector(t),A0=-60,TR=k=>80+27*(k-1); // k：1 到 10，10 是 0。A0 是「1」的角度，TR 是轉到擋片要幾度
-let rot=0,hold=null,num='',mode='tone',tm=0,raf=0,back=0,hum=0,last=0,anim=null;
+let rot=0,hold=null,num='',mode='tone',tm=0,raf=0,back=0,hum=0,last=0,anim=null,cur='';
 // 接起來說什麼：[聲音, 內容, 記進筆記本的話]，依第幾夜
 const N=()=>S.n,rep=(k,a)=>a[Math.min(N(),a.length-1)];
 const WHO={
@@ -40,23 +40,25 @@ function dial(){if(rg||busy)return;clearTimeout(tm);num='';rot=0;hold=anim=null;
 const ang=e=>{const r=el('.dph canvas').getBoundingClientRect();return Math.atan2(e.clientY-r.y-r.height/2,e.clientX-r.x-r.width/2)*180/Math.PI};
 const tick=()=>{const q=rot/13.5|0;if(q!=last){last=q;hiss(.012,.12,2600)}};
 // 自動轉一個數字（點一下、鍵盤、手把）
-const auto=k=>{if(anim||hold||mode=='ring')return;anim={k,to:TR(k),dir:1}};
+const auto=k=>{if(anim||hold||mode=='ring'||mode=='talk')return;anim={k,to:TR(k),dir:1}};
 // 放開：撥盤用一樣的速度轉回去，轉回幾格就響幾下
 const let_=k=>{anim={k,to:0,dir:-1,p:0}};
 function loop(){if(AR.hidden||!el('.dl'))return stop();raf=requestAnimationFrame(loop);const n=performance.now(),dt=Math.min(50,n-(back||n));back=n;if(rg)return off();
  if(mode=='tone'&&!num&&!anim&&n-hum>380){hum=n;tone(425,.42,.075,'sine')}
  if(!anim)return;rot+=anim.dir*dt*(anim.dir>0?.75:.42);if(anim.dir>0&&rot>=anim.to){rot=anim.to;tone(120,.03,.12,'square');const k=anim.k;let_(k)}else if(anim.dir<0){const q=anim.k&&Math.min(anim.k,Math.floor((TR(anim.k)-rot)/27+.2));if(anim.k&&q>anim.p){anim.p=q;tone(90,.02,.1,'square')}if(rot<=0){rot=0;const k=anim.k;anim=null;if(k)add(k%10)}}tick();draw()}
 const stop=()=>{cancelAnimationFrame(raf);clearTimeout(tm);clearTimeout(sayT);hold=anim=null;back=0};
-const off=()=>{stop();hiss(.1,.5,700);AR.hidden=true;typeof view!='undefined'&&save()};
-function add(d){if(mode=='ring')return;if(mode!='tone'||!num){num='';mode='tone';clearTimeout(sayT);el('.dtx').className='dtx';el('.dtx').replaceChildren()}num+=d;const L=/^[1490]/.test(num)?3:5;show();if(num.length==L){mode='ring';const u=num;tm=setTimeout(()=>ringing(u,u!='20733'?2:1),500)}}
-const show=()=>{const e=el('.dno');if(e)e.textContent=out(num)&&num.length>1?num[0]+'-'+num.slice(1):num};
-function ringing(u,k){if(out(u)&&S.n&&S.st&&S.st.tel!=null&&!S.st.tel)return ans('none','「您的外線因費用逾期，暫停使用。」');if(!k)return pick_(u);tone(440,1,.16,'sine');tone(480,1,.13,'sine');tm=setTimeout(()=>ringing(u,k-1),1900)}
+const off=()=>{stop();CALLBOX.close();hiss(.1,.5,700);AR.hidden=true;typeof view!='undefined'&&save()};
+function add(d){if(mode=='ring'||mode=='talk')return;if(mode!='tone'||!num){num='';mode='tone';clearTimeout(sayT);el('.dtx').className='dtx';el('.dtx').replaceChildren()}num+=d;const L=/^[1490]/.test(num)?3:5;show();if(num.length==L){mode='ring';const u=num;tm=setTimeout(()=>ringing(u,u!='20733'?2:1),500)}}
+const show_=n=>out(n)&&n.length>1?n[0]+'-'+n.slice(1):n,show=()=>{const e=el('.dno');if(e)e.textContent=show_(num)};
+// 認得的人才看得到臉，其他都是影子
+const FACE={'20417':'mom','27119':'ning','401':'boss','23308':'yu'};
+function ringing(u,k){cur=u;if(out(u)&&S.n&&S.st&&S.st.tel!=null&&!S.st.tel)return ans('none','「您的外線因費用逾期，暫停使用。」');if(!k)return pick_(u);tone(440,1,.16,'sine');tone(480,1,.13,'sine');tm=setTimeout(()=>ringing(u,k-1),1900)}
 function pick_(u){const w=WHO[u];if(!w){const r=wrong(u);return ans(r[0],r[1])}const D=DG();if(D[u]==S.n&&u!='20733')return ans('none',u=='20417'||u=='27119'&&!S.f.ning?'響了很久。剛剛才講過，沒有人再接。':'沒有人接。');const r=w[2]();D[u]=S.n;if(r[2])(S.dn=S.dn||[]).push([w[0],r[2]]);if(u=='102')for(let i=0;i<14;i++)tm=setTimeout(()=>hiss(.02,.2,3000),i*130+(i>6?500:0));ans(r[0],r[1])}
-const ans=(v,t)=>{const e=el('.dtx');if(!e)return;mode='talk';hiss(.05,.3,1500);if(v=='none'&&/忙線|通話中|空號|忙碌中|暫停使用|掛掉了/.test(t))for(let i=0;i<4;i++)tone(480,.24,.13,'sine',480,i*.48);say(e,t,v,()=>{mode='done'})};
+const ans=(v,t)=>{if(!el('.dl'))return;mode='talk';hiss(.05,.3,1500);if(v=='none'&&/忙線|通話中|空號|忙碌中|暫停使用|掛掉了/.test(t))for(let i=0;i<4;i++)tone(480,.24,.13,'sine',480,i*.48);CALLBOX.open({host:AR,name:WHO[cur]?WHO[cur][0]:show_(cur),face:FACE[cur],line:v=='none',voice:v,text:t,end:off})};
 // 撥盤：GPT 畫的盤面不轉（光一直從左上來），轉的是十個洞。洞挖空，看得到下面的數字
 const DISC=new Image();let face_=null;DISC.onload=()=>{const c=document.createElement('canvas');c.width=c.height=150;const q=c.getContext('2d');q.drawImage(DISC,0,0);face_=q.getImageData(0,0,150,150).data;draw()};DISC.src='%DIAL%';
 function draw(){const cv=el('.dph canvas');if(!cv||!face_)return;const x=cv.getContext('2d'),I=x.createImageData(150,150),d=I.data;d.set(face_);
  for(let i=0;i<10;i++){const a=(A0-27*i+rot)*Math.PI/180,X=75+Math.cos(a)*48.8,Y=75+Math.sin(a)*48.8;for(let y=Math.floor(Y-14);y<Y+14;y++)for(let q=Math.floor(X-14);q<X+14;q++){const u=q+.5-X,v=y+.5-Y,e=Math.hypot(u,v),k=(y*150+q)*4;if(e>11.6)continue;if(e<10.3)d[k+3]=0;else{const c=u+v>5?[240,206,134]:[42,20,24];d[k]=c[0];d[k+1]=c[1];d[k+2]=c[2]}}}
  x.putImageData(I,0,0)}
 addEventListener('keydown',e=>{if(AR.hidden||!el('.dl')||e.repeat||e.metaKey||e.ctrlKey||e.altKey||!/^\d$/.test(e.key))return;e.preventDefault();e.stopImmediatePropagation();auto(+e.key||10)},true);
-return{dial,WHO}})();
+return{dial,WHO,call:u=>{cur=u;pick_(u)}}})();

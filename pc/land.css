@@ -426,3 +426,12 @@
 .ls :is(.fm,.l2) img.cr,.ls #cardbox .id img,.ls #over #page.pun .pcd,.ls .cd img{image-rendering:auto}
 /* 桌上的小電視：畫面縮小時不要一格一格地丟，抬頭看的大電視維持方格 */
 .ls #game:not(.tvo) #scr{image-rendering:auto}
+/* 電話：每一通的框都是 960×270，固定在下半部。上半部看得到房間。左邊人、中間話、右邊按鈕，話多了在中間捲 */
+.ls #call:has(>#cb.tel){display:block;background:#0a050966}.ls #call:has(>#cb.tel)>canvas{position:absolute;left:0;bottom:0;width:300px;height:270px;object-fit:cover;border:0;box-shadow:none;background:#160b10}
+.ls #cb.tel{position:absolute;left:300px;bottom:0;width:660px;height:270px;max-height:none;margin:0;padding:0 0 14px 24px;overflow:hidden;box-shadow:none;display:grid;grid-template:auto minmax(0,1fr) auto auto auto/minmax(0,1fr) 224px;column-gap:18px;align-items:end}
+.ls #call:has(>#cb.tel)::after{content:"";position:absolute;left:0;right:0;bottom:270px;height:4px;background:#0a0509}
+.ls #cb.tel>h2{grid-area:1/1/2/3;margin:12px 0 4px -24px}.ls #cb.tel>.tlog{grid-area:2/1/6/2;align-self:stretch;margin:0!important;min-height:0!important}
+.ls #cb.tel>:is(.tps,.askq,.ops,button){grid-column:2}.ls #cb.tel>.tps{grid-row:3;margin:0 0 4px!important;padding-right:12px}.ls #cb.tel>.askq{grid-row:4}.ls #cb.tel>:is(.ops,button){grid-row:5;margin:0}
+.ls #cb.tel .ops button,.ls #cb.tel>button{width:100%!important;min-width:0;min-height:44px!important;margin:6px 0 0!important;padding:4px 10px 4px 28px!important;font-size:16px;line-height:1.3}
+/* 早上那通：後面那頁的字先收起來，不要被框切一半 */
+.ls #over:has(#cb.tel) #page>section p,.ls #over:has(#cb.tel) #page>section .stg{visibility:hidden}

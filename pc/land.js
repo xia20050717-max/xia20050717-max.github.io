@@ -262,7 +262,7 @@ addEventListener('pointerdown',e=>{const r=$('be').getBoundingClientRect();if(r.
 addEventListener('keydown',e=>{if(e.key=='2'&&!e.repeat)spent()});
 VO.chen=[132,56];return{onTV,spent,room,ledge,frameIn,spin,halt,cam,stick,peek,unpeek,lens,fade,pile,letter,ev,slot,meet,win:()=>key_(T?T.src?T.q>.5?-T.dir:T.dir:T.goal?-T.dir:T.dir:-1)}})();
 // ── 前情提要：昨晚的播出紀錄，今天發生的事，阿寧的電話。每夜一張圖（GPT 畫的灰階圖，這裡上四色網點） ──
-{const o=intro,WD={p:'播出',k:'駁回',e:'改寫'},INK=['','pur','mus','tea','red'],D=270;let seen=-1,ph=0;
+{const o=intro,WD={p:'播出',k:'駁回',e:'改寫'},INK=['','pur','mus','tea','red'],D=270;let seen=-1;
  const IM={},SRC=%DAY%;for(const k in SRC){IM[k]=new Image();IM[k].src=SRC[k]}
  const BY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v=>(v+.5)/16-.5),px={};
  const gray=n=>{if(px[n])return px[n];if(!IM[n].complete||!IM[n].naturalWidth)return null;const c=document.createElement('canvas');c.width=c.height=D;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(IM[n],0,0,D,D);const d=x.getImageData(0,0,D,D).data,a=px[n]=new Float32Array(D*D);const f=(r,g)=>{x.filter=`blur(${r}px)`;x.drawImage(IM[n],0,0,D,D);return g(x.getImageData(0,0,D,D).data)},B=f(5,e=>Float32Array.from({length:D*D},(_,i)=>e[i*4]));
@@ -281,19 +281,19 @@ VO.chen=[132,56];return{onTV,spent,room,ledge,frameIn,spin,halt,cam,stick,peek,u
    if(v>.12)v*=dip;const m=Math.round(v*3+BY[(y&3)*4+(X&3)]*.95+(still?0:(Math.random()-.5)*.07)),c=C[m<0?0:m>3?3:m],o=i*4;q[o]=c[0];q[o+1]=c[1];q[o+2]=c[2]}}
   x.putImageData(im,0,0)}};
  const rc=recap;recap=()=>LS?'':rc();
- // ph：0 今天發生的事，1 接阿寧的電話
  intro=function(){
   const n=S.n,L=n?S.d[n-1].filter(i=>WD[S.f[i]]&&i!='note'):[];
-  if(LS&&L.length&&seen!=n){seen=n;ph=0;setRun();S.ph='intro';save();
+  if(LS&&L.length&&seen!=n){seen=n;setRun();S.ph='intro';save();
    show('city',['','nit','pur','mus','tea'][n],`<h1>昨晚</h1><div class="logs"><header><b>播出紀錄</b><span>${['','第一夜','第二夜','第三夜','第四夜'][n]}</span></header><ol>${L.map((i,k)=>`<li class="${S.f[i]}" style="--i:${k}"><time>${k+1}</time><span>${val(ALL[i].h)}</span><b>${WD[S.f[i]]}</b></li>`).join('')}</ol><footer>窗外還有 ${S.l} 扇燈</footer></div><button class="go" id="go">繼續</button>`,'wind');
    $('go').onclick=()=>{paper();intro()};return}
-  if(LS&&n&&n<4&&!ph&&S.call){S.hold=S.call;S.call=''}
-  if(ph&&S.hold){S.call=S.hold;S.hold=''}
+  if(LS&&n&&S.call){S.hold=S.call;S.call=''}
   o()};
  const sh=show;show=function(sc,pal,h,...a){const d=LS&&S&&S.ph=='intro'&&S.n&&!h.includes('"logs"');if(!d)return sh(sc,pal,h,...a);
-  if(ph){const b=document.createElement('div');b.innerHTML=h;for(const e of[...b.children])if(!/^(H1|BUTTON)$/.test(e.tagName)&&e.id!='tk')e.remove();sh(sc,pal,b.innerHTML,...a);ph=0;seen=-1;return}
   sh('city',pal,h,...a);const cv=view.cv;cv.width=cv.height=D;view.fx=paint(S.n,cv);cv.setAttribute('aria-label',['','快空了的水架','蛋餅攤旁的三張空椅子','床邊的電話和貓','桌上兩個茶杯和打卡鐘'][S.n]);
   $('page').querySelector('section').classList.add('day');
   if(!S.hold){seen=-1;return}
   $('page').querySelector('.pcs')?.remove();
-  queueMicrotask(()=>{const g=$('go');g.textContent='接阿寧的電話';g.onclick=()=>{paper();ph=1;intro()}})}}
+  // 電話框疊在這一頁上面；掛掉以後同一顆鈕變回去打卡
+  queueMicrotask(()=>{const g=$('go'),t=g.textContent,f=g.onclick,n=S.n,x=S.hold;g.textContent='接阿寧的電話';g.onclick=()=>{paper();g.hidden=true;
+   // 第三夜早上那通沒有人跟你講話，第四夜早上打來的不是她
+   CALLBOX.open({host:$('over'),name:n<4?'阿寧':'阿寧的手機',face:n<4&&!x.startsWith('電話接通了，沒有人')?'ning':'',line:n<4,voice:'ning',text:x,end:()=>{S.call=x;S.hold='';seen=-1;g.hidden=false;g.textContent=t;g.onclick=f;save()}})}})}}
