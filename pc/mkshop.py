@@ -62,15 +62,6 @@ for im, n, h in zip(g, 'bp inh slp balm water wmom food cat meat smoke guard ink
 t = sorted(cut('商店工具和紙箱', 2), key=lambda i: (i.pos[1] > 540, i.pos[0]))
 for im, n, h in ((t[0], 'lens', 54), (t[1], 'tape', 38)):
     i = fit(im, h); save(shade(i, 46, 60, (42 - i.width) // 2, 0, 4, 4), n, 32)
-# 手：袖子往左接長到 300 格，加幾道衣褶，整隻描一圈深邊，伸到哪一格都不會斷
-h = fit(t[2], 24); a = np.asarray(h); L = 300 - 2 - h.width; o = np.zeros((26, 300, 4), np.uint8); o[1:25, 1 + L:299] = a
-col = a[:, 3:4]; col = np.where(col[..., 3:] > 0, col, 0); o[1:25, :1 + L] = col
-ys = np.where(col[:, 0, 3] > 0)[0]; hi, lo = a[ys[len(ys) // 3], 3, :3], a[ys[-2], 3, :3]
-for y in ys: o[1 + y, :1 + L, :3] = hi if y < ys[0] + len(ys) * .55 else lo
-for x0 in range(6, L - 8, 37):
-    for k in range(7): o[1 + ys[0] + 2 + k, x0 + k // 2 * (1 if x0 % 2 else -1) + 3, :3] = lo
-m = o[..., 3] > 0; e = nd.binary_dilation(m, iterations=1) & ~m; o[e] = (24, 10, 16, 255)
-save(Image.fromarray(o, 'RGBA'), 'arm', 24)
 # ── 店員：染成店裡的暖色，四個樣子對齊以後排成一條 ──
 def tint(im):
     a = np.asarray(im).astype(float); l = a[..., :3].mean(2); xs = [0, 45, 100, 170, 235]; cs = [(28, 16, 20), (62, 40, 46), (120, 80, 58), (205, 160, 104), (243, 224, 180)]
@@ -85,19 +76,45 @@ for k, o in enumerate(full):   # 用毛線背心和袖子對齊，換姿勢的�
     C.paste(shade(box, 100, 135, 0, 0, 6, 3).crop((0, 4, 100, 135)), (k * 100, 0))
 save(C, 'man', 48)
 
-# ── 籃子：從斜上方看，看得到開口；分成後面和前面兩張，東西夾在中間 ──
+# ── 盤子：琺瑯托盤，從斜上方看是橢圓；東西直接放在上面 ──
 W, H = 100, 52; yb, xb = np.mgrid[:H, :W]
-D_, M_, L_, K_ = (110, 70, 34), (158, 106, 46), (214, 160, 78), (28, 16, 20)
-def pic(): return np.zeros((H, W, 4), np.uint8)
-def put(a, m, c): a[m] = (*c, 255)
-lx = lambda y: 9 - 7 * y / 17.                       # 開口左右邊：遠窄近寬
-inn = (yb < 18) & (xb >= lx(yb)) & (xb <= W - 1 - lx(yb))
-bk = pic(); put(bk, inn, K_); m = (yb >= 1) & (yb < 18) & (xb > lx(yb)) & (xb < W - 1 - lx(yb)); put(bk, m, (58, 34, 24))
-put(bk, m & (yb < 4), M_); put(bk, m & (yb == 1), L_); put(bk, m & (yb >= 4) & ((xb + yb // 3 * 3) % 6 < 1), (78, 48, 30))
-for w in (0, 1): put(bk, m & ((xb < lx(yb) + 4) | (xb > W - 5 - lx(yb))), M_)
-fr = pic(); sx = 1 + 5 * ((yb - 15) / 33.).clip(0, 1); wl = (yb >= 15) & (yb < 48) & (xb >= sx) & (xb <= W - 1 - sx); put(fr, wl, K_)
-m = (yb >= 16) & (yb < 47) & (xb > sx) & (xb < W - 1 - sx); r_ = (yb - 21) // 4; v = ((xb // 4 + r_) % 2 == 0)
-put(fr, m, D_); put(fr, m & v, M_); put(fr, m & v & ((yb - 21) % 4 == 0), (186, 130, 58)); put(fr, m & ((yb - 21) % 4 == 3), (74, 44, 26)); put(fr, m & (yb > 40) & v, (132, 86, 40))
-put(fr, m & (yb < 20), M_); put(fr, m & (yb < 18), L_); put(fr, m & (yb == 20), K_)
-sh = (yb >= 47) & (yb < 51) & (xb > 4) & (xb < W - 4) & (fr[..., 3] == 0); fr[sh] = (12, 4, 10, 110)
-save(Image.fromarray(bk, 'RGBA'), 'bk', 16); save(Image.fromarray(fr, 'RGBA'), 'fr', 16)
+def el(cx, cy, a, b): return ((xb + .5 - cx) / a) ** 2 + ((yb + .5 - cy) / b) ** 2 <= 1
+tr = np.zeros((H, W, 4), np.uint8)
+def put(m, c, al=255): tr[m] = (*c, al)
+put(el(51, 29, 49, 22), (12, 4, 10), 110)                       # 落在桌上的影子
+put(el(50, 26, 49, 22), (28, 16, 20)); put(el(50, 25.5, 48, 21), (112, 62, 36))   # 盤緣的厚度
+put(el(50, 23.5, 48, 21), (226, 208, 170)); put(el(50, 23.5, 48, 21) & ~el(50, 24.5, 47, 20.4), (250, 236, 204))
+put(el(50, 23.5, 45, 19), (150, 56, 36)); put(el(50, 23.5, 44, 18.2), (226, 208, 170))   # 紅邊
+put(el(50, 24, 38, 14.5), (150, 126, 100)); put(el(50, 25, 37.6, 14), (206, 187, 150)); put(el(50, 26, 34, 11), (216, 198, 160))   # 凹下去的盤底
+for x0, y0, w in ((30, 21, 9), (62, 30, 12), (45, 33, 6)): put((yb == y0) & (xb >= x0) & (xb < x0 + w), (194, 174, 138))   # 用久了的刮痕
+for x0, y0 in ((8, 15), (9, 15), (88, 33), (89, 33), (89, 34)): put((yb == y0) & (xb == x0), (70, 44, 40))   # 掉漆
+save(Image.fromarray(tr, 'RGBA'), 'tray', 20)
+
+# ── 紙：帳單一張、桌上的小紙一張。紋理只比底色深一點，字才清楚 ──
+R_ = np.random.default_rng(7)
+def paper(w, h):
+    o = np.zeros((h, w, 3), np.uint8); o[:] = (233, 223, 198); y_, x_ = np.mgrid[:h, :w]
+    for _ in range(w * h // 26):   # 紙的纖維：短短的細線
+        x, y, n = R_.integers(0, w), R_.integers(0, h), R_.integers(2, 6); o[y, x:x + n] = ((224, 212, 184), (241, 232, 210))[_ % 3 == 0]
+    for _ in range(w * h // 300): o[R_.integers(0, h), R_.integers(0, w)] = (204, 186, 150)
+    o[:, -1] = o[-1] = (212, 196, 162); o[0] = (244, 236, 216); return o
+bl = paper(43, 46); bl[14, 3:-3] = (190, 120, 96)                                       # 品名下的紅線
+for y in (25, 32, 39): bl[y, 3:-3] = (205, 188, 154)                                     # 表格的橫線
+bl[14:40, 30] = np.where(np.arange(26)[:, None] % 2, bl[14:40, 30], (205, 188, 154)); bl[42, 1::3] = (150, 124, 100)   # 直欄、撕線
+bl[:, 21] = (bl[:, 21] * .95).astype(np.uint8); bl[:, 22] = np.minimum(bl[:, 22] * 1.03, 255).astype(np.uint8)       # 對摺過的痕跡
+save(Image.fromarray(bl), 'bill', 16); save(Image.fromarray(paper(108, 54)), 'pp', 12)
+
+# ── 別的客人：一個黑影，走到東西旁邊才伸手；三層貨架各一隻手臂。畫布 150×167，跟身體同一個原點 ──
+DK, RM, SL, SD = (22, 12, 20), (66, 40, 50), (46, 26, 36), (32, 17, 26)
+b0 = np.asarray(tint(fit(Image.fromarray(np.asarray(full[3])[:, ::-1]), 178)))[4:135]; B = np.zeros((167, 150), bool); hh, ww = b0.shape[:2]; B[36:36 + hh, :ww] = b0[..., 3] > 0
+def lit(m, base, rim): o = np.zeros(m.shape + (4,), np.uint8); o[m] = (*base, 255); up = m & ~np.roll(m, 1, 0); up |= m & ~np.roll(m, -1, 1); o[up] = (*rim, 255); return o
+save(Image.fromarray(lit(B, DK, RM), 'RGBA'), 'guy', 8)
+hd = np.asarray(fit(t[2], 22)); cx0 = next(x for x in range(hd.shape[1]) if (hd[:, x, :3].min(1)[hd[:, x, 3] > 0] > 150).sum() > 3) - 1; hd = hd[:, cx0:]   # 從袖口的白邊開始
+ch = np.where(hd[:, 1, 3] > 0)[0]; cm = int(ch.mean()); Y, X_ = np.mgrid[:167, :150]
+def seg(p, q, r0, r1):
+    d = np.array(q, float) - p; u = (((X_ - p[0]) * d[0] + (Y - p[1]) * d[1]) / (d @ d)).clip(0, 1); return np.hypot(X_ - p[0] - u * d[0], Y - p[1] - u * d[1]) <= r0 + (r1 - r0) * u
+for n, (wx, wy, ex, ey) in enumerate(((94, 20, 92, 62), (108, 72, 95, 97), (102, 121, 92, 128))):   # 肩膀在 (75,105)
+    m = seg((75, 105), (ex, ey), 10, 8) | seg((ex, ey), (wx - 1, wy + 1), 8, 6); m &= X_ < wx + 1
+    o = lit(m, SL, (78, 48, 56)); o[m & ~np.roll(m, -4, 0) | m & ~np.roll(m, -2, 0)] = (*SD, 255); e = nd.binary_dilation(m) & ~m; o[e] = (14, 6, 12, 255)
+    H_ = Image.new('RGBA', (150, 167)); H_.paste(Image.fromarray(hd), (wx, wy - cm)); H_ = np.asarray(H_); k = H_[..., 3] > 0; e = nd.binary_dilation(k) & ~k & ~m & (X_ > wx); o[e] = (24, 10, 16, 255); o[k] = H_[k]
+    save(Image.fromarray(o, 'RGBA'), f'arm{n}', 24); print('手抓東西的位置 x =', wx + 21)
