@@ -142,11 +142,28 @@ for lv in (1, 2):
     a[skin, :3] = a[skin, :3] * ((.97, .95, .92), (.84, .88, .84))[lv - 1]
     rash = skin & (n > (1.0, .55)[lv - 1]) & (yy_ > (30, 18)[lv - 1]); a[rash, :3] = a[rash, :3] * .3 + np.array((188, 54, 40)) * .7
     o = np.zeros_like(a); d = (0, 7)[lv - 1]; o[d:] = a[:hh - d] if d else a; save(Image.fromarray(o.astype(np.uint8), 'RGBA'), f'man{lv}', 48)
-# 播了，他就把水收起來：一箱一箱疊在後面
-w_ = fit(g[4], 26); o = Image.new('RGBA', (42, 36))
-for k in range(4): o.alpha_composite(grime(w_, .2, k), (3 + k * 9, 0))
-a = np.asarray(o).copy(); a[12:36, 0:42] = (28, 16, 20, 255); a[13:35, 1:41] = (150, 100, 58, 255); a[13:15, 1:41] = (196, 140, 84, 255); a[22:25, 1:41] = (176, 126, 76, 255); a[31:35, 1:41] = (112, 70, 42, 255)
-save(grime(Image.fromarray(a, 'RGBA'), .3, 2), 'crate', 32)
+# 播了，他就把水收起來，用一塊舊布蓋著。左半格露出一角（看得到紙箱和瓶子），右半格蓋好了；1 到 3 是疊幾箱
+def pile(k):
+    CW, CH = 48, 24 * k + 16; out = Image.new('RGBA', (CW * 2, CH)); y_, x_ = np.mgrid[:CH, :CW]
+    top = 4 + 4.5 * (np.abs(x_ - 23.5) / 20.5).clip(0, 1) ** 7 + np.where((x_ > 13) & (x_ < 31), .9, 0); side = 1.5 * (y_ / CH) ** 2
+    for st in (0, 1):
+        m = (y_ >= top) & (x_ >= 3.4 - side) & (x_ <= 43.6 + side); hem = CH - 1.5 - 1.2 * (np.sin(x_ * .42 + 1) > .2)
+        if st == 0: hem = np.minimum(hem, CH - 25 + (x_ - 2) * 1.12)                                                        # 左下角掀起來
+        m &= y_ <= hem; o = np.zeros((CH, CW, 4), np.uint8)
+        if st == 0:   # 布底下：紙箱的角和一瓶水
+            q = (x_ >= 4) & (x_ < 40) & (y_ >= CH - 26); o[q] = (74, 44, 34, 255); q &= y_ >= CH - 9; o[q] = (158, 104, 58, 255); o[q & (y_ == CH - 9)] = (212, 156, 96, 255); o[(y_ >= CH - 26) & (x_ == 4)] = (28, 16, 20, 255)
+            im = Image.fromarray(o, 'RGBA'); im.alpha_composite(fit(g[4], 21), (5, CH - 25)); o = np.asarray(im).copy(); q = (x_ > 4) & (x_ < 40) & (y_ >= CH - 7); o[q] = (158, 104, 58, 255); o[q & (y_ == CH - 7)] = (212, 156, 96, 255)
+        lt = np.full((CH, CW), .78)
+        for x0, w, a in ((9, 2.6, .2), (12.5, 1.5, -.2), (22, 3.2, .16), (26.5, 1.6, -.22), (36, 2.6, .14), (39.5, 1.5, -.2)):       # 幾道大的垂褶，越往下越開
+            xc = x0 + (x0 - 23.5) * .1 * y_ / CH; lt += a * np.exp(-((x_ - xc) / (w * (.7 + .5 * y_ / CH))) ** 2) * (.35 + .65 * (y_ / CH))
+        lt -= .14 * y_ / CH + .12 * (x_ / CW); lt = np.where(y_ < top + 6, 1.08 - .1 * x_ / CW, lt); lt = np.where(np.abs(y_ - top - 6.5) < 1, .98, lt)  # 上面那一塊平的，最亮
+        for n in range(1, k): yc = CH - 24 * n - 2; lt -= .2 * np.exp(-((y_ - yc) / 1.3) ** 2); lt += .1 * np.exp(-((y_ - yc - 3) / 1.5) ** 2)              # 箱子跟箱子中間陷下去
+        c = np.array((196, 178, 146)) * lt[..., None]; sx = ((x_ - 23.5) / (1 + .1 * y_ / CH) + 60).astype(int) % 12; c[(sx == 3) | (sx == 5)] *= (.8, .5, .42)   # 舊床單的直條紋
+        o[m] = np.dstack([c.clip(0, 255), np.full((CH, CW), 255)]).astype(np.uint8)[m]; e = m & ~nd.binary_erosion(m, border_value=0); o[e] = (34, 18, 24, 255)
+        if st == 0: f_ = m & ~e & (y_ >= hem - 4) & (x_ < 23); o[f_, :3] = (232, 212, 170)                                    # 翻起來的布邊
+        out.paste(grime(Image.fromarray(o, 'RGBA'), .13, 5), (st * CW, 0))
+    return out
+for k in (1, 2, 3): save(pile(k), f'pile{k}', 40)
 # 他沒來的那一夜，貼在牆上的字條（字直接畫進圖裡）
 from PIL import ImageDraw, ImageFont
 F_ = next((S.parent / 'id-design/src/fonts').glob('*ansui*'), None)
