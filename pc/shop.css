@@ -40,3 +40,5 @@
 .ls #srl{position:absolute;left:0;top:0;width:960px;height:346px;z-index:2;background:repeating-linear-gradient(#5a4350 0 2px,#4a3543 2px 14px,#2c1b28 14px 18px);border-bottom:10px solid #8a5a2a;box-shadow:0 6px 0 #12060f}.ls #shp.shut .sl{display:none}
 .ls #bkfly.pxi{width:92px;height:80px}
 .ls #shp.hv #gift{visibility:hidden}
+
+.ls #over #shp #snt p.q{margin-bottom:4px}.ls #shp #snt .q span{cursor:pointer;border-bottom:2px dotted #8a6a52;font-weight:700}.ls #shp #snt .q span:is(:hover,:focus-visible){color:#a5190c;border-color:#a5190c}

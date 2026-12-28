@@ -9,29 +9,48 @@ const q=s=>V.querySelector(s),live=v=>V===v&&v.isConnected,wait=(ms,f)=>{const v
 // 店員說的話：一晚一組，新聞造成的事他也會提；講完就只看你一眼
 const RL=[['搶水','「水一直有人來搬。」'],['更多人出來買水','「水剛補過，又少了。」'],['排隊','「藥一早就有人來排。」'],['急診的事','「藥？公司沒有多送。」'],['宵禁','「吃的下午就被買走了。」'],['不太平靜','「這幾天大家都買兩份。」'],['很安靜','「今天很閒。」']];
 const NL=[['「自己拿。」','「新來的喔。五樓那個。」'],['「今天比較晚。」','「水自己搬，我腰不好。」'],['「收音機壞了，不要問我新聞。」','「那支放大鏡，以前也有人天天來看。」'],['「明天不一定開。」','「要什麼趁現在。」']];
-const lines=()=>{const N=NL[Math.min(3,S.n)],R=shopRules().map(r=>RL.find(x=>r[1].includes(x[0]))).filter(Boolean).map(x=>x[1]);return[...(qR()>1?['「你又來了。」']:[]),N[0],...R.slice(0,2),N[1],'「沒有別的。」']};
+const lines=()=>{const N=NL[Math.min(3,S.n)],R=shopRules().map(r=>RL.find(x=>r[1].includes(x[0]))).filter(Boolean).map(x=>x[1]);return[...past(),...(qR()>1?['「你又來了。」']:[]),N[0],...R.slice(0,2),N[1],'「沒有別的。」']};
 const pose=n=>{const m=q('#smn');if(m)m.style.backgroundPositionX=-200*n+'px'};
 function talk(t){const v=V,b=q('#ssy');if(!b||S.shut)return;clearInterval(tk);clearTimeout(say_);if(!t){b.hidden=true;pose(1);say_=setTimeout(()=>live(v)&&pose(0),1600);return}
  b.hidden=false;b.setAttribute('aria-label',t);let n=0;const fin=()=>{clearInterval(tk);b.textContent=t;pose(1);say_=setTimeout(()=>{if(live(v)){b.hidden=true;pose(0)}},2600+t.length*60)};if(still)return fin();
  b.innerHTML='<span></span><s></s>';tk=setInterval(()=>{if(!live(v))return clearInterval(tk);if(++n>=t.length)return fin();b.firstChild.textContent=t.slice(0,n);b.lastChild.textContent=t.slice(n);pose(n%4<2?2:1);if(n%2)tone(150,.03,.05,'triangle')},62)}
-const ask=()=>{if(ln<LN.length)talk(LN[ln++]);else talk('')};
+// 一次講好幾句，中途點別的就換掉
+let sq=0,ch=[],sd={},nq=0,bk=0,run=0;const says=L=>{const k=++sq,go=i=>{if(k!=sq)return;if(i>=L.length){run=0;return}run=1;talk(L[i]);wait(62*L[i].length+(i<L.length-1?900:300),()=>go(i+1))};go(0)};
+const quiet=()=>q('#ssy')?.hidden&&!S.shut,once=(k,t,ms=0)=>{if(sd[k])return;wait(ms,()=>{if(sd[k]||!quiet())return;sd[k]=1;sq++;run=0;talk(t)})};
+// 可以問他的事：q 問、a 他答、n 你看到的、f 接著問。他不直接講，只講他看到的
+const QA=[
+ [{q:'這裡開到幾點？',a:['「以前開到天亮。」','「現在看情形。」']},{q:'五樓的人常來嗎？',a:['「上一個都買兩碗麵。」'],f:{q:'一個人吃兩碗？',a:['「他說樓上還有人。」','「我沒問是誰。」']}}],
+ [{q:'水怎麼賣這麼快？',a:['「有人一次搬六箱。」'],f:{q:'誰搬的？',a:['「沒問。」','「車子停後面。」']}},{q:'你也喝水龍頭的水？',a:['「電視說可以喝啊。」'],n:'他腳邊有一箱空的水瓶。'}],
+ [{q:'收音機什麼時候壞的？',a:['「上禮拜。」','「修的人說沒壞。」']},{q:'那個穿夾克的是誰？',a:['「每天都來。」','「買的都不一樣。」'],f:{q:'他缺什麼？',a:['「他都先看別人買什麼。」']}}],
+ [{q:'明天有開嗎？',a:['「不一定。」','「要搬貨。」'],f:{q:'搬去哪裡？',a:['「搬走。」']}},{q:'水只剩這一瓶？',a:['「倉庫還有。」','「那些不賣。」']}]];
+// 換他問你：兩種回答，記在 S.clk，隔天他會提
+const BK=[{q:'「你新來的？」',r:[['今天第一天。',['「嗯，鞋子很新。」'],'new'],['來幾天了。',['「喔，那我記錯了。」'],'lie']]},{q:'「家裡有人在吃藥？」',r:[['我媽。',['「一次多拿幾天的。」','「會漲。」'],'mom'],['我自己吃的。',['「喔。」','「那你早點睡。」'],'self']]},{q:'「昨天那則，你有看過嗎？」',r:[['我只負責蓋章。',['「蓋之前總要看吧。」'],'stamp'],['哪一則？',['「沒事。」','「我沒在看電視。」'],'which']]},{q:'「明天還上班嗎？」',r:[['要。',['「那你早點下來。」','「我可能還在。」'],'yes'],['不知道。',['「那今天多買一點。」'],'no']]}];
+const N_=()=>Math.min(3,S.n),clk=()=>S.clk=S.clk||{};
+// 前一晚的事，他隔天先提這個
+const past=()=>{const c=clk(),n=S.n,o=[];if(n&&c.ins===n-1)o.push('「今天留一點給別人。」');if(n==1&&c.a0=='lie')o.push('「你昨天是第一次來吧。」');if(n==2&&c.a1=='mom')o.push('「你媽有好一點嗎？」');if(n==2&&c.a1=='self')o.push('「你看起來不像在吃藥。」');if(n==3&&c.a2=='stamp')o.push('「蓋章的下班了。」');return o};
+const open_=L=>{ch=L;if(!cur&&!mt)note(null)},opts=()=>{open_(QA[N_()].filter(x=>!sd['q'+x.q]).map(x=>({t:x.q,run:()=>answer(x)})))};
+function answer(x){sd['q'+x.q]=1;nq++;if(x.n)sd.n=x.n;opts();if(x.f)open_([{t:x.f.q,run:()=>answer(x.f)},...ch]);says(x.a)}
+function back(){const b=BK[N_()];if(!bk){bk=1;open_(b.r.map(([t,a,k])=>({t,run:()=>{clk()['a'+N_()]=k;bk=2;save();open_([]);says(a)}})))}says([b.q])}
+const ask=()=>{if(run)return;if($('gift'))return ln<LN.length?talk(LN[ln++]):talk('');if(ln<LN.length&&!(nq>1&&bk<2)){sq++;talk(LN[ln++]);if(bk<2&&!ch.length)opts();return}if(bk<2)return back();sq++;talk('')};
+// 你拿了什麼，他隨口一句；一晚一樣只講一次
+const BL={food:'「湯我另外裝。」',bp:'「管制的，等下簽名。」',inh:'「管制的，等下簽名。」',slp:'「這個不要多吃。」',balm:'「擦了先不要碰水。」',water:'「很重，拿好。」',cat:'「牠剛剛還在門口。」',meat:'「牠比較愛這個。」',smoke:'「送人的吧。」',guard:'「警衛都喝這個。」',ink:'「編輯部的？他們愛吃豆干。」',lens:'「小心拿。」',tape:'「小心拿。」'},GL=['「他都記帳。」','「又是他。」','「他今天第三趟了。」','「讓他拿。」'];
 // 桌上那張小紙：滑到哪樣就寫哪樣
-function note(i){const N=q('#snt');cur=i;if(!N||mt)return;V.classList.toggle('hv',!!i);if(!i){N.innerHTML=idle();const k=N.querySelector('u');if(k)k.onclick=()=>copies();return}
+function note(i){const N=q('#snt');cur=i;if(!N||mt)return;V.classList.toggle('hv',!!i);if(!i){N.innerHTML=idle();N.querySelectorAll('[data-q]').forEach(e=>e.onclick=e.onkeydown=v=>{if(v.type=='click'||v.key=='Enter'||v.key==' '){v.preventDefault();paper();ch[e.dataset.q].run()}});const k=N.querySelector('u');if(k)k.onclick=()=>copies();return}
  const b=C.L.find(x=>x[0]==i);if(!b)return;const g=S.gone.includes(i),st=S.stock[i],k=st==null?null:st-C.count(i),o=C.old(i),v=C.inv(i),R=[];
  if(!g&&k!=null&&!WALL.includes(i))R.push(k?`架上剩 ${k}`:'都在盤子上了');if(v)R.push(`家裡還有 ${v} ${i=='water'?'份':'天份'}`);if(!g&&o&&o!=b[2])R.push(`昨天 ${yuan(o)}`);
  N.innerHTML=`<h2>${b[1].replace(/ (.*)$/,' <small>$1</small>')}${DR.includes(i)?'<em>管制</em>':''}</h2><p>${g?S.none.includes(i)?'架上沒有了。':'賣完了。':b[3]}</p>${R.length?`<p class="r">${R.join('　')}</p>`:''}`}
 function idle(){const h=S.helped===S.n&&!S.shut,t=S.shut?'鐵門拉到一半，架子收起來了。帳單可以從門縫塞進去。':h?`他把一個紙袋推過來，沒有看你。裡面是${S.hlp=='water'?'一瓶水':'一天份的降血壓藥'}。`:S.sick?'你的手臂上，起了一片紅疹。':S.n==0?'藥價一晚比一晚貴。錢夠的話，可以先囤。':'放到盤子上的，才不會被別人拿走。';
- return`<p>${t}</p>${S.kp.length?`<p class="r"><u role="button" tabindex="0">夾層裡有 ${S.kp.length} 份影本</u></p>`:''}`}
+ return`${ch.length?ch.map((c,i)=>`<p class="q"><span role="button" tabindex="0" data-q="${i}">${c.t}</span></p>`).join(''):`<p>${sd.n||t}</p>`}${S.kp.length?`<p class="r"><u role="button" tabindex="0">夾層裡有 ${S.kp.length} 份影本</u></p>`:''}`}
 // 第四夜只剩一瓶水：先拿，再決定給誰
 function who4(){const N=q('#snt');if(mt)return;mt=1;N.innerHTML='<h2>最後一瓶水</h2><p class="two"><button type="button" data-w="wmom">給媽媽</button><button type="button" data-w="water">自己喝</button></p><button type="button" data-w="">先不要</button>';const done=()=>{mt=0;note(null)};
  N.querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=b.dataset.w,r=i&&$('b-'+i);mt=0;if(r&&!C.h(i)){if(r.disabled)talk('「錢不夠。」');else r.click()}done()})}
 // 拿太多他會攔，但可以堅持：那一樣東西今晚就不再限量（S.ins，見 index.html 的 max）
 function more(i){const N=q('#snt');mt=1;talk('「留一點給別人。」');N.innerHTML=`<h2>他不太想賣</h2><p>${{food:'多吃一碗，明晚多一次出錯不扣錢。',smoke:'兩條一起送，督導會記得。',guard:'警衛一個人，喝不完兩瓶。',balm:'多擦一條，紅疹退得多一點。'}[i]||'多的可以留到明天。'}</p><p class="two"><button type="button" data-w="y">堅持要買</button><button type="button" data-w="">算了</button></p>`;
- N.querySelectorAll('button').forEach(b=>b.onclick=()=>{mt=0;if(b.dataset.w){if(!S.ins||S.ins.n!=S.n)S.ins={n:S.n,l:[]};S.ins.l.push(i);if(C.can(i)){$('b-'+i).click();talk('「……好啦，拿去。」')}else talk(S.gone.includes(i)||S.stock[i]-C.count(i)<=0?'「沒了。」':'「錢不夠。」')}note(null)})}
+ N.querySelectorAll('button').forEach(b=>b.onclick=()=>{mt=0;if(b.dataset.w){if(!S.ins||S.ins.n!=S.n)S.ins={n:S.n,l:[]};S.ins.l.push(i);clk().ins=S.n;if(C.can(i)){$('b-'+i).click();talk('「……好啦，拿去。」')}else talk(S.gone.includes(i)||S.stock[i]-C.count(i)<=0?'「沒了。」':'「錢不夠。」')}note(null)})}
 function take(i,e){const g=S.gone.includes(i),r=$('b-'+i);if(S.shut)return;if(mt){mt=0;note(i)}if(last()&&isW(i)){if(g||!S.stock.water)return talk('「水沒了。」');return who4()}
  if(g)return talk('「沒了。」');if(!C.can(i)){if(C.h(i)&&(S.stock[i]==null||S.stock[i]-C.count(i)<=0||C.count(i)>=C.max(i))){if(C.count(i)>=C.max(i)&&S.stock[i]-C.count(i)>0&&!WALL.includes(i))return more(i);return r.click()}return talk('「錢不夠。」')}
- r.click();if(WALL.includes(i))talk('「小心拿。」')}
-function mount(c){C=c;hold={};mt=0;ln=0;cur=null;LN=lines();clearInterval(tk);clearTimeout(say_);const P=$('page'),v=V=document.createElement('div');v.id='shp';v.className=S.shut?'shut':'';
+ r.click();if(C.h(i)&&BL[i]){const g_=DR.includes(i)&&i!='slp'?'dr':i;once(g_,BL[i],350)}}
+function mount(c){C=c;hold={};mt=0;ln=0;cur=null;ch=[];sd={};nq=bk=run=0;sq++;LN=lines();clearInterval(tk);clearTimeout(say_);const P=$('page'),v=V=document.createElement('div');v.id='shp';v.className=S.shut?'shut':'';
  v.innerHTML=`<i id="sfl"></i>${S.shut?'<i id="srl"></i>':`<div id="scl"><button type="button" id="smn" aria-label="店員"></button></div><div id="ssy" role="status" hidden></div>`}<div id="shf"></div><i id="sgl"></i><div id="sbl"></div><i id="sbk"></i><div id="sin"></div><div id="snt"></div><div id="stt"></div>`;
  for(const b of c.L){const i=b[0],r=$('b-'+i);if(bill(i)){r.className='bl';r.querySelector('.nm').textContent=b[1];r.onmouseenter=r.onfocus=()=>note(i);r.onmouseleave=()=>note(null);continue}
   const s=document.createElement('div'),[x,y]=POS[i];s.className='sl'+(WALL.includes(i)?' wl':'');s.dataset.i=i;s.style.cssText=`left:${x-46}px;top:${y-(WALL.includes(i)?120:80)}px`;r.className='bi';s.append(r);const t=document.createElement('b');t.className='pt';s.append(t);r.setAttribute('aria-label',`${b[1]}，${yuan(b[2])}`);
@@ -39,6 +58,7 @@ function mount(c){C=c;hold={};mt=0;ln=0;cur=null;LN=lines();clearInterval(tk);cl
   if(last()&&i=='wmom')s.hidden=true;v.querySelector('#shf').append(s)}
  const B=v.querySelector('#sbl');for(const i of['tel','power','rent','yu'])if($('b-'+i))B.append($('b-'+i));
  v.querySelector('#sin').append($('bskt'));if($('gift')){const g=$('gift');g.addEventListener('click',()=>wait(1500,()=>g.remove()));v.append(g)}
+ q('#bskt').addEventListener('click',e=>{if(e.target.closest('button'))once(sd.rt?'rt2':'rt',sd.rt?'「放著，我來擺。」':'「不要了？」',200)},true);wait(25000,()=>once('slow','「慢慢看。」'))
  v.append($('home'));P.append(v);if(!S.shut){q('#smn').onclick=ask;if(S.helped===S.n)wait(700,()=>talk('「剛剛那則，是你放出去的吧。」'))}
  note(null)}
 function up(){if(!V||!V.isConnected)return;for(const s of V.querySelectorAll('.sl')){const i=s.dataset.i;if(hold[i])continue;const b=C.L.find(x=>x[0]==i),g=S.gone.includes(i),ic=s.querySelector('.ic'),t=s.querySelector('.pt'),st=S.stock[i];
@@ -56,5 +76,5 @@ function grab(i){if(!V||!V.isConnected||S.shut||still)return;if(isW(i)&&last())i
  w.animate([{translate:out+'px 90px'},{translate:L0+'px 90px'}],{duration:T,fill:'forwards'});
  wait(T,()=>{go=0;w.style.marginTop=0;if(m)w.className='m';w.animate([{translate:L+'px '+top+'px'}],{duration:1,fill:'forwards'});pose_(n+2)});
  wait(T+260,()=>{hold[i]=0;up();u.innerHTML=pic(last()&&isW(i)?'wmom':i);put(GR[n],y-80-top);u.hidden=false;hiss(.05,.25,2600)});
- wait(T+520,()=>{w.className='m c';pose_(5);put(GR[3],GR[3][1]-80+h*.62);go=2;w.animate([{translate:L1+'px 90px'},{translate:out+'px 90px'}],{duration:500+(L1-out)*1.5,fill:'forwards'}).onfinish=()=>{if(!live(v))return;a.remove();if(q('#ssy')?.hidden)pose(0)}})}
+ wait(T+520,()=>{w.className='m c';pose_(5);put(GR[3],GR[3][1]-80+h*.62);go=2;w.animate([{translate:L1+'px 90px'},{translate:out+'px 90px'}],{duration:500+(L1-out)*1.5,fill:'forwards'}).onfinish=()=>{if(!live(v))return;a.remove();if(q('#ssy')?.hidden)pose(0);once('grab',GL[N_()],250)}})}
 return{mount,up,grab,pic,bill,talk}})();
