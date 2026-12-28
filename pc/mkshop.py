@@ -62,7 +62,15 @@ for im, n, h in zip(g, 'bp inh slp balm water wmom food cat meat smoke guard ink
 t = sorted(cut('商店工具和紙箱', 2), key=lambda i: (i.pos[1] > 540, i.pos[0]))
 for im, n, h in ((t[0], 'lens', 54), (t[1], 'tape', 38)):
     i = fit(im, h); save(shade(i, 46, 60, (42 - i.width) // 2, 0, 4, 4), n, 32)
-save(fit(t[2], 20), 'arm', 24)
+# 手：袖子往左接長到 300 格，加幾道衣褶，整隻描一圈深邊，伸到哪一格都不會斷
+h = fit(t[2], 24); a = np.asarray(h); L = 300 - 2 - h.width; o = np.zeros((26, 300, 4), np.uint8); o[1:25, 1 + L:299] = a
+col = a[:, 3:4]; col = np.where(col[..., 3:] > 0, col, 0); o[1:25, :1 + L] = col
+ys = np.where(col[:, 0, 3] > 0)[0]; hi, lo = a[ys[len(ys) // 3], 3, :3], a[ys[-2], 3, :3]
+for y in ys: o[1 + y, :1 + L, :3] = hi if y < ys[0] + len(ys) * .55 else lo
+for x0 in range(6, L - 8, 37):
+    for k in range(7): o[1 + ys[0] + 2 + k, x0 + k // 2 * (1 if x0 % 2 else -1) + 3, :3] = lo
+m = o[..., 3] > 0; e = nd.binary_dilation(m, iterations=1) & ~m; o[e] = (24, 10, 16, 255)
+save(Image.fromarray(o, 'RGBA'), 'arm', 24)
 # ── 店員：染成店裡的暖色，四個樣子對齊以後排成一條 ──
 def tint(im):
     a = np.asarray(im).astype(float); l = a[..., :3].mean(2); xs = [0, 45, 100, 170, 235]; cs = [(28, 16, 20), (62, 40, 46), (120, 80, 58), (205, 160, 104), (243, 224, 180)]

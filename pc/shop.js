@@ -44,7 +44,7 @@ function up(){if(!V||!V.isConnected)return;for(const s of V.querySelectorAll('.s
   t.textContent=g?'賣完':yuan(b[2]);s.classList.toggle('x',g);s.classList.toggle('no',!g&&!C.h(i)&&!C.can(i))}
  const bl=Math.round(BILL.reduce((a,i)=>a+(C.h(i)?C.L.find(b=>b[0]==i)[2]:0),0)*10)/10;q('#stt').innerHTML=`<p><span>籃子</span>${yuan(C.cost()-bl)}</p><p><span>帳單</span>${yuan(bl)}</p><p><span>口袋剩</span>${yuan(S.m-C.cost())}</p>`;$('home').textContent='回家';if(!mt)note(cur)}
 // 有人伸手把東西拿走：手到了東西才不見
-function grab(i){if(!V||!V.isConnected||S.shut||still)return;if(isW(i)&&last())i='water';const s=V.querySelector(`.sl[data-i="${i}"]`);if(!s)return;const v=V,[x,y]=POS[i],a=document.createElement('div');hold[i]=1;a.className='arm';a.style.top=y-62+'px';a.innerHTML='<i></i>';V.append(a);const f=-84,to=x-66;
- pose(3);clearTimeout(say_);a.animate([{translate:f+'px 0'},{translate:to+'px 0',offset:.42},{translate:to+'px 0',offset:.55},{translate:f+'px 0'}],{duration:2000,easing:'steps(24)',fill:'forwards'});
- wait(1000,()=>{hold[i]=0;up();const o=document.createElement('u');o.innerHTML=pic(last()&&isW(i)?'wmom':i);a.append(o);hiss(.05,.25,2600)});wait(2050,()=>{a.remove();if(q('#ssy')?.hidden)pose(0)})}
+function grab(i){if(!V||!V.isConnected||S.shut||still)return;if(isW(i)&&last())i='water';const s=V.querySelector(`.sl[data-i="${i}"]`);if(!s)return;const v=V,[x,y]=POS[i],a=document.createElement('div');hold[i]=1;a.className='arm';a.style.top=y-60+'px';a.innerHTML='<i></i>';V.append(a);const f=-620,to=x-576;
+ pose(3);clearTimeout(say_);a.animate([{translate:f+'px 0'},{translate:to+'px 0',offset:.42},{translate:to+'px 0',offset:.55},{translate:f+'px 0'}],{duration:2000,fill:'forwards'});
+ wait(1000,()=>{hold[i]=0;up();const o=document.createElement('u');o.style.top=-20+'px';o.innerHTML=pic(last()&&isW(i)?'wmom':i);a.prepend(o);hiss(.05,.25,2600)});wait(2050,()=>{a.remove();if(q('#ssy')?.hidden)pose(0)})}
 return{mount,up,grab,pic,bill,talk}})();
