@@ -108,6 +108,20 @@ for im, n, h in zip(g, 'bp inh slp balm water wmom food cat meat smoke guard ink
 t = sorted(cut('商店工具和紙箱', 2), key=lambda i: (i.pos[1] > 540, i.pos[0]))
 for im, n, h in ((t[0], 'lens', 54), (t[1], 'tape', 38)):
     i = grime(fit(im, h), .26, h); save(shade(i, 46, 60, (42 - i.width) // 2, 0, 4, 4), n, 32)
+# ── 紙：帳單一張、桌上的小紙一張。紋理只比底色深一點，字才清楚 ──
+R_ = np.random.default_rng(7)
+def paper(w, h):
+    o = np.zeros((h, w, 3), np.uint8); o[:] = (233, 223, 198); y_, x_ = np.mgrid[:h, :w]
+    for _ in range(w * h // 26):   # 紙的纖維：短短的細線
+        x, y, n = R_.integers(0, w), R_.integers(0, h), R_.integers(2, 6); o[y, x:x + n] = ((224, 212, 184), (241, 232, 210))[_ % 3 == 0]
+    for _ in range(w * h // 300): o[R_.integers(0, h), R_.integers(0, w)] = (204, 186, 150)
+    # 手摸過的邊、角落的汙漬、一滴一滴的茶色；中間寫字的地方留淡一點
+    e = np.minimum(np.minimum(x_, w - 1 - x_), np.minimum(y_, h - 1 - y_)); n = nd.gaussian_filter(R_.normal(size=(h, w)), 2.4); n /= n.std()
+    k = .3 * (1 - e / 7).clip(0, 1) * (n + 1).clip(0, 2) / 1.3 + .07 * (n - .4).clip(0, 1.5)
+    X, Y = w - 9, h - 8; r_ = np.hypot(x_ - X, (y_ - Y) * 1.1); k = k + .22 * (np.abs(r_ - 9) < .8) * (n > -.8) + .08 * (r_ < 9)
+    o = (o * (1 - np.dstack([k * .7, k, k * 1.35])).clip(.45, 1)).astype(np.uint8)
+    o[:, -1] = o[-1] = (176, 152, 116); return o
+
 # ── 店員：染成店裡的暖色，四個樣子對齊以後排成一條 ──
 def tint(im):
     a = np.asarray(im).astype(float); l = a[..., :3].mean(2); xs = [0, 45, 100, 170, 235]; cs = [(28, 16, 20), (62, 40, 46), (120, 80, 58), (205, 160, 104), (243, 224, 180)]
@@ -121,6 +135,25 @@ for k, o in enumerate(full):   # 用毛線背心和袖子對齊，換姿勢的�
     o = Image.fromarray(np.roll(np.asarray(o), s, 1)); p = grime(tint(fit(o, 178)), .13, 5); box = p.crop((0, 0, p.width, 135))
     C.paste(shade(box, 100, 135, 0, 0, 6, 3).crop((0, 4, 100, 135)), (k * 100, 0))
 save(C, 'man', 48)
+# 沒播水的新聞，他就一直喝水龍頭的水：第二夜脖子和臉起疹子，第三夜整個人發白、站不直
+for lv in (1, 2):
+    a = np.asarray(C).astype(float).copy(); hh, ww = a.shape[:2]; yy_, xx_ = np.mgrid[:hh, :ww]; l_ = a[..., :3].mean(2)
+    skin = (yy_ < 66) & (l_ > 135) & (a[..., 3] > 200); n = nd.gaussian_filter(np.random.default_rng(4).normal(size=(hh, 100)), 1.3); n = np.tile(n / n.std(), (1, 4))
+    a[skin, :3] = a[skin, :3] * ((.97, .95, .92), (.84, .88, .84))[lv - 1]
+    rash = skin & (n > (1.0, .55)[lv - 1]) & (yy_ > (30, 18)[lv - 1]); a[rash, :3] = a[rash, :3] * .3 + np.array((188, 54, 40)) * .7
+    o = np.zeros_like(a); d = (0, 7)[lv - 1]; o[d:] = a[:hh - d] if d else a; save(Image.fromarray(o.astype(np.uint8), 'RGBA'), f'man{lv}', 48)
+# 播了，他就把水收起來：一箱一箱疊在後面
+w_ = fit(g[4], 26); o = Image.new('RGBA', (42, 36))
+for k in range(4): o.alpha_composite(grime(w_, .2, k), (3 + k * 9, 0))
+a = np.asarray(o).copy(); a[12:36, 0:42] = (28, 16, 20, 255); a[13:35, 1:41] = (150, 100, 58, 255); a[13:15, 1:41] = (196, 140, 84, 255); a[22:25, 1:41] = (176, 126, 76, 255); a[31:35, 1:41] = (112, 70, 42, 255)
+save(grime(Image.fromarray(a, 'RGBA'), .3, 2), 'crate', 32)
+# 他沒來的那一夜，貼在牆上的字條（字直接畫進圖裡）
+from PIL import ImageDraw, ImageFont
+F_ = next((S.parent / 'id-design/src/fonts').glob('*ansui*'), None)
+if F_:
+    im = Image.fromarray(np.repeat(np.repeat(paper(80, 62), 2, 0), 2, 1)); dr = ImageDraw.Draw(im); ft = ImageFont.truetype(str(F_), 22)
+    for k, t_ in enumerate(('今天不舒服。', '自己拿，', '錢放桌上。')): dr.text((14 + k % 2 * 3, 16 + k * 33), t_, font=ft, fill=(52, 34, 40))
+    im = im.convert('RGBA').rotate(3, Image.NEAREST, expand=True); save(im, 'sicknote', 32, 1)
 
 # ── 盤子：琺瑯托盤，從斜上方看是橢圓；東西直接放在上面 ──
 W, H = 100, 52; yb, xb = np.mgrid[:H, :W]
@@ -139,19 +172,6 @@ for x0, y0 in ((22, 10), (74, 8), (5, 30), (64, 41), (93, 21)): put((yb == y0) &
 a_ = tr.astype(float); h_ = np.hypot(xb - 58, (yb - 27) / .5); s_ = (np.abs(h_ - 13) < 1.2) & (np.sin(np.arctan2(yb - 27, xb - 58) * 2) > -.6) & (tr[..., 3] == 255); a_[s_, :3] *= (.8, .7, .58); tr = a_.astype(np.uint8)
 save(grime(Image.fromarray(tr, 'RGBA'), .15, 3), 'tray', 20)
 
-# ── 紙：帳單一張、桌上的小紙一張。紋理只比底色深一點，字才清楚 ──
-R_ = np.random.default_rng(7)
-def paper(w, h):
-    o = np.zeros((h, w, 3), np.uint8); o[:] = (233, 223, 198); y_, x_ = np.mgrid[:h, :w]
-    for _ in range(w * h // 26):   # 紙的纖維：短短的細線
-        x, y, n = R_.integers(0, w), R_.integers(0, h), R_.integers(2, 6); o[y, x:x + n] = ((224, 212, 184), (241, 232, 210))[_ % 3 == 0]
-    for _ in range(w * h // 300): o[R_.integers(0, h), R_.integers(0, w)] = (204, 186, 150)
-    # 手摸過的邊、角落的汙漬、一滴一滴的茶色；中間寫字的地方留淡一點
-    e = np.minimum(np.minimum(x_, w - 1 - x_), np.minimum(y_, h - 1 - y_)); n = nd.gaussian_filter(R_.normal(size=(h, w)), 2.4); n /= n.std()
-    k = .3 * (1 - e / 7).clip(0, 1) * (n + 1).clip(0, 2) / 1.3 + .07 * (n - .4).clip(0, 1.5)
-    X, Y = w - 9, h - 8; r_ = np.hypot(x_ - X, (y_ - Y) * 1.1); k = k + .22 * (np.abs(r_ - 9) < .8) * (n > -.8) + .08 * (r_ < 9)
-    o = (o * (1 - np.dstack([k * .7, k, k * 1.35])).clip(.45, 1)).astype(np.uint8)
-    o[:, -1] = o[-1] = (176, 152, 116); return o
 bl = paper(43, 46); bl[14, 3:-3] = (190, 120, 96)                                       # 品名下的紅線
 for y in (25, 32, 39): bl[y, 3:-3] = (205, 188, 154)                                     # 表格的橫線
 bl[14:40, 30] = np.where(np.arange(26)[:, None] % 2, bl[14:40, 30], (205, 188, 154)); bl[42, 1::3] = (150, 124, 100)   # 直欄、撕線

@@ -42,3 +42,7 @@
 .ls #shp.hv #gift{visibility:hidden}
 
 .ls #over #shp #snt p.q{margin-bottom:4px}.ls #shp #snt .q span{cursor:pointer;border-bottom:2px dotted #8a6a52;font-weight:700}.ls #shp #snt .q span:is(:hover,:focus-visible){color:#a5190c;border-color:#a5190c}
+.ls #over #shp #smn.ill1{background-image:url(%sp_man1%)}.ls #over #shp #smn.ill2{background-image:url(%sp_man2%);animation-duration:2.2s}
+.ls #shp #snb{position:absolute;left:700px;top:196px;width:168px;height:133px;background:url(%sp_sicknote%) 0 0/100% 100%;filter:drop-shadow(3px 4px 0 #0c040a88)}
+.ls #shp .crt{position:absolute;width:84px;height:72px;background:url(%sp_crate%) 0 0/84px 72px}.ls #shp .k0{left:622px;top:322px}.ls #shp .k1{left:866px;top:322px}.ls #shp .k2{left:628px;top:278px}.ls #shp .k3{left:860px;top:280px}.ls #shp .k4{left:868px;top:234px}
+.ls #shp .pt s{font-weight:500;color:#8e2415;margin-right:4px;font-size:11px}

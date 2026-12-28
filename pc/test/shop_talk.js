@@ -4,7 +4,7 @@ const H = process.argv[2], O = '/tmp/w/shop_u.html';
 require('./inj.js')(H, O);
 (async () => {
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 960, height: 540 } });
-  let bad = 0;
+  let bad = 0, W = 'p';
   p.on('pageerror', e => { bad++; console.log('ERR', e.message); });
   p.setDefaultTimeout(2500);
   await p.goto('file://' + O);
@@ -12,13 +12,12 @@ require('./inj.js')(H, O);
   const E = c => p.evaluate(c => window.__e(c), c);
   const ok = (t, v, x = '') => { if (!v) { bad++; console.log('✗', t, x); } };
   const go = async (n, x) => {
-    await E(`S=window.__b(${n}+1);S.n=${n};S.ph='pay';S.buy=[];S.stock=null;S.gone=[];S.gift='n';S.dfn=0;S.m=60;AR.hidden=true;${x};pay()`);
+    await E(`S=window.__b(${n}+1);S.n=${n};S.ph='pay';S.buy=[];S.stock=null;S.gone=[];S.gift='n';S.dfn=0;S.m=60;S.f.water='${W}';AR.hidden=true;${x};pay()`);
     await p.waitForTimeout(250);
   };
   const say = () => p.evaluate(() => { const e = document.querySelector('#ssy'); return e && !e.hidden ? e.getAttribute('aria-label') : ''; });
   const over = () => p.evaluate(() => { const e = document.querySelector('#snt'); return e.scrollHeight - e.clientHeight; });
-  let clk = '{}';
-  for (let n = 0; n < 4; n++) {
+  for (W of ['p', 'k']) { let clk = '{}'; for (let n = 0; n < (W == 'p' ? 4 : 3); n++) {
     await go(n, `S.clk=${clk}`);
     const seen = [], said = [];
     await p.click('#smn');
@@ -33,7 +32,7 @@ require('./inj.js')(H, O);
       said.push(await say());
       if (n == 1 && k == 1) { await p.waitForTimeout(500); await p.screenshot({ path: '/tmp/w/shop_ask.png' }); }
     }
-    ok(n + ' 三個問題', seen.length == 3, seen.join('/'));
+    ok(W + n + ' 三個問題', seen.length >= 3, seen.join('/'));
     await p.waitForTimeout(3300);
     await p.click('#smn');
     await p.waitForTimeout(100);
@@ -45,8 +44,15 @@ require('./inj.js')(H, O);
     said.push(await say());
     ok(n + ' 記住了', !!(await E('S.clk.a' + n)));
     clk = await E('JSON.stringify(S.clk)');
-    console.log(n, seen.join(' / '), '｜', said.join(' '));
-  }
+    console.log(W, n, seen.join(' / '), '｜', said.join(' '));
+  } }
+  await go(3, 'S.clk={};S.stock=mkStock();S.stock.food=4');
+  ok('第四夜他沒來', await p.$('#snb') && !(await p.$('#smn')));
+  for (let k = 0; k < 2; k++) await p.click('.sl[data-i=food]');
+  ok('沒有人攔', await E("S.buy.filter(i=>i=='food').length") == 2, await E('S.buy.join()'));
+  await p.click('#home'); await p.waitForTimeout(400);
+  ok('照樣能回家', !(await p.$('#shp')));
+  W = 'p';
   await go(1, 'S.clk={}');
   await p.click('.sl[data-i=smoke]');
   await p.waitForTimeout(700);
