@@ -30,7 +30,7 @@ def shade(im, w, h, x, y, sx, sy, a=95):  # 放進 w×h 的格子，後面加一
 # 遊戲共用的那層色調和網點：先把顏色拉向紫棕到暖黃，再用 4×4 的點在兩個色之間過渡。描邊和最亮的地方不鋪點
 RAMP = np.array([(18, 7, 18), (36, 17, 30), (62, 32, 40), (104, 60, 48), (158, 96, 62), (212, 152, 96), (240, 212, 160), (246, 234, 200)], float)
 PALS = np.array([*RAMP, (120, 32, 26), (178, 52, 34), (200, 112, 44), (84, 46, 34), (134, 112, 96), (190, 172, 146)], float)
-def film(im, k=.5, amp=46, hue=.5):
+def film(im, k=.72, amp=64, hue=.62):
     a = np.asarray(im.convert('RGBA')).astype(float); c = a[..., :3]; l = c @ (.299, .587, .114)
     p = np.array((0, 26, 46, 76, 116, 164, 214, 240.)); t = np.dstack([np.interp(l, p, RAMP[:, n]) for n in range(3)])
     red = ((c[..., 0] - np.maximum(c[..., 1], c[..., 2])) / 90).clip(0, 1)[..., None]; c = c + (t - c) * hue * (1 - .7 * red)   # 紅色包裝留著
@@ -63,16 +63,51 @@ for y0, y1 in ((82, 119), (130, 168), (178, 197)):   # 層板底下：越靠上�
     f = np.where((yy >= y0) & (yy < y1) & (xx > 8) & (xx < 297), f * (.62 + .5 * ((yy - y0) / 30).clip(0, 1)), f)
 f = np.where((yy >= 197) & (yy < 206), 1.1, f); f = np.where(yy < 20, 1, f)
 st = .07; t = f / st; f = (np.floor(t) + (t - np.floor(t) > BAY[yy % 4, xx % 4])) * st   # 分階，交界用點過渡
-save(Image.fromarray((b * f[..., None]).clip(0, 255).astype(np.uint8)), 'bg', 96)
+# ── 髒：水漬、油垢、鏽、刮痕、掉漆。v 是要乘上去的明暗，W_ 是磨白露出底色的地方 ──
+R2 = np.random.default_rng(23); nz = lambda sy, sx: (lambda a: a / a.std())(nd.gaussian_filter(R2.normal(size=(270, 480)), (sy, sx)))
+v = 1 - .2 * (nz(11, 15) - .1).clip(0, 1.6) - .13 * (nz(3, 4) - .7).clip(0, 1.5)              # 一塊一塊的汙漬
+v *= 1 - .26 * (nz(26, .9) - .8).clip(0, 1.4) * ((yy > 28) & (yy < 197) & (xx > 306))           # 牆上往下流的水痕
+v *= 1 - .2 * (nz(1, 26) - .9).clip(0, 1.4) * (yy < 197); W_ = np.zeros((270, 480)); RU = np.zeros((270, 480))
+def drip(x, y, n, w=1, k=.55):  # 一條往下流、越流越淡的痕
+    for i in range(n): v[min(269, y + i), x - w // 2:x - w // 2 + w + (i < n // 3)] *= 1 - k * (1 - i / n)
+for x, y, n, w in ((333, 44, 70, 3), (337, 46, 34, 1), (449, 44, 26, 3), (452, 74, 60, 2), (322, 88, 40, 1), (466, 120, 60, 2), (312, 32, 90, 2), (398, 31, 30, 2), (416, 31, 46, 1)): drip(x, y, n, w)
+for x, y in ((333, 40), (449, 40)): RU += np.exp(-((xx - x) / 5) ** 2 - ((yy - y - 12) / 16.) ** 2) * (yy > y)       # 掛鉤底下的鏽
+bl_ = nz(1.2, 1.6)
+for y0 in (76, 123, 172):                                                                      # 層板：灑出來乾掉的、撞凹的、磨白的
+    for _ in range(9):
+        x, w = R2.integers(12, 280), R2.integers(3, 12); v *= 1 - R2.uniform(.25, .5) * ((((xx - x - w / 2) / (w * .7)) ** 2 + ((yy - y0 + 1) / R2.uniform(2, 4.5)) ** 2 + .3 * bl_) < 1) * (abs(yy - y0) < 6)
+        if _ % 2: drip(int(x + w // 2), y0 + 2, int(R2.integers(6, 22)), 1, .5)
+    for _ in range(12): x = R2.integers(12, 290); W_[y0 - 5, x:x + R2.integers(2, 9)] = .5; v[y0 - 5 + R2.integers(0, 2), x + 12:x + 12 + R2.integers(1, 4)] *= .35
+gl = (yy > 33) & (yy < 66) & (xx > 18) & (xx < 290); W_ += gl * (.1 * (nz(4, 7) - .5).clip(0, 1.5) + .1 * (yy > 58))   # 玻璃上的油和灰
+for x in (30, 36, 41, 262, 268): W_ += .16 * (((xx - x) / 2.4) ** 2 + ((yy - 55 - x % 5) / 3.2) ** 2 < 1)                  # 指印
+for x in (150, 324): v *= 1 - .5 * np.exp(-((xx - x) / 14.) ** 2 - ((yy - 14) / 11.) ** 2)                                  # 燈管兩頭燻黑
+v = np.where((yy > 8) & (yy < 18) & (xx > 166) & (xx < 314), v.clip(.94, 1), v); tb = yy >= 206   # 燈管還是亮的
+for X, Y, r, k in ((128, 232, 11, .42), (236, 262, 12, .3), (352, 218, 10, .42), (440, 252, 12, .4), (446, 216, 9, .3)):   # 杯底的圈
+    h_ = np.hypot(xx - X, (yy - Y) / .55); a_ = np.arctan2(yy - Y, xx - X); v *= 1 - k * (np.abs(h_ - r) < 1.1) * (np.sin(a_ * 1.5 + X) > -.7) * tb
+v *= 1 - .3 * (nz(3, 11) - .5).clip(0, 1.4) * tb; v *= 1 - .35 * ((np.abs(xx - 240) - 170) / 70).clip(0, 1) * tb
+for _ in range(34):                                                                            # 桌面的刮痕
+    x, y, n, s_ = R2.integers(4, 450), R2.integers(209, 268), R2.integers(5, 26), R2.choice((-.25, 0, .12, .3))
+    for i in range(n):
+        Y = int(y + i * s_)
+        if 208 <= Y < 270 and x + i < 480: (W_.__setitem__((Y, x + i), .22) if _ % 3 else v.__setitem__((Y, x + i), v[Y, x + i] * .55))
+for _ in range(26): x = R2.integers(4, 470); W_[198 + R2.integers(0, 2), x:x + R2.integers(2, 10)] = .4; v[199 + R2.integers(0, 6), x + 5:x + 5 + R2.integers(1, 6)] *= .45   # 桌沿
+for _ in range(150): v[R2.integers(22, 269), R2.integers(2, 478)] *= .45                                                    # 黑點
+o = b * f[..., None] * v.clip(.25, 1)[..., None] * (1 - np.array((0, .06, .12)) * (1 - v.clip(.25, 1))[..., None]); o += (np.array((196, 150, 104)) - o) * W_.clip(0, .5)[..., None]
+o += (np.array((120, 52, 26)) - o) * (RU * .5)[..., None]
+save(Image.fromarray(o.clip(0, 255).astype(np.uint8)), 'bg', 96)
+def grime(im, k=.22, seed=1):  # 東西和人身上的髒：小塊汙漬、幾個黑點，底下比較重；最亮的標籤也會沾到
+    a = np.asarray(im).astype(float).copy(); h, w = a.shape[:2]; r = np.random.default_rng(seed + w * h); n = nd.gaussian_filter(r.normal(size=(h, w)), 1.7); n /= n.std()
+    m = 1 - k * (n - .35).clip(0, 1.6) - k * .8 * ((np.arange(h) / h - .7) / .3).clip(0, 1)[:, None]; m *= 1 - .4 * (r.random((h, w)) < .012)
+    a[..., :3] *= m.clip(.4, 1)[..., None] ** np.array((.85, 1.05, 1.25)); return Image.fromarray(a.clip(0, 255).astype(np.uint8), 'RGBA')
 
 # ── 商品：一格 46×40，貼齊底邊 ──
 g = cut('商店商品', 9); g.sort(key=lambda i: i.pos[3]); g = sum((sorted(g[i:i + 4], key=lambda i: i.pos[0]) for i in range(0, 12, 4)), [])
 for im, n, h in zip(g, 'bp inh slp balm water wmom food cat meat smoke guard ink'.split(), (30, 29, 22, 21, 33, 25, 30, 22, 11, 17, 33, 26)):
-    i = fit(im, h); save(shade(i, 46, 40, (43 - i.width) // 2, 40 - h, 3, 0, 80), n, 32)
+    i = grime(fit(im, h), .24, len(n) + h); save(shade(i, 46, 40, (43 - i.width) // 2, 40 - h, 3, 0, 80), n, 32)
 # ── 牆上的工具、別人的手 ──
 t = sorted(cut('商店工具和紙箱', 2), key=lambda i: (i.pos[1] > 540, i.pos[0]))
 for im, n, h in ((t[0], 'lens', 54), (t[1], 'tape', 38)):
-    i = fit(im, h); save(shade(i, 46, 60, (42 - i.width) // 2, 0, 4, 4), n, 32)
+    i = grime(fit(im, h), .26, h); save(shade(i, 46, 60, (42 - i.width) // 2, 0, 4, 4), n, 32)
 # ── 店員：染成店裡的暖色，四個樣子對齊以後排成一條 ──
 def tint(im):
     a = np.asarray(im).astype(float); l = a[..., :3].mean(2); xs = [0, 45, 100, 170, 235]; cs = [(28, 16, 20), (62, 40, 46), (120, 80, 58), (205, 160, 104), (243, 224, 180)]
@@ -83,7 +118,7 @@ for i in c:
 R = np.asarray(full[1]).astype(int)[330:560, :, :].sum(2); C = Image.new('RGBA', (100 * 4, 131))
 for k, o in enumerate(full):   # 用毛線背心和袖子對齊，換姿勢的時候身體才不會跳
     G = np.asarray(o).astype(int)[330:560].sum(2); s = min(range(-30, 31), key=lambda s: np.abs(np.roll(G, s, 1) - R).mean())
-    o = Image.fromarray(np.roll(np.asarray(o), s, 1)); p = tint(fit(o, 178)); box = p.crop((0, 0, p.width, 135))
+    o = Image.fromarray(np.roll(np.asarray(o), s, 1)); p = grime(tint(fit(o, 178)), .13, 5); box = p.crop((0, 0, p.width, 135))
     C.paste(shade(box, 100, 135, 0, 0, 6, 3).crop((0, 4, 100, 135)), (k * 100, 0))
 save(C, 'man', 48)
 
@@ -99,7 +134,10 @@ put(el(50, 23.5, 45, 19), (150, 56, 36)); put(el(50, 23.5, 44, 18.2), (226, 208,
 put(el(50, 24, 38, 14.5), (150, 126, 100)); put(el(50, 25, 37.6, 14), (206, 187, 150)); put(el(50, 26, 34, 11), (216, 198, 160))   # 凹下去的盤底
 for x0, y0, w in ((30, 21, 9), (62, 30, 12), (45, 33, 6)): put((yb == y0) & (xb >= x0) & (xb < x0 + w), (194, 174, 138))   # 用久了的刮痕
 for x0, y0 in ((8, 15), (9, 15), (88, 33), (89, 33), (89, 34)): put((yb == y0) & (xb == x0), (70, 44, 40))   # 掉漆
-save(Image.fromarray(tr, 'RGBA'), 'tray', 20)
+for x0, y0, w in ((20, 8, 5), (21, 9, 3), (71, 6, 6), (73, 7, 3), (4, 28, 3), (4, 29, 2), (60, 43, 7), (62, 42, 4), (94, 20, 3)): put((yb == y0) & (xb >= x0) & (xb < x0 + w), (62, 36, 34))   # 撞掉的琺瑯
+for x0, y0 in ((22, 10), (74, 8), (5, 30), (64, 41), (93, 21)): put((yb == y0) & (abs(xb - x0) < 2), (150, 84, 44))                                                                            # 生鏽
+a_ = tr.astype(float); h_ = np.hypot(xb - 58, (yb - 27) / .5); s_ = (np.abs(h_ - 13) < 1.2) & (np.sin(np.arctan2(yb - 27, xb - 58) * 2) > -.6) & (tr[..., 3] == 255); a_[s_, :3] *= (.8, .7, .58); tr = a_.astype(np.uint8)
+save(grime(Image.fromarray(tr, 'RGBA'), .15, 3), 'tray', 20)
 
 # ── 紙：帳單一張、桌上的小紙一張。紋理只比底色深一點，字才清楚 ──
 R_ = np.random.default_rng(7)
@@ -108,7 +146,12 @@ def paper(w, h):
     for _ in range(w * h // 26):   # 紙的纖維：短短的細線
         x, y, n = R_.integers(0, w), R_.integers(0, h), R_.integers(2, 6); o[y, x:x + n] = ((224, 212, 184), (241, 232, 210))[_ % 3 == 0]
     for _ in range(w * h // 300): o[R_.integers(0, h), R_.integers(0, w)] = (204, 186, 150)
-    o[:, -1] = o[-1] = (212, 196, 162); o[0] = (244, 236, 216); return o
+    # 手摸過的邊、角落的汙漬、一滴一滴的茶色；中間寫字的地方留淡一點
+    e = np.minimum(np.minimum(x_, w - 1 - x_), np.minimum(y_, h - 1 - y_)); n = nd.gaussian_filter(R_.normal(size=(h, w)), 2.4); n /= n.std()
+    k = .3 * (1 - e / 7).clip(0, 1) * (n + 1).clip(0, 2) / 1.3 + .07 * (n - .4).clip(0, 1.5)
+    X, Y = w - 9, h - 8; r_ = np.hypot(x_ - X, (y_ - Y) * 1.1); k = k + .22 * (np.abs(r_ - 9) < .8) * (n > -.8) + .08 * (r_ < 9)
+    o = (o * (1 - np.dstack([k * .7, k, k * 1.35])).clip(.45, 1)).astype(np.uint8)
+    o[:, -1] = o[-1] = (176, 152, 116); return o
 bl = paper(43, 46); bl[14, 3:-3] = (190, 120, 96)                                       # 品名下的紅線
 for y in (25, 32, 39): bl[y, 3:-3] = (205, 188, 154)                                     # 表格的橫線
 bl[14:40, 30] = np.where(np.arange(26)[:, None] % 2, bl[14:40, 30], (205, 188, 154)); bl[42, 1::3] = (150, 124, 100)   # 直欄、撕線
