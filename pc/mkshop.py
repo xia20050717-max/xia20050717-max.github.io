@@ -142,28 +142,35 @@ for lv in (1, 2):
     a[skin, :3] = a[skin, :3] * ((.97, .95, .92), (.84, .88, .84))[lv - 1]
     rash = skin & (n > (1.0, .55)[lv - 1]) & (yy_ > (30, 18)[lv - 1]); a[rash, :3] = a[rash, :3] * .3 + np.array((188, 54, 40)) * .7
     o = np.zeros_like(a); d = (0, 7)[lv - 1]; o[d:] = a[:hh - d] if d else a; save(Image.fromarray(o.astype(np.uint8), 'RGBA'), f'man{lv}', 48)
-# 播了，他就把水收起來，用一塊舊布蓋著。左半格露出一角（看得到紙箱和瓶子），右半格蓋好了；1 到 3 是疊幾箱
+# 播了，他就把水收起來，上半部蓋一塊帆布，下面露出紙箱。左半格的帆布角翹起來（看得到瓶子），右半格拉好了；1 到 3 是疊幾箱
 def pile(k):
-    CW, CH = 48, 24 * k + 16; out = Image.new('RGBA', (CW * 2, CH)); y_, x_ = np.mgrid[:CH, :CW]
-    top = 4 + 4.5 * (np.abs(x_ - 23.5) / 20.5).clip(0, 1) ** 7 + np.where((x_ > 13) & (x_ < 31), .9, 0); side = 1.5 * (y_ / CH) ** 2
+    CW, CH = 48, 24 * k + 16; out = Image.new('RGBA', (CW * 2, CH)); y_, x_ = np.mgrid[:CH, :CW]; HM = (25, 33, 37)[k - 1]   # HM：帆布蓋到哪裡
     for st in (0, 1):
-        m = (y_ >= top) & (x_ >= 3.4 - side) & (x_ <= 43.6 + side); hem = CH - 1.5 - 1.2 * (np.sin(x_ * .42 + 1) > .2)
-        if st == 0: hem = np.minimum(hem, CH - 25 + (x_ - 2) * 1.12)                                                        # 左下角掀起來
-        m &= y_ <= hem; o = np.zeros((CH, CW, 4), np.uint8)
-        if st == 0:   # 布底下：紙箱的角和一瓶水
-            q = (x_ >= 4) & (x_ < 40) & (y_ >= CH - 26); o[q] = (74, 44, 34, 255); q &= y_ >= CH - 9; o[q] = (158, 104, 58, 255); o[q & (y_ == CH - 9)] = (212, 156, 96, 255); o[(y_ >= CH - 26) & (x_ == 4)] = (28, 16, 20, 255)
-            im = Image.fromarray(o, 'RGBA'); im.alpha_composite(fit(g[4], 21), (5, CH - 25)); o = np.asarray(im).copy(); q = (x_ > 4) & (x_ < 40) & (y_ >= CH - 7); o[q] = (158, 104, 58, 255); o[q & (y_ == CH - 7)] = (212, 156, 96, 255)
-        lt = np.full((CH, CW), .78)
-        for x0, w, a in ((9, 2.6, .2), (12.5, 1.5, -.2), (22, 3.2, .16), (26.5, 1.6, -.22), (36, 2.6, .14), (39.5, 1.5, -.2)):       # 幾道大的垂褶，越往下越開
-            xc = x0 + (x0 - 23.5) * .1 * y_ / CH; lt += a * np.exp(-((x_ - xc) / (w * (.7 + .5 * y_ / CH))) ** 2) * (.35 + .65 * (y_ / CH))
-        lt -= .14 * y_ / CH + .12 * (x_ / CW); lt = np.where(y_ < top + 6, 1.08 - .1 * x_ / CW, lt); lt = np.where(np.abs(y_ - top - 6.5) < 1, .98, lt)  # 上面那一塊平的，最亮
-        for n in range(1, k): yc = CH - 24 * n - 2; lt -= .2 * np.exp(-((y_ - yc) / 1.3) ** 2); lt += .1 * np.exp(-((y_ - yc - 3) / 1.5) ** 2)              # 箱子跟箱子中間陷下去
-        c = np.array((196, 178, 146)) * lt[..., None]; sx = ((x_ - 23.5) / (1 + .1 * y_ / CH) + 60).astype(int) % 12; c[(sx == 3) | (sx == 5)] *= (.8, .5, .42)   # 舊床單的直條紋
-        o[m] = np.dstack([c.clip(0, 255), np.full((CH, CW), 255)]).astype(np.uint8)[m]; e = m & ~nd.binary_erosion(m, border_value=0); o[e] = (34, 18, 24, 255)
-        if st == 0: f_ = m & ~e & (y_ >= hem - 4) & (x_ < 23); o[f_, :3] = (232, 212, 170)                                    # 翻起來的布邊
-        out.paste(grime(Image.fromarray(o, 'RGBA'), .13, 5), (st * CW, 0))
-    return out
-for k in (1, 2, 3): save(pile(k), f'pile{k}', 40)
+        o = np.zeros((CH, CW, 4), np.uint8)
+        for n in range(k):   # 紙箱，一箱一箱往上疊，稍微沒對齊
+            x0, y1 = 5 + (n % 2), CH - 24 * n; q = (x_ >= x0) & (x_ < x0 + 37) & (y_ >= y1 - 24) & (y_ < y1); o[q] = (164, 110, 62, 255)
+            o[q & (y_ == y1 - 23)] = (214, 160, 98, 255); o[q & (x_ == x0 + 1)] = (196, 142, 84, 255); o[q & (x_ > x0 + 33)] = (120, 76, 46, 255); o[q & (y_ > y1 - 4)] = (128, 82, 48, 255)
+            o[q & (np.abs(x_ - x0 - 18) < 2.5)] = (190, 146, 96, 255); o[q & (np.abs(x_ - x0 - 27) < 3) & (y_ > y1 - 11) & (y_ < y1 - 5) & ((x_ + y_) % 2 == 0)] = (92, 56, 40, 255)      # 膠帶、印在箱上的字
+            o[q & ((x_ == x0) | (x_ == x0 + 36) | (y_ == y1 - 24) | (y_ == y1 - 1))] = (30, 17, 22, 255)
+        y0 = CH - 24 * k - 11; q = (x_ >= 6) & (x_ < 41) & (y_ >= y0 + 11) & (y_ < HM - 1); o[q] = (52, 30, 30, 255); im = Image.fromarray(o, 'RGBA')
+        for n in range(4): im.alpha_composite(fit(g[4], 22), (5 + n * 9, HM - 22))                                              # 最上面那箱開著，插著水
+        o = np.asarray(im).copy(); q = (x_ >= 5 + (k - 1) % 2) & (x_ < 42 + (k - 1) % 2) & (y_ >= HM - 1) & (y_ < y0 + 34); o[q] = (164, 110, 62, 255); o[q & (y_ == HM - 1)] = (214, 160, 98, 255); o[q & (x_ > 38)] = (120, 76, 46, 255)
+        # 帆布：厚、硬，折起來是直的稜線；邊上縫一道，打了銅扣眼
+        top = 2 + 5 * (np.abs(x_ - 23.5) / 21.5).clip(0, 1) ** 9; xl, xr = 2.6 - 1.4 * y_ / HM, 44.4 + 1.6 * y_ / HM; hem = HM + np.where(x_ < 15, 0, np.where(x_ < 31, 1.6, -.4))
+        lift = 14 - .95 * (x_ - 1); hem = hem - lift.clip(0) if st == 0 else hem; m = (y_ >= top) & (x_ >= xl) & (x_ <= xr) & (y_ <= hem)
+        lt = np.where(x_ < 12 - y_ * .06, 1.04, np.where(x_ < 16 + y_ * .03, .72, np.where(x_ < 30 - y_ * .05, .95, np.where(x_ < 33 + y_ * .02, .66, .84)))); lt = np.where(y_ < top + 5, 1.24, lt) - .1 * y_ / HM
+        lt = np.where((y_ >= top + 5) & (y_ < top + 6), .74, lt); c = np.array((126, 128, 98)) * lt[..., None]; c[(y_ > hem - 4) & (y_ <= hem - 3)] *= .66; d_ = hem - y_
+        o[m] = np.dstack([c.clip(0, 255), np.full((CH, CW), 255)]).astype(np.uint8)[m]
+        for X in (8, 21, 36):
+            if st == 0 and X == 8: continue
+            q = m & (np.abs(x_ - X) < 1.5) & (d_ > .5) & (d_ < 3.2); o[q] = (214, 164, 88, 255); o[m & (x_ == X) & (d_ > 1) & (d_ < 2.2)] = (28, 16, 20, 255)
+        e = m & ~nd.binary_erosion(m, border_value=0); o[e] = (26, 17, 20, 255)
+        if st == 0:   # 翹起來的角往外折，看到比較淺的背面
+            f_ = (x_ >= 1) & (x_ < 15) & (y_ <= hem + .5) & (y_ >= hem - 5.5 * ((15 - x_) / 14.) - 1); o[f_] = (176, 172, 134, 255); o[f_ & (y_ < hem - 5.5 * ((15 - x_) / 14.) )] = (70, 66, 54, 255); o[f_ & (y_ > hem - .6)] = (26, 17, 20, 255)
+        sh = (o[..., 3] > 0) & (y_ > hem) & (y_ < hem + 4) & ~m; o[sh, :3] = (o[sh, :3] * .55).astype(np.uint8)                        # 帆布落在紙箱上的影子
+        out.paste(grime(Image.fromarray(o, 'RGBA'), .2, 5), (st * CW, 0))
+    return film(out, .5, 50, .25)
+for k in (1, 2, 3): save(pile(k), f'pile{k}', 64, 1)
 # 他沒來的那一夜，貼在牆上的字條（字直接畫進圖裡）
 from PIL import ImageDraw, ImageFont
 F_ = next((S.parent / 'id-design/src/fonts').glob('*ansui*'), None)
