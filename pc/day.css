@@ -71,7 +71,7 @@
 .ls #over #dyv .hs.shutc{width:146px!important;background:var(--h_ctile) 0 0/42px 100%!important}
 
 /* 下班後，左上角現在幾點，見 after.js */
-.ls #page .aftm{position:absolute;left:14px;top:0;z-index:60;margin:0!important;padding:0 12px;background:#1f1319e6;color:#f0d4a0!important;border:1px solid #9e603e;border-top:0;font:700 18px/32px "Noto Serif TC",serif;font-variant-numeric:tabular-nums;pointer-events:none}.ls #page:has(#film) .aftm{left:152px;top:14px;border:0;background:none}
+.ls #page .aftm{position:absolute;left:14px;top:0;z-index:60;margin:0!important;padding:0 12px;background:#1f1319e6;color:#f0d4a0!important;border:1px solid #9e603e;border-top:0;font:700 18px/32px "Noto Serif TC",serif;font-variant-numeric:tabular-nums;pointer-events:none}.ls #page:has(#film) .aftm{left:152px;top:18px;border:0;line-height:39px}
 /* 四個地方的東西，見 place.js */
 .ls #dyv i.gd_{position:static;display:block;scale:2.4;margin:60px 70px;image-rendering:pixelated}.ls #dyv .csx i.gd_{margin:0}.ls #dyv .dc.spi{bottom:auto;background-size:92px 120px;z-index:1}
 .ls #dyv .dark_{inset:0;background:#120712;opacity:.45;z-index:2;animation:slt .5s steps(1)}.ls #dyv .tray_{background-image:url(%sp_tray%)}.ls #dyv .coin_{background:#d49860;border:2px solid #24111e;border-radius:50%;z-index:2}
