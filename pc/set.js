@@ -7,7 +7,7 @@ const apply=()=>{for(const k of['a','m','s'])VOL[k]=(O[k]/10)**2;volSet()},keep_
 const D=document.createElement('dialog');D.id='set';D.setAttribute('aria-labelledby','seth');document.body.append(D);
 const doc=(()=>{try{return window.parent.document.documentElement.ownerDocument}catch(e){return document}})(),
  full=()=>!!doc.fullscreenElement,can=()=>!!doc.fullscreenEnabled;
-const KEYS=[['看窗戶、看門口','滑鼠靠左右邊緣，越靠邊越快；或 <kbd>A</kbd><kbd>D</kbd>','右搖桿左右推，或 Y'],['拿起印章','<kbd>1</kbd><kbd>2</kbd><kbd>3</kbd>或點印章','LB / X / RB'],['蓋章','按住稿子，放手才算數','按住 A，放開才算數'],['核對','點稿子一欄，再點證件同一欄','A'],['移動紙張','按住拖','按住 A，推左搖桿'],['下一件、看整段','<kbd>空白鍵</kbd>','A'],['暫停','<kbd>P</kbd>','☰'],['全部靜音','<kbd>M</kbd>',''],['移動游標','','左搖桿、十字鍵'],['捲動','滾輪','右搖桿'],['標出能點的東西','按住 <kbd>Q</kbd>',''],['放回、關掉','<kbd>Esc</kbd>','B']];
+const KEYS=[['看窗戶、看門口','滑鼠靠左右邊緣，越靠邊越快；或 <kbd>A</kbd><kbd>D</kbd>','右搖桿左右推，或 Y'],['拿起印章','<kbd>1</kbd><kbd>2</kbd><kbd>3</kbd>或點印章','LB / X / RB'],['蓋章','按住稿子，放手才算數','按住 A，放開才算數'],['核對','點稿子一欄，再點證件同一欄','A'],['移動紙張','按住拖','按住 A，推左搖桿'],['下一件、看整段','<kbd>空白鍵</kbd>','A'],['暫停','<kbd>P</kbd>','☰'],['全部靜音','<kbd>M</kbd>',''],['移動游標','','左搖桿、十字鍵'],['捲動','滾輪','右搖桿'],['標出能點的東西','按住 <kbd>Q</kbd>',''],['放回去、回桌前','右鍵或 <kbd>Esc</kbd>','B']];
 let tab=0;
 const row=(k,n)=>`<div class="stv" role="group" aria-label="${n}"><span>${n}</span><button data-k="${k}" data-d="-1" aria-label="${n}小一點">−</button><i>${Array.from({length:10},(_,i)=>`<button data-k="${k}" data-v="${i+1}" class="${i<O[k]?'on':''}" aria-label="${n} ${i+1}"></button>`).join('')}</i><button data-k="${k}" data-d="1" aria-label="${n}大一點">＋</button><b>${O[k]}</b></div>`;
 function draw(){const L=KEYS.filter(r=>r[1+tab]);D.innerHTML=`<div><header><b id="seth">設定</b><button id="setx">關閉</button></header><section>${row('a','全部')}${row('m','音樂')}${row('s','音效')}
@@ -28,11 +28,17 @@ const open_=()=>{if(D.open)return;tab=PCS.pad?.on?1:0;draw();D.showModal();paper
 // 存根上的「聲音：開」換成「設定」；首頁在「隔牆有耳」旁邊
 $('pzs').onclick=open_;{const o=pzDress;pzDress=function(){o();$('pzs').textContent='設定'}}
 {const o=title;title=function(...a){const r=o.apply(this,a);const s=$('eab')||$('eas');if(s&&!$('setb')){const b=document.createElement('button');b.id='setb';b.textContent='設定';b.onclick=()=>{init();open_()};s.after(b)}return r}}
-addEventListener('keydown',e=>{if(e.target.closest?.('input,textarea')||e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase();if(k=='p'&&!D.open)CK.on?unpause():pause();else if(k=='escape'&&!document.querySelector('dialog[open]'))back_()});
+addEventListener('keydown',e=>{const k=(e.key||'').toLowerCase();if(e.target.closest?.('input,textarea')&&!(k=='escape'&&e.target.closest('#arc'))||e.metaKey||e.ctrlKey||e.altKey)return;if(k=='p'&&!D.open)CK.on?unpause():pause();else if(k=='escape'&&!e.repeat&&!document.querySelector('dialog[open]')){e.preventDefault();back_()||pause()}});
+// 滑鼠右鍵跟 Esc 一樣退一層，沒有東西可以退就不動。右鍵按下去不能算蓋章、拿紙
+let mt_='';addEventListener('pointerdown',e=>{mt_=e.pointerType},true);
+for(const t of['pointerdown','mousedown','pointerup','mouseup'])addEventListener(t,e=>{if(e.button==2&&e.pointerType!='touch'&&!e.target.closest?.('#ad,#adT,#adV'))e.stopImmediatePropagation()},true);
+addEventListener('contextmenu',e=>{if(mt_!='mouse'||e.buttons&1||e.target.closest?.('textarea,#ad,#adT,#adV'))return;e.preventDefault();back_()});
+addEventListener('click',e=>{if(e.target.closest?.('.bkd'))back_()});
 // Esc 和手把的 B：先放回印章，再關掉最上面那一層
 // 印章用滑鼠點一下是放回去，用鍵盤按（detail 0）卻是蓋下去，所以這裡要裝成滑鼠
 const tap_=e=>e.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,detail:1})),see=e=>e&&!e.hidden&&e.getClientRects().length&&getComputedStyle(e).visibility!='hidden';
 function back_(){if(D.open)return D.close(),1;if(PD.open)return unpause(),1;const h=document.querySelector('#tray .sp.up');if(h){tap_(h);return 1}
- for(const[a,b]of[['look','dw'],['dw','dwx'],['read','rx'],['sht','shx'],['win','wx'],['bk2','bk2'],['ub','ub'],['arc','arx']]){const L=$(a);if(!see(L))continue;const x=a=='look'?$('dw'):$(b)||[...L.querySelectorAll('button')].filter(see).pop()||L;x.click();return 1}return 0}
+ {const x=['#hld .bk_l','#dys .op .x','.mc [data-k=no]','.mc [data-k=back]'].map(q=>AR.hidden&&document.querySelector('#dyv '+q)).find(see);if(x){x.click();return 1}}
+ for(const[a,b]of[['arc','arx'],['look','dw'],['dw','dwx'],['read','rx'],['sht','shx'],['win','wx'],['bk2','bk2'],['ub','ub'],['back','back']]){const L=$(a);if(!see(L))continue;const x=a=='look'?$('dw'):$(b)||[...L.querySelectorAll('button')].filter(see).pop()||L;x.click();return 1}return 0}
 const hl_=()=>$('game').classList.toggle('nohl',!O.h);hl_();
 return{open:open_,keep:keep_,back:back_,tap:tap_,O,D,see,pad:null}})();

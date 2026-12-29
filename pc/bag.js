@@ -10,7 +10,7 @@ const wage=()=>{if(S.ph=='card'&&(!S.w0||S.w0[0]!=S.n))S.w0=[S.n,S.m];if(S.ph=='
 CK.si(()=>{if(!S||!S.d)return void(B.hidden=true);wage();if(B.parentNode!=$('game'))$('game').append(B);B.hidden=!on_();B.classList.toggle('no',busy_())},150);
 B.onclick=e=>{const b=e.target.closest('button');if(b&&!busy_())open(b.dataset.b)};
 B.addEventListener('pointerenter',()=>{},true);{let h='';B.addEventListener('pointerover',e=>{const k=e.target.dataset?.b||'';if(k==h||e.pointerType!='mouse')return;h=k;if(k=='case'&&!busy_()){tone(1500,.03,.05,'square',900);hiss(.05,.12,1500,.09)}});B.addEventListener('pointerleave',()=>h='')}
-const put=(c,h,back)=>{AR.innerHTML=`<div class="bgv ${c}">${h}</div><div class="arb"><button id="arx">${back?'放回去':'收起來'}</button></div>`;AR.hidden=false;paper();$('arx').onclick=()=>{paper();back?back():AR.hidden=true}},say=t=>{const s=AR.querySelector('.bsay');if(s)s.textContent=t},
+const put=(c,h,back)=>{AR.innerHTML=`<div class="bgv ${c}">${h}</div><div class="arb"><button id="arx">放回去</button></div>`;AR.hidden=false;paper();$('arx').onclick=()=>{paper();back?back():AR.hidden=true}},say=t=>{const s=AR.querySelector('.bsay');if(s)s.textContent=t},
 // 從公事包打開的紙，看完回到公事包
 sub=(f,b)=>{f();const x=$('arx');x.textContent='放回去';x.onclick=()=>{paper();b()}};
 const open=k=>({case:()=>{heap=null;bag(0)},wal,note:()=>note(0),tel})[k]();

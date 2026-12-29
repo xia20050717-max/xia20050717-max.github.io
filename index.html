@@ -150,9 +150,9 @@ del{text-decoration:line-through 3px var(--red)}ins{display:block;text-decoratio
 </style>
 <div id="shelf"><canvas id="lg" width="240" height="62" role="img" aria-label="儀表台：收音機、電話、照片、茶杯、鑰匙和時鐘"></canvas><button id="dwb" aria-label="打開抽屜"></button><i id="lit" aria-hidden="true"></i></div><div id="ost"><div id="cap"><em id="med"></em><span id="say"></span></div></div>
 <section id="desk"><canvas id="dk" aria-hidden="true"></canvas><div id="form" class="pp"></div><div id="tbl" hidden><div id="rlr"></div><div id="pile"></div><button id="nb" aria-label="看督導室的通知"></button><div id="fo" class="kr"><div class="p R"><span class="ftb"></span></div><div class="p L"></div><button class="p C" aria-label="打開資料夾"></button><div id="cardbox"></div></div><button id="item" aria-label="翻看夾在裡面的東西"></button></div><div id="slip" hidden></div><div id="tip" role="status"></div></section>
-<div id="dw" hidden><div id="dbx"></div><button id="look" hidden aria-label="翻看"></button><div id="mo" hidden><button class="f">燒掉</button><button class="w">收進皮包</button><button class="b">放回桌上</button></div></div><div id="sht" hidden></div>
+<div id="dw" hidden><div id="dbx"></div><button id="look" hidden aria-label="翻看"></button><div id="mo" hidden><button class="f">燒掉</button><button class="w">收進皮包</button><button class="b">放回去</button></div></div><div id="sht" hidden></div>
 <div id="tray"><button class="sp" id="bk"><b></b></button><button class="sp" id="be"><b></b></button><button class="sp" id="bp"><b></b></button><button id="next" hidden>下一件</button></div>
-<div id="read" hidden><div id="rp"></div><button id="rx">放回桌上</button></div>
+<div id="read" hidden><div id="rp"></div><button id="rx">放回去</button></div>
 <div id="call" hidden></div>
 <div id="fax" hidden><div id="ppr"><div></div></div><canvas id="fx" width="240" height="72" role="img" aria-label="傳真機"></canvas><div id="fb"><button id="ok" hidden>撕下通知</button></div></div>
 </main>
@@ -1342,7 +1342,7 @@ function visit(){$('call').innerHTML='';const V=VIS[S.n];card(1);busy=true;S.ph=
    $('op').onclick=open;hug($('talk'))};atDoor();
   pan(1,()=>{})}}
 function talk(V){askd=0;let kx='';if(S.n==4&&S.kp.length&&S.b<45){S.kp.pop();kx='\n他打開你的公事包，從夾層裡抽走一張紙。「上一個也是藏這裡。」'}else if(S.n==2&&S.kp.length)kx='\n他看了一眼你的公事包。「今天怎麼抱這麼緊？」';nmSet('#talk h2',V===VIS[0]&&NMB);chat($('talk'),{head:()=>`<h2>${V.s}</h2>`,who:V.who,text:val(V.t)+kx,em:DT[S.n],again:V.who=='none'?'再看一次便條':'',topics:VQ[S.n],onAsk:()=>askd++,opts:[...V.o,V.x&&V.x()].filter(Boolean).map((o,i)=>({id:'v'+i,t:o[0],go:()=>{S.b=clamp(S.b+o[1][0]);S.c=clamp(S.c+o[1][1]);S.t=clamp(S.t+o[1][2]);if(S.n==2&&!i){S.f.key='gone';if(S.f.note=='p')S.f.note='k'}S.v[S.n]=1;(S.vc=S.vc||{})[S.n]=i;{const a=VW[V.who],d=VD[S.n][i];rel(a,d);heardOut(a);if(V.who=='wife'&&i)comein();if(S.n==4){if(i==2)S.f.cover=1;else if(rl('boss')<-1)S.b=clamp(S.b-6)}}S.ph='card';save();
-  $('talk').innerHTML=`<h2>${V.s}</h2><p id="tk"></p>${tuI()?'':feel(VW[V.who],VD[S.n][i])}<button id="back">${tuI()?'跟他走回桌前':'關門，轉回桌前'}</button>`;hide([$('back')],1);play($('tk'),val(o[2]),V.who,()=>hide([$('back')],0));$('back').onclick=()=>{$('back').disabled=true;opened=0;hiss(.35,.9,300);tone(90,.25,.4,'sine',50);pan(0,()=>{turned=false;$('talk').innerHTML='';S.b<=0?end('fired'):card()})}}}))})}
+  $('talk').innerHTML=`<h2>${V.s}</h2><p id="tk"></p>${tuI()?'':feel(VW[V.who],VD[S.n][i])}<button id="back">${tuI()?'跟他走回桌前':'回桌前'}</button>`;hide([$('back')],1);play($('tk'),val(o[2]),V.who,()=>hide([$('back')],0));$('back').onclick=()=>{$('back').disabled=true;opened=0;hiss(.35,.9,300);tone(90,.25,.4,'sine',50);pan(0,()=>{turned=false;$('talk').innerHTML='';S.b<=0?end('fired'):card()})}}}))})}
 function card(pre){setRun();{const F=$('form');F.style.clipPath=F.style.visibility='';F.getAnimations().forEach(a=>a.cancel())}
  if(!pre&&S.ph=='card'&&VIS[S.n].at==S.i&&!S.v[S.n])return visit();if(!pre&&S.ph=='card'&&ntOn())return knock();
  const c=nowc(),x=X[c.id],f=fields(c),done=S.ph=='res';sel=null;ed=false;busy=false;
@@ -1857,7 +1857,7 @@ function wStrip(){if(!wB){wB=document.createElement('button');wB.id='wb';wB.setA
  const t=still?3:performance.now()/1000;g.save();g.setTransform(1,0,0,1,0,0);g.beginPath();g.rect(0,0,W,H);g.clip();wO=[Math.min(62,240-W),300-H*.86];g.translate(-wO[0],-wO[1]);street(t,446);g.restore();wkMini(W,H,t);ink(cv,wpal(),.92);
  if(ac&&S.ws&&S.ws.v>1&&++wM%30==0)tone(300,1.5,.012,'sine',390)}
 setInterval(wStrip,330);
-function wOpen(){if(busy||turned||rg||sel||$('lu')||$('tup')||!$('read').hidden||!$('fax').hidden||!$('over').hidden||!/^(card|res)$/.test(S.ph)||!$('bell').hidden)return;init();turned=true;S.wo=1;wB.classList.remove('nw');const D=document.createElement('div'),A=document.createElement('div');D.id='win';A.id='wwl';A.innerHTML='<i></i>';const H=Math.max(400,Math.min(620,Math.round(240*document.body.clientHeight/Math.min(innerWidth,560))));D.innerHTML=`<canvas id="wc" width="240" height="${H}" role="img" aria-label="窗外的街道"></canvas><i></i><button id="wx">回到桌前</button>`;document.body.prepend(A);document.body.append(D);$('game').inert=true;wV=view;wA=cur;
+function wOpen(){if(busy||turned||rg||sel||$('lu')||$('tup')||!$('read').hidden||!$('fax').hidden||!$('over').hidden||!/^(card|res)$/.test(S.ph)||!$('bell').hidden)return;init();turned=true;S.wo=1;wB.classList.remove('nw');const D=document.createElement('div'),A=document.createElement('div');D.id='win';A.id='wwl';A.innerHTML='<i></i>';const H=Math.max(400,Math.min(620,Math.round(240*document.body.clientHeight/Math.min(innerWidth,560))));D.innerHTML=`<canvas id="wc" width="240" height="${H}" role="img" aria-label="窗外的街道"></canvas><i></i><button id="wx">回桌前</button><button class="bkd">回桌前</button>`;document.body.prepend(A);document.body.append(D);$('game').inert=true;wV=view;wA=cur;
  view={cv:$('wc'),sc:'win',pal:wpal()};wSlide(1,()=>D.classList.add('on'));hiss(.5,.25,500);tone(120,.4,.05,'sawtooth',90);setTimeout(()=>{if($('win'))amb(S.ws.cf&&S.ws.v<3?'w5':'w'+S.ws.v)},still?0:300);
  $('wx').onclick=()=>{$('wx').disabled=true;D.classList.remove('on');hiss(.35,.4,320);amb(wA);wSlide(0,()=>{view=wV;D.remove();A.remove();wB.style.visibility='';$('game').style.transform='';$('game').inert=false;turned=false;save();tuLoop();wStrip()})}}
 // 轉到窗邊：跟轉向門口同一套，只是往左。螢幕 → 牆 → 窗，最後往前靠一點，窗框退到畫面外
@@ -2233,7 +2233,7 @@ function pfile(){const row=a=>{const t=PF[a[0]],h=a[5]&&!t;return`<li class="${t
 function pfMenu(){const b=document.createElement('button');b.id='pfb';b.innerHTML=`<span>個人檔案</span><i>${pfN()}／${pfAll().length}</i>`;b.onclick=()=>{init();paper();pfile()};const s=$('page').querySelector('.bd');s.insertBefore(b,$('gl')||s.lastElementChild);pfEnds()}
 // 查閱影本：下班時可以把公事包夾層裡的原稿拿出來再看一次
 const AR=document.createElement('div');AR.id='arc';AR.hidden=true;document.body.append(AR);
-function copies(j=S.kp.length-1){const c=ALL[S.kp[j]],n=S.d.findIndex(d=>d.includes(c.id)),F=full(c)||val(c.b);AR.innerHTML=`<div class="arp" tabindex="-1"><header><span>${val(c.s)}</span><span>影本 ${j+1}／${S.kp.length}</span></header><h2>${val(c.h)}</h2>${F.split('|').map(p=>`<p>${p.replace(/[{}]/g,'')}</p>`).join('')}<p class="fin">第${'一二三四五'[Math.max(0,n)]}夜的原始稿件</p></div><div class="arb">${S.kp.length>1?'<button id="arn">下一份</button>':''}<button id="arx">塞回夾層</button></div>`;AR.hidden=false;paper();if($('arn'))$('arn').onclick=()=>copies((j+S.kp.length-1)%S.kp.length);$('arx').onclick=()=>{AR.hidden=true;paper()};pf('copy',900)}
+function copies(j=S.kp.length-1){const c=ALL[S.kp[j]],n=S.d.findIndex(d=>d.includes(c.id)),F=full(c)||val(c.b);AR.innerHTML=`<div class="arp" tabindex="-1"><header><span>${val(c.s)}</span><span>影本 ${j+1}／${S.kp.length}</span></header><h2>${val(c.h)}</h2>${F.split('|').map(p=>`<p>${p.replace(/[{}]/g,'')}</p>`).join('')}<p class="fin">第${'一二三四五'[Math.max(0,n)]}夜的原始稿件</p></div><div class="arb">${S.kp.length>1?'<button id="arn">下一份</button>':''}<button id="arx">放回去</button></div>`;AR.hidden=false;paper();if($('arn'))$('arn').onclick=()=>copies((j+S.kp.length-1)%S.kp.length);$('arx').onclick=()=>{AR.hidden=true;paper()};pf('copy',900)}
 // 江遠塞給你的冊子：第四夜說「那你明天也別來了」才拿得到。每天只寫無異狀，把紙斜過來對著燈，擦掉的字才浮出來
 const jbk=()=>{const M=S.me||{},f=S.f,l2=lv(2),X_=a=>a.filter(Boolean),kp=S.kp.some(id=>{const n=S.d.findIndex(d=>d.includes(id));return n>=0&&n<3});return[
  {c:1},
@@ -2242,7 +2242,7 @@ const jbk=()=>{const M=S.me||{},f=S.f,l2=lv(2),X_=a=>a.filter(Boolean),kp=S.kp.s
  {d:'4 月 3 日',e:X_([f.mei=='p'?'章，借陳太太。化妝間，04:10 '+(l2?'進去，天亮才出來。':'到 04:40。')+'領子擦過了。':'陳太太在樓梯間，坐到天亮。沒有人跟她講話。',kp&&'公事包夾層裡還有影本。他一直用手按著。'])},
  {d:'4 月 4 日',n:1},
  {d:'交接',z:1,a:['下班時間：不一定。','飲料：都可以。','住處：三樓。','備註：這個人很無聊，不用跟太近。']}]};
-function jbook(i=0){const P=jbk(),p=P[i],L=a=>a.map(x=>`<li>${x}</li>`).join('');AR.innerHTML=`<div class="arp jb${p.c?' cv':''}${p.z?' zz':''}" tabindex="-1">${p.c?`<b>K-0217</b><i class="cup"></i>`:`<h2>${p.d}</h2>${p.a?`<ul>${L(p.a)}</ul>`:p.n?'':`<p class="wu">無異狀。</p><ul class="er" aria-hidden="true">${L(p.e)}</ul>`}`}</div>${i==2?'<p class="jbh">紙上有凹下去的痕跡。</p>':''}<div class="arb">${i?'<button id="arb0">上一頁</button>':''}${i<P.length-1?`<button id="arn">${i?'下一頁':'翻開'}</button>`:''}<button id="arx">收起來</button></div>`;
+function jbook(i=0){const P=jbk(),p=P[i],L=a=>a.map(x=>`<li>${x}</li>`).join('');AR.innerHTML=`<div class="arp jb${p.c?' cv':''}${p.z?' zz':''}" tabindex="-1">${p.c?`<b>K-0217</b><i class="cup"></i>`:`<h2>${p.d}</h2>${p.a?`<ul>${L(p.a)}</ul>`:p.n?'':`<p class="wu">無異狀。</p><ul class="er" aria-hidden="true">${L(p.e)}</ul>`}`}</div>${i==2?'<p class="jbh">紙上有凹下去的痕跡。</p>':''}<div class="arb">${i?'<button id="arb0">上一頁</button>':''}${i<P.length-1?`<button id="arn">${i?'下一頁':'翻開'}</button>`:''}<button id="arx">放回去</button></div>`;
  AR.hidden=false;paper();const g=AR.firstChild;g.onclick=()=>{const u=g.querySelector('.er');if(p.c)return jbook(1);if(u||p.n){const on=g.classList.toggle('tilt');u&&u.setAttribute('aria-hidden',!on);hiss(.12,.12,1500)}};if($('arb0'))$('arb0').onclick=()=>jbook(i-1);if($('arn'))$('arn').onclick=()=>jbook(i+1);$('arx').onclick=()=>{AR.hidden=true;paper()}}
 // 217 人的名單：讀全文時附在稿子後面，捲到最後一行才算看完
 const NM0='林陳吳余黃張李王周許鄭謝洪邱曾廖賴徐沈葉',NM1='素照文安明秀國英志美惠雄珍成玉春',nmOf=n=>n==4&&hy()?'余美珠':n<4?['林素','陳照','吳文','余金成'][n]:NM0[n*7%20]+NM1[(n*5+(n/80|0)*3)%16]+(n%3?NM1[(n*3+(n/80|0)*7)%16]:'');
@@ -2312,7 +2312,7 @@ function knock(){card(1);busy=true;$('tip').hidden=false;tip('有人敲了三下
     if(k=='b'){if(lu)rel('boss',1);r='你用打火機點著一角，丟進菸灰缸。\n'+(lu?'燒起來的時候，有一點滷汁的味道。':'新的紙燒得特別快，連灰都很整齊。')}
     else if(k=='g'){const n=S.kp.length;S.kp=[];S.b=clamp(S.b-12);r=`你把 ${n} 份影本從門縫推出去。外面有一隻手，馬上抽走了。\n那隻手戴著白手套。\n桌上的傳真機亮了一下，又暗掉。`}
     else r='你把它摺小，塞進公事包的夾層。\n'+(lu?'他叫你燒掉。你沒有。':'留著吧。說不定哪天，會有人想知道是誰寫的。');
-    if(S.kp.length>9)0;save();$('talk').innerHTML='<h2>紙條</h2><p id="tk"></p><button id="back">轉回桌前</button>';hide([$('back')],1);play($('tk'),r,'none',()=>hide([$('back')],0));$('back').onclick=()=>{$('back').disabled=true;hiss(.35,.9,300);pan(0,()=>{turned=false;$('talk').innerHTML='';S.b<=0?end('fired'):card()})}};
+    if(S.kp.length>9)0;save();$('talk').innerHTML='<h2>紙條</h2><p id="tk"></p><button id="back">回桌前</button>';hide([$('back')],1);play($('tk'),r,'none',()=>hide([$('back')],0));$('back').onclick=()=>{$('back').disabled=true;hiss(.35,.9,300);pan(0,()=>{turned=false;$('talk').innerHTML='';S.b<=0?end('fired'):card()})}};
    chat($('talk'),{head:'<h2>紙條</h2>',who:'none',text:N.t,again:'再看一次紙條',topics:[['聞一下紙',N.a],['看一下字',N.b]],opts:[{id:'nt0',t:'留下來',go:go('k')},{id:'nt1',t:'燒掉',go:go('b')},S.n==2&&S.kp.length&&{id:'nt2',t:'把影本塞出去',go:go('g')}].filter(Boolean)})};
   hug($('talk'));pan(1,()=>{})}}
 // ══ 告發：第五夜，督導室要你寫一個名字 ══
@@ -2325,7 +2325,7 @@ let rpT=0;function repWatch(){clearTimeout(rpT);if(S.n!=4||!S.nt||S.nt.rep||S.i>
    else if(r=='fa'){S.b=clamp(S.b+3);S.t=clamp(S.t+6);m='你把紙條傳過去。等了很久，只回了兩個字：「收悉。」\n他們沒有問是誰寫的。你後來才想到，他們沒有問。'}
    else if(K.length&&S.b<50){S.b=clamp(S.b-12);m='隔了三分鐘，傳真又響了：「請再看一次你的公事包。」\n你翻開夾層，紙條已經不見了。'}
    else m=K.length?'傳真機安靜了很久，才說：「收悉。」\n你沒有去看抽屜。':'「收悉。」\n你說的是實話。至少現在是。';
-   S.nt.rep=r;save();meters();D.innerHTML=`<div><header><span>檢舉單</span><span>已送出</span></header><p>${m}</p><button id="rpk">回到桌前</button></div>`;$('rpk').onclick=()=>{D.remove();busy=false;S.b<=0?end('fired'):card()}})})},50)}
+   S.nt.rep=r;save();meters();D.innerHTML=`<div><header><span>檢舉單</span><span>已送出</span></header><p>${m}</p><button id="rpk">回桌前</button></div>`;$('rpk').onclick=()=>{D.remove();busy=false;S.b<=0?end('fired'):card()}})})},50)}
 pre(VIS[4],t=>/^l/.test((S.nt||{}).rep||'')?'他今天沒帶茶葉蛋，手上拿著一張紙。\n「檢舉單，他們有影印給我。你的字，我認得。」\n他把它摺好，放回口袋。「沒關係啦。'+(S.nt.rep=='lu'?'我不是有叫你燒掉嗎？':'總要寫一個名字嘛。')+'」\n「上面叫我自己來跟你講。我膝蓋痛，先坐一下。」':t);
 function ntEnd(A,B){const r=S.nt&&S.nt.rep;if(!r)return;/^l/.test(r)?A.push('陸督導的置物櫃空了。裡面剩一包滷包，還沒拆。'):r=='fa'?B.push('那張很新的紙條，被人貼在督導室門口。沒有人來撕。'):B.push('檢舉單上寫著「未收到」。陸督導後來沒有提過這件事。')}
 // ══ 電話、簡訊不印在紙上：蓋章後的紙條裡，把別人打來、傳來的話分開 ══
@@ -3039,7 +3039,7 @@ wkTip={2:'窗戶外面，有刮東西的聲音。',3:'又是這個聲音。…�
 const wkShake=(k,ms)=>{if(still)return;const c=k?'wkq2':'wkq';document.body.classList.add(c);setTimeout(()=>document.body.classList.remove(c),ms)},wkBeat=(n,gap,at_)=>{for(let i=0;i<n;i++)at_(()=>fx('heart'),i*gap)};
 function wkScene(aft){wkA.hidden=true;const D=$('win'),B=document.createElement('div');B.id='wkt';B.innerHTML='<p role="status"></p><div></div>';D.append(B);D.classList.add('wk');const T=B.firstChild,Q=B.lastChild,w=S.wk,R=wkR(),on_=()=>$('win')===D;
  const at=(f,d)=>setTimeout(()=>on_()&&f(),still?Math.min(d,400):d),tx=(s,big)=>{T.textContent=s;T.className=big?'big':''},bt=(...a)=>{Q.innerHTML='';for(const[t,f]of a){const b=document.createElement('button');b.textContent=t;b.onclick=()=>{Q.innerHTML='';init();f()};Q.append(b)}},
- leave=t=>bt([t||'回到桌前',()=>{D.classList.remove('wk');B.remove();$('wx').click();setTimeout(()=>{wkP='';wB&&wB.classList.remove('nw');if(wkDead()&&S.ph=='card'&&!busy&&!turned)tip(WKM[R][0],2)},still?0:1450)}]),
+ leave=t=>bt([t||'回桌前',()=>{D.classList.remove('wk');B.remove();$('wx').click();setTimeout(()=>{wkP='';wB&&wB.classList.remove('nw');if(wkDead()&&S.ph=='card'&&!busy&&!turned)tip(WKM[R][0],2)},still?0:1450)}]),
  dark=(f,d)=>{const k=document.createElement('div');k.id='wkb';D.append(k);at(()=>{f();k.remove()},d)},pose=q=>{wkP=q;wkT=performance.now()},
  // 一句一句接著說；最後才給按鈕
  run=(L,end)=>{let d=0;for(const[s,ms,big,f]of L){at(()=>{tx(s,big);f&&f()},d);d+=ms}at(end,d)},
@@ -3328,7 +3328,7 @@ const letter=()=>lt(c).split('|').map(p=>`<p>${p}</p>`).join('');
 function read(b){if(b&&c.id=='list')return reader(c);const L=lt(c)||c.id=='list';sheet(b?letter():form(),(b?'a4 lt'+(/^(ning|grid)$/.test(c.id)?' hb':''):'a4')+(S.rv?' rvw':''));const D=$('sht'),g=D.firstChild,w=Math.min(D.clientWidth-(L?54:34),(D.clientHeight-112)/1.4143,520);g.style.width=w+'px';D.style.setProperty('--tl',(b?1.5:hs(c.id)%2?1.1:-1.2)+'deg');g.style.setProperty('--e',w/25.2+'px');
  g.insertAdjacentHTML('beforeend',crease(b?'b':'a'));fitX(g);
  if(L){const k=document.createElement('div');k.className='stkp';g.before(k);k.innerHTML=`<div class="bh ${b?'':'lt'}">${crease(b?'a':'b')}</div>`;k.append(g);k.insertAdjacentHTML('beforeend','<button class="ear" style="z-index:2" aria-label="換到後面那張紙"></button>');g.style.animation='none';k.lastChild.onclick=async()=>{if(bz())return;if(!b&&c.id=='list'){D.hidden=true;return reader(c)}fb=1;const old=g.cloneNode(true);q('.fm').classList.toggle('t2',!b);read(!b);const K=D.querySelector('.stkp'),B=K.querySelector('.bh');B.style.visibility='hidden';await leaf(K.querySelector('.shp'),old,K,0,b?CREAM:PINK);B.style.visibility='';await an(B,[{transform:'translateX(-60px)'},{transform:'none'}],140,4);fb=0}}}
-function sheet(t,k){const D=$('sht');paper();D.dataset.k=k.split(' ')[0];D.innerHTML=`<div class="shp ${k}"><div class="sc" tabindex="0">${t}</div></div><button>放回桌上</button>`;D.hidden=false;D.lastChild.onclick=()=>{paper();D.hidden=true};D.querySelector('.sc').onclick=e=>{const w=e.target.closest('.rw');if(!w||!w.dataset.k)return;D.hidden=true;cmp(q(`.fm [data-k="${w.dataset.k}"]`))}}
+function sheet(t,k){const D=$('sht');paper();D.dataset.k=k.split(' ')[0];D.innerHTML=`<div class="shp ${k}"><div class="sc" tabindex="0">${t}</div></div><button>放回去</button>`;D.hidden=false;D.lastChild.onclick=()=>{paper();D.hidden=true};D.querySelector('.sc').onclick=e=>{const w=e.target.closest('.rw');if(!w||!w.dataset.k)return;D.hidden=true;cmp(q(`.fm [data-k="${w.dataset.k}"]`))}}
 $('nb').onclick=()=>{if(!bz()&&!done)sheet(c.id=='exam'?examN():notice(),'n')};
 // ── 送出去：沒放回去的東西進抽屜，夾子合上，滾輪往左送 ──
 function take(){if(out==1){keep();o.late=1}else if(seen&&!out)S.sn[c.id]=1}

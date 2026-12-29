@@ -129,6 +129,8 @@ const edge=()=>{if(T)return off_();if(!near()){armed=1;return off_()}if(dwell||!
 addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||!e.isTrusted)return;mX=e.clientX;mY=e.clientY;if(T&&T.src=='pad'&&Math.abs(ST)<.2)T.src='mouse';
  // 拖著紙、拿著章靠到邊，放手以後也不會馬上轉，要先離開邊緣一次
  if(e.buttons||P0()){off_();if(near())armed=0;return}edge()},{passive:true,capture:true});
+// 左下角的返回鍵就在邊緣裡面：按完以後滑鼠還停在那裡，不能馬上轉去看窗戶
+addEventListener('click',e=>{if(e.isTrusted&&near()){off_();armed=0}},{capture:true});
 addEventListener('wheel',()=>{wheel_=performance.now();off_()},{passive:true,capture:true});
 // 滑鼠離開視窗、切到別的程式，就停住
 const gone=()=>{off_();mX=480;armed=1};document.documentElement.addEventListener('pointerleave',e=>{if(e.pointerType=='mouse')gone()});addEventListener('blur',gone);
@@ -146,7 +148,7 @@ const dk=document.createElement('button');dk.id='dk2';dk.type='button';dk.setAtt
 // 滑鼠靠近左右邊緣才浮出三角形；手上拿著東西的時候不出來
 addEventListener('pointermove',e=>{if(e.pointerType=='touch')return;const f=!e.buttons&&!P0()&&!document.querySelector('.hold,.drag');G.classList.toggle('eL',f&&e.clientX<64);G.classList.toggle('eR',f&&e.clientX>896)},{passive:true});document.documentElement.addEventListener('pointerleave',()=>G.classList.remove('eL','eR'));
 function door_(){if(busy||sel||noTurn())return;init();const v=view,a=cur;turned=true;opened=0;$('game').inert=true;hiss(1.3,.3,420);t0=performance.now()-1000;
- const at=()=>{view={cv:$('dr'),sc:'door',pal:'_d'};$('talk').innerHTML='<h2>門</h2><p>走廊沒有聲音。</p><button id="pk">看貓眼</button><button id="op" class="shut">門鎖著</button><button id="bk2">回到桌前</button>';$('op').onclick=()=>{for(const i of[0,.13])tone(150,.05,.3,'square',90,i);$('op').animate([{translate:'0 0'},{translate:'0 3px'},{translate:'0 0'}],{duration:180,iterations:2,easing:'steps(2)'})};
+ const at=()=>{view={cv:$('dr'),sc:'door',pal:'_d'};$('talk').innerHTML='<h2>門</h2><p>走廊沒有聲音。</p><button id="pk">看貓眼</button><button id="op" class="shut">門鎖著</button><button id="bk2">回桌前</button><button class="bkd">回桌前</button>';$('op').onclick=()=>{for(const i of[0,.13])tone(150,.05,.3,'square',90,i);$('op').animate([{translate:'0 0'},{translate:'0 3px'},{translate:'0 0'}],{duration:180,iterations:2,easing:'steps(2)'})};
   $('pk').onclick=()=>peek(()=>{hiss(.12,.3,900);view={cv:$('dr'),sc:'peek',pal:HUE.none};t0=performance.now()-1000;$('turn').classList.add('pk');$('turn').style.setProperty('--pit',`rgb(${PAL[HUE.none][0]})`);$('talk').innerHTML='<h2>貓眼</h2><p>沒有人。日光燈閃了一下。</p><button id="ub">退後一步</button>';$('ub').onclick=()=>unpeek(at)});
   $('bk2').onclick=()=>{if(pzb)return;lock();hiss(.35,.4,320);amb(a);pan(0,()=>{turned=false;view=v;$('talk').innerHTML='';$('game').inert=false;tuLoop()})}};
  at();pan(1,()=>{})}
