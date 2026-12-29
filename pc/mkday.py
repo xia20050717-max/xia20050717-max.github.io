@@ -36,10 +36,14 @@ def grime(im, k=.2, seed=1):
     a = np.asarray(im).astype(float).copy(); h, w = a.shape[:2]; r = np.random.default_rng(seed + w * h); n = nd.gaussian_filter(r.normal(size=(h, w)), 1.7); n /= n.std()
     m = 1 - k * (n - .35).clip(0, 1.6) - k * .8 * ((np.arange(h) / h - .7) / .3).clip(0, 1)[:, None]; m *= 1 - .4 * (r.random((h, w)) < .012); a[..., :3] *= m.clip(.4, 1)[..., None] ** np.array((.85, 1.05, 1.25)); return Image.fromarray(a.clip(0, 255).astype(np.uint8), 'RGBA')
 def put(im, n, c=96): q = im.quantize(c, method=Image.Quantize.FASTOCTREE, dither=0) if im.mode == 'RGBA' else im.quantize(256, method=Image.Quantize.MAXCOVERAGE, dither=0); q.save(A / f'dz_{n}.png', optimize=True)
-def scene(src, n, polys, pre=None):
+def scene(src, n, polys, pre=None, only=None):
     im = Image.open(S / src).convert('RGB').resize((480, 270), Image.LANCZOS)
     if pre: pre(im)
-    im = film(Image.fromarray(light(np.asarray(im).astype(float), n).clip(0, 255).astype(np.uint8)), n, *((.5, 40) if n == 'map' else ())).convert('RGB'); put(im, n); im = Image.open(A / f'dz_{n}.png').convert('RGBA')
+    im = film(Image.fromarray(light(np.asarray(im).astype(float), n).clip(0, 255).astype(np.uint8)), n, *((.5, 40) if n == 'map' else ())).convert('RGB')
+    if only:   # 同一張圖拿掉某樣東西，只留那一塊，拿走以後蓋上去
+        for k, b in only.items(): put(im.crop([v // 2 for v in b]).convert('RGBA'), k, 128); BOX[k] = [b[0], b[1], b[2] - b[0], b[3] - b[1]]
+        return
+    put(im, n); im = Image.open(A / f'dz_{n}.png').convert('RGBA')
     for k, p in polys.items():   # 東西是從同一張圖切下來的，疊回去看不出來，滑過去才亮
         m = Image.new('L', (480, 270)); ImageDraw.Draw(m).polygon([(x / 2, y / 2) for x, y in zip(p[::2], p[1::2])], 255); o = im.copy(); o.putalpha(m); b = m.getbbox(); put(o.crop(b), k, 128); BOX[k] = [b[0] * 2, b[1] * 2, (b[2] - b[0]) * 2, (b[3] - b[1]) * 2]
 def key(src, box):
@@ -54,7 +58,17 @@ def who(im, n, ramp, h, x, base, hue=.9, k=.9):   # x：左邊，base：腳底�
 scene('9_自宅.png', 'home', dict(
  h_tv=(30,166,85,163,70,118,76,116,97,158,122,126,127,129,102,163,155,163,158,250,33,253), h_rad=(162,203,237,203,238,250,163,250), h_tel=(245,216,262,210,290,210,304,220,303,236,301,252,250,252,248,236),
  h_mail=(824,232,845,232,845,221,884,219,888,232,907,234,905,263,824,263), h_case=(665,396,694,392,700,383,728,383,732,392,758,397,758,457,666,457), h_bed=(642,318,655,312,786,312,793,376,642,376),
- h_bill=(323,177,337,157,348,157,360,170,362,238,323,238), h_food=(379,370,395,361,440,360,500,361,501,348,543,348,546,355,567,354,568,386,540,386,512,399,450,401,415,401,408,384)))
+ h_bill=(323,177,337,157,348,157,360,170,362,238,323,238), h_f1=(379,369,392,361,430,360,444,368,436,378,412,380,392,380), h_f2=(446,369,456,362,486,361,496,368,488,377,456,377), h_f3=(500,349,543,349,541,365,533,378,512,378,502,365), h_f4=(412,379,424,374,446,376,450,381,442,397,420,398), h_cup=(548,355,567,355,565,385,551,385),
+ h_pic=(112,72,196,72,196,139,112,139), h_cal=(238,82,309,82,309,176,238,176), h_lace=(150,252,244,252,240,264,214,266,198,272,180,268,160,264), h_cur1=(354,56,414,56,406,130,408,244,358,246), h_cur2=(586,56,642,56,642,246,590,246,592,130),
+ h_plant=(524,176,552,170,582,178,572,208,568,234,538,234,536,208), h_coat=(690,146,730,146,736,246,690,246), h_pil=(643,320,656,314,682,314,676,372,643,366), h_door=(790,62,936,62,936,404,790,404),
+ **{f'h_d{i}': (x, y, x + w, y, x + w, y + h, x, y + h) for i, (x, y, w, h) in enumerate(((31, 264, 90, 50), (124, 264, 86, 50), (212, 264, 85, 50), (31, 318, 90, 60), (124, 318, 86, 60), (212, 318, 85, 60)))}))
+def bare(im):   # 相片、信拿走以後的牆和門：左右兩邊的顏色接過去，釘子留著
+    a = np.asarray(im).astype(float).copy(); r = np.random.default_rng(3)
+    for x0, y0, x1, y1 in ((54, 34, 100, 72), (420, 107, 446, 117)):
+        L, G = a[y0:y1, x0 - 4:x0 - 1].mean((0, 1)), a[y0:y1, x1 + 1:x1 + 4].mean((0, 1)); t = np.linspace(0, 1, x1 - x0)[None, :, None]; a[y0:y1, x0:x1] = L + (G - L) * t + r.normal(size=(y1 - y0, x1 - x0, 1)) * 3
+    a[41:66, 59:95] *= 1.1; a[34:37, 77:79] = 40; a[118:126, 417:448] = (34, 20, 24); im.paste(Image.fromarray(a.clip(0, 255).astype(np.uint8)))
+scene('9_自宅.png', 'home', {}, bare, dict(h_nopic=(108, 68, 200, 144), h_nomail=(824, 214, 908, 264), h_ctile=(362, 56, 404, 246)))
+x = Image.open(S / '9_自宅.png').convert('RGB').crop((194, 125, 342, 243)).resize((168, 134), Image.LANCZOS); x.paste(x.crop((118, 90, 168, 134)).transpose(Image.FLIP_LEFT_RIGHT), (0, 90)); put(film(x, 'home'), 'x_pic', 64); BOX['x_pic'] = [0, 0, 336, 268]   # 相片拿到眼前
 def red(im): d = ImageDraw.Draw(im); d.line((16, 146, 63, 92), (176, 48, 38), 2)
 scene('12_海陵港.png', 'port', dict(p_time=(24,157,134,157,135,299,24,299), p_note=(146,171,217,171,217,279,146,279), p_seat=(120,408,290,408,294,438,282,481,262,481,260,442,150,442,148,481,128,481,118,438)), red)
 scene('10_市立醫院.png', 'hosp', dict(m_nis=(461,132,594,132,594,304,461,304), m_ward=(862,140,949,111,949,499,864,428)))

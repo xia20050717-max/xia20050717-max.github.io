@@ -57,13 +57,7 @@ const hear=(i,who,L,then=()=>opts([]),more)=>say_(who,L,()=>{rec(i,more);then()}
 function ask(who,Q,o=[]){const again=()=>opts([...Q.filter(x=>!did('q'+x.q)).map(x=>({t:x.q,run:()=>{mark('q'+x.q);say_(who,x.a,()=>{if(x.ev)rec(x.ev);again()})}})),...o]);again()}
 // ── 場景：[圖名, 名稱, 動作, 位置]。沒有位置就用 dz.json 的 ──
 const R=()=>S.f&&N(),SC_={
-home(){const n=R(),mom=where('mom',n,D().t),L=[];const eat=D().t<840&&!did('eat');
- if(mom=='home')L.push(['h_mom','媽媽',()=>eat?say_('媽媽',['「來吃，飯要冷了。」'],()=>opts([{t:'坐下來一起吃',m:30,run:lunch}])):say_('媽媽',[did('eat')?'「你去躺一下，臉色不好。」':'「你晚上幾點出門？我先把湯留起來。」'],()=>opts([]))]);
- L.push(['h_food','午餐',()=>did('eat')?say_('',['碗已經洗好了。'],()=>opts([])):mom=='home'&&eat?say_('',['兩菜一湯。湯用的是買來的水。'],()=>opts([{t:'坐下來一起吃',m:30,run:lunch}])):say_('',[S.hos?'冰箱裡有上次剩的飯。':'她把飯蓋在鍋子裡。'],()=>opts([{t:'熱一熱，自己吃',m:30,run:()=>{mark('eat');say_('',['你站著吃完了。'],()=>opts([]))}}]))]);
- L.push(['h_tv','電視',()=>{const i=(S.d[n-1]||[]).find(i=>S.f[i]=='p'&&X[i]&&X[i].w);say_('',[i?`午間新聞在重播昨晚的：「${T.cl(ALL[i].h)}」。`:'午間新聞一直在播天氣。','主播換了領帶，稿子沒有換。'],()=>opts([]))}],
- ['h_rad','收音機',()=>say_('',[T.RADIO[n]],()=>opts([]))],S.sw&&['h_sw','短波收音機',radio2],['h_tel','電話',()=>say_('',S.st&&S.st.tel===false?['話筒裡沒有聲音。電話費還沒繳。']:['你撥了阿寧的號碼。',n==2&&hn()?'她同事接的，說她在忙。沒有說忙什麼。':T.TEL[n]],()=>opts([]))],
- ['h_mail','信箱',()=>hear('mail'+n,'',[T.MAIL[n]])],['h_case','公事包',()=>index()],
- ['h_bed','床',()=>did('nap')?say_('',['被子還是溫的。'],()=>opts([])):say_('',['再睡兩個小時，晚上比較不會看錯。'],()=>opts([{t:'躺一下',m:120,run:()=>{mark('nap');if(S.r<2)S.r=2;else S.full=(S.full||0)+1;save();say_('',['你沒有設鬧鐘，還是準時醒了。','今晚第一次出錯，應該還看得出來。'].slice(0,2),()=>opts([]))}}]))],['h_bill','帳單',bills]);return L},
+home(){R();return HM_.list()},
 shop(){const n=R(),L=[],away=where('owner',n,D().t)!='shop',b=where('biao',n,D().t)=='shop';
  if(!away)L.push(['#own','老闆',()=>say_('老闆',[SHOPV.ILL()?'「……你坐，我坐著講。」':D().t<780?'「這麼早。」':'「自己看。」'],()=>ask('老闆',T.OWN[n],[!did('sit')&&{t:'坐一下，陪他顧店',m:30,run:()=>{mark('sit');hear('sit'+n,'',sit(n))}}]))]);
  else L.push(['#own','字條',()=>say_('',['櫃台上壓著一張紙：「今天不開，要的自己拿，錢放盤子。」'],()=>opts([]))]);
@@ -84,20 +78,21 @@ port(){const n=R(),t=D().t,L=[['p_time','班次表',()=>hear('sched','',['往對
  if(where('wat',n,t)=='port')L.push(['p_wat','抽菸的人',()=>did('wat')?say_('',['他點了第二根，沒有抽。'],()=>opts([])):hear('wat0','',T.WAT[0],()=>opts([{t:'陪他站一下',m:30,run:()=>{mark('wat');hear('wk','',T.WAT[1])}}]))]);
  L.push(['p_seat','長椅',()=>say_('',['椅子是乾的。'],()=>opts([{t:'坐半個小時',m:30,run:()=>{const f=!did('seat');mark('seat');say_('',[f?T.SEAT[n]:'海還是那個海。'],()=>opts([]))}}]))]);return L}};
 const sit=n=>[['有個小姐來買鹽，問有沒有大包的。老闆說大包的賣完了，她買了四小包。'],['兩個穿一樣制服的人來買菸，付錢的時候都沒有講話。','老闆等他們走遠了才找錢給下一個。'],['一個阿姨拿空瓶來退。老闆說現在不收瓶子了，還是把錢給她。'],['半個小時，沒有人進來。','老闆把同一排罐頭擺了兩次。']][n-1];
-function lunch(){mark('eat');clampH(3);meters();const n=N();hear('lun'+n,'媽媽',T.LUNCH[n])}
-function bills(){const st=S.st||{},L=[];if(S.dim)L.push({t:'繳電費',c:.2,run:()=>{S.dim=0;if(S.st)S.st.power=true;save();say_('',['你把錢放進信封，投到一樓的箱子。燈閃了一下，亮了。'],bills2)}});if(st.tel===false)L.push({t:'繳電話費',c:.2,run:()=>{S.st.tel=true;save();say_('',['你把錢投到一樓的箱子。過了一會，話筒裡有聲音了。'],bills2)}});if(S.owe)L.push({t:'補上昨天的房租',c:S.owe,run:()=>{S.owe=0;save();say_('',['房東數了兩次，說謝謝。'],bills2)}});
- say_('',[L.length?'還有沒繳的，用磁鐵壓著。':'都繳了。最下面那張是去年的，忘了丟。'],()=>opts(L))}
-const bills2=()=>opts([{t:'看還有什麼',run:bills}]);
-function radio2(){say_('',['雜貨店買的那台，放在床上，天線要往窗戶拉。'],()=>opts([!did('sw')&&{t:'慢慢轉短波',m:30,run:()=>{mark('sw');hiss(1.6,.25,2600,0,'bandpass');tone(1400,1.2,.03,'sine',300);hear('sw','',ev().sw?['今天只有海浪一樣的雜音，還有那首老歌的尾巴。']:T.SWAVE)}}]))}
+function lunch(){mark('eat');clampH(3);meters();const n=N();hear('lun'+n,'媽媽',T.LUNCH[n],()=>opts(HM_.more()))}
+const nap=()=>{mark('nap');if(S.r<2)S.r=2;else S.full=(S.full||0)+1;save();say_('',['你沒有設鬧鐘，還是準時醒了。','今晚第一次出錯，應該還看得出來。'],()=>opts([]))},
+short=()=>{spend(30);hiss(1.6,.25,2600,0,'bandpass');tone(1400,1.2,.03,'sine',300);mark('sw');hear('sw','',ev().sw?['今天只有海浪一樣的雜音，還有那首老歌的尾巴。']:T.SWAVE)},
+alone=()=>say_('',[S.hos?'冰箱裡有上次剩的飯。':'她把飯蓋在鍋子裡。'],()=>opts([{t:'熱一熱，自己吃',m:30,run:()=>{mark('eat');say_('',['你站著吃完了。'],()=>opts([]))}}])),
+momAsk=()=>D().t<840&&!did('eat')?say_('媽媽',['「來吃，飯要冷了。」'],()=>opts([{t:'坐下來一起吃',m:30,run:lunch}])):say_('媽媽',[did('eat')?'「你去躺一下，臉色不好。」':'「你晚上幾點出門？我先把湯留起來。」'],()=>opts([]));
+const HM_=HOMES({D,N,did,mark,say_,opts,hear,rec,el,q,save_:()=>save(),pay:pay_,hud,index:()=>index(),map:()=>cut(map),lunch:()=>lunch(),lunchAlone:alone,momAsk,nap,sw:short,shut:()=>shut(),things:()=>things(),at:p=>where(p,N(),D().t),er:()=>hn(),cl:T.cl,Z,R:T.RADIO,TEL:T.TEL,get v(){return V}});
 function biao(){const n=N(),B=T.BIAO;const talk=()=>say_('阿標伯',B.o[n],()=>ask('阿標伯',B.q));if(did('biao'))return ask_(B);say_('',['他把帽子拿起來，放在膝蓋上，挪了一個位子給你。'],()=>opts([{t:'坐下來聊',m:30,run:()=>{mark('biao');talk()}}]))}
 const ask_=B=>say_('阿標伯',['「你坐啊。」'],()=>ask('阿標伯',B.q));
 // 沒遇到阿標伯，桌角的杯子跟本子還在
 function cup(){const n=N(),L=T.CUP(n);hear('cup','',n>=3?[...L,'杯子下面壓著一本小冊子，封面寫「值班」。']:L,()=>opts([{t:'翻開本子',run:()=>hear('duty','',['字很小，一天一行，只有時間跟人數。','最後一行：「3/9　17:00　104」。下面都是空白的。'],()=>opts([]))}]))}
 function nurse(){const n=N(),P=Math.round(DRUG.bp[Math.min(3,n)]*6)/10,on=where('ning',n,D().t)=='hosp';say_('護士',[T.NURSE[n]],()=>ask('護士',[{q:'阿寧今天有上班嗎？',a:on?['「有啊，她剛剛還在這裡。」']:n==2?['「在裡面。她昨天也在裡面。」','「你要留話嗎？我不一定碰得到她。」']:['「班表上沒有她。」','她又翻了一頁，「也沒有寫請假。」'],ev:'ros'+(on?1:n==2?2:3)},{q:'探病幾點可以進去？',a:['「兩點到四點半。帶一個人就好。」']}],
  [!S.hos&&!did('med')&&{t:'排隊領媽媽的血壓藥',m:60,c:P,run:()=>{mark('med');S.inv=S.inv||{};S.inv.bp=(S.inv.bp||0)+1;save();say_('護士',['「一天份。明天要再來排。」','比樓下便宜。你坐了一個小時，前面還有四十幾個人。'],()=>opts([]))}},S.hos&&!did('fee')&&{t:'繳住院費，換靠窗的床',c:1,run:()=>{mark('fee');clampH(3);save();say_('護士',['「好，等一下幫她搬。」','「她昨天有在問窗戶外面是哪裡。」'],()=>opts([]))}}]))}
-const POS={'#own':[704,150,170,190],'#num':[312,112,124,60],'#shelf':[20,56,540,330],b_cup:[560,392],b_news:[60,428],b_sw:[190,420]};
+const POS={'#knb':[126,170,22,44],'#win':[414,68,176,158],'#own':[704,150,170,190],'#num':[312,112,124,60],'#shelf':[20,56,540,330],b_cup:[560,392],b_news:[60,428],b_sw:[190,420]};
 // 畫面上的人和東西都是一顆鈕，看得到就點得到
-function things(){if(!V||!V.classList.contains('scn'))return;V.querySelectorAll('.hs,.hl').forEach(e=>e.remove());if(!q('.fde'))V.insertBefore(el('div','fde'),q('.dyb')||null);const at=D().at,L=SC_[at]();sight();for(const[k,t,f,o]of L.filter(Boolean)){const z=Z[k],p=POS[k]||z,b=el('button','hs'+(k[0]=='#'?' zone':'')+(o=='off'?' off':'')),w=z?z[2]:p[2],h=z?z[3]:p[3];b.dataset.k=k;b.setAttribute('aria-label',t);b.style.cssText=`left:${p[0]}px;top:${p[1]}px;width:${w}px;height:${h}px;${z?`background-image:var(--${k})`:''}`;b.onclick=()=>{tone(300,.04,.05);f()};const l=el('b','hl',t);l.setAttribute('aria-hidden','true');l.style.cssText=`left:${p[0]+w/2}px;top:${p[1]<70?p[1]+h+4:p[1]-26}px`;V.insertBefore(b,q('.dyb')||null);b.after(l)}hud();ring()}
+function things(){if(!V||!V.classList.contains('scn'))return;V.querySelectorAll('.hs,.hl').forEach(e=>e.remove());if(!q('.fde'))V.insertBefore(el('div','fde'),q('.dyb')||null);const at=D().at,L=SC_[at]();sight();for(const[k,t,f,o]of L.filter(Boolean)){const z=Z[k],p=POS[k]||z,b=el('button','hs'+(k[0]=='#'?' zone':'')+(o=='off'?' off':'')),w=z?z[2]:p[2],h=z?z[3]:p[3];b.dataset.k=k;b.setAttribute('aria-label',t);b.style.cssText=`left:${p[0]}px;top:${p[1]}px;width:${w}px;height:${h}px;${z?`background-image:var(--${k})`:''}`;b.onclick=()=>{V.querySelectorAll('.mut').forEach(e=>e.remove());tone(300,.04,.05);f()};const l=el('b','hl',t);l.setAttribute('aria-hidden','true');l.style.cssText=`left:${p[0]+w/2}px;top:${p[1]<70?p[1]+h+4:p[1]-26}px`;V.insertBefore(b,q('.dyb')||null);b.after(l)}if(at=='home')HM_.deco();hud();ring()}
 // 在這裡看到誰，他那一頁就多一格
 function sight(){const d=D(),P=S.who=S.who||{};for(const k in WHO)if(where(k,d.n,d.t)==d.at&&!(k=='mom'&&S.hos&&!did('vis'))){const o=P[k]=P[k]||{};o[d.n+'-'+d.t]=d.at}}
 function scene(){const d=D();if(d.at=='tv')return station();mount('scn s-'+d.at+(d.at=='shop'&&where('owner',d.n,d.t)!='shop'?' away':'')+(d.at=='shop'&&SHOPV.ILL()?' ill'+SHOPV.ILL():''),{home:'room',shop:'room',hosp:'hum',stand:'crowd',port:'wind'}[d.at]);if(d.at=='shop')V.prepend(goods());bar();things();if(d.t>=DUE)toast('六點了。')}
