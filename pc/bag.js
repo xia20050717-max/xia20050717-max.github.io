@@ -29,6 +29,7 @@ function bag(o){const v=S.inv||{},L=[...['water','bp','inh','slp'].filter(i=>v[i
  stir(AR.querySelector('.slots'));
  // 一鍵整理：照格子排好、擺正
  if(L.length){const t=el('button','tidy','整理');t.type='button';t.onclick=()=>{const g=TS(),order=[...L.map(l=>l[0])];heap=[...heap].sort((a,b)=>order.indexOf(a[0])-order.indexOf(b[0])).map((t,k)=>[t[0],1,g.x+k%g.c*g.dx,g.y+(k/g.c|0)*g.dy,0]);paper();bag(o)};AR.querySelector('.arb').prepend(t)}
+ DAY.bagBtn(AR.querySelector('.arb'));
 AR.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{if(b.parentNode.dataset.m)return;tone(300,.05,.05);const i=b.dataset.i;say(nm(i)+'。'+IT[i][0]);if(PARK.inBag().includes(i)&&/^(card|res)$/.test(S.ph)&&!turned){const t=el('button','bk_','放回層板');t.onclick=()=>{PARK.unstow(i);heap=heap.filter(h=>h[0]!=i);bag(o)};AR.querySelector('.bsay').append(t)}});AR.querySelectorAll('.shf').forEach(c=>PARK.art(c.getContext('2d'),c.dataset.s));AR.querySelector('.seam').onclick=()=>{hiss(.18,.2,900);bag(!o)};AR.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>sub(P[b.dataset.p].f,()=>bag(1)))}
 const nm=i=>i=='pic'?'相框':i=='clk'?'時鐘':BUY.find(b=>b[0]==i)[1].replace(/ .*$/,'');
 // 夾層：留下來的紙條、偷留的影本、江遠的本子

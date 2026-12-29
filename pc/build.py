@@ -19,7 +19,8 @@ art = {p.stem: 'data:image/png;base64,' + base64.b64encode(p.read_bytes()).decod
 art |= {p.stem: 'data:image/webp;base64,' + base64.b64encode(p.read_bytes()).decode() for p in (D / 'art').glob('*.webp') if not p.stem.startswith('day')}
 art['mem'] = 'data:font/woff2;base64,' + base64.b64encode((D / 'art/mem.woff2').read_bytes()).decode()
 day = '{' + ','.join(f'{p.stem[3:]}:"data:image/webp;base64,' + base64.b64encode(p.read_bytes()).decode() + '"' for p in sorted((D / 'art').glob('day*.webp'))) + '}'
-css = re.sub(r'%(\w+)%', lambda m: art[m[1]], (D / 'land.css').read_text(encoding='utf8') + (D / 'shop.css').read_text(encoding='utf8') + (D / 'mem.css').read_text(encoding='utf8')) + (D / 'set.css').read_text(encoding='utf8')
+dz = {k: v for k, v in __import__('json').loads((D / 'art/dz.json').read_text()).items()}
+css = re.sub(r'%(\w+)%', lambda m: art[m[1]], (D / 'land.css').read_text(encoding='utf8') + (D / 'shop.css').read_text(encoding='utf8') + (D / 'mem.css').read_text(encoding='utf8') + (D / 'day.css').read_text(encoding='utf8')) + (D / 'set.css').read_text(encoding='utf8') + '#dyv{' + ''.join(f'--{k}:url({art["dz_" + k]});' for k in dz) + '}'
 
 # ── 後台版自己的存檔，不和正式版混在一起 ──
 if not PLAY:
@@ -139,7 +140,7 @@ sub("function tuMeet(id){", "function tuMeet(id){if(LS){S.tu[id]=2;save();return
 sub("if(S.ph=='res'||S.hit||z==1){", "if(LS||S.ph=='res'||S.hit||z==1){")
 sub("/*ADMIN*/", '' if PLAY else (D / 'panel.js').read_text(encoding='utf8').replace('/*LOG*/', (D / 'log.js').read_text(encoding='utf8')))
 i = s.rindex('hot?.ready?hot.ready')
-s = s[:i] + ''.join((D / f).read_text(encoding='utf8') + '\n' for f in ('cam.js', 'dots.js', 'land.js', 'talk.js', 'call.js', 'set.js', 'bag.js', 'dial.js', 'plug.js', 'park.js', 'fake.js', 'news.js', 'story.js', 'punch.js', 'entry.js', 'shop.js', 'pad.js', 'mem.js')).replace('%DAY%', day).replace('%ROOM%', art['room']).replace('%LEAF%', art['leaf']).replace('%DIAL%', art['dial']).replace('%CLOCK%', art['clock']).replace('%ENTRY%', art['entry']) + s[i:]
+s = s[:i] + ''.join((D / f).read_text(encoding='utf8') + '\n' for f in ('cam.js', 'dots.js', 'land.js', 'talk.js', 'call.js', 'set.js', 'bag.js', 'dial.js', 'plug.js', 'park.js', 'fake.js', 'news.js', 'story.js', 'punch.js', 'entry.js', 'shop.js', 'daytext.js', 'day.js', 'pad.js', 'mem.js')).replace('%DAY%', day).replace('%DZ%', __import__('json').dumps(dz)).replace('%ROOM%', art['room']).replace('%LEAF%', art['leaf']).replace('%DIAL%', art['dial']).replace('%CLOCK%', art['clock']).replace('%ENTRY%', art['entry']) + s[i:]
 sub("if(navigator.vibrate)navigator.vibrate(70);", "if(LS)PCS.pad.rumble(1,110);else if(navigator.vibrate)navigator.vibrate(70);")
 # 樓下的店：按鈕搬到貨架和桌面上，見 shop.js
 sub("if(add)fly(i)};up();", "if(add)fly(i)};if(LS)SHOPV.mount({L,cost,count,can,max,inv,old,h});up();")
@@ -151,6 +152,12 @@ sub("f.innerHTML=pxSvg(id)", "f.innerHTML=LS?SHOPV.pic(id):pxSvg(id)")
 for a, b in __import__('json').loads((D / 'hooks.json').read_text(encoding='utf8')):
     sub(a, b)
 
+# 白天：補查過的稿子，結果不一樣，見 day.js
+sub('R=fatePick(c,k,R);', 'R=fatePick(c,k,R);if(LS)R=DAY.fate(c,k,R);')
+# 第四天清晨那一段：還沒睡，傍晚才上班
+sub('{t:\'你睡到傍晚起來，準備出門。她坐在玄關穿鞋的地方，擋住門。', '{t:\'她坐在玄關穿鞋的地方，沒有讓開。')
+sub('等她睡著，你提著鞋子下樓，三樓的燈還是壞的。', '等她睡了，你把鞋子放回門口，鞋尖朝外。')
+sub("「我又不是別人的媽。」她站起來讓你過，順手把你的領子翻好。", "「我又不是別人的媽。」她站起來讓你進門，順手把你的領子翻好。")
 # 印章：附的信也是一張紙；資料夾左半邊剪掉以後露出來的是桌面
 sub("surf(q('.L'),q('.L'),'dir'),", "...(LS?[...fo.querySelectorAll('.L .l2')].filter(e=>e.offsetWidth).map(e=>surf(e,e,'letter')):[surf(q('.L'),q('.L'),'dir')]),")
 # 電視跟木台上不蓋章，墨也不會沾上去

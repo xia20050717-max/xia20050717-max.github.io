@@ -283,7 +283,7 @@ VO.chen=[132,56];return{onTV,spent,room,ledge,frameIn,spin,halt,cam,stick,peek,u
  const rc=recap;recap=()=>LS?'':rc();
  intro=function(){
   const n=S.n,L=n?S.d[n-1].filter(i=>WD[S.f[i]]&&i!='note'):[];
-  if(LS&&L.length&&seen!=n){seen=n;setRun();S.ph='intro';save();
+  if(LS&&L.length&&seen!=n&&!(S.dy&&S.dy.n==n&&S.dy.done)){seen=n;setRun();S.ph='intro';save();
    show('city',['','nit','pur','mus','tea'][n],`<h1>昨晚</h1><div class="logs"><header><b>播出紀錄</b><span>${['','第一夜','第二夜','第三夜','第四夜'][n]}</span></header><ol>${L.map((i,k)=>`<li class="${S.f[i]}" style="--i:${k}"><time>${k+1}</time><span>${val(ALL[i].h)}</span><b>${WD[S.f[i]]}</b></li>`).join('')}</ol><footer>窗外還有 ${S.l} 扇燈</footer></div><button class="go" id="go">繼續</button>`,'wind');
    $('go').onclick=()=>{paper();intro()};return}
   if(LS&&n&&S.call){S.hold=S.call;S.call=''}

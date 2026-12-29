@@ -94,4 +94,4 @@ function grab(i){if(!V||!V.isConnected||S.shut||still)return;if(isW(i)&&last())i
  wait(T,()=>{go=0;w.style.marginTop=0;if(m)w.className='m';w.animate([{translate:L+'px '+top+'px'}],{duration:1,fill:'forwards'});pose_(n+2)});
  wait(T+260,()=>{hold[i]=0;up();u.innerHTML=pic(last()&&isW(i)?'wmom':i);put(GR[n],y-80-top);u.hidden=false;hiss(.05,.25,2600)});
  wait(T+520,()=>{w.className='m c';pose_(5);put(GR[3],GR[3][1]-80+h*.62);go=2;w.animate([{translate:L1+'px 90px'},{translate:out+'px 90px'}],{duration:500+(L1-out)*1.5,fill:'forwards'}).onfinish=()=>{if(!live(v))return;a.remove();if(q('#ssy')?.hidden)pose(0);once('grab',GL[N_()],250)}})}
-return{mount,up,grab,pic,bill,talk}})();
+return{mount,up,grab,pic,bill,talk,ILL,AWAY}})();
