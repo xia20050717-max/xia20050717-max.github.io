@@ -1,7 +1,8 @@
 // 回憶錄：真的滑鼠翻書、撕頁、畫鉛筆、寫字，核對回到上班的時候。node pc/test/mem.js game.html（build.py --game 的輸出）[截圖資料夾]
 const{chromium}=require('playwright');const[,,H,D='/tmp/w']=process.argv,O=D+'/mem_t.html';require('./inj.js')(H,O);(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:960,height:540}});let bad=0,n=0;p.on('pageerror',e=>{bad++;console.log('ERR',e.message,(e.stack||'').split('\n')[1])});p.setDefaultTimeout(3000);
 await p.goto('file://'+O);await p.waitForTimeout(700);const E=c=>p.evaluate(c=>window.__e(c),c),ok=(t,v,x='')=>{if(!v){bad++;console.log('✗',t,x)}},w=t=>p.waitForTimeout(t),sh=async()=>p.screenshot({path:`${D}/mem${n++}.png`});
-const rip=async()=>{await p.mouse.move(650,300);await p.mouse.down();await p.mouse.move(720,300,{steps:5});if(n==2)await sh();await p.mouse.move(900,300,{steps:8});await p.mouse.up();await w(1500)};
+const g=()=>E('MEMO.M.g||0'),tug=async(d,t)=>{await p.mouse.move(650,300);await p.mouse.down();await p.mouse.move(650+d,300,{steps:6});await w(t);const v=await g();if(n==2||n==3)await sh();await p.mouse.up();await w(60);return v};
+let first=1;const rip=async()=>{if(first){first=0;ok('輕拉不裂',(await tug(50,700))==0);ok('甩一下撕不掉',(await tug(290,60))<.1&&(await E('MEMO.M.r'))==0);const a=await tug(290,2200);ok('第一次卡住',a==.36,a);await p.click('#arx');await w(200);await p.click('#mem');await w(300);ok('裂開的留著',(await g())==.36)}else await tug(290,1500);await tug(290,1500);await tug(290,1500);await w(1300)};
 const desk=async()=>{await w(300);await p.click('#pun');await p.waitForFunction(()=>!document.querySelector('#mem').hidden,null,{timeout:9000});await w(300)};
 // 第二夜從打卡開始，先蓋兩件，再翻書
 await E("S=__b(1);S.pc=[];S.f.bus='k';punch(0)");await desk();const m0=await E('S.m');
