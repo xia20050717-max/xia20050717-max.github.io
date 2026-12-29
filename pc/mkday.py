@@ -1,7 +1,8 @@
 """白天的美術（GPT 原圖）：縮成 480×270 格、套每個地方的色階和網點，切出可以點的東西，人物去綠背、上色。
-用法：python3 pc/mkdayart.py 原圖資料夾（9_自宅.png … 16_小東西.png）。輸出 pc/art/dz_*.png 和 dz.json。
+用法：python3 pc/mkday.py 原圖資料夾（9_自宅.png … 16_小東西.png）。輸出 pc/art/dz_*.png 和 dz.json。
 座標都是 960×540。"""
 import json, sys
+from scipy import ndimage as nd
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
@@ -9,25 +10,36 @@ A = Path(__file__).parent / 'art'
 S = Path(sys.argv[1]); BOX = {}
 BAY = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16 + 1 / 32
 R_ = lambda *a: np.array(a, float)
-RAMP = {  # 暗到亮八階
- 'home': R_((18, 7, 18), (40, 20, 30), (72, 38, 42), (116, 70, 52), (166, 108, 70), (212, 158, 102), (240, 212, 160), (250, 238, 206)),
- 'hosp': R_((18, 15, 18), (36, 40, 32), (58, 72, 50), (92, 106, 74), (138, 148, 106), (188, 190, 144), (224, 218, 174), (246, 240, 208)),
- 'port': R_((16, 12, 26), (34, 32, 50), (58, 62, 80), (92, 98, 110), (138, 142, 142), (182, 180, 166), (220, 212, 186), (246, 236, 208)),
- 'stand': R_((18, 8, 20), (42, 24, 36), (76, 48, 52), (118, 84, 72), (164, 126, 98), (208, 172, 130), (236, 212, 170), (250, 238, 208)),
- 'map': R_((34, 18, 26), (70, 44, 42), (112, 78, 60), (150, 112, 78), (186, 150, 104), (208, 178, 130), (224, 200, 154), (238, 220, 180))}
-ACC = R_((120, 32, 26), (178, 52, 34), (200, 112, 44), (70, 104, 100), (44, 66, 78), (222, 176, 84), (134, 112, 96), (190, 172, 146))
-def film(im, ramp, k=.62, amp=52, hue=.6):
+# 濾鏡跟雜貨店（mkshop.py 的 film）同一套：同樣的紫褐到暖黃八階、同樣的網點強度。每個地方只在中間幾階偏一點點顏色，最暗和最亮完全一樣
+TK = .45  # 醫院偏一點綠、港口偏一點灰紫；0 就跟店裡完全同色
+SHOP = R_((18, 7, 18), (36, 17, 30), (62, 32, 40), (104, 60, 48), (158, 96, 62), (212, 152, 96), (240, 212, 160), (246, 234, 200))
+TINT = {'home': (0, SHOP), 'stand': (0, SHOP), 'map': (.25, R_((18, 7, 18), (60, 36, 36), (104, 70, 54), (146, 104, 70), (184, 144, 96), (210, 176, 124), (236, 210, 160), (246, 234, 200))),
+ 'hosp': (TK, R_((18, 7, 18), (26, 28, 26), (44, 54, 42), (78, 92, 66), (128, 134, 94), (182, 178, 126), (232, 218, 166), (246, 234, 200))),
+ 'port': (TK, R_((18, 7, 18), (28, 26, 42), (50, 50, 70), (84, 86, 102), (132, 130, 130), (184, 174, 154), (232, 214, 174), (246, 234, 200)))}
+RAMP = {k: SHOP + (v - SHOP) * t for k, (t, v) in TINT.items()}
+ACC = R_((120, 32, 26), (178, 52, 34), (200, 112, 44), (84, 46, 34), (134, 112, 96), (190, 172, 146))
+def film(im, ramp, k=.72, amp=64, hue=.62):
     a = np.asarray(im.convert('RGBA')).astype(float); c = a[..., :3]; l = c @ (.299, .587, .114); R = RAMP[ramp]
-    p = np.array((0, 26, 46, 76, 116, 164, 214, 244.)); t = np.dstack([np.interp(l, p, R[:, n]) for n in range(3)])
-    sat = ((c.max(2) - c.min(2) - 40) / 90).clip(0, 1)[..., None]; c = c + (t - c) * hue * (1 - .55 * sat)
-    h, w = l.shape; y, x = np.mgrid[:h, :w]; d = (BAY[y % 4, x % 4] - .5) * amp * ((l - 14) / 26).clip(0, 1) * ((240 - l) / 36).clip(0, 1)
-    v = c + d[..., None] * np.array((1, .86, .72)); P = np.vstack([R, ACC]); q = P[((v[:, :, None] - P) ** 2).sum(3).argmin(2)]
+    p = np.array((0, 26, 46, 76, 116, 164, 214, 240.)); t = np.dstack([np.interp(l, p, R[:, n]) for n in range(3)])
+    red = ((c[..., 0] - np.maximum(c[..., 1], c[..., 2]) - 30) / 90).clip(0, 1)[..., None]; c = c + (t - c) * hue * (1 - .7 * red)
+    h, w = l.shape; y, x = np.mgrid[:h, :w]; d = (BAY[y % 4, x % 4] - .5) * amp * ((l - 14) / 26).clip(0, 1) * ((236 - l) / 40).clip(0, 1)
+    v = c + d[..., None] * np.array((1, .82, .66)); P = np.vstack([R, ACC]); q = P[((v[:, :, None] - P) ** 2).sum(3).argmin(2)]
     return Image.fromarray(np.dstack([c + (q - c) * k, a[..., 3]]).clip(0, 255).astype(np.uint8), 'RGBA')
+# 光：(x, y, 橫、直半徑, 最亮, 最暗)，一階一階往外暗，交界用點過渡，跟店裡的日光燈一樣
+Y_, X_ = np.mgrid[:270, :480]
+LIT = {'home': (250, 90, 330, 230, 1.06, .5), 'hosp': (240, 40, 380, 270, 1.0, .5), 'stand': (240, 90, 340, 240, .98, .5), 'port': (270, 90, 380, 260, .98, .5)}
+def light(a, n):
+    if n not in LIT: return a * np.array((.92, .9, .86))
+    x, y, rx, ry, hi, lo = LIT[n]; f = hi - (hi - lo) * np.hypot((X_ - x) / rx, (Y_ - y) / ry).clip(0, 1) ** 1.3; t = f / .07; f = (np.floor(t) + (t - np.floor(t) > BAY[Y_ % 4, X_ % 4])) * .07
+    r = np.random.default_rng(len(n)); g = nd.gaussian_filter(r.normal(size=(270, 480)), (9, 7)); g /= g.std(); f = f * (1 - .1 * (g - .8).clip(0, 1.6)) * (1 - .3 * (r.random((270, 480)) < .006)); return a * f[..., None]
+def grime(im, k=.2, seed=1):
+    a = np.asarray(im).astype(float).copy(); h, w = a.shape[:2]; r = np.random.default_rng(seed + w * h); n = nd.gaussian_filter(r.normal(size=(h, w)), 1.7); n /= n.std()
+    m = 1 - k * (n - .35).clip(0, 1.6) - k * .8 * ((np.arange(h) / h - .7) / .3).clip(0, 1)[:, None]; m *= 1 - .4 * (r.random((h, w)) < .012); a[..., :3] *= m.clip(.4, 1)[..., None] ** np.array((.85, 1.05, 1.25)); return Image.fromarray(a.clip(0, 255).astype(np.uint8), 'RGBA')
 def put(im, n, c=96): q = im.quantize(c, method=Image.Quantize.FASTOCTREE, dither=0) if im.mode == 'RGBA' else im.quantize(256, method=Image.Quantize.MAXCOVERAGE, dither=0); q.save(A / f'dz_{n}.png', optimize=True)
-def scene(src, n, polys, pre=None, hue=.22):
+def scene(src, n, polys, pre=None):
     im = Image.open(S / src).convert('RGB').resize((480, 270), Image.LANCZOS)
     if pre: pre(im)
-    im = film(im, n, .6, 34, hue).convert('RGB') if n != 'map' else film(im, n, .35, 22, .1).convert('RGB'); put(im, n, 160 if n != 'map' else 128); im = Image.open(A / f'dz_{n}.png').convert('RGBA')
+    im = film(Image.fromarray(light(np.asarray(im).astype(float), n).clip(0, 255).astype(np.uint8)), n, *((.5, 40) if n == 'map' else ())).convert('RGB'); put(im, n); im = Image.open(A / f'dz_{n}.png').convert('RGBA')
     for k, p in polys.items():   # 東西是從同一張圖切下來的，疊回去看不出來，滑過去才亮
         m = Image.new('L', (480, 270)); ImageDraw.Draw(m).polygon([(x / 2, y / 2) for x, y in zip(p[::2], p[1::2])], 255); o = im.copy(); o.putalpha(m); b = m.getbbox(); put(o.crop(b), k, 128); BOX[k] = [b[0] * 2, b[1] * 2, (b[2] - b[0]) * 2, (b[3] - b[1]) * 2]
 def key(src, box):
@@ -36,8 +48,8 @@ def key(src, box):
 def fit(im, h):   # h：畫面上的高度
     h = h // 2; w = round(im.width * h / im.height); a = np.asarray(im).astype(float); al = a[..., 3:] / 255; f = lambda v: np.asarray(Image.fromarray(v.astype(np.float32)).resize((w, h), Image.BOX))
     m = f(al[..., 0]); q = np.dstack([f(a[..., i] * al[..., 0]) for i in range(3)]) / np.maximum(m, 1e-3)[..., None]; return Image.fromarray(np.dstack([q.clip(0, 255), (m > .5) * 255]).astype(np.uint8), 'RGBA')
-def who(im, n, ramp, h, x, base, hue=.8, k=1., amp=34):   # x：左邊，base：腳底（或被桌面切掉的地方）
-    im = fit(im, h); a = np.asarray(im).astype(float); a[..., :3] = (a[..., :3] * k).clip(0, 255); im = film(Image.fromarray(a.astype(np.uint8), 'RGBA'), ramp, .6, amp, hue); put(im, n, 64); BOX[n] = [x, base - im.height * 2, im.width * 2, im.height * 2]; print(n, BOX[n])
+def who(im, n, ramp, h, x, base, hue=.9, k=.9):   # x：左邊，base：腳底（或被桌面切掉的地方）
+    im = fit(im, h); a = np.asarray(im).astype(float); a[..., :3] = (a[..., :3] * k).clip(0, 255); im = film(grime(Image.fromarray(a.astype(np.uint8), 'RGBA')), ramp, hue=hue); put(im, n, 64); BOX[n] = [x, base - im.height * 2, im.width * 2, im.height * 2]; print(n, BOX[n])
 
 scene('9_自宅.png', 'home', dict(
  h_tv=(30,166,85,163,70,118,76,116,97,158,122,126,127,129,102,163,155,163,158,250,33,253), h_rad=(162,203,237,203,238,250,163,250), h_tel=(245,216,262,210,290,210,304,220,303,236,301,252,250,252,248,236),
@@ -62,8 +74,8 @@ who(Q(200, 0, 420, 530), 'm_ning', 'hosp', 252, 596, 452); who(Q(1040, 590, 1340
 who(Q(600, 0, 900, 530), 'p_work', 'port', 246, 660, 446); who(Q(1060, 0, 1290, 530), 'p_wat', 'port', 250, 552, 456)
 who(Q(180, 535, 430, 1040), 's_jac', 'stand', 256, 124, 450); who(Q(550, 600, 940, 1010), 's_man', 'stand', 164, 398, 308)
 R = lambda *b: tuple(int(v * 1.086) for v in b)
-who(O(*R(590, 40, 1125, 590)), 'h_sw', 'home', 82, 700, 326, .3); who(O(*R(590, 40, 1125, 590)), 'b_sw', 'home', 104, 0, 104, .3)
-who(O(*R(20, 90, 580, 620)), 'b_news', 'home', 96, 0, 96, .3)
+who(O(*R(590, 40, 1125, 590)), 'h_sw', 'home', 82, 700, 326, .62); who(O(*R(590, 40, 1125, 590)), 'b_sw', 'home', 104, 0, 104, .62)
+who(O(*R(20, 90, 580, 620)), 'b_news', 'home', 96, 0, 96, .62)
 cup, bk = O(*R(1145, 190, 1555, 590)), O(*R(1555, 140, 1990, 600)).rotate(68, Image.BICUBIC, True); bk = bk.crop(bk.getbbox()); bk = bk.resize((430, int(bk.height * 430 / bk.width))); cup = cup.resize((230, int(cup.height * 230 / cup.width)))
-t = Image.new('RGBA', (440, cup.height + bk.height)); t.alpha_composite(bk, (5, cup.height - 60)); t.alpha_composite(cup, (120, 20)); who(t.crop(t.getbbox()), 'b_cup', 'home', 88, 0, 88, .3)
+t = Image.new('RGBA', (440, cup.height + bk.height)); t.alpha_composite(bk, (5, cup.height - 60)); t.alpha_composite(cup, (120, 20)); who(t.crop(t.getbbox()), 'b_cup', 'home', 88, 0, 88, .62)
 json.dump(BOX, open(A / 'dz.json', 'w')); print(len(BOX))
