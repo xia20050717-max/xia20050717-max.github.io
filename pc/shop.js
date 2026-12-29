@@ -7,12 +7,12 @@ BILL=['rent','power','tel','yu'],WALL=['lens','tape'],bill=i=>BILL.includes(i),p
 let C=null,V=null,hold={},tk=0,say_=0,ln=0,LN=[],cur=null,mt=0;
 const q=s=>V.querySelector(s),live=v=>V===v&&v.isConnected,wait=(ms,f)=>{const v=V;setTimeout(()=>live(v)&&f(),ms)},last=()=>S.n==3;
 // 店員說的話：一晚一組，新聞造成的事他也會提；講完就只看你一眼
-const RL=[['搶水','「水一直有人來搬。」'],['更多人出來買水','「水剛補過，又少了。」'],['排隊','「藥一早就有人來排。」'],['急診的事','「藥？公司沒有多送。」'],['宵禁','「吃的下午就被買走了。」'],['不太平靜','「這幾天大家都買兩份。」'],['很安靜','「今天很閒。」']];
+const RL=[['搶水','「水一直有人來搬。」'],['更多人出來買水','「水剛補過，又少了。」'],['排隊','「藥，晚上一直有人來問。」'],['急診的事','「藥？公司沒有多送。」'],['宵禁','「吃的剛剛被買走一半。」'],['不太平靜','「這幾天大家都買兩份。」'],['很安靜','「今天很閒。」']];
 // 第一夜那則水的新聞：沒播，老闆照喝水龍頭的水，一夜比一夜病，第四夜沒來；播了，他自己把水收起來賣貴
 const ILL=()=>S.f.water=='p'||S.shut?0:Math.min(3,S.n),HOARD=()=>S.f.water=='p'?Math.min(3,S.n):0,AWAY=()=>ILL()==3;
 const NI=[,['「自己拿。」','「手癢，沒睡好。」'],['「……自己拿。」','「我坐著講。」']],NH=[,['「今天比較晚。」','「水漲了喔，先跟你講。」'],['「收音機壞了，不要問我新聞。」','「嫌貴去別家。別家沒有。」'],['「明天不一定開。」','「要什麼趁現在。」']];
 const NL=[['「自己拿。」','「新來的喔。五樓那個。」'],['「今天比較晚。」','「水自己搬，我腰不好。」'],['「收音機壞了，不要問我新聞。」','「那支放大鏡，以前也有人天天來看。」'],['「明天不一定開。」','「要什麼趁現在。」']];
-const lines=()=>{const N=(ILL()?NI[ILL()]:HOARD()?NH[HOARD()]:0)||NL[Math.min(3,S.n)],R=shopRules().map(r=>RL.find(x=>r[1].includes(x[0]))).filter(Boolean).map(x=>x[1]);return[...past(),...(qR()>1?['「你又來了。」']:[]),N[0],...R.slice(0,2),N[1],'「沒有別的。」']};
+const lines=()=>{let N=(ILL()?NI[ILL()]:HOARD()?NH[HOARD()]:0)||NL[Math.min(3,S.n)],R=shopRules().map(r=>RL.find(x=>r[1].includes(x[0]))).filter(Boolean).map(x=>x[1]);if(S.n==1&&N[0].includes('比較晚')&&!lv(1))N=['「今天滿準時的。」',N[1]];return[...past(),...(qR()>1?['「你又來了。」']:[]),N[0],...R.slice(0,2),N[1],'「沒有別的。」']};
 const pose=n=>{const m=q('#smn');if(m)m.style.backgroundPositionX=-200*n+'px'};
 function talk(t){const v=V,b=q('#ssy');if(!b||S.shut)return;clearInterval(tk);clearTimeout(say_);if(!t){b.hidden=true;pose(1);say_=setTimeout(()=>live(v)&&pose(0),1600);return}
  b.hidden=false;b.setAttribute('aria-label',t);let n=0;const fin=()=>{clearInterval(tk);b.textContent=t;pose(1);say_=setTimeout(()=>{if(live(v)){b.hidden=true;pose(0)}},2600+t.length*60)};if(still)return fin();
@@ -94,4 +94,4 @@ function grab(i){if(!V||!V.isConnected||S.shut||still)return;if(isW(i)&&last())i
  wait(T,()=>{go=0;w.style.marginTop=0;if(m)w.className='m';w.animate([{translate:L+'px '+top+'px'}],{duration:1,fill:'forwards'});pose_(n+2)});
  wait(T+260,()=>{hold[i]=0;up();u.innerHTML=pic(last()&&isW(i)?'wmom':i);put(GR[n],y-80-top);u.hidden=false;hiss(.05,.25,2600)});
  wait(T+520,()=>{w.className='m c';pose_(5);put(GR[3],GR[3][1]-80+h*.62);go=2;w.animate([{translate:L1+'px 90px'},{translate:out+'px 90px'}],{duration:500+(L1-out)*1.5,fill:'forwards'}).onfinish=()=>{if(!live(v))return;a.remove();if(q('#ssy')?.hidden)pose(0);once('grab',GL[N_()],250)}})}
-return{mount,up,grab,pic,bill,talk,ILL,AWAY}})();
+return{mount,up,grab,pic,bill,talk,ILL,HOARD,AWAY}})();

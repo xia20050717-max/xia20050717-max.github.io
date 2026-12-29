@@ -1,5 +1,5 @@
 /* ══ 樓下的店，見 shop.js ══ */
-.ls #over #page:has(#shp)>:not(#shp){display:none!important}.ls #over #page:has(#shp){position:relative;max-width:none;width:960px;height:540px}
+.ls #over #page:has(#shp)>:not(#shp):not(.aftm){display:none!important}.ls #over #page:has(#shp){position:relative;max-width:none;width:960px;height:540px}
 .ls #shp{position:absolute;inset:0;overflow:hidden;background:url(%sp_bg%) 0 0/960px 540px;image-rendering:pixelated;font-family:"Noto Serif TC",serif;color:#271b21}.ls #shp i{display:block;font-style:normal;pointer-events:none}.ls #shp *{box-sizing:border-box}
 .ls .spi{position:absolute;left:0;bottom:0;width:92px;height:80px;background-size:92px 80px;image-rendering:pixelated}
 .sp-bp{background-image:url(%sp_bp%)}.sp-inh{background-image:url(%sp_inh%)}.sp-slp{background-image:url(%sp_slp%)}.sp-balm{background-image:url(%sp_balm%)}.sp-water{background-image:url(%sp_water%)}.sp-wmom{background-image:url(%sp_wmom%)}.sp-food{background-image:url(%sp_food%)}.sp-cat{background-image:url(%sp_cat%)}.sp-meat{background-image:url(%sp_meat%)}.sp-smoke{background-image:url(%sp_smoke%)}.sp-guard{background-image:url(%sp_guard%)}.sp-ink{background-image:url(%sp_ink%)}.sp-lens{background-image:url(%sp_lens%)}.sp-tape{background-image:url(%sp_tape%)}
