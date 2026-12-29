@@ -795,7 +795,7 @@ let view={cv:$('scr'),sc:'city',pal:'nit'},t0=performance.now(),lastF=0;const st
 function ink(cv,pal,dim=1,gr=0){const w=cv.width,h=cv.height,im=g.getImageData(0,0,w,h),d=im.data,P=PAL[pal];if(w==360&&gr&&!still)twk(w,h,3,90,(x,y)=>{for(let a=0;a<3;a++)for(let b=0;b<3;b++){const i=((y+a)*w+x+b)*4;d[i]=Math.max(0,Math.min(255,d[i]+(d[i]<100?66:-52)))}});for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i+=4){const v=d[i]*dim+(B4[(y&3)*4+(x&3)]-7.5)*5.2+(gr?(Math.random()-.5)*gr:0),q=P[v<62?0:v<125?1:v<192?2:3];d[i]=q[0];d[i+1]=q[1];d[i+2]=q[2]}cv.getContext('2d').putImageData(im,0,0)}
 let lgT=0;function frame(n){requestAnimationFrame(frame);if(!document.hidden&&$('over').hidden&&!turned&&n-lgT>(rg?30:220)){lgT=n;g.save();ledge();g.restore()}if(n-lastF<(still?1000:75)||document.hidden)return;lastF=n;if(view.fx)return view.fx(still?3:(n-t0)/1000+1);if(view.sc.startsWith('pic:'))return picfx(view.cv.getContext('2d'),view.sc.slice(4),still?3:(n-t0)/1000+1,view.cv.width,view.cv.height);g.save();if(view.cv.width==360)g.scale(1.5,1.5);SC[view.sc](still?3:(n-t0)/1000+1);if(view.cv.height==200){if(view.sc=='bar'){r(0,134,240,66,95);r(0,134,240,1.500,30);for(let i=0;i<8;i++)r(i*32,136,1.500,64,50)}else if(view.sc=='vanity'){r(0,134,240,66,110);r(0,137,240,1,40);for(let i=0;i<3;i++){r(8+i*78,142,68,50,80);r(8+i*78,142,68,1.5,190);c(42+i*78,164,3,2.5,230)}}else if(view.sc=='sis'){r(0,134,240,66,26)}else if(view.sc=='home'){r(0,134,240,66,150);r(205,134,35,66,150);for(let i=0;i<7;i++)ln(125,1,0,142+i*9,120,144+i*9,240,141+i*9)}else if(view.sc!='bed'){r(0,130,240,70,66);for(let i=0;i<6;i++)r(0,136+i*i*2,240,1,40)}}g.restore();if(view.cv.id=='scr'&&n<swt+900&&n>=swt&&snow(n-swt))return;ink(view.cv,view.pal,S.dim&&view.cv.id=='scr'?.8:1,burst>n?260:22)}
 let burst=0,turned=false;
-function idface(cv,q){g.save();r(0,0,88,100,165);r(0,0,88,30,190);const ID={yu:[43,47,36],ning:[51,47,35]}[q];if(ID){const a=g.getImageData(0,0,88,100).data;g.save();g.beginPath();g.rect(0,0,88,100);g.clip();face(ID[0],ID[1],ID[2],q,{});g.restore();const im=g.getImageData(0,0,88,100),d=im.data;for(let i=0;i<d.length;i+=4)if(d[i]!=a[i])d[i]=d[i+1]=d[i+2]=Math.max(0,Math.min(255,(d[i]-120)*1.35+128));g.putImageData(im,0,0)}else face(44,46,29,q,{});g.restore();ink({width:88,height:100,getContext:()=>cv.getContext('2d')},'bon');}
+function idface(cv,q){g.save();r(0,0,88,100,165);r(0,0,88,30,190);const ID={yu:[43,47,36],ning:[51,47,35]}[q];if(ID){const a=g.getImageData(0,0,88,100).data;g.save();g.beginPath();g.rect(0,0,88,100);g.clip();face(ID[0],ID[1],ID[2],q,{});g.restore();const im=g.getImageData(0,0,88,100),d=im.data;for(let i=0;i<d.length;i+=4)if(d[i]!=a[i])d[i]=d[i+1]=d[i+2]=Math.max(0,Math.min(255,(d[i]-120)*1.35+128));g.putImageData(im,0,0)}else if(CAST[q]&&CAST[q].kid)kid(CAST[q]);else face(44,46,29,q,{});g.restore();ink({width:88,height:100,getContext:()=>cv.getContext('2d')},'bon');}
 // ── 聲音：全部即時合成 ──
 // 音量：a 全部、m 音樂、s 音效，0 到 1。設定選單（pc/set.js）會改，手機版固定全開
 const VOL={a:1,m:1,s:1};let volM,volS;const volSet=()=>{if(volM){volM.gain.value=VOL.a*VOL.m;volS.gain.value=VOL.a*VOL.s}};
@@ -2051,6 +2051,70 @@ function snow(u){const cv=view.cv,W=cv.width,H=cv.height,q=cv.getContext('2d'),i
 // ══ 到職測驗：第一夜第一件。照通知蓋准播才算合格，不照做就不錄用 ══
 ALL.exam={id:'exam',s:'人事室供稿',h:'前任審稿員許先生 自行離職',b:'許先生因個人生涯規劃，昨日自行離開本大樓。',a:'前任審稿員被兩個人帶走',dark:0,p:[4,0,1,'傳真機馬上又響了：「測驗合格。歡迎加入。」\n識別證上的紅燈變成綠的，門禁開始認得你。'],k:[0,0,0,'']};
 X.exam={off:1,m:'監視',sc:'exit',pal:'tea',au:'hum',w:['人事室','G-0002'],fx:['離開人數','cnt','1 人'],tg:['門口人數','cnt','3 人'],x:'公告寫 1 個人走出去。門口的監視器拍到 3 個。',v:['昨天傍晚六點，一樓大門。','中間那個人，掉了一隻鞋子。','沒有人回頭撿。']};
+// ══ 證件照：每個證號自己一張臉，新的人一定要在這裡加一筆，不要借別人的 ══
+Object.assign(CAST,{'H-5619':{sk:214,h:60,s:'bob',f:1,b:-3,a:'smile wrinkle'},
+'H-4962':{sk:214,h:14,s:'messy',b:-3,a:''},
+'H-4641':{sk:196,h:46,s:'slick',b:6,a:'bags mous'},
+'G-0014':{sk:220,h:60,s:'slick',b:2,a:'glass tie smirk'},
+'H-5502':{sk:224,h:8,s:'slick',b:-3,a:'tie smile'},
+'H-0309':{sk:206,h:18,s:'crop',b:-7,a:'bags gaunt'},
+'H-4855':{sk:230,h:14,s:'crop',b:-3,a:'smile'},
+'M-0808':{sk:218,h:90,s:'gray',b:-3,a:'round coat'},
+'M-0402':{sk:224,h:22,s:'crop',b:1,a:'glass coat'},
+'H-4106':{sk:205,h:28,s:'slick',b:-3,a:'stubble smile'},
+'H-5174':{sk:182,h:130,s:'gray',b:-6,a:'bags mous'},
+'G-0231':{sk:208,h:36,s:'crop',b:2,a:'tie'},
+'P-0702':{sk:216,h:24,s:'crop',b:5,a:'glass stubble'},
+'H-4320':{sk:216,h:40,s:'messy',b:2,a:'beard'},
+'H-6489':{sk:204,h:215,s:'old',b:-4,a:'round wrinkle'},
+'H-0519':{sk:165,h:190,s:'gray',b:-4,a:'wrinkle gaunt'},
+'H-5067':{sk:196,h:110,s:'gray',b:-5,a:'bags stubble'},
+'H-5281':{sk:178,h:80,s:'crop',b:4,a:'mous'},
+'H-5495':{sk:192,h:40,s:'slick',b:-6,a:'mous bags'},
+'H-5726':{sk:198,h:225,s:'old',b:-3,a:'beard wrinkle'},
+'H-1400':{sk:214,h:90,s:'bun',f:1,b:-4,a:'bags earring'},
+'H-4427':{sk:232,h:18,s:'long',f:1,b:5,a:'lips earring smirk'},
+'H-4534':{sk:238,h:22,s:'tail',f:1,b:-3,a:'lash blush'},
+'P-1229':{sk:222,h:30,s:'messy',b:-4,a:'round bags'},
+'H-3021':{sk:200,h:200,s:'old',b:-5,a:'glass tie'},
+'H-4213':{sk:228,h:40,s:'short',f:1,b:5,a:'lips glass earring'},
+'P-0777':{sk:214,h:26,s:'slick',b:1,a:'glass tie'},
+'H-0703':{sk:224,h:34,s:'bob',f:1,b:-7,a:'bags'},
+'H-1956':{sk:212,h:110,s:'bun',f:1,b:-3,a:'round wrinkle'},
+'H-1979':{sk:208,h:70,s:'short',f:1,b:-5,a:'patch'},
+'H-0407':{sk:192,h:150,s:'gray',b:2,a:'mous glass'},
+'H-4748':{sk:206,h:130,s:'bun',f:1,b:-3,a:'wrinkle smile'},
+'H-5833':{sk:238,h:20,s:'bob',f:1,b:-3,a:'lash lips earring smile'},
+'H-6172':{sk:194,h:18,s:'messy',b:-6,a:'bags smile'},
+'P-0735':{sk:226,h:44,s:'crop',b:2,a:'beanie glass stubble'},
+'H-5388':{kid:1,f:1,h:24,s:'bob'}});
+for(const n in CAST)if(/^[A-Z]-\d/.test(n))WHO[n]=n;
+// 小朋友另外畫：頭大、臉圓、五官低。s：bob 短髮、pig 雙馬尾
+function kid(V){g.save();g.translate(44,52);g.scale(.30,.30);
+const f=(v,d)=>{g.fillStyle=v2(v);g.fill(new Path2D(d))},k=(v,w,d)=>{g.strokeStyle=v2(v);g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.stroke(new Path2D(d))};
+const sk=242,h=V.h;
+// 後面的頭髮
+if(V.s=='pig'){for(const d of[-1,1]){g.save();g.scale(d,1);f(h,'M78 8Q128-10 134 40Q138 84 112 104Q116 70 92 50Q78 34 78 8Z');k(V.tie,9,'M84 14L98 34');g.restore()}}
+if(V.s=='bob')f(h,'M-100 0Q-104-112 0-114Q104-112 100 0L98 62Q80 78 60 66L-60 66Q-80 78-98 62Z');
+f(h,'M-94 4Q-98-112 0-114Q98-112 94 4Z');
+// 身體、制服、書包帶
+f(sk*.78,'M-20 70L-20 112L20 112L20 70Z');
+f(238,'M-88 190Q-88 122-30 104L30 104Q88 122 88 190Z');f(200,'M40 107Q88 124 88 190L56 190Z');
+f(70,'M-66 118L-46 109L-42 190L-64 190ZM66 118L46 109L42 190L64 190Z');
+f(252,'M-32 102L0 122L-24 142L-46 112ZM32 102L0 122L24 142L46 112Z');k(120,3,'M-32 102L0 122L-24 142M32 102L0 122L24 142');
+// 臉
+for(const d of[-1,1])f(sk*(d>0?.72:.9),'M'+d*76+' 6Q'+d*98+' 0 '+d*94+' 24Q'+d*88+' 42 '+d*72+' 34Z');
+const J='M-80-12Q-86 44-52 72Q-26 92 0 92Q26 92 52 72Q86 44 80-12Q76-84 0-86Q-76-84-80-12Z';f(sk,J);
+g.save();g.clip(new Path2D(J));f(sk*.8,'M90-100L90 100L30 96Q66 70 68 20L64-60Z');for(const d of[-1,1]){g.fillStyle=v2(sk*.8);g.beginPath();g.ellipse(d*52,48,15,10,0,0,7);g.fill()}g.restore();
+// 眼睛
+for(const d of[-1,1]){g.save();g.translate(d*36,20);g.fillStyle=v2(16);g.beginPath();g.ellipse(0,0,11,14.5,0,0,7);g.fill();g.fillStyle=v2(255);g.beginPath();g.ellipse(-3.5,-5,4.5,5,0,0,7);g.fill();k(16,4.5,'M-15-9Q0-21 15-9');g.restore();k(Math.max(h,60),5,'M'+d*24+' -16Q'+d*36+' -23 '+d*50+' -15')}
+k(sk*.6,4,'M-4 40Q0 44 5 40');
+if(V.gap){f(60,'M-20 56Q0 60 20 56Q14 78 0 78Q-14 78-20 56Z');f(255,'M-15 57Q0 61 15 57L13 65L-13 65Z');f(60,'M1 58h8v8h-8Z')}else k(40,5,'M-15 58Q0 71 15 58');
+// 前髮
+f(h,V.s=='bob'?'M-88 14Q-96-104 0-108Q96-104 88 14L76-14Q74-24 66-28L-66-28Q-74-24-76-14Z':'M-88 10Q-94-104 0-108Q94-104 88 10Q80-34 54-52L40-28L24-50L4-26L-14-50L-34-26L-50-48Q-78-34-88 10Z');
+k(Math.min(255,h+80),5,'M-56-76Q-34-94-6-95');
+if(V.s=='bob'){f(235,'M54-46L78-36L74-26L50-36Z')}
+g.restore()}
 WHO['G-0002']='gov';TH.exam='考試喔。……他們三個走得好近。';core.add('exam');CORE[0].unshift('exam');
 FULL.exam='【人事公告】本台夜班審稿員許先生，因{個人生涯規劃}，於昨日傍晚自行離開本大樓，{離開人數 1 人}。|許先生離職手續完備，心情愉快，與同事一一道別後步行返家。|本台感謝其八年來的貢獻，並祝福未來發展順利。{請同仁勿再撥打其電話}。';
 AFT.exam={p:['chair','bon','room','有人來清空小許的置物櫃。裡面只有一雙室內拖鞋，擺得很整齊。']};
@@ -3044,10 +3108,11 @@ const PPL={
 'P-0511':{n:'洪國雄',w:PWR,t:'機組維修員',f:'f_wk'},'P-0420':{n:'沈惠文',w:TVS,t:'文字記者',f:'f_life',sv:'tvs',no:'D-0007'},
 'G-0001':{n:'鄭明志',w:GOV,t:'秘書室組員',f:'f_gov'},'G-0002':{n:'何國棟',w:GOV,t:'人事室組員'},'G-0014':{n:'蘇文雄',w:PWR,t:'公關課長'},
 'P-0388':{n:'戴志豪',w:TVS,t:'外景攝影',sv:'tvs'},'P-0310':{n:'簡柏宇',w:PRS('海角新聞網'),t:'網路編輯'},'P-0702':{n:'葉士傑',w:PRS('霧港日報'),t:'調查記者'},'P-0831':{n:'姜浩',w:TVS,t:'音樂編輯',sv:'tvs'},'P-0777':{n:'錢世偉',w:TVS,t:'財經記者',sv:'tvs'},
-'P-0103':{n:'鄧守仁',w:PRS('海風週刊','#5a3a22'),t:'編輯'},'P-0624':{n:'蕭雅文',w:PRS('港邊日報','#7a2a2a'),t:'採訪記者'},'P-0721':{n:'石佳慧',w:PRS('海角影視','#2d4a3a'),t:'影片編導'},'P-1229':{n:'賀子謙',w:PRS('網路早報','#5a4a1a'),t:'夜班編輯'},'P-0099':{n:'董一鳴',w:PRS('霧港電台','#2f4a6b'),t:'駐唱歌手'},'P-0228':{n:'白若蘭',w:TVS,t:'天氣組助理'},
+'P-0103':{n:'鄧守仁',w:PRS('海風週刊','#5a3a22'),t:'編輯'},'P-0624':{n:'蕭雅文',w:PRS('港邊日報','#7a2a2a'),t:'採訪記者'},'P-0735':{n:'江育廷',w:PRS('海角影視','#2d4a3a'),t:'剪接師'},'P-1229':{n:'賀子謙',w:PRS('網路早報','#5a4a1a'),t:'夜班編輯'},'H-6172':{n:'孫家豪'},'P-0228':{n:'白若蘭',w:TVS,t:'天氣組助理'},
 'M-0808':{n:'高仲平',w:HOS,t:'兒科醫師'},'M-0402':{n:'孫立言',w:HOS,t:'檢驗科醫檢師'},'S-2201':{n:'方小晴',w:['霧港大學','#3a4a2a','教務<br>之章'],t:'學生'},
 'M-0815':{n:'匿名',w:HOS,cp:2},'H-0422':{n:'匿名',cp:3},'X-0000':{n:'匿名',cp:2,f:'hood'},'K-0217':{n:'（空白）',w:TVS,t:'夜班審稿員',f:'you'},
 'H-2094':{n:'廖金水'},'H-5150':{n:'唐青'},'H-7015':{n:'游淑芬'},'H-6489':{n:'湯德茂',cp:3},'H-0812':{n:'邱阿發'},'H-0519':{n:'潘水生'},'H-0703':{n:'梁美君'},'H-1956':{n:'范玉琴'},'H-0407':{n:'魏添財',cp:2},'H-1979':{n:'杜月霞'},'H-1400':{n:'馮敏'},'H-3021':{n:'秦正民'},'H-2170':{n:'龔清山'},'H-0309':{n:'侯俊'},'G-0231':{n:'何志明',w:GOV,t:'攝影'}};
+// 男女交錯排：家人的名字要跟照片同性別
 const REL=['國華','秀英','春生','麗雲','志成','玉枝'],RD=['海堤路','舊城路','燈塔街','北邊街','碼頭一路','水塔巷'],AREA=['南區','北區','舊城區','港區'];
 // ── 這八件的證件是寫死的，其他人的由每一局抽 ──
 const SPC={
@@ -3061,7 +3126,7 @@ er:{name:'',no:'M-0906',exp:'62年6月30日',old:['吳文']},
 water:{name:'周玉蘭',exp:'63年2月9日',old:['陳照'],cp:0},
 street:{name:'你'},pier:{}};
 // 記者寫的稿子，附的是受訪人的證件；其他（市政廳供稿、外景組）附發稿人自己的
-const IVW=new Set('water bus wife ning grid er letter van nanfang books apple whistle milk april tanker dome pillar sheep library plate raid port can cams plaque mers mama mag rice lift night lotto coats booth'.split(' '));
+const IVW=new Set('water bus wife ning grid er letter van nanfang books milk april dome pillar sheep library plate port can cams plaque mers mama mag rice lift night coats booth'.split(' '));
 // ── 八件的文字。{ } 是秋霞用鉛筆畫的線，也是複審時被改掉的地方 ──
 const LT={
 bus:'電視台：|我先生<s>不見了</s> 29 號的便當盒沒有拿回來。藍色鐵的，蓋子凹一塊，我摔的。|公司說車上沒有。我問兩次了，櫃檯叫我不要再去。|飯不用還，盒子要還我。|我四點就起來了，幾點打都可以。|不要寫我先生。寫便當盒就好。|　　　　　　余美珠',
@@ -3100,7 +3165,7 @@ function rec(no){S.ids=S.ids||{};if(S.ids[no])return S.ids[no];const P=PPL[no]||
  return S.ids[no]={e:Math.random()<.5?'':L[R(L.length)],y:62+R(4),m:5+R(8),d:1+R(28),g:R(REL.length),a:R(99),r:2+R(4)}}
 const FIX=/^(G-|M-0001|P-0420|K-0217)/;
 function idOf(c){const x=X[c.id],no=x.w[1],P=PPL[no]||{n:x.w[0]},K=SPC[c.id]||{},v={name:P.n,no:P.no||no,exp:P.w?'62年12月31日':''};
- if(!K.exp||!v.exp){const r=rec(no),e=x.off||FIX.test(no)||SPC[c.id]?'':r.e;if(!P.w)v.exp=`${r.y}年${r.m}月${r.d}日`;if(e=='exp')v.exp=`62年${1+r.m%3}月${r.d}日`;if(e=='no')v.no=no.replace(/\d$/,d=>(+d+3)%10);if(e=='rel'){v.name=P.n[0]+REL[r.g];v.no=no.replace(/\d\d$/,d=>String((+d+17+r.g)%100).padStart(2,0));v.rel=1}}
+ if(!K.exp||!v.exp){const r=rec(no),e=x.off||FIX.test(no)||SPC[c.id]?'':r.e;if(!P.w)v.exp=`${r.y}年${r.m}月${r.d}日`;if(e=='exp')v.exp=`62年${1+r.m%3}月${r.d}日`;if(e=='no')v.no=no.replace(/\d$/,d=>(+d+3)%10);if(e=='rel'){v.name=P.n[0]+REL[r.g-r.g%2+((CAST[P.f||WHO[no]]||{}).f?1:0)];v.no=no.replace(/\d\d$/,d=>String((+d+17+r.g)%100).padStart(2,0));v.rel=1}}
  if(P.n=='匿名')v.name='';for(const k of['name','no','exp','void'])if(K[k]!=null)v[k]=K[k];return v}
 const who=c=>{const P=PPL[X[c.id].w[1]];return P?P.n:X[c.id].w[0]};
 function rows(c){const x=X[c.id];if(!x.w)return null;const v=idOf(c),D=`${ERA}${Y}年${day()}`;
