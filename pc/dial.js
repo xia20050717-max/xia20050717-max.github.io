@@ -31,12 +31,13 @@ WX=[['xu','「倉庫。」\n「找誰？這裡沒有這個人，你打錯分機�
 wrong=u=>{const D=DG(),k='x'+u,n=D[k]=(D[k]|0)+1,L=u.length>3?WR:WX,v=L[[...u].reduce((a,d)=>a*7+ +d,3)%L.length];return n<2?v:n<3?[v[0]=='none'?'xu':v[0],'「又是你。」\n「就跟你說打錯了。」']:['none','響一聲，被接起來，又掛掉了。']};
 const DG=()=>S.dl||(S.dl={}),out=n=>n[0]=='2';
 // ── 畫面 ──
-function dial(){if(rg||busy)return;clearTimeout(tm);num='';rot=0;hold=anim=null;mode='tone';last=0;
- AR.innerHTML=`<div class="bgv dl"><div class="dbk"><h2>電話簿</h2>${PACK.rows()}</div><div class="dph"><div class="dpl">${[...'1234567890'].map((d,i)=>{const a=(A0-27*i)*Math.PI/180;return`<b style="left:${150+Math.cos(a)*97.6}px;top:${150+Math.sin(a)*97.6}px">${d}</b>`}).join('')}</div><canvas width="150" height="150"></canvas>${[...'1234567890'].map((d,i)=>{const a=(A0-27*i)*Math.PI/180;return`<button data-dg="${i+1}" aria-label="${d}" style="left:${150+Math.cos(a)*97.6}px;top:${150+Math.sin(a)*97.6}px"></button>`}).join('')}<i class="dstop"></i></div><p class="dno"></p><div class="dtx" aria-live="polite"></div><button class="hset" aria-label="把話筒放回去"></button></div><div class="arb"><button id="arx">掛上電話</button></div>`;
+let DC=null; // 白天在家裡打：自己的號碼本和回話
+function dial(day){DC=day&&day.call?day:null;if(!DC&&(rg||busy))return;clearTimeout(tm);num='';rot=0;hold=anim=null;mode='tone';last=0;
+ AR.innerHTML=`<div class="bgv dl"><div class="dbk"><h2>電話簿</h2>${DC?DC.rows:PACK.rows()}</div><div class="dph"><div class="dpl">${[...'1234567890'].map((d,i)=>{const a=(A0-27*i)*Math.PI/180;return`<b style="left:${150+Math.cos(a)*97.6}px;top:${150+Math.sin(a)*97.6}px">${d}</b>`}).join('')}</div><canvas width="150" height="150"></canvas>${[...'1234567890'].map((d,i)=>{const a=(A0-27*i)*Math.PI/180;return`<button data-dg="${i+1}" aria-label="${d}" style="left:${150+Math.cos(a)*97.6}px;top:${150+Math.sin(a)*97.6}px"></button>`}).join('')}<i class="dstop"></i></div><p class="dno"></p><div class="dtx" aria-live="polite"></div><button class="hset" aria-label="把話筒放回去"></button></div><div class="arb"><button id="arx">掛上電話</button></div>`;
  AR.hidden=false;hiss(.08,.4,1200);tone(170,.08,.2,'sine',90);$('arx').onclick=el('.hset').onclick=off;
  for(const b of AR.querySelectorAll('[data-dg]')){b.onpointerdown=e=>{if(anim||e.button)return;b.setPointerCapture(e.pointerId);hold={k:+b.dataset.dg,a:ang(e),t:0,mv:0}};b.onpointermove=e=>{if(!hold)return;const a=ang(e);let d=a-hold.a;d=(d+540)%360-180;hold.a=a;hold.t=Math.max(0,Math.min(TR(hold.k),hold.t+d));if(hold.t>5)hold.mv=1;rot=hold.t;tick();draw()};
   b.onpointerup=b.onpointercancel=()=>{const h=hold;hold=null;if(!h)return;if(h.mv){b.dataset.mv=1;let_(h.t>=TR(h.k)-12?h.k:0)}};b.onclick=()=>{if(b.dataset.mv){delete b.dataset.mv;return}auto(+b.dataset.dg)}}
- mode='mur';el('.dtx').classList.add('mur');say(el('.dtx'),MU('tel'),'me',()=>{if(mode=='mur')mode='tone'});draw();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
+ mode='mur';el('.dtx').classList.add('mur');say(el('.dtx'),DC?DC.mur:MU('tel'),'me',()=>{if(mode=='mur')mode='tone'});draw();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
 const ang=e=>{const r=el('.dph canvas').getBoundingClientRect();return Math.atan2(e.clientY-r.y-r.height/2,e.clientX-r.x-r.width/2)*180/Math.PI};
 const tick=()=>{const q=rot/13.5|0;if(q!=last){last=q;hiss(.012,.12,2600)}};
 // 自動轉一個數字（點一下、鍵盤、手把）
@@ -53,8 +54,8 @@ const show_=n=>out(n)&&n.length>1?n[0]+'-'+n.slice(1):n,show=()=>{const e=el('.d
 // 認得的人才看得到臉，其他都是影子
 const FACE={'20417':'mom','27119':'ning','401':'boss','23308':'yu'};
 function ringing(u,k){cur=u;if(out(u)&&S.n&&S.st&&S.st.tel!=null&&!S.st.tel)return ans('none','「您的外線因費用逾期，暫停使用。」');if(!k)return pick_(u);tone(440,1,.16,'sine');tone(480,1,.13,'sine');tm=setTimeout(()=>ringing(u,k-1),1900)}
-function pick_(u){const w=WHO[u];if(!w){const r=wrong(u);return ans(r[0],r[1])}const D=DG();if(D[u]==S.n&&u!='20733')return ans('none',u=='20417'||u=='27119'&&!S.f.ning?'響了很久。剛剛才講過，沒有人再接。':'沒有人接。');const r=w[2]();D[u]=S.n;if(r[2])(S.dn=S.dn||[]).push([w[0],r[2]]);if(u=='102')for(let i=0;i<14;i++)tm=setTimeout(()=>hiss(.02,.2,3000),i*130+(i>6?500:0));ans(r[0],r[1])}
-const ans=(v,t)=>{if(!el('.dl'))return;mode='talk';hiss(.05,.3,1500);if(v=='none'&&/忙線|通話中|空號|忙碌中|暫停使用|掛掉了/.test(t))for(let i=0;i<4;i++)tone(480,.24,.13,'sine',480,i*.48);CALLBOX.open({host:AR,name:WHO[cur]?WHO[cur][0]:show_(cur),face:FACE[cur],line:v=='none',voice:v,text:t,end:off})};
+function pick_(u){if(DC){const r=DC.call(u)||wrong(u);return ans(r[0],r[1],r[2])}const w=WHO[u];if(!w){const r=wrong(u);return ans(r[0],r[1])}const D=DG();if(D[u]==S.n&&u!='20733')return ans('none',u=='20417'||u=='27119'&&!S.f.ning?'響了很久。剛剛才講過，沒有人再接。':'沒有人接。');const r=w[2]();D[u]=S.n;if(r[2])(S.dn=S.dn||[]).push([w[0],r[2]]);if(u=='102')for(let i=0;i<14;i++)tm=setTimeout(()=>hiss(.02,.2,3000),i*130+(i>6?500:0));ans(r[0],r[1])}
+const ans=(v,t,nm)=>{if(!el('.dl'))return;mode='talk';hiss(.05,.3,1500);if(v=='none'&&/忙線|通話中|空號|忙碌中|暫停使用|掛掉了/.test(t))for(let i=0;i<4;i++)tone(480,.24,.13,'sine',480,i*.48);CALLBOX.open({host:AR,name:nm||(WHO[cur]&&!DC?WHO[cur][0]:show_(cur)),face:FACE[cur],line:v=='none',voice:v,text:t,end:off})};
 // 撥盤：GPT 畫的盤面不轉（光一直從左上來），轉的是十個洞。洞挖空，看得到下面的數字
 const DISC=new Image();let face_=null;DISC.onload=()=>{const c=document.createElement('canvas');c.width=c.height=150;const q=c.getContext('2d');q.drawImage(DISC,0,0);face_=q.getImageData(0,0,150,150).data;draw()};DISC.src='%DIAL%';
 function draw(){const cv=el('.dph canvas');if(!cv||!face_)return;const x=cv.getContext('2d'),I=x.createImageData(150,150),d=I.data;d.set(face_);
