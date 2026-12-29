@@ -107,8 +107,29 @@ for n, ink in INK.items():
 # ── 資料夾：攤開的一片 145×202，疊在右邊的 87×135。kr 牛皮紙、gd 紅色燙金；C 封面、L 裡面左邊、R 裡面右邊 ──
 KR, GD = rgb('4a2c24 8a6048 b98a58 d2a468 e6c58e'), rgb('1b080a 3e0e10 641614 8a211c a83024'); GOLD = (224, 160, 106)
 rn = lambda i: (math.sin(i * 127.1 + 3.7) * 43758.5) % 1
+def pulp(k, p, W, H, z):  # 紙面紋理，加在明暗上。牛皮紙：雲狀深淺、長短纖維、磨白的邊和折痕；紅夾：布紋、磨掉的邊角
+    R = np.random.default_rng(sum(map(ord, k + p)) + W); f = np.zeros((H, W)); y, x = np.mgrid[0:H, 0:W]
+    for n, s in ((6, .13), (30, .12)) if k == 'kr' else ((8, .22),):
+        c = R.normal(size=(max(2, round(H / W * n)), n)); c = (c - c.min()) / np.ptp(c) * 255
+        f += (np.asarray(Image.fromarray(c.astype(np.uint8)).resize((W, H), Image.BICUBIC)) / 255 - .5) * 2 * s
+    if k == 'kr':
+        for i in range(round(W * H / (46 if p in 'CP' else 48))):  # 纖維：細短，大致橫著，深淺都有
+            X, Y, L, t = R.uniform(0, W), R.uniform(0, H), R.integers(3, 11), R.normal(0, .3); d = R.choice([-.9, -.6, .6, .85]); b = R.normal(0, .02)
+            for j in range(L):
+                u, v = round(X + j * math.cos(t)), round(Y + j * math.sin(t)); t += b
+                if 0 <= u < W and 0 <= v < H: f[v, u] += d
+    else:
+        f += np.where((x + y // 2 * 2) % 4 < 2, .13, -.13) + np.where(y % 2, .07, -.07); f += (R.random((H, W)) < .05) * R.choice([-.45, .45], (H, W))
+    e = np.minimum(np.minimum(x, W - 1 - x), np.minimum(abs(y - round(H * .067)), H - 1 - y)) / z; w = R.normal(size=W * 2 + H * 2)
+    r = 1.6 + np.interp((x + y * 1.7) / 6, np.arange(len(w)), np.convolve(w, np.ones(3) / 2, 'same')); f += np.where((e < r) & (R.random((H, W)) < .7), .8 if k == 'kr' else 1.1, 0)
+    for i in range(3 if p != 'P' else 2):  # 用久的折痕：一條亮、旁邊一條暗
+        X, Y, L, t = R.uniform(.1, .8) * W, R.uniform(.15, .9) * H, R.uniform(.12, .3) * W, R.uniform(-1.2, 1.2)
+        for j in range(int(L)):
+            u, v = round(X + j * math.cos(t)), round(Y + j * math.sin(t) + math.sin(j * .3) * .7)
+            if 0 <= u < W and 1 <= v < H - 1: f[v, u] += .8; f[v + 1, u] -= .7
+    return f
 def folder(k, p, W, H):
-    P, a, T, z = KR if k == 'kr' else GD, np.zeros((H, W, 4)), round(H * .067), W / 145; base = {'krC': 2.0, 'krL': 3.2, 'krR': 3.2, 'gdC': 3, 'gdL': 2, 'gdR': 2}[k + p]
+    P, a, T, z = KR if k == 'kr' else GD, np.zeros((H, W, 4)), round(H * .067), W / 145; base = {'krC': 2.0, 'krL': 3.2, 'krR': 3.2, 'gdC': 3, 'gdL': 2, 'gdR': 2}[k + p]; F = pulp(k, p, W, H, z)
     if p == 'R':  # 右上角的標籤
         for y in range(T):
             for x in range(round(W * .5), round(W * .94)):
@@ -121,7 +142,7 @@ def folder(k, p, W, H):
             if p == 'L' and x > W - 5 * z: v -= 1.4
             if y >= H - 2: v -= 1.4
             if y == T: v += .6
-            put(a, x, y, P, v)
+            put(a, x, y, P, v + F[y, x])
     ring = lambda X, Y, r, w, f: [f(x, y) for y in range(H) for x in range(W) if abs(math.hypot(x - X, y - Y) - r) < w and a[y, x, 3]]
     if k == 'kr':  # 紙漿的雜點、杯子印
         for i in range(26):
@@ -139,6 +160,19 @@ def folder(k, p, W, H):
                 tower = d < .96 and abs(u) < .13 + max(t, -.5) * .1 + .04 and not any(b < t < b + .1 for b in (-.42, 0, .36))
                 if abs(d - 1) < .045 or beam and d < 1.2 or tower: a[y, x, :3] = GOLD
     return Image.fromarray(a.clip(0, 255).astype(np.uint8))
+# 濾鏡跟雜貨店（mkshop.py 的 film、grime）同一套顏色和網點；紅夾留著紅色
+RAMP = np.array([(18, 7, 18), (36, 17, 30), (62, 32, 40), (104, 60, 48), (158, 96, 62), (212, 152, 96), (240, 212, 160), (246, 234, 200)], float)
+PALS = np.array([*RAMP, (120, 32, 26), (178, 52, 34), (200, 112, 44), (84, 46, 34), (134, 112, 96), (190, 172, 146)], float)
+def film(im, k=.72, amp=64, hue=.62, dirt=.1, seed=0):
+    a = np.asarray(im).astype(float); h, w = a.shape[:2]; y, x = np.mgrid[:h, :w]; r = np.random.default_rng(w + h + seed)
+    n = np.asarray(Image.fromarray((r.random((h // 24 + 2, w // 24 + 2)) * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC)) / 255.
+    m = 1 - dirt * (n * 2 - 1).clip(0, 1) - dirt * .6 * ((y / h - .72) / .28).clip(0, 1); m *= 1 - .4 * (r.random((h, w)) < .008)  # 手漬、下緣比較髒
+    c = a[..., :3] * m.clip(.4, 1)[..., None] ** np.array((.85, 1.05, 1.25)); l = c @ (.299, .587, .114)
+    t = np.dstack([np.interp(l, (0, 26, 46, 76, 116, 164, 214, 240), RAMP[:, i]) for i in range(3)])
+    red = ((c[..., 0] - np.maximum(c[..., 1], c[..., 2])) / 90).clip(0, 1)[..., None]; c = c + (t - c) * hue * (1 - .7 * red)
+    d = (B4[y % 4, x % 4] - .5) * amp * ((l - 14) / 26).clip(0, 1) * ((236 - l) / 40).clip(0, 1); v = c + d[..., None] * np.array((1, .82, .66))
+    q = PALS[((v[:, :, None] - PALS) ** 2).sum(3).argmin(2)]; return Image.fromarray(np.dstack([c + (q - c) * k, a[..., 3]]).clip(0, 255).astype(np.uint8), 'RGBA')
+def keep(im, n): im.quantize(48, method=Image.Quantize.FASTOCTREE, dither=0).save(A / f'fo{n}.png', optimize=True)
 for k in ('kr', 'gd'):
-    for p in 'CLR': folder(k, p, 145, 202).save(A / f'fo{k}{p}.png', optimize=True)
-    folder(k, 'C', 87, 135).save(A / f'fo{k}P.png', optimize=True)
+    for p in 'CLR': keep(film(folder(k, p, 145, 202), seed=ord(p) + ord(k[0])), k + p)
+    keep(film(folder(k, 'C', 87, 135)), k + 'P')
