@@ -34,6 +34,11 @@ let mt_='';addEventListener('pointerdown',e=>{mt_=e.pointerType},true);
 for(const t of['pointerdown','mousedown','pointerup','mouseup'])addEventListener(t,e=>{if(e.button==2&&e.pointerType!='touch'&&!e.target.closest?.('#ad,#adT,#adV'))e.stopImmediatePropagation()},true);
 addEventListener('contextmenu',e=>{if(mt_!='mouse'||e.buttons&1||e.target.closest?.('textarea,#ad,#adT,#adV'))return;e.preventDefault();back_()});
 addEventListener('click',e=>{if(e.target.closest?.('.bkd'))back_()});
+// 打開的東西，點旁邊變暗的地方也放回去。按下和放開都要在旁邊，拖出來的不算。電話、報紙、索引卡佔滿畫面，不用這個；窗戶和門口點牆壁不返回
+const off_=e=>{const t=e.target,A=$('arc');if(t==$('sht')||t==$('read'))return true;if(t==A)return!!A.querySelector('.bgv:not(.dl),.arp');
+ if(!A.contains(t)||!t.closest('.memo')||t!=t.closest('.memo')&&t!=t.closest('.memo').firstElementChild)return false;const r=A.getBoundingClientRect(),x=(e.clientX-r.x)*960/r.width,y=(e.clientY-r.y)*540/r.height;return x<128||x>832||y<28||y>506};
+let dn_=null;addEventListener('pointerdown',e=>{dn_=e.isPrimary&&!e.button&&off_(e)?[e.clientX,e.clientY]:null},true);
+addEventListener('click',e=>{const d=dn_;dn_=null;if(!d||!off_(e)||Math.hypot(e.clientX-d[0],e.clientY-d[1])>8)return;e.stopPropagation();back_()},true);
 // Esc 和手把的 B：先放回印章，再關掉最上面那一層
 // 印章用滑鼠點一下是放回去，用鍵盤按（detail 0）卻是蓋下去，所以這裡要裝成滑鼠
 const tap_=e=>e.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,detail:1})),see=e=>e&&!e.hidden&&e.getClientRects().length&&getComputedStyle(e).visibility!='hidden';
