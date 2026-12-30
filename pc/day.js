@@ -11,7 +11,7 @@ function start(){if(!S.dy||S.dy.n!=S.n)S.dy={n:S.n,t:720,at:'home',x:{}};S.dy.lo
  const r=resume;resume=function(){if(S.ph=='day'){pzV(1);return start()}r()}}
 // ── 外框：上面一條是日期、鐘、現金、上班時間 ──
 function mount(c,amb_){clearInterval(tk);adv=null;show('stairs','mus','',amb_);V=el('div',c);V.id='dyv';V.style.setProperty('--fd',[0,.25,.5,.75][N()-1]||0);V.innerHTML='<div id="dyh"></div>';$('page').append(V);hud()}
-function hud(){const d=D(),h=q('#dyh');if(!h)return;const a=(d.t%720)/2,m=d.t%60*6,late=d.t>=DUE;h.innerHTML=`<b>港曆 62 年 4 月 ${d.n} 日</b><span class="ck"><i style="rotate:${a}deg"></i><i class="m" style="rotate:${m}deg"></i></span><b class="tm">${HM(d.t)}</b><span>${name(d.at)}</span><span class="r">現金 ${yuan(S.m)}</span><span class="r${late?' bad':''}">18:00 前到電視台</span>`}
+function hud(){const d=D(),h=q('#dyh');if(!h)return;const a=(d.t%720)/2,m=d.t%60*6,late=d.t>=DUE;h.innerHTML=`<b>港曆 62 年 4 月 ${d.n} 日　${NEXT.wd(d.n)}</b><span class="ck"><i style="rotate:${a}deg"></i><i class="m" style="rotate:${m}deg"></i></span><b class="tm">${HM(d.t)}</b><span>${name(d.at)}</span><span class="r">現金 ${yuan(S.m)}</span><span class="r${late?' bad':''}">18:00 前到電視台</span>`}
 const spend=m=>{D().t+=m;save();hud()},left=m=>D().t+m+fast(D().at)>DUE,lateTag=m=>left(m)?`<em>會超過六點，才到得了電視台</em>`:miss(D().at,D().t+m)?`<em>會趕不上 ${HM(D().rm.t)} 到${name(D().rm.p)}</em>`:'';
 // ── 提醒：一次一個。快到要出發的時候才說 ──
 const miss=(at,t)=>{const r=D().rm;return r&&D().t+fast(D().at,r.p)<=r.t&&t+fast(at,r.p)>r.t};

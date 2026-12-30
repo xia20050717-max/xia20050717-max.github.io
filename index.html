@@ -1396,8 +1396,8 @@ function pick(k){
  if(c.id=='exam'&&k!='p'){S.ph='exf';save();tone(150,.5,.3,'sawtooth',90);return setTimeout(examFail,1200)}
  if(c.id=='last')return setTimeout(()=>end(catOK()?'cat':k=='e'?(S.t+S.kp.length*4>=70?'dawn':'noise'):k=='p'?'seek':S.b>=70?cqR()>=.9?'hired':'ours':'tea'),900);
  let R=k=='x'?[-11,-5,0,'你遲疑太久，畫面空白了十二秒。全城的人都看見了那片黑，上級也是。']:c[k];R=fatePick(c,k,R);
- if(k=='k'&&x.w)S.rj=(S.rj||0)+1;const z=core.has(c.id)?1:.55,sk=S.stk&&S.stk.id==c.id?S.stk:null,free=S.n&&!core.has(c.id)&&x.w&&!x.off&&!sk,lk=free&&(k=='k'||k=='e')&&S.lkn!==S.n&&S.i>=3&&S.t>=30;let extra='',af='';
- if(lk){S.lkn=S.n;S.lk++;S.t=clamp(S.t+5);S.c=clamp(S.c-2);extra+='<br><br>早上你去買早餐，看到有人把它抄在牆上，還抄錯兩個字。';af='不是我喔。真的不是我。……字寫得滿好看的。'}
+ if(k=='k'&&x.w)S.rj=(S.rj||0)+1;const z=core.has(c.id)?1:.55,sk=S.stk&&S.stk.id==c.id?S.stk:null,free=S.n&&!core.has(c.id)&&x.w&&!x.off&&!sk,lk=free&&(k=='k'||k=='e')&&S.lkn!==S.n&&S.i>=3&&S.t>=30;let extra='',af='',lt='';
+ if(lk){S.lkn=S.n;S.lk++;S.t=clamp(S.t+5);S.c=clamp(S.c-2);lt='早上你去買早餐，看到有人把它抄在牆上，還抄錯兩個字。';if(LS)lt+='<br>不是我喔。真的不是我。……字寫得滿好看的。';else{extra+='<br><br>'+lt;af='不是我喔。真的不是我。……字寫得滿好看的。'}}
  if(sk){const C=CALL[sk.n],p=k=='p',v=C[p?5:6];if(!sk.n&&p)S.sub=1;if(sk.n==1)S.son=k;if(sk.a)rel(C[2],(C[2]=='boss')==p?-1:1);S.b=clamp(S.b+v[0]);S.c=clamp(S.c+v[1]);S.t=clamp(S.t+v[2]);clampH(v[3]);extra+=`<br><br>${clead(sk.n,p,sk.a)}${val(C[p?7:8])}`;S.stk=null;document.querySelector('.stk')?.remove()}
  pfPick(c,k,x,sk);S.b=clamp(S.b+Math.round(R[0]*z));S.c=clamp(S.c+Math.round(R[1]*z));S.t=clamp(S.t+Math.round(R[2]*z));S.slip='';
  if(x.w){const[o,why]=order(c),ok=k==o||(k=='e'&&(o=='k'||S.rv)),sv=!ok&&S.full;if(k=='p'&&!ok){S.df=(S.df||0)+1;S.dfn=(S.dfn||0)+1}if(sv)S.full--;if(!ok&&!sv)dock=1;vh=1;S.cq=S.cq||[0,0];S.cq[1]++;if(ok)S.cq[0]++;
@@ -1407,7 +1407,7 @@ function pick(k){
   // 有扣有加的時候，把實際拿到多少講清楚
   if(!ok||hn||S.rv){const n=Math.round(pay*100);S.slip+=`<b class="net">這一件${n<0?'倒扣':'實領'} ${Math.abs(n)} 元</b>${ok?'':`<small>${k=='p'?`違規准播登記在案，累計 ${S.df} 次`:'已登記一次未依通知'}</small>`}`}}
  if(c.dark)S.l=Math.max(3,Math.min(48,S.l+((x.off?k=='e'||k=='k':k=='p')?(c.id=='list'?6:core.has(c.id)?-1:0):core.has(c.id)?-3:-1)));
- S.res=nmF(R[3]+extra);S.af=nmF(af||AF[k][(S.n*7+S.i*3)%AF[k].length]);S.can=(k=='k'||k=='e')&&x.w&&!x.off&&S.kpn!==S.n?1:0;S.ph='res';save();
+ S.res=nmF(LS?NEXT.keep(c,k,R[3],lt,extra):R[3]+extra);S.af=nmF(af||AF[k][(S.n*7+S.i*3)%AF[k].length]);S.can=(k=='k'||k=='e')&&x.w&&!x.off&&S.kpn!==S.n?1:0;S.ph='res';save();
  if(c.id=='boss'&&k!='x')return;if(ns&&k!='x')return deed(c,k,()=>{printer();card()});if(x.w&&k!='x')return FO.send().then(()=>{printer();card()});setTimeout(()=>sweep(()=>{printer();card()}),k=='x'?50:750)}
 let arr=0;const onDesk=()=>[...document.querySelectorAll('#desk>.pp,#desk>#slip,#desk>.stk')].filter(e=>e.offsetParent);
 function sweep(done){const L=onDesk(),W=$('desk').clientWidth*1.15;busy=true;if(still)return done();paper();const A=L.map((e,i)=>{const x=+(e.dataset.x||0),y=+(e.dataset.y||0);return e.animate([{translate:`${x}px ${y}px`},{translate:`${x-W}px ${y+6}px`}],{duration:380,delay:i*45,easing:'cubic-bezier(.55,0,.85,.45)',fill:'both'})});setTimeout(()=>{done();A.forEach(a=>a.cancel())},380+L.length*45)}

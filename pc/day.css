@@ -92,3 +92,12 @@
 #eyz .ez_u,#eyz .ez_d{left:-14%;width:128%;height:62%;background:#0b060b}#eyz .ez_u{top:-6%;border-radius:0 0 50% 50%/0 0 26% 26%;transform:translateY(-104%)}#eyz .ez_d{bottom:-6%;border-radius:50% 50% 0 0/26% 26% 0 0;transform:translateY(104%)}
 #eyz .ez_b,#eyz .ez_v{inset:0;opacity:0}#eyz.ac .ez_b{opacity:.8;backdrop-filter:blur(3px);-webkit-mask:radial-gradient(ellipse 46% 52%,#0000 55%,#000);mask:radial-gradient(ellipse 46% 52%,#0000 55%,#000)}#eyz.ac .ez_v{opacity:.55;background:radial-gradient(ellipse 60% 66%,#0000 48%,#3a0f1ccc 82%,#1a0710)}
 .ls #game #ezm{position:absolute;left:50%;top:76px;translate:-50% 0;z-index:971;margin:0;pointer-events:none;background:#1f1319f0;color:#f3e3bc;border:1px solid #9e603e;padding:7px 14px;font-size:17px;line-height:26px;font-weight:500;white-space:nowrap}.ls #game #ezm[hidden]{display:none}
+/* 隔天的結果、開場的日期 */
+.ls .nxd ol{max-height:326px;overflow:hidden}.ls .nxd li{display:block;height:auto}
+.ls .nxd li button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;height:31px;cursor:pointer;font-size:15px!important}.ls .nxd li button:hover span{text-decoration:underline;text-underline-offset:4px}.ls .nxd li button:focus-visible{outline:2px solid #b3200f;outline-offset:-1px}
+.ls .nxd li button span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ls .nxd li.k button span{text-decoration:line-through;text-decoration-color:#b3200fb0}
+.ls .nxd li p{margin:0 0 7px;font-size:14px;line-height:1.5;color:var(--dark);animation:none}.ls .nxd li p[hidden]{display:none}
+.ls .nxw{font:700 15px/1.4 "Noto Serif TC",serif;color:#e0b36a;letter-spacing:1px;margin-bottom:10px}
+.ls #slip>.pz:first-child{border-top:0;padding-top:0;margin-top:0}
+.ls .nxd li button::before{content:"▸";flex:none;width:12px;font-size:12px;color:#b3200f}.ls .nxd li button[aria-expanded=true]::before{content:"▾"}.ls .nxd li p{color:#6b3413;padding-left:22px}
+.ls .nxd.tight li button{height:27px}.ls .nxd.tight li p{margin-bottom:3px;line-height:1.4}
